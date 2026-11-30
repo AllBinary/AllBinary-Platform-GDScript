@@ -234,7 +234,7 @@ func paint_1(graphics):
     if JThrowable.pending != null: return
     var halfWidth = self.displayInfo.getLastHalfWidth_0()
     if JThrowable.pending != null: return
-    graphics.setColor_1(self.basicColor.intValue_0())
+    graphics.setColor_1(J.d_intValue_0(self.basicColor))
     if JThrowable.pending != null: return
     graphics.drawString_4(self.title, (halfWidth - self.titleBeginWidth), self.updateMyFontProperties.charHeight, self.anchor)
     if JThrowable.pending != null: return
@@ -273,7 +273,7 @@ func paint_1(graphics):
                     if JThrowable.pending != null: return
                     deltaX = J.jint(deltaX + self.updateMyFontProperties.inputDeltaXArray[index][index2])
                     sep = self.updateMyFontProperties.sepArray[index][index2]
-                    graphics.setColor_1(self.basicColor.intValue_0())
+                    graphics.setColor_1(J.d_intValue_0(self.basicColor))
                     if JThrowable.pending != null: return
                     graphics.drawString_4(sep, J.jint(J.jint(halfWidth - beginWidth) + deltaX), y, self.anchor)
                     if JThrowable.pending != null: return

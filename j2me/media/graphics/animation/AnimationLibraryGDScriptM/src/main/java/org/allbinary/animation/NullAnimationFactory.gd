@@ -33,7 +33,7 @@ static func jclinit_NullAnimationFactory():
     NULL_ANIMATION_FACTORY = NullAnimationFactory.new().jinit_NullAnimationFactory_0()
 
 func jfields_NullAnimationFactory():
-    self.NULL_ANIMATION = JAnon1.jnew(self).jinit_JAnimation_0().jfields_JAnon1()
+    self.NULL_ANIMATION = NullAnimationFactory.JAnon1.jnew(self).jinit_JAnimation_0().jfields_JAnon1()
     self.EMPTY_ARRAY = J.jnewarray(0, null)
     return self
 

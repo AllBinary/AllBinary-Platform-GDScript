@@ -47,17 +47,17 @@ func initInputProcessors_0():
 func initInputProcessorsForTestInput_1(aTestInputInterface):
     var testInputInterface = aTestInputInterface
     self.testInputPaintable = testInputInterface
-    self.inputProcessorArray[Canvas.jget_UP()] = JAnon1.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon1()
+    self.inputProcessorArray[Canvas.jget_UP()] = TestingInputSingleton.JAnon1.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon1()
     if JThrowable.pending != null: return
-    self.inputProcessorArray[Canvas.jget_DOWN()] = JAnon2.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon2()
+    self.inputProcessorArray[Canvas.jget_DOWN()] = TestingInputSingleton.JAnon2.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon2()
     if JThrowable.pending != null: return
-    self.inputProcessorArray[Canvas.jget_LEFT()] = JAnon3.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon3()
+    self.inputProcessorArray[Canvas.jget_LEFT()] = TestingInputSingleton.JAnon3.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon3()
     if JThrowable.pending != null: return
-    self.inputProcessorArray[Canvas.jget_RIGHT()] = JAnon4.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon4()
+    self.inputProcessorArray[Canvas.jget_RIGHT()] = TestingInputSingleton.JAnon4.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon4()
     if JThrowable.pending != null: return
-    self.inputProcessorArray[Canvas.jget_KEY_NUM7()] = JAnon5.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon5()
+    self.inputProcessorArray[Canvas.jget_KEY_NUM7()] = TestingInputSingleton.JAnon5.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon5()
     if JThrowable.pending != null: return
-    self.inputProcessorArray[Canvas.jget_KEY_NUM9()] = JAnon6.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon6()
+    self.inputProcessorArray[Canvas.jget_KEY_NUM9()] = TestingInputSingleton.JAnon6.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon6()
     if JThrowable.pending != null: return
     GameInputProcessorUtil.init_1(self.inputProcessorArray)
     if JThrowable.pending != null: return

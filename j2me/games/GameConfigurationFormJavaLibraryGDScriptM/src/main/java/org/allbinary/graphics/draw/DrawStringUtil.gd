@@ -73,7 +73,7 @@ func drawCenterStrings_6(graphics, stringArray, maxWidth, charHeight, x, y):
                     if (J.jint(offset + currentLength) > size):
                         currentLength = J.jint(size - offset)
                     if (J.jint(offset + currentLength) != size):
-                        while ((currentLength > 0) and (J.d_charAt_1(stringArray[index], J.jint(offset + currentLength)) != 32)):
+                        while ((currentLength > 0) and (J.s_charAt_1(stringArray[index], J.jint(offset + currentLength)) != 32)):
                             currentLength = J.jint(currentLength - 1)
                         if JThrowable.pending != null: return
                         if (currentLength <= 4):

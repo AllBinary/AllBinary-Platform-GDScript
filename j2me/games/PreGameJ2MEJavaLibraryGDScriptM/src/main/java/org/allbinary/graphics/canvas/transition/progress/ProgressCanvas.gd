@@ -35,7 +35,7 @@ func jfields_ProgressCanvas():
     self.allbinaryMidlet = AllBinaryMidlet.getNullInstance_0()
     self.text = self.TEXT
     self.paintable = self.GAUGE_PAINTABLE
-    self.IN_GAME_PROCESSOR = JAnon1.jnew(self).jinit_Processor_0().jfields_JAnon1()
+    self.IN_GAME_PROCESSOR = ProgressCanvas.JAnon1.jnew(self).jinit_Processor_0().jfields_JAnon1()
     self.inGameProcessor = Processor.getInstance_0()
     self.progressEndListener = ProgressEndListener.jget_instance()
     return self

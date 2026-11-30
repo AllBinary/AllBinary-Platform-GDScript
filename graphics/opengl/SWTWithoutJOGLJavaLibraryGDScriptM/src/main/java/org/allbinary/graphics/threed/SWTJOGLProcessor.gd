@@ -23,7 +23,7 @@ static func jclinit_SWTJOGLProcessor():
     instance = SWTJOGLProcessor.new().jinit_SWTJOGLProcessor_0()
 
 func jfields_SWTJOGLProcessor():
-    self.glHolder = JAnon1.jnew(self).jinit_GLHolder_0().jfields_JAnon1()
+    self.glHolder = SWTJOGLProcessor.JAnon1.jnew(self).jinit_GLHolder_0().jfields_JAnon1()
     return self
 
 func jinit_SWTJOGLProcessor_0():
