@@ -1,0 +1,54 @@
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
+class_name PositionWidget
+extends BasicHud
+
+const jinterfaces_PositionWidget = " "
+const jclassname_PositionWidget = "org.allbinary.game.layer.hud.basic.PositionWidget"
+var position = 0
+var positionString = null
+
+func jfields_PositionWidget():
+    self.positionString = StringUtil.getInstance_0().EMPTY_STRING
+    return self
+
+func jinit_PositionWidget_4(position, location, direction, basicColor):
+    super.jinit_BasicHud_4(location, direction, 2, basicColor)
+    self.jfields_PositionWidget()
+    if JThrowable.pending != null: return self
+    self.updateMaxHeight = 10
+    self.updateMaxWidth = 40
+    return self
+
+func get_0():
+    return self.position
+
+func set_1(position):
+    self.position = position
+    self.positionString = PositionWidget.toString_1(get_0())
+    if JThrowable.pending != null: return
+
+func paint_1(graphics):
+    super.paintString_2(graphics, self.positionString)
+    if JThrowable.pending != null: return
+
+static func toString_1(position):
+    var stringBuffer = StringMaker.new().jinit_StringMaker_0()
+    if JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(Integer.toString_1(position))
+    if JThrowable.pending != null: return J.jnil()
+    if (position == 1):
+        stringBuffer.append_1("st")
+        if JThrowable.pending != null: return J.jnil()
+    elif (position == 2):
+        stringBuffer.append_1("nd")
+        if JThrowable.pending != null: return J.jnil()
+    elif (position == 3):
+        stringBuffer.append_1("rd")
+        if JThrowable.pending != null: return J.jnil()
+    else:
+        stringBuffer.append_1("th")
+        if JThrowable.pending != null: return J.jnil()
+    if JThrowable.pending != null: return J.jnil()
+    return stringBuffer.toString_0()
+

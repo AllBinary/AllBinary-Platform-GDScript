@@ -1,0 +1,144 @@
+# Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+class_name RTSFormInput
+extends JObject
+
+const jinterfaces_RTSFormInput = " "
+const jclassname_RTSFormInput = "org.allbinary.game.input.form.RTSFormInput"
+var logUtil = null
+var groupCommonFactory = null
+var hashtable = null
+var newUnconstructedRTSLayerInterfaceArray = null
+var groupInterfaceArray = null
+var selectedGeographicCellPosition = null
+var stickyItemSelected = false
+var selectedStickyItemIndex = 0
+var selectedStickyItem = null
+
+func jfields_RTSFormInput():
+    self.logUtil = LogUtil.getInstance_0()
+    self.groupCommonFactory = GroupCommonFactory.getInstance_0()
+    self.hashtable = StdUtil.getInstance_0().createHashtable_0()
+    self.newUnconstructedRTSLayerInterfaceArray = J.jnewarray(7, null)
+    self.selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.selectedStickyItem = ABCustomItem.getNullInstance_0()
+    return self
+
+func jinit_RTSFormInput_1(groupInterfaceArray):
+    super.jinit_JObject_0()
+    self.jfields_RTSFormInput()
+    var size = J.jlen(self.newUnconstructedRTSLayerInterfaceArray)
+    if true:
+        var index = 0
+        while (index < size):
+            self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer.getNullInstance_0()
+            if JThrowable.pending != null: return self
+            index = J.jint(index + 1)
+    if JThrowable.pending != null: return self
+    self.groupInterfaceArray = groupInterfaceArray
+    self.hashtable.put_2(DirectionFactory.getInstance_0().NAME, DirectionFactory.getInstance_0().DOWN)
+    if JThrowable.pending != null: return self
+    if (groupInterfaceArray != null):
+        self.hashtable.put_2(self.groupCommonFactory.ID, groupInterfaceArray)
+        if JThrowable.pending != null: return self
+    if JThrowable.pending != null: return self
+    return self
+
+func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
+    pass
+
+func processAtPoint_4(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
+    var index = getIndexAt_2(rtsPlayerLayerInterface, point)
+    if JThrowable.pending != null: return
+    if (index < 0):
+        return
+    var scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0()
+    if JThrowable.pending != null: return
+    var item = scrollSelectionForm.get_1(index)
+    if JThrowable.pending != null: return
+    if (item == null):
+        return
+    processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+    if JThrowable.pending != null: return
+
+func process_1(layerManager):
+    setAllBinaryGameLayerManager_1(layerManager)
+    if JThrowable.pending != null: return
+
+func processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
+    pass
+
+func processSticky_4(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point):
+    var index = getIndexAt_2(rtsPlayerLayerInterface, point)
+    if JThrowable.pending != null: return false
+    if (index < 0):
+        return false
+    var scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0()
+    if JThrowable.pending != null: return false
+    var item = scrollSelectionForm.get_1(index)
+    if JThrowable.pending != null: return false
+    if (item == null):
+        return false
+    processStickyGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
+    if JThrowable.pending != null: return false
+    return true
+
+func processStickyGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index):
+    pass
+
+func getItemAt_2(rtsPlayerLayerInterface, point):
+    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Point: ").append_1(StringUtil.getInstance_0().toString_1(point)).toString_0(), self, "getItemAt")
+    if JThrowable.pending != null: return J.jnil()
+    var scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0()
+    if JThrowable.pending != null: return J.jnil()
+    return scrollSelectionForm.getSelectedItem_1(point)
+
+func getIndexAt_2(rtsPlayerLayerInterface, point):
+    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Point: ").append_1(StringUtil.getInstance_0().toString_1(point)).toString_0(), self, "getItemAt")
+    if JThrowable.pending != null: return 0
+    var scrollSelectionForm = rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0()
+    if JThrowable.pending != null: return 0
+    return scrollSelectionForm.getSelectedIndexForPoint_1(point)
+
+func getInstance_3(layerManager, aItem, geographicMapCellPosition):
+    var item = aItem
+    var layerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface_0()
+    if JThrowable.pending != null: return J.jnil()
+    var cellPoint = geographicMapCellPosition.getPoint_0()
+    if JThrowable.pending != null: return J.jnil()
+    if (layerInterfaceFactoryInterface != null):
+        self.hashtable.put_2(AllBinaryGameLayerManager.jget_ID(), layerManager)
+        if JThrowable.pending != null: return J.jnil()
+        return layerInterfaceFactoryInterface.getNextInstance_4(getHashtable_0(), cellPoint.getX_0(), cellPoint.getY_0(), cellPoint.getZ_0())
+    if JThrowable.pending != null: return J.jnil()
+    return CollidableDestroyableDamageableLayer.getNullInstance_0()
+
+func getSelectedGeographicCellPosition_0():
+    return self.selectedGeographicCellPosition
+
+func setSelectedGeographicCellPosition_1(selectedGeographicCellPosition):
+    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Selected GeographicMapCellPosition: ").append_1(selectedGeographicCellPosition.toString_0()).toString_0(), self, "setSelectedGeographicCellPosition")
+    if JThrowable.pending != null: return
+    self.selectedGeographicCellPosition = selectedGeographicCellPosition
+
+func isStickyItemSelected_0():
+    return self.stickyItemSelected
+
+func setStickyItemSelected_1(stickyItemSelected):
+    self.stickyItemSelected = stickyItemSelected
+
+func getSelectedStickyItem_0():
+    return self.selectedStickyItem
+
+func setSelectedStickyItem_1(selectedStickyItem):
+    self.selectedStickyItem = selectedStickyItem
+
+func getSelectedStickyItemIndex_0():
+    return self.selectedStickyItemIndex
+
+func setSelectedStickyItemIndex_1(selectedStickyItemIndex):
+    self.selectedStickyItemIndex = selectedStickyItemIndex
+
+func getHashtable_0():
+    return self.hashtable
+

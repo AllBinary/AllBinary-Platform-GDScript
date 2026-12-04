@@ -63,7 +63,7 @@
         <module>../../../../workgdscript/j2me/media/graphics/FormJSEJavaLibraryGDScriptM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryGDScriptM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryGDScriptM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryGDScriptM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryGDScriptM</module>-->
 

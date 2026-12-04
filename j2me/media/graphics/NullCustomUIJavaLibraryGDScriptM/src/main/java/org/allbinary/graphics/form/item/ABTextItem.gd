@@ -1,7 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 class_name ABTextItem
-extends CustomCustomItem
+extends AllBinaryCustomCustomItem
 
 const jinterfaces_ABTextItem = " ABCustomItemInterface "
 const jclassname_ABTextItem = "org.allbinary.graphics.form.item.ABTextItem"
@@ -10,7 +10,7 @@ func jfields_ABTextItem():
     return self
 
 func jinit_ABTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor):
-    super.jinit_CustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
+    super.jinit_AllBinaryCustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
     self.jfields_ABTextItem()
     if JThrowable.pending != null: return self
     return self

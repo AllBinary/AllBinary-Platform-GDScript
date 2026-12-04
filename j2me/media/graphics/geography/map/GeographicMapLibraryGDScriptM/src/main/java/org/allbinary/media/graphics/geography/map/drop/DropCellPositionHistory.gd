@@ -1,0 +1,123 @@
+# Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
+class_name DropCellPositionHistory
+extends JObject
+
+const jinterfaces_DropCellPositionHistory = " "
+const jclassname_DropCellPositionHistory = "org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory"
+var cellPositionFactory = null
+var positionList = null
+var layerList = null
+static var SINGLETON = null
+static func jget_SINGLETON():
+    jclinit_DropCellPositionHistory()
+    return SINGLETON
+static func jset_SINGLETON(value):
+    jclinit_DropCellPositionHistory()
+    SINGLETON = value
+    return value
+
+static var jclinitstate_DropCellPositionHistory = false
+static func jclinit_DropCellPositionHistory():
+    if jclinitstate_DropCellPositionHistory:
+        return
+    jclinitstate_DropCellPositionHistory = true
+    SINGLETON = DropCellPositionHistory.new().jinit_DropCellPositionHistory_0()
+
+func jfields_DropCellPositionHistory():
+    self.cellPositionFactory = CellPositionFactory.getInstance_0()
+    self.positionList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.layerList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    return self
+
+func jinit_DropCellPositionHistory_0():
+    jclinit_DropCellPositionHistory()
+    super.jinit_JObject_0()
+    self.jfields_DropCellPositionHistory()
+    return self
+
+static func getInstance_0():
+    jclinit_DropCellPositionHistory()
+    return DropCellPositionHistory.SINGLETON
+
+func add_2(cellPosition, layerInterface):
+    self.positionList.add_1(cellPosition)
+    if JThrowable.pending != null: return
+    self.layerList.add_1(layerInterface)
+    if JThrowable.pending != null: return
+
+func addAll_2(list, layerInterface):
+    if true:
+        var index = J.jint(list.size_0() - 1)
+        while (index >= 0):
+            add_2(list.get_1(index), layerInterface)
+            if JThrowable.pending != null: return
+            index = J.jint(index - 1)
+    if JThrowable.pending != null: return
+
+func remove_1(cellPosition):
+    var index = self.positionList.indexOf_1(cellPosition)
+    if JThrowable.pending != null: return
+    if (index >= 0):
+        self.positionList.removeAt_1(index)
+        if JThrowable.pending != null: return
+        self.layerList.removeAt_1(index)
+        if JThrowable.pending != null: return
+    if JThrowable.pending != null: return
+
+func removeAll_1(layerInterface):
+    var index = 0
+    while (index != J.jint(-1)):
+        index = self.layerList.indexOf_1(layerInterface)
+        if JThrowable.pending != null: return
+        if (index >= 0):
+            self.positionList.removeAt_1(index)
+            if JThrowable.pending != null: return
+            self.layerList.removeAt_1(index)
+            if JThrowable.pending != null: return
+        if JThrowable.pending != null: return
+    if JThrowable.pending != null: return
+
+func clear_0():
+    self.positionList.clear_0()
+    if JThrowable.pending != null: return
+    self.layerList.clear_0()
+    if JThrowable.pending != null: return
+
+func isCellPositionWithDrop_1(cellPosition):
+    return self.positionList.contains_1(cellPosition)
+
+func anyCellPositionWithDrop_1(list):
+    if true:
+        var index = J.jint(list.size_0() - 1)
+        while (index >= 0):
+            if isCellPositionWithDrop_1(list.get_1(index)):
+                return true
+            if JThrowable.pending != null: return false
+            index = J.jint(index - 1)
+    if JThrowable.pending != null: return false
+    return false
+
+func getCellPositionWithDrop_1(list):
+    var cellPosition = null
+    if true:
+        var index = J.jint(list.size_0() - 1)
+        while (index >= 0):
+            cellPosition = list.get_1(index)
+            if JThrowable.pending != null: return J.jnil()
+            if isCellPositionWithDrop_1(cellPosition):
+                return cellPosition
+            if JThrowable.pending != null: return J.jnil()
+            index = J.jint(index - 1)
+    if JThrowable.pending != null: return J.jnil()
+    return self.cellPositionFactory.NONE
+
+func getLayerInterface_1(cellPosition):
+    var index = self.positionList.indexOf_1(cellPosition)
+    if JThrowable.pending != null: return J.jnil()
+    if (index >= 0):
+        return self.layerList.get_1(index)
+    else:
+        return AllBinaryLayer.jget_NULL_ALLBINARY_LAYER()
+    if JThrowable.pending != null: return J.jnil()
+

@@ -1,7 +1,7 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 class_name ABCustomForm
-extends CustomScreen
+extends AllBinaryCustomScreen
 
 const jinterfaces_ABCustomForm = " "
 const jclassname_ABCustomForm = "org.allbinary.graphics.form.ABCustomForm"
@@ -14,7 +14,7 @@ func jfields_ABCustomForm():
     return self
 
 func jinit_ABCustomForm_4(title, items, backgroundBasicColor, foregroundBasicColor):
-    super.jinit_CustomScreen_0()
+    super.jinit_AllBinaryCustomScreen_0()
     self.jfields_ABCustomForm()
     pass
     return self

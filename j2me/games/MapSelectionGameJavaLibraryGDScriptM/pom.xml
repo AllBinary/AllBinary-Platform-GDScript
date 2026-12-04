@@ -22,6 +22,15 @@
             <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
         </repository>
     </distributionManagement>
+    <properties>
+        <cygwin.home>G:/cygwin64</cygwin.home>
+        <planned.language>gdscript</planned.language>
+        <planned.compiler>C:/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe</planned.compiler>
+        <planned.compiler.flags></planned.compiler.flags>
+        <planned.runtime.directory>G:/mnt/bc/mydev/workgdscript/j2me/J2SEForGDScriptLibraryGDScriptM/src/main/java</planned.runtime.directory>
+        <planned.fail.on.error>true</planned.fail.on.error>
+    </properties>
+
 
 
 
@@ -146,29 +155,296 @@
         </dependency>
         -->
 
+        <!-- GDScript: AllBinaryMediaManager of NotDeviceSpecificNoMediaMIDP1LibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NotDeviceSpecificNoMediaMIDP1LibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: AndroidUtil of J2MEForJ2MEJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEForJ2MEJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: BasicMotionGesturesHandler of MotionGestureBaseJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>MotionGestureBaseJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: BasicTouchInputFactory of NoTouchButtonJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoTouchButtonJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: ColorFillPaintableFactory of OpenGLNoneOtherJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneOtherJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: CommandForm of FormJMEJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FormJMEJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: DebugFactory of DebugJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>DebugJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: DisposalUtil of ImageJ2MEJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary.media.image</groupId>
+            <artifactId>ImageJ2MEJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: GameAdStateFactory of AdvertisementClientNoneJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>AdvertisementClientNoneJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: GameStatisticsFactory of ApplicationStatisticsJ2MELibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ApplicationStatisticsJ2MELibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: HardwareFactory of NoHardwareJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoHardwareJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: HighScore of GameScoresBaseJ2MELibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameScoresBaseJ2MELibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: ItemColorFactory of J2MEWindowingJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEWindowingJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: LicenseInitInfoUtil of FileLicenseInitInfoJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FileLicenseInitInfoJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: LogFormatUtil of LogJ2MEJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2MEJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: MIDPUtil of J2MEOnlyJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: NoButtonsTouchInputFactory of TouchButtonBaseJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchButtonBaseJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: OpenGLImageSpecificFactory of OpenGLESBaseJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLESBaseJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: OperatingSystemFactory of NoSystemJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: PlatformInputMappingFactory of GameInputPCMotionJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPCMotionJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: PlatformKeyFactory of GameInputPCJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameInputPCJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: ProgressCanvasFactory of ProgressJ2MEJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ProgressJ2MEJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: SWTUtil of NoSWTJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSWTJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: ScreenCaptureFactory of ScreenCaptureNoneJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ScreenCaptureNoneJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: SingleSensorGameUpdateProcessor of NoSensorJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSensorJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- GDScript: TouchJ2ME of TouchJ2MENoneJavaLibraryGDScript is used by a dependency (an optional dependency of a dependency is not transitive, and a GDScript dependency file that does not compile fails the classes that use it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryGDScript</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
+    <!-- Planned language build: PlannedLanguagePomBuildUpdater -->
     <build>
-
-       <plugins>
+        <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-pluginGDScript</artifactId>
+                <artifactId>maven-dependency-plugin</artifactId>
                 <version>3.8.1</version>
-                <!-- 
-                <version>2.5.1</version>
-                <version>2.3.2</version>
-                -->
-                <configuration> 
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <compilerArgument>-Xlint:all</compilerArgument>
-                    <showWarnings>true</showWarnings>
-                    <showDeprecation>true</showDeprecation>
-                </configuration>
+                <executions>
+                    <execution>
+                        <id>unpack-gdscript-dependencies</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <includeScope>compile</includeScope>
+                            <includeTypes>jar</includeTypes>
+                            <excludeClassifiers>sources</excludeClassifiers>
+                            <includes>META-INF/gdscript/**</includes>
+                            <outputDirectory>${project.build.directory}/gdscript-dependencies</outputDirectory>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
-
-
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>compile-gdscript-sources</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${cygwin.home}/bin/bash.exe</executable>
+                            <arguments>
+                                <argument>${project.basedir}/build-cygwin.sh</argument>
+                                <argument>${project.basedir}/src/main/java</argument>
+                                <argument>${project.build.outputDirectory}/META-INF/gdscript</argument>
+                                <argument>${project.build.directory}/gdscript-objects</argument>
+                                <argument>${project.build.directory}/gdscript-dependencies/META-INF/gdscript</argument>
+                                <argument>${planned.runtime.directory}</argument>
+                                <argument>${planned.compiler}</argument>
+                                <argument>${planned.compiler.flags}</argument>
+                                <argument>${project.artifactId}</argument>
+                                <argument>${planned.fail.on.error}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
@@ -183,7 +459,6 @@
                 </executions>
             </plugin>
         </plugins>
-
     </build>
 
 </project>

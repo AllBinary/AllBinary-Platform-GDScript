@@ -179,7 +179,9 @@
 
         <module>../../../graphics/opengl/NoSWTJavaLibraryGDScriptM</module>
         <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryGDScriptM</module>
-        <!--GDScript is a game language without SWT (a web language for the desktop libraries)<module>../SWTJavaLibraryGDScriptM</module>-->
+        <!-- GDScript integration s2 (Racket/C# precedent): SWT natives are real calls through the AllBinaryJni GDExtension
+             and microemu-javase-swt of the integration depends on SWTJavaLibraryGDScript -->
+        <module>../SWTJavaLibraryGDScriptM</module>
         <module>../GameJ2MELibraryGDScriptM</module>
         
         <!--
