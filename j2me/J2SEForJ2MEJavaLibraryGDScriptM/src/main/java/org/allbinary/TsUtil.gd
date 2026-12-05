@@ -41,7 +41,7 @@ func intBitsToFloat_1(bits):
     return Float.intBitsToFloat_1(bits)
 
 func hashCode_1(anyType):
-    return anyType.hashCode_0()
+    return J.d_hashCode_0(anyType)
 
 func waitFor_2(any, timeoutMillis):
     var anyType = any
@@ -52,10 +52,12 @@ func getRecord_2(anyType, recordId):
     var recordStore = anyType
     var data = null
     if true:
+        var jguardN68787 = JMonitor.acquire(self)
         data = J.jnewarray(recordStore.getRecordSize_1(recordId), 0)
         if JThrowable.pending != null: return J.jnil()
         recordStore.getRecord_3(recordId, data, 0)
         if JThrowable.pending != null: return J.jnil()
+        jguardN68787.release()
     if JThrowable.pending != null: return J.jnil()
     return (NullUtil.getInstance_0().NULL_BYTE_ARRAY if (J.jlen(data) < 1) else data)
 
@@ -69,7 +71,7 @@ func equalsNotstring_2(anyType, object2):
     return anyType.equals_1(object2)
 
 func getClassClassLoader_1(anyType):
-    return anyType.getClass_0().getClassLoader_0()
+    return J.d_getClass_0(anyType).getClassLoader_0()
 
 func toNumberFromChar_1(value):
     return value

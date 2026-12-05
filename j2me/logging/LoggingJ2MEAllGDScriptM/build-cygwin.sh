@@ -36,7 +36,7 @@ cp -R "$source_dir/." "$output_dir/src/"
 
 # Godot can not open a path over the Windows 260 character limit, which a deep project folder plus a deep package reaches,
 # so the check runs on a short temporary project with only this project, its declared dependencies and the runtime
-project="$(mktemp -d /tmp/gdXXXXXX)"
+project="$(mktemp -d "${TMPDIR:-/tmp}/gdXXXXXX")"
 trap 'rm -rf "$project"' EXIT
 mkdir -p "$project/r" "$project/d" "$project/p" "$project/.godot"
 cp -R "$runtime_dir/." "$project/r/"

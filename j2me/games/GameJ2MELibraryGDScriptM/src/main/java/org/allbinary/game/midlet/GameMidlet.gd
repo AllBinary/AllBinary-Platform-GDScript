@@ -31,7 +31,7 @@ var allbinaryGameCanvasRunnableInterface = null
 var thread = null
 var loadGameForm = null
 var isFullScreen = false
-var resized = false
+var resized_GameMidlet = false
 var startedBefore = false
 
 func jfields_GameMidlet():
@@ -707,10 +707,10 @@ func getLoadGameForm_0():
     return self.loadGameForm
 
 func setResized_1(resized):
-    self.resized = resized
+    self.resized_GameMidlet = resized
 
 func isResized_0():
-    return self.resized
+    return self.resized_GameMidlet
 
 func isDemoLoading_0():
     if self.startedBefore:

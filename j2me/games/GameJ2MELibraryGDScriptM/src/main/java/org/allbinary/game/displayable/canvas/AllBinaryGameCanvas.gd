@@ -90,11 +90,11 @@ static func jget_id():
 static func jset_id(value):
     id = value
     return value
-static var TYPE = 2
+static var TYPE_AllBinaryGameCanvas = 2
 static func jget_TYPE():
-    return TYPE
+    return TYPE_AllBinaryGameCanvas
 static func jset_TYPE(value):
-    TYPE = value
+    TYPE_AllBinaryGameCanvas = value
     return value
 
 func jfields_AllBinaryGameCanvas():
@@ -1537,7 +1537,7 @@ func isRunningInAnotherThread_0():
     if JThrowable.pending != null: return false
 
 func getType_0():
-    return AllBinaryGameCanvas.TYPE
+    return AllBinaryGameCanvas.TYPE_AllBinaryGameCanvas
 
 func getTitle_0():
     return super.getTitle_0()

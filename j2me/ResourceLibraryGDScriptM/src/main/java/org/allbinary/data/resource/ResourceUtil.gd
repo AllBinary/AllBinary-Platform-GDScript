@@ -51,7 +51,7 @@ func setLoadingPaths_2(path, ext):
     if JThrowable.pending != null: return
 
 func setClassLoader_1(classLoader):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Resource Loader: ").append_1(classLoader.getClass_0().getName_0()).toString_0(), self, "setClassLoader")
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Resource Loader: ").append_1(J.d_getClass_0(classLoader).getName_0())), self, "setClassLoader")
     if JThrowable.pending != null: return
     ResourceUtil.classLoader = classLoader
 
@@ -62,7 +62,7 @@ func getResourceAsStream_1(resource):
         inputStream = getResourceAsStreamAtStart_2(resource, 1)
         if JThrowable.pending != null: return J.jnil()
         if (inputStream == null):
-            JThrowable.jraise(Exception.new().jinit_Exception_1(StringMaker.new().jinit_StringMaker_0().append_1("Unable to obtain: ").append_1(resource).toString_0()))
+            JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Unable to obtain: ").append_1(resource))))
             return J.jnil()
         if JThrowable.pending != null: return J.jnil()
     if JThrowable.pending != null: return J.jnil()
@@ -75,7 +75,7 @@ func getResourceAsStreamAtStart_2(resource, startIndex):
     if JThrowable.pending != null: return J.jnil()
     var resourcePath = J.s_substring_1(resource, J.jint(index + startIndex))
     if JThrowable.pending != null: return J.jnil()
-    var inputStream = resource.getClass_0().getResourceAsStream_1(resourcePath)
+    var inputStream = J.d_getClass_0(resource).getResourceAsStream_1(resourcePath)
     if JThrowable.pending != null: return J.jnil()
     if (inputStream != null):
         return inputStream

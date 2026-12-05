@@ -55,9 +55,9 @@ func setDisplay_1(newDisplay):
     var title = StringUtil.getInstance_0().EMPTY_STRING
     if JThrowable.pending != null: return
     if not J.jsame(newDisplay, NullCanvas.jget_NULL_CANVAS()):
-        title = newDisplay.getTitle_0()
+        title = J.jtitle(newDisplay.getTitle_0())
         if JThrowable.pending != null: return
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.SETTING_).append_1(title).append_1(self._DISPLAY_).append_1(StringUtil.getInstance_0().toString_1(newDisplay)).toString_0(), self, self.SET_DISPLAY)
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.SETTING_).append_1(title).append_1(self._DISPLAY_).append_1(StringUtil.getInstance_0().toString_1(newDisplay))), self, self.SET_DISPLAY)
         if JThrowable.pending != null: return
     if JThrowable.pending != null: return
     var display = getDisplay_0()
@@ -105,12 +105,12 @@ func destroyApp_1(unconditional):
     if JThrowable.pending != null: return
 
 func setStartStateHashtable_1(hashtable):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(hashtable)).toString_0(), self, "setStartStateHashtable")
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(hashtable))), self, "setStartStateHashtable")
     if JThrowable.pending != null: return
     self.hashtable = hashtable
 
 func getStartStateHashtable_0():
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(self.hashtable)).toString_0(), self, "getStartStateHashtable")
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(self.hashtable))), self, "getStartStateHashtable")
     if JThrowable.pending != null: return J.jnil()
     return self.hashtable
 

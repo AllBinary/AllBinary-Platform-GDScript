@@ -57,11 +57,11 @@ static func jget_BOT_GAME_STATS():
 static func jset_BOT_GAME_STATS(value):
     BOT_GAME_STATS = value
     return value
-static var TYPE = 3
+static var TYPE_DemoCanvas = 3
 static func jget_TYPE():
-    return TYPE
+    return TYPE_DemoCanvas
 static func jset_TYPE(value):
-    TYPE = value
+    TYPE_DemoCanvas = value
     return value
 
 func jfields_DemoCanvas():
@@ -867,7 +867,7 @@ func getGameInitializationInterfaceFactoryInterface_0():
     return self.gameInitializationInterfaceFactoryInterface
 
 func getType_0():
-    return DemoCanvas.TYPE
+    return DemoCanvas.TYPE_DemoCanvas
 
 func getTitle_0():
     return super.getTitle_0()
