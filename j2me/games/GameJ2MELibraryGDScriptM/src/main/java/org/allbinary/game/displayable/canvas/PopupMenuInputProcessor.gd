@@ -63,13 +63,13 @@ func processInputList_0():
         if ((size > 0) or (motionInputsIndex >= 0)):
             return 1
         else:
-            return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return J.jint(-1)
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, GameInputStrings.getInstance_0().PROCESS_INPUT, e)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func processMotionInputs_0():

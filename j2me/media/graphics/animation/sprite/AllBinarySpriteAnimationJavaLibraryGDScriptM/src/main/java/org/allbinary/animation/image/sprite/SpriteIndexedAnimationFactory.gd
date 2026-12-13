@@ -34,8 +34,8 @@ func jinit_SpriteIndexedAnimationFactory_8(image, basicColorArray, sequenceArray
     return self
 
 func initHWH_0():
-    self.animationFactoryInitializationVisitor.dx = (((int(-((self.animationFactoryInitializationVisitor.width >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-    self.animationFactoryInitializationVisitor.dy = (((int(-((self.animationFactoryInitializationVisitor.height >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.animationFactoryInitializationVisitor.dx = J.jint(-((self.animationFactoryInitializationVisitor.width >> (2 & 31))))
+    self.animationFactoryInitializationVisitor.dy = J.jint(-((self.animationFactoryInitializationVisitor.height >> (2 & 31))))
     if AndroidUtil.isAndroid_0():
         self.animationFactoryInitializationVisitor.dx = (((int(self.animationFactoryInitializationVisitor.dx + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return

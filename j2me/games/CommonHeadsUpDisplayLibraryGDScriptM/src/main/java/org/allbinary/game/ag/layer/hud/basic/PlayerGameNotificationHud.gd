@@ -103,7 +103,7 @@ func processTick_0():
         var gameAdState = GameAdStateFactory.getInstance_0().getCurrentInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         if gameAdState.isShowingAtLocation_1(getLocation_0()):
-            self.offsetY = (((int(-54) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            self.offsetY = J.jint(-54)
         else:
             self.offsetY = 0
         if JThrowable.any_pending and JThrowable.pending != null: return

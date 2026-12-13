@@ -21,7 +21,7 @@ func jinit_ImageHealthGraphic_4(animationInterface, healthInterface, location, d
     if true:
         var numOfHealth = 0
         while (numOfHealth <= self.max):
-            self.image[numOfHealth] = imageCacheFactory.get_3(self, (((int(numOfHealth + (((int(1 * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
+            self.image[numOfHealth] = imageCacheFactory.get_3(self, (((int(numOfHealth + J.jint(1 * 10)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
             if JThrowable.any_pending and JThrowable.pending != null: return self
             numOfHealth = J.jint(numOfHealth + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return self

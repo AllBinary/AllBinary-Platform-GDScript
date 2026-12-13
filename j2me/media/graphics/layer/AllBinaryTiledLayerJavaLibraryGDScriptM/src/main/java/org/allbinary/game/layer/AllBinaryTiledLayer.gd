@@ -121,13 +121,13 @@ func getCellHeight_0():
     return self.cellHeight
 
 func getCell_2(col, row):
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getColumns_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getRows_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func setCell_3(col, row, tileIndex):
     pass

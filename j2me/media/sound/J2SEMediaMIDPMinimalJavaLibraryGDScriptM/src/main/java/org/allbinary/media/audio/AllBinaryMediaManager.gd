@@ -57,7 +57,7 @@ static func shutdown_1(soundsFactoryInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func createPlayer_1(resource):
-    if J.s_startsWith_1(resource, Manager.jget_TONE_DEVICE_LOCATOR()):
+    if (((resource != null) and (Manager.jget_TONE_DEVICE_LOCATOR() != null)) and J.s_startsWith_1(resource, Manager.jget_TONE_DEVICE_LOCATOR())):
         return AllBinaryMediaManager.createPlayerFromInputStream_2(ByteArrayInputStream.new().jinit_ByteArrayInputStream_1(NullUtil.getInstance_0().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance_0().MIME_AUDIO_TONE.getName_0())
     elif Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().SOUND):
         while true:
@@ -65,9 +65,9 @@ static func createPlayer_1(resource):
             if JThrowable.any_pending and JThrowable.pending != null: break
             var bufferedInputStream = BufferedInputStream.new().jinit_BufferedInputStream_1(inputStream)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var jreturnN91740 = PCClipWavPlayer.new().jinit_PCClipWavPlayer_1(bufferedInputStream)
+            var jreturnN91790 = PCClipWavPlayer.new().jinit_PCClipWavPlayer_1(bufferedInputStream)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            return jreturnN91740
+            return jreturnN91790
             break
         if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e = JThrowable.take()

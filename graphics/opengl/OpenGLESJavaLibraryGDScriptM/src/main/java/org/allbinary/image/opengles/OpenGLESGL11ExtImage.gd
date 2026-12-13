@@ -19,7 +19,7 @@ func jinit_OpenGLESGL11ExtImage_3(image, bitmapFactory, textureFactory):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     onDisplayChangeEvent_1(DisplayInfoSingleton.getInstance_0().displayChangeEvent)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.rectangle = [0, getHeight_0(), getWidth_0(), (((int(-getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
+    self.rectangle = [0, getHeight_0(), getWidth_0(), J.jint(-getHeight_0())]
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

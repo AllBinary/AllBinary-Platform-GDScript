@@ -46,7 +46,7 @@ func getDecryptedInputStream_2(inputStream, cryptInterface):
     while true:
         ch = inputStream.read_0()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (ch == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (ch == J.jint(-1)):
             break
         buffer.write_1(ch)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

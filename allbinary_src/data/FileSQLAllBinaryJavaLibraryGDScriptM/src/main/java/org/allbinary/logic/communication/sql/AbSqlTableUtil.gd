@@ -158,7 +158,7 @@ func convertNewLines_1(value):
     while (index < J.s_length_0(value)):
         index = J.s_indexOf_2(value, self.specialCharArray[0], lastIndex)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (index != J.jint(-1)):
             var nextLine = J.s_substring_2(value, lastIndex, (((int(index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             stringBuffer.append_1(nextLine)

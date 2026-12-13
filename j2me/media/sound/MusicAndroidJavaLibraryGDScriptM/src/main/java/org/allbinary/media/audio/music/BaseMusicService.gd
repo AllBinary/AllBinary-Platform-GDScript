@@ -11,9 +11,9 @@ var commonStateStrings = null
 var ALREADY_PLAYING = "This is one song per music service"
 var WAITING_FOR_MUSIC_TO_END = "Waiting for music to end"
 var player = null
-var songId = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-var leftVolume = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-var rightVolume = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var songId = J.jint(-1)
+var leftVolume = J.jint(-1)
+var rightVolume = J.jint(-1)
 
 func jfields_BaseMusicService():
     self.logUtil = LogUtil.getInstance_0()
@@ -93,7 +93,7 @@ func onStartCommandIntent_1(intent):
     var musicStrings = MusicStrings.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (intent != null):
-        var command = intent.getIntExtra_2(self.commonStateStrings.ON_START_COMMAND, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        var command = intent.getIntExtra_2(self.commonStateStrings.ON_START_COMMAND, J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.putF_3((J.jstrs(CommonLabels.getInstance_0().COMMAND_LABEL) + J.jstr(command)), self, self.commonStateStrings.ON_START_COMMAND)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -106,18 +106,18 @@ func onStartCommandIntent_1(intent):
             if JThrowable.any_pending and JThrowable.pending != null: return
             return
         else:
-            self.songId = intent.getIntExtra_2(musicStrings.SONG_EXTRA, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.songId = intent.getIntExtra_2(musicStrings.SONG_EXTRA, J.jint(-1))
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.leftVolume = intent.getIntExtra_2(musicStrings.LEFT_VOLUME, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.leftVolume = intent.getIntExtra_2(musicStrings.LEFT_VOLUME, J.jint(-1))
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.rightVolume = intent.getIntExtra_2(musicStrings.RIGHT_VOLUME, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            self.rightVolume = intent.getIntExtra_2(musicStrings.RIGHT_VOLUME, J.jint(-1))
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_1("Started service without intent"))
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (self.songId != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (self.songId != J.jint(-1)):
         System.gc_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not J.jsame(self.player, NullAndroidCanvas.NULL_MEDIA_PLAYER) and self.player.isPlaying_0()):

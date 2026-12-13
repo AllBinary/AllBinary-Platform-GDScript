@@ -37,10 +37,10 @@ func getInsideSep_1(string):
     while (index < size):
         index = J.s_indexOf_2(string, self.sep, index)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (index != J.jint(-1)):
             var end = J.s_indexOf_2(string, self.endSep, (((int(index + J.s_length_0(self.sep)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-            if (end != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (end != J.jint(-1)):
                 tokenList.add_1(J.s_substring_2(string, (((int(index + J.s_length_0(self.sep)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(end - ((((int(J.s_length_0(self.endSep) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 index = (((int(end + J.s_length_0(self.endSep)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -60,7 +60,7 @@ func getTokensFromString_2(string, tokenVector):
     while (index < J.s_length_0(string)):
         end = J.s_indexOf_2(string, self.sep, index)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (end != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (end != J.jint(-1)):
             tokenVector.add_1(J.s_substring_2(string, index, end))
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = (((int(end + J.s_length_0(self.sep)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)

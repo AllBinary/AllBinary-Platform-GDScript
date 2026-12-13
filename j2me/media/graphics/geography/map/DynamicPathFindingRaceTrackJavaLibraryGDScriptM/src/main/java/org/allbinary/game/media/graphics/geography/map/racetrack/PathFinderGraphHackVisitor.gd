@@ -143,7 +143,7 @@ func removeOverPassEdges_1(pathList):
             if JThrowable.any_pending and JThrowable.pending != null: return
             var indexOf = pathList.indexOf_1(overPassGeographicMapCellPosition)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if (indexOf != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (indexOf != J.jint(-1)):
                 pathList.set_2(indexOf, underPassGeographicMapCellPosition)
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return

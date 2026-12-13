@@ -63,7 +63,7 @@ func rotateImage_3(originalImage, image, totalAngle):
 
 func rotateImageCanvasSurfaceClear_4(originalImage, image, canvasSurface, totalAngle):
     if image.isMutable_0():
-        canvasSurface.translate_2(J.jdiv((((int(-originalImage.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 2), J.jdiv((((int(-originalImage.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 2))
+        canvasSurface.translate_2(J.jdiv(J.jint(-originalImage.getWidth_0()), 2), J.jdiv(J.jint(-originalImage.getHeight_0()), 2))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         canvasSurface.clear_0()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -94,7 +94,7 @@ func drawImage_3(originalImage, image, canvasSurface):
         originalPlayNImage = originalHTMLImage.getImage_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    canvasSurface.draw_3(originalPlayNImage, J.jdiv((((int(-originalImage.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 2), J.jdiv((((int(-originalImage.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 2))
+    canvasSurface.draw_3(originalPlayNImage, J.jdiv(J.jint(-originalImage.getWidth_0()), 2), J.jdiv(J.jint(-originalImage.getHeight_0()), 2))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func createRotatedImage_2(originalImage, rotationInDegrees):

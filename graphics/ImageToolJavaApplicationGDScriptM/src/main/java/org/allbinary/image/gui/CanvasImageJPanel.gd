@@ -199,7 +199,7 @@ class JAnon1 extends JThread:
             var heightReduction = Integer.valueOf_1(jouter.heightReductionTextField.getText_0())
             if JThrowable.any_pending and JThrowable.pending != null: break
             if ((((leftReduction <= 0) or (topReduction <= 0)) or (widthReduction <= 0)) or (heightReduction <= 0)):
-                canvasTrimUtil.process_6(self.jouter.getImageProcessorInput_0(), (((int(-leftReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-topReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-widthReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-heightReduction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.jouter)
+                canvasTrimUtil.process_6(self.jouter.getImageProcessorInput_0(), J.jint(-leftReduction), J.jint(-topReduction), J.jint(-widthReduction), J.jint(-heightReduction), self.jouter)
                 if JThrowable.any_pending and JThrowable.pending != null: break
             else:
                 canvasExpandUtil.process_4(self.jouter.getImageProcessorInput_0(), leftReduction, topReduction, self.jouter)

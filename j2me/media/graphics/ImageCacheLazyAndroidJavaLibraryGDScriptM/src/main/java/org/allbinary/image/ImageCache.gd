@@ -53,7 +53,7 @@ func get_3(caller, width, height):
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         image = createImage_3(caller, width, height)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (foundIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (foundIndex == J.jint(-1)):
             foundIndex = self.nextIndex
             self.widths[self.nextIndex] = width
             self.heights[self.nextIndex] = height
@@ -117,7 +117,7 @@ func getIndex_1(key):
     return 0
 
 func createImage_2(key, inputStream):
-    return JImage.createImageLater_3(key, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    return JImage.createImageLater_3(key, J.jint(-1), J.jint(-1))
 
 func isLazy_0():
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

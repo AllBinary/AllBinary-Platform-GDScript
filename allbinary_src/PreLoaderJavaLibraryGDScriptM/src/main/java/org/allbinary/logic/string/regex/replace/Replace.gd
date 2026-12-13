@@ -68,7 +68,7 @@ func upTo_2(replace, total):
             while (index < J.s_length_0(replace)):
                 var begin = J.s_indexOf_2(replace, keys[0], index)
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                if (begin != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                if (begin != J.jint(-1)):
                     foundTotal = foundTotal + 1
                     if (J.jrem(foundTotal, 100) == 0):
                         System.out.println_1((J.jstrs(self.FOUND_KEY) + J.jstr(foundTotal)))
@@ -93,7 +93,7 @@ func upTo_2(replace, total):
                         nextSecondKey = keys[1]
                         begin2 = J.s_indexOf_2(replace, nextSecondKey, index)
                         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                        if (begin2 != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                        if (begin2 != J.jint(-1)):
                             var end2 = (((int(begin2 + J.s_length_0(nextSecondKey)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                             newStringBuffer.delete_2(0, newStringBuffer.length_0())
@@ -148,7 +148,7 @@ func line_1(replace):
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 var begin = J.s_indexOf_2(replace, key, index)
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                if (begin != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                if (begin != J.jint(-1)):
                     System.out.println_1(self.FOUND_KEY)
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     var end = (J.s_indexOf_2(replace, 10, (((int(begin + J.s_length_0(key)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 1)

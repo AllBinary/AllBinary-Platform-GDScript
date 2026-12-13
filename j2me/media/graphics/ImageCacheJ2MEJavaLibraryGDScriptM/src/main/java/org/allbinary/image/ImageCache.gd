@@ -70,7 +70,7 @@ func get_3(caller, width, height):
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var widths = self.widths
         if (self.nextIndex > (((int(J.jlen(widths) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
-            if (foundIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (foundIndex == J.jint(-1)):
                 foundIndex = self.nextIndex
                 widths[self.nextIndex] = width
                 self.heights[self.nextIndex] = height

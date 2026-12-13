@@ -68,7 +68,7 @@ func sqrtd_1(x):
     return result
 
 func abs_1(value):
-    return ((((int(-value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) if ((value < 0)) else value)
+    return (J.jint(-value) if ((value < 0)) else value)
 
 func abslong_1(value):
     return ((-value) if ((value < 0)) else value)

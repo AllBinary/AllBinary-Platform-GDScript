@@ -202,7 +202,7 @@ func isElementValueTextNodeUnique_2(nextPackagePropertiesHashMap, elementNodeVec
             if JThrowable.any_pending and JThrowable.pending != null: return 0
             index = J.jint(index + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func addChildren_3(document, rootNode, nameSpaceRequestParam):
     var node = rootNode
@@ -229,7 +229,7 @@ func addChildren_3(document, rootNode, nameSpaceRequestParam):
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             var isElementValueTextNodeUniqueIndex = isElementValueTextNodeUnique_2(nextPackagePropertiesHashMap, elementNodeVector)
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-            if ((((elementNodeVector.size_0() == 0) or (isElementValueTextNodeUniqueIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))) and (not J.s_endsWith_1(nextPackageName, CommonSeps.getInstance_0().BRACKET_CLOSE))):
+            if ((((elementNodeVector.size_0() == 0) or (isElementValueTextNodeUniqueIndex == J.jint(-1)))) and (not J.s_endsWith_1(nextPackageName, CommonSeps.getInstance_0().BRACKET_CLOSE))):
                 var nextNode = createPackageNode_3(document, nextPackageName, nextPackagePropertiesHashMap)
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 node.appendChild_1(nextNode)

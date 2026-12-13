@@ -35,7 +35,7 @@ func update_0():
             while (index < size):
                 var key = J.d_intValue_0(keys[index])
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                if (key != J.jint(-1)):
                     gameInput.add_1(self.gameKeyEventFactory.getInstanceForKey_2(self, key))
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return
@@ -47,7 +47,7 @@ func update_0():
             while (index < size):
                 var key = J.d_intValue_0(keys[index])
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                if (key != J.jint(-1)):
                     gameInput.addForRemoval_1(self.gameKeyEventFactory.getInstanceForKey_2(self, key))
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return

@@ -38,7 +38,7 @@ static func jclinit_FileData():
     instance = FileData.new().jinit_FileData_0()
 
 func jfields_FileData():
-    self.MAXDOWNLOADABLEFILESIZE = (((int(1048576 * 20) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.MAXDOWNLOADABLEFILESIZE = J.jint(1048576 * 20)
     return self
 
 static func getInstance_0():

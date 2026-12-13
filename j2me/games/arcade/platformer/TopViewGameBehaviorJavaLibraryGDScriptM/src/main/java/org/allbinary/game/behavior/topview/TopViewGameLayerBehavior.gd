@@ -40,7 +40,7 @@ func landReset_0():
 func up_4(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier):
     if (not self.isJumpOver):
         if (self.gravityActionIndex < self.maxGravityActionIndex):
-            var acceleration2 = (((int((((int(-acceleration.getForward_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * accelerationMultiplier) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            var acceleration2 = (((int(J.jint(-acceleration.getForward_0()) * accelerationMultiplier) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if JThrowable.any_pending and JThrowable.pending != null: return
             velocityProperties.getVelocityYBasicDecimalP_0().addint_1(acceleration2)
             if JThrowable.any_pending and JThrowable.pending != null: return

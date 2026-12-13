@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_InventorySearchLoopInfo = " "
 const jclassname_InventorySearchLoopInfo = "views.generic.inventory.InventorySearchLoopInfo"
-var lastPage = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-var currentPage = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var lastPage = J.jint(-1)
+var currentPage = J.jint(-1)
 var numberOfResultsOnCurrentPage = 0
 var numberOfResults = 0
 var CURRENT = "current: "

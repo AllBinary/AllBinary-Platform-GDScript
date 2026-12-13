@@ -19,7 +19,7 @@ static func jclinit_GameTickTimeDelayHelperFactory():
     if jclinitstate_GameTickTimeDelayHelperFactory:
         return
     jclinitstate_GameTickTimeDelayHelperFactory = true
-    instance = GameTickTimeDelayHelper.new().jinit_GameTickTimeDelayHelper_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    instance = GameTickTimeDelayHelper.new().jinit_GameTickTimeDelayHelper_1(J.jint(-1))
 
 func jfields_GameTickTimeDelayHelperFactory():
     return self

@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_OpenGLESImageProperties = " "
 const jclassname_OpenGLESImageProperties = "org.allbinary.image.opengles.OpenGLESImageProperties"
-var textureID = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var textureID = J.jint(-1)
 var scaleX = 1.0
 var scaleY = 1.0
 var scaleX2 = 1.0

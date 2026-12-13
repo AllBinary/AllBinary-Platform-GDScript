@@ -97,8 +97,8 @@ func limitMaxPositiveYVelocity_1(maxVelocity):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func limitMaxNegativeYVelocity_1(maxVelocity):
-    if (self.velocityYBasicDecimal.getUnscaled_0() < (((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
-        self.velocityYBasicDecimal.setint_1((((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if (self.velocityYBasicDecimal.getUnscaled_0() < J.jint(-maxVelocity)):
+        self.velocityYBasicDecimal.setint_1(J.jint(-maxVelocity))
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -113,8 +113,8 @@ func limitMaxXVelocity_1(maxVelocity):
         self.velocityXBasicDecimal.setint_1(maxVelocity)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (self.velocityXBasicDecimal.getUnscaled_0() < (((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
-        self.velocityXBasicDecimal.setint_1((((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if (self.velocityXBasicDecimal.getUnscaled_0() < J.jint(-maxVelocity)):
+        self.velocityXBasicDecimal.setint_1(J.jint(-maxVelocity))
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -122,13 +122,13 @@ func isOverXYMaxVelocity_1(maxVelocity):
     if (self.velocityXBasicDecimal.getUnscaled_0() > maxVelocity):
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (self.velocityXBasicDecimal.getUnscaled_0() < (((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (self.velocityXBasicDecimal.getUnscaled_0() < J.jint(-maxVelocity)):
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false
     if (self.velocityYBasicDecimal.getUnscaled_0() > maxVelocity):
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (self.velocityYBasicDecimal.getUnscaled_0() < (((int(-maxVelocity) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (self.velocityYBasicDecimal.getUnscaled_0() < J.jint(-maxVelocity)):
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false
     return false

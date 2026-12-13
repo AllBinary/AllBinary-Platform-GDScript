@@ -42,7 +42,7 @@ func get_3(inputStream, outputStream, buffer):
     while true:
         len = inputStream.read_3(buffer, 0, J.jlen(buffer))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        if (len != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (len != J.jint(-1)):
             pass
         else:
             break

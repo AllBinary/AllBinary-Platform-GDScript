@@ -73,7 +73,7 @@ static func createForm_6(title, items, formPaintableFactory, border, backgroundB
     jclinit_ScrollSelectionForm()
     while true:
         if J.jsame(formPaintableFactory, ItemPaintableFactory.getInstance_0()):
-            var jreturnN85065 = ScrollSelectionForm.new().jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, (((int(-3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), backgroundBasicColor, foregroundBasicColor)
+            var jreturnN85065 = ScrollSelectionForm.new().jinit_ScrollSelectionForm_7(title, items, formPaintableFactory, border, J.jint(-3), backgroundBasicColor, foregroundBasicColor)
             if JThrowable.any_pending and JThrowable.pending != null: break
             return jreturnN85065
         else:
@@ -183,7 +183,7 @@ func append_1(item):
 func getSelectedItem_1(point):
     var index = getSelectedIndexForPoint_1(point)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (index != J.jint(-1)):
         return get_1(index)
     else:
         return ABCustomItem.getNullInstance_0()
@@ -202,7 +202,7 @@ func getItemIndex_1(item):
                 return index
             index = J.jint(index + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getStartIndex_0():
     return 0
@@ -284,13 +284,13 @@ func getSelectedIndexForPoint_1(point):
             if JThrowable.any_pending and JThrowable.pending != null: return 0
             index = J.jint(index + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func processInputKey_1(gameKeyCode):
     var formTypeFactory = FormTypeFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (size_0() == 0):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     var index = getSelectedIndex_0()
     if JThrowable.any_pending and JThrowable.pending != null: return 0
@@ -322,7 +322,7 @@ func processInputKey_1(gameKeyCode):
         setSelectedIndex_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func isInForm_1(point):
     if self.rectangleCollisionUtil.isInside_6(self.x, (self.y - self.halfBorder), (((int(self.rectangle.getMaxX_0() + self.border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(self.rectangle.getMaxY_0() + self.border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), point.getX_0(), point.getY_0()):

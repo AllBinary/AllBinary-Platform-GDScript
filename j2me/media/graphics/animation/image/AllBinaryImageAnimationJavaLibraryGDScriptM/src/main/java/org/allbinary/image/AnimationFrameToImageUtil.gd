@@ -45,7 +45,7 @@ func getInstanceTranslate_3(width, height, animationInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     animationInterface.paintXY_3(graphics, 0, 0)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    graphics.translate_2((((int(-tranlateX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-tranlateY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    graphics.translate_2(J.jint(-tranlateX), J.jint(-tranlateY))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 

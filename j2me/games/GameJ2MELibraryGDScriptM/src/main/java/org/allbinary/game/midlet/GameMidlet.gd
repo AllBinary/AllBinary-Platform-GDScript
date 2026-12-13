@@ -488,7 +488,7 @@ func commandAction_2(command, displayable):
             if JThrowable.any_pending and JThrowable.pending != null: break
             var index = loadGameForm.getSelectedId_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (index != J.jint(-1)):
                 var keyValuePersistance = GamePersistanceSingleton.getInstance_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 setStartStateHashtable_1(keyValuePersistance.get_1(index))
@@ -509,7 +509,7 @@ func commandAction_2(command, displayable):
             if JThrowable.any_pending and JThrowable.pending != null: break
             var index = loadGameForm.getSelectedText_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (index != J.jint(-1)):
                 var keyValuePersistance = GamePersistanceSingleton.getInstance_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 keyValuePersistance.delete_2(self.abeClientInformation, index)

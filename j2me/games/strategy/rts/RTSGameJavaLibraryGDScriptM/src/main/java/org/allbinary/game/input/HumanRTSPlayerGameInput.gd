@@ -94,7 +94,7 @@ func processDraggingMotionInput_1(layerManager):
         if JThrowable.any_pending and JThrowable.pending != null: return false
         rtsFormInput.setSelectedStickyItem_1(ABCustomItem.getNullInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        rtsFormInput.setSelectedStickyItemIndex_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        rtsFormInput.setSelectedStickyItemIndex_1(J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false

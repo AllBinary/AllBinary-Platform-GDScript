@@ -67,7 +67,7 @@ static func remove_3(documentString, start, end):
     var startIndex = [0]
     while true:
         startIndex[0] = J.s_indexOf_1(documentString, start)
-        if not (((startIndex[0]) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))): break
+        if not (((startIndex[0]) != J.jint(-1))): break
         if (startIndex[0] >= 0):
             var endIndex = J.s_indexOf_2(documentString, end, startIndex[0])
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

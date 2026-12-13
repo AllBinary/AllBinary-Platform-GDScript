@@ -6,7 +6,7 @@ extends HighScoresHelperBase
 const jinterfaces_HighScoresHelper = " "
 const jclassname_HighScoresHelper = "org.allbinary.game.score.HighScoresHelper"
 var circularIndexUtil = null
-var lastIndex = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var lastIndex = J.jint(-1)
 
 func jfields_HighScoresHelper():
     self.circularIndexUtil = CircularIndexUtil.createInstanceAt_2(0, 0)

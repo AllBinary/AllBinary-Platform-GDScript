@@ -90,7 +90,7 @@ func getSelectedId_0():
         if JThrowable.any_pending and JThrowable.pending != null: return 0
         return choiceGroup.getSelectedIndex_0()
     else:
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func getSelectedText_0():
@@ -101,6 +101,6 @@ func getSelectedText_0():
         if JThrowable.any_pending and JThrowable.pending != null: return 0
         return value
     else:
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 

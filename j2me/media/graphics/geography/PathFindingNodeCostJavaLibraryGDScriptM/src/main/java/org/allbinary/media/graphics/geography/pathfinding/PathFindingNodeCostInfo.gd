@@ -44,7 +44,7 @@ func addCostFromStart_1(cost):
 
 func compareTo_1(pathFindingNodeCostInfo):
     if (self.totalCostP < pathFindingNodeCostInfo.totalCostP):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     elif (self.totalCostP > pathFindingNodeCostInfo.totalCostP):
         return 1
     return 0

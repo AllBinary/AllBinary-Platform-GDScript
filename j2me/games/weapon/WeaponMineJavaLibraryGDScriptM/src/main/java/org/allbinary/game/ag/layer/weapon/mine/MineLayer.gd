@@ -18,7 +18,7 @@ func jfields_MineLayer():
     return self
 
 func jinit_MineLayer_1(viewPosition):
-    super.jinit_SimpleWeaponLayer_8(MineLayer.NAME, RemoteInfo.jget_REMOTE_INFO(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), NoMovementFactory.getInstance_0().getMovmentInstance_0(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(MineWeaponResources.getInstance_0().RESOURCE).getInstance_1(0), SimpleWeaponLayer.createDestroyed_0(), Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, 10, 10), viewPosition)
+    super.jinit_SimpleWeaponLayer_8(MineLayer.NAME, RemoteInfo.jget_REMOTE_INFO(), J.jint(-1), NoMovementFactory.getInstance_0().getMovmentInstance_0(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(MineWeaponResources.getInstance_0().RESOURCE).getInstance_1(0), SimpleWeaponLayer.createDestroyed_0(), Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, 10, 10), viewPosition)
     self.jfields_MineLayer()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self

@@ -84,7 +84,7 @@ func initTexture_1(gl):
         var textures = J.jnewarray(1, 0)
         gl.glEnable_1(GL10.jget_GL_TEXTURE_2D())
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if (self.openGLESImageProperties.textureID != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (self.openGLESImageProperties.textureID != J.jint(-1)):
             textures[0] = self.openGLESImageProperties.textureID
             gl.glDeleteTextures_3(1, textures, 0)
             if JThrowable.any_pending and JThrowable.pending != null: return false

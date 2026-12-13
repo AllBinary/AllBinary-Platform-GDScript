@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_OpenGLVersionValidator = " "
 const jclassname_OpenGLVersionValidator = "org.allbinary.graphics.opengles.OpenGLVersionValidator"
-var EGL_CONTEXT_CLIENT_VERSION_VALUE = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var EGL_CONTEXT_CLIENT_VERSION_VALUE = J.jint(-1)
 static var instance = null
 static func jget_instance():
     jclinit_OpenGLVersionValidator()

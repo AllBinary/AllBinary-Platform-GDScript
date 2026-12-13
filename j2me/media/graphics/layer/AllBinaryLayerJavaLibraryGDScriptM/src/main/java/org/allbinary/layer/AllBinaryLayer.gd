@@ -153,10 +153,10 @@ func implementsThreedInterface_0():
     return OpenGLFeatureUtil.getInstance_0().isAnyThreed_0()
 
 func getType_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getMultiPlayerType_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func toStringAppend_1(stringBuffer):
     var commonSeps = CommonSeps.getInstance_0()

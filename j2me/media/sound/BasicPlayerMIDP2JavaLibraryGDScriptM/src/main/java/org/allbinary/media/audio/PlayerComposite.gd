@@ -96,7 +96,7 @@ func setMediaTime_1(now):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, "setMediaTime", e)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func start_0():

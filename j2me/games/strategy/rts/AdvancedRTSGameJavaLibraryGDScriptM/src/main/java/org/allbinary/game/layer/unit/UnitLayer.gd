@@ -75,10 +75,10 @@ func jfields_UnitLayer():
     self.angleFactory = AngleFactory.getInstance_0()
     self.cellPositionFactory = CellPositionFactory.getInstance_0()
     self.accelerationBasicDecimal = BasicDecimal.new().jinit_BasicDecimal_1(1600)
-    self.decelerationBasicDecimal = BasicDecimal.new().jinit_BasicDecimal_1((((int(-1000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.decelerationBasicDecimal = BasicDecimal.new().jinit_BasicDecimal_1(J.jint(-1000))
     self.resourceAnimation = NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0)
     self.pathAnimation = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
-    self.captionAnimationHelper = CaptionAnimationHelper.new().jinit_CaptionAnimationHelper_5(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(LayerCaptionResources.getInstance_0().RESOURCE).getInstance_1(0), (((int(-23) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-25) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 6, 0)
+    self.captionAnimationHelper = CaptionAnimationHelper.new().jinit_CaptionAnimationHelper_5(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(LayerCaptionResources.getInstance_0().RESOURCE).getInstance_1(0), J.jint(-23), J.jint(-25), 6, 0)
     self.rtsLogHelper = RTSLayerLogHelper.getInstance_0()
     self.movementAngle = self.angleFactory.NOT_ANGLE
     self.steeringInsideGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
@@ -108,7 +108,7 @@ func jinit_UnitLayer_25(remoteInfo, parentLayer, advancedRTSProperties, groupInt
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().HEALTH_BARS):
-        self.healthBar = HealthBar.new().jinit_HealthBar_4(self, getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(self, BasicHudFactory.getInstance_0().BOTTOMLEFT), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        self.healthBar = HealthBar.new().jinit_HealthBar_4(self, getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(self, BasicHudFactory.getInstance_0().BOTTOMLEFT), J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return self
     else:
         self.healthBar = NullPaintable.getInstance_0()
@@ -270,7 +270,7 @@ func setSelected_1(selected):
 func setClosestGeographicMapCellHistory_1(pathsList):
     self.rtsLogHelper.setClosestGeographicMapCellHistory_2(self, pathsList)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var closestIndex = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var closestIndex = J.jint(-1)
     var shortestDistance = Integer.MAX_VALUE
     var currentDistance = Integer.MAX_VALUE
     if true:

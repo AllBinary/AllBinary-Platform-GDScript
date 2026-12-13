@@ -44,7 +44,7 @@ func init_2(dx, dy):
 func initW_1(dx):
     init_2(dx, 0)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.animationFactoryInitializationVisitor.dx = (((int(self.animationFactoryInitializationVisitor.dx + (((int(-((self.animationFactoryInitializationVisitor.width >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.animationFactoryInitializationVisitor.dx = (((int(self.animationFactoryInitializationVisitor.dx + J.jint(-((self.animationFactoryInitializationVisitor.width >> (2 & 31))))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getInstance_1(instanceId):
     var sprite = self.animationFactorySpriteScaleUtil.createImage_5(getImage_0(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)

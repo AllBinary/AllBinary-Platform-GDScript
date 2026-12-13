@@ -61,7 +61,7 @@ func add_2(id, input):
 
 func getInstanceById_1(id):
     if (id < 0):
-        id = (((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        id = J.jint(-id)
     if (id > J.jlen(self.inputIntegerArray)):
         self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Warning id: ").appendint_1(id)), self, self.commonStrings.GET_INSTANCE)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

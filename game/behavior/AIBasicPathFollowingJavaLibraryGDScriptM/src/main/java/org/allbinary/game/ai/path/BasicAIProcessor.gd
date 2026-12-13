@@ -49,7 +49,7 @@ func init_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func goTowardNextChosenOnPathPosition_1(currentGeographicMapCellPosition):
-    var keyDirection = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var keyDirection = J.jint(-1)
     var goToGeographicMapCellPosition = self.geographicMapCellPathHistoryInfo.getNextChosenOnPathGeographicMapCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     var geographicMapDirectionData = self.geographicMapDirectionUtil.getDirectionFromCellPositionToAdjacentCellPosition_2(currentGeographicMapCellPosition, goToGeographicMapCellPosition)
@@ -69,7 +69,7 @@ func update_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processAI_2(myManager, currentGeographicMapCellPosition):
-    var keyDirection = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var keyDirection = J.jint(-1)
     if self.geographicMapCellPositionBasicArrayList.contains_1(currentGeographicMapCellPosition):
         update_0()
         if JThrowable.any_pending and JThrowable.pending != null: return 0

@@ -34,5 +34,5 @@ func getCanvas_0():
     return self.canvas
 
 func processInputList_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 

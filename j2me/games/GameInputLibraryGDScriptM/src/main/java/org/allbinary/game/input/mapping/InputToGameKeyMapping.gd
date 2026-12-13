@@ -132,8 +132,8 @@ func getReverseInstance_1(id):
 func initGameKey_2(canvas, gameKey):
     var key = canvas.getKeyCode_1(gameKey.getId_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if ((key < 0) and ((((int(-key) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < J.jlen(self.negativePlatformToGameKeyMapping))):
-        self.negativePlatformToGameKeyMapping[(((int(-key) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = gameKey
+    if ((key < 0) and (J.jint(-key) < J.jlen(self.negativePlatformToGameKeyMapping))):
+        self.negativePlatformToGameKeyMapping[J.jint(-key)] = gameKey
     elif (key > 0):
         if J.jsame(self.platformToGameKeyMapping[key], self.gameKeyFactory.NONE):
             self.platformToGameKeyMapping[key] = gameKey
@@ -170,9 +170,9 @@ func init_1(canvas):
         if JThrowable.any_pending and JThrowable.pending != null: break
         if (smallestKey < 0):
             smallestKey = J.jint(smallestKey - 1)
-            if (smallestKey < (((int(-256) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
-                smallestKey = (((int(-256) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            negativePlatformToGameKeyMapping = J.jnewarray((((int(-smallestKey) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), null)
+            if (smallestKey < J.jint(-256)):
+                smallestKey = J.jint(-256)
+            negativePlatformToGameKeyMapping = J.jnewarray(J.jint(-smallestKey), null)
             if true:
                 var index = J.jlen(negativePlatformToGameKeyMapping)
                 var jfor5 = true
@@ -210,16 +210,16 @@ func init_1(canvas):
 func getInstanceForCanvas_2(canvas, id):
     if ((id >= 0) and (id < J.jlen(self.platformToGameKeyMapping))):
         return self.platformToGameKeyMapping[id]
-    elif ((id < 0) and ((((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < J.jlen(self.negativePlatformToGameKeyMapping))):
-        return self.negativePlatformToGameKeyMapping[(((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
+    elif ((id < 0) and (J.jint(-id) < J.jlen(self.negativePlatformToGameKeyMapping))):
+        return self.negativePlatformToGameKeyMapping[J.jint(-id)]
     else:
         return self.gameKeyFactory.NONE
 
 func getInstance_1(id):
     if ((id >= 0) and (id < J.jlen(self.platformToGameKeyMapping))):
         return self.platformToGameKeyMapping[id]
-    elif ((id < 0) and ((((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < J.jlen(self.negativePlatformToGameKeyMapping))):
-        return self.negativePlatformToGameKeyMapping[(((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
+    elif ((id < 0) and (J.jint(-id) < J.jlen(self.negativePlatformToGameKeyMapping))):
+        return self.negativePlatformToGameKeyMapping[J.jint(-id)]
     else:
         return self.gameKeyFactory.NONE
 

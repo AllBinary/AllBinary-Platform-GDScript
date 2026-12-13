@@ -16,6 +16,6 @@ func jinit_ExitCloseListener_0():
     return self
 
 func onClose_0():
-    System.exit_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    System.exit_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return
 

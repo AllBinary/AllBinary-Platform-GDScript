@@ -14,7 +14,7 @@ func jfields_CommandCurrentSelectionForm():
     return self
 
 func jinit_CommandCurrentSelectionForm_6(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor):
-    super.jinit_ScrollCurrentSelectionForm_8(title, items, ItemPaintableFactory.getInstance_0(), border, (((int(-3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
+    super.jinit_ScrollCurrentSelectionForm_8(title, items, ItemPaintableFactory.getInstance_0(), border, J.jint(-3), moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
     self.jfields_CommandCurrentSelectionForm()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     initAnimations_0()

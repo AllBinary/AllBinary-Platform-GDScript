@@ -86,7 +86,7 @@ func getListAtAngle_4(width, height, pointBasicArrayList, angle):
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     graphicsPipe.createMatrix_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    graphicsPipe.translate_2((((int(-((width >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-((height >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    graphicsPipe.translate_2(J.jint(-((width >> (1 & 31)))), J.jint(-((height >> (1 & 31)))))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     graphicsPipe.rotateToAngle_1(angle)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

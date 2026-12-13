@@ -16,11 +16,11 @@ func jinit_ImageColorResults_0():
     self.jfields_ImageColorResults()
     setColorRange_1(ColorRange.new().jinit_ColorRange_0())
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    getColorRange_0().setMaxRed_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    getColorRange_0().setMaxRed_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    getColorRange_0().setMaxGreen_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    getColorRange_0().setMaxGreen_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    getColorRange_0().setMaxBlue_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    getColorRange_0().setMaxBlue_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     getColorRange_0().setMinRed_1(256)
     if JThrowable.any_pending and JThrowable.pending != null: return self

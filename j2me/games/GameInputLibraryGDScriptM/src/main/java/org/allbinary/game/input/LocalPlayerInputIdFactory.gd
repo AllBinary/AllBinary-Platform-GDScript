@@ -42,7 +42,7 @@ func jinit_LocalPlayerInputIdFactory_0():
     if true:
         var index = (((int(J.jlen(self.deviceIdToplayerId) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            self.deviceIdToplayerId[index] = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            self.deviceIdToplayerId[index] = J.jint(-1)
             index = J.jint(index - 1)
     return self
 
@@ -57,7 +57,7 @@ func getPlayerForDevice_1(deviceId):
     var index = 0
     if (deviceId < self.MAX_FAST_DEVICEID):
         var playerInputId = self.deviceIdToplayerId[deviceId]
-        if (playerInputId != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (playerInputId != J.jint(-1)):
             return playerInputId
     else:
         if true:

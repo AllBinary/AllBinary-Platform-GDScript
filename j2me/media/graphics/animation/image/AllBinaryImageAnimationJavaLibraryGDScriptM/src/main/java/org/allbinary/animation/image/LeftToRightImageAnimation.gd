@@ -17,14 +17,14 @@ func jinit_LeftToRightImageAnimation_3(image, sequenceArray, animationBehavior):
     self.jfields_LeftToRightImageAnimation()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.currentWidth = 0
-    if (getSequence_0()[0] == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (getSequence_0()[0] == J.jint(-1)):
         setFrame_1((((int(getSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
-    if (getSequence_0()[0] == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (getSequence_0()[0] == J.jint(-1)):
         super.previousFrame_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
@@ -35,7 +35,7 @@ func nextFrame_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousFrame_0():
-    if (getSequence_0()[0] == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (getSequence_0()[0] == J.jint(-1)):
         super.nextFrame_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:

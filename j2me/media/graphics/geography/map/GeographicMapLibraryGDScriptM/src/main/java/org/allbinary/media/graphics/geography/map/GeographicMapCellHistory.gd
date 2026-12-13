@@ -167,7 +167,7 @@ func getInPathButNotTracked_1(pathList):
 func isVisited_1(geographicMapCellPosition):
     var index = self.list.indexOf_1(geographicMapCellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (index != J.jint(-1)):
         var value = self.visitedList.get_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if J.jsame(value, self.booleanFactory.TRUE):
@@ -181,7 +181,7 @@ func visit_1(geographicMapCellPosition):
     var index = self.list.indexOf_1(geographicMapCellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return false
     var value = null
-    if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (index != J.jint(-1)):
         value = self.visitedList.get_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return false
         var TRUE = self.booleanFactory.TRUE

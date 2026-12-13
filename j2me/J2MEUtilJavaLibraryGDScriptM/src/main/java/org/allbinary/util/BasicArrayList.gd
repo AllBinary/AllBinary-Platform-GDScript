@@ -197,7 +197,7 @@ func indexOf_1(anyType):
                 i = J.jint(i + 1)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func lastIndexOf_1(anyType):
     if (anyType == null):
@@ -217,7 +217,7 @@ func lastIndexOf_1(anyType):
                 i = J.jint(i - 1)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func get_1(index):
     if (index >= self.currentIndex):

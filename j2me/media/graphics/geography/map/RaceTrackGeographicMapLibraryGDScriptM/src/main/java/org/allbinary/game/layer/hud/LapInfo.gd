@@ -21,7 +21,7 @@ static func jclinit_LapInfo():
     if jclinitstate_LapInfo:
         return
     jclinitstate_LapInfo = true
-    NULL_LAP_INFO = LapInfo.new().jinit_LapInfo_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    NULL_LAP_INFO = LapInfo.new().jinit_LapInfo_1(J.jint(-1))
 
 func jfields_LapInfo():
     return self

@@ -17,7 +17,7 @@ static func createFactory_2(image, animationBehaviorFactory):
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var angleIncrement = (J.jdiv(totalAngle, GameConfigurationCentral.getInstance_0().getGameControlFidelity_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    return PooledImageArrayRotationAnimationFactory.new().jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth_0(), image.getHeight_0(), (((int(-((image.getWidth_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-((image.getHeight_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), angleIncrement, animationBehaviorFactory)
+    return PooledImageArrayRotationAnimationFactory.new().jinit_PooledImageArrayRotationAnimationFactory_7(image, image.getWidth_0(), image.getHeight_0(), J.jint(-((image.getWidth_0() >> (2 & 31)))), J.jint(-((image.getHeight_0() >> (2 & 31)))), angleIncrement, animationBehaviorFactory)
 
 static func createDXY_4(image, dx, dy, animationBehaviorFactory):
     var totalAngle = J.jd2i(AngleFactory.getInstance_0().TOTAL_ANGLE)

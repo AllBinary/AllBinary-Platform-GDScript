@@ -13,7 +13,7 @@ var genericProfile = null
 
 func jfields_GenericInputAutomationWorker():
     self.logUtil = LogUtil.getInstance_0()
-    self.lastFrame = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.lastFrame = J.jint(-1)
     return self
 
 func jinit_GenericInputAutomationWorker_4(inputAutomationActionInterface, genericProfile, motionRectangleConstraintsInterface, imageComparatorConstraintsInterface):

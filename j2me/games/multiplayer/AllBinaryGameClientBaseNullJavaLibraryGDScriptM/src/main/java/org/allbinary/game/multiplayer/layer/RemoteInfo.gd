@@ -27,7 +27,7 @@ static func jclinit_RemoteInfo():
     if jclinitstate_RemoteInfo:
         return
     jclinitstate_RemoteInfo = true
-    REMOTE_INFO = RemoteInfo.new().jinit_RemoteInfo_4(StringUtil.getInstance_0().EMPTY_STRING, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), RemoteInfo.NEW_PLAYER_ID)
+    REMOTE_INFO = RemoteInfo.new().jinit_RemoteInfo_4(StringUtil.getInstance_0().EMPTY_STRING, J.jint(-1), J.jint(-1), RemoteInfo.NEW_PLAYER_ID)
 
 func jfields_RemoteInfo():
     return self

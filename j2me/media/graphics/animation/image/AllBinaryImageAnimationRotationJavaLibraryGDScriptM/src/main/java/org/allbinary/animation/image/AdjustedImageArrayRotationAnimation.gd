@@ -16,7 +16,7 @@ static func createAdjustedImageArrayRotationAnimationInfo_2(anyType, animationBe
     return AdjustedImageArrayRotationAnimation.new().jinit_AdjustedImageArrayRotationAnimation_6(imageRotationAnimationInfo.getImageArray_0(), imageRotationAnimationInfo.getAngleInfoP_0(), imageRotationAnimationInfo.getTotalAngle_0(), imageRotationAnimationInfo.getDx_0(), imageRotationAnimationInfo.getDy_0(), animationBehavior)
 
 static func createAnimation_4(imageArray, angleInfo, totalAngle, animationBehavior):
-    return AdjustedImageArrayRotationAnimation.new().jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, (((int(-((imageArray[0].getWidth_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-((imageArray[0].getHeight_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), animationBehavior)
+    return AdjustedImageArrayRotationAnimation.new().jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, J.jint(-((imageArray[0].getWidth_0() >> (2 & 31)))), J.jint(-((imageArray[0].getHeight_0() >> (2 & 31)))), animationBehavior)
 
 func jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, dx, dy, animationBehavior):
     super.jinit_ImageArrayRotationAnimation_4(imageArray, angleInfo, totalAngle, animationBehavior)

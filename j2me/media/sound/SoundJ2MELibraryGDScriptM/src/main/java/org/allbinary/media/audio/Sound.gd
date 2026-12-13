@@ -31,7 +31,7 @@ func init_0():
     pass
 
 func getDuration_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func run_0():
     while true:

@@ -56,7 +56,7 @@ func getHealthBar_1(buildingLayer):
     var healthBar = NullPaintable.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().HEALTH_BARS):
-        healthBar = HealthBar.new().jinit_HealthBar_4(buildingLayer, buildingLayer.getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(buildingLayer, BasicHudFactory.getInstance_0().BOTTOMLEFT), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        healthBar = HealthBar.new().jinit_HealthBar_4(buildingLayer, buildingLayer.getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(buildingLayer, BasicHudFactory.getInstance_0().BOTTOMLEFT), J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return healthBar

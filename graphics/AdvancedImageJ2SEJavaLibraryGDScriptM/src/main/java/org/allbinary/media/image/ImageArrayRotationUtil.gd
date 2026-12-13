@@ -42,7 +42,7 @@ static func getInstance_0():
 func process_3(imageProcessorInput, input, visitor):
     var totalAngle = null
     if J.jsame(input, self.commonStrings.UP):
-        totalAngle = Integer.valueOf_1((((int(-90) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        totalAngle = Integer.valueOf_1(J.jint(-90))
         if JThrowable.any_pending and JThrowable.pending != null: return
     elif J.jsame(input, self.commonStrings.DOWN):
         totalAngle = Integer.valueOf_1(90)

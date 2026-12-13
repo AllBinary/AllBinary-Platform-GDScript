@@ -23,7 +23,7 @@ func jinit_CreateIconImagesJPanel_1(imageProcessorInput):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.imageProcessorInput = imageProcessorInput
     var numberStringArray = J.jnewarray(101, null)
-    numberStringArray[0] = Integer.toString_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    numberStringArray[0] = Integer.toString_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     if true:
         var index = 1

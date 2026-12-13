@@ -66,7 +66,7 @@ func releaseAll_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getIndexWH_2(width, height):
-    var foundIndex = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var foundIndex = J.jint(-1)
     var size = J.jlen(self.widths)
     if true:
         var index = 0
@@ -78,7 +78,7 @@ func getIndexWH_2(width, height):
     return foundIndex
 
 func getFromAvailable_3(foundIndex, width, height):
-    if (foundIndex != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (foundIndex != J.jint(-1)):
         if (self.availableListOfList[foundIndex].size_0() > 0):
             var list = self.availableListOfList[foundIndex]
             return list.removeAt_1((((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))

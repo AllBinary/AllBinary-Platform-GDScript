@@ -24,7 +24,7 @@ static func jclinit_GameKeyEvent():
     if jclinitstate_GameKeyEvent:
         return
     jclinitstate_GameKeyEvent = true
-    NONE = GameKeyEvent.new().jinit_GameKeyEvent_6(NullUtil.getInstance_0().NULL_OBJECT, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), false)
+    NONE = GameKeyEvent.new().jinit_GameKeyEvent_6(NullUtil.getInstance_0().NULL_OBJECT, J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1), false)
 
 func jfields_GameKeyEvent():
     return self

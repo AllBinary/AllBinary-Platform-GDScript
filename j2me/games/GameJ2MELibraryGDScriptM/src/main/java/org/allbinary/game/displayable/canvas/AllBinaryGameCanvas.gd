@@ -280,7 +280,7 @@ func processSleep_0():
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (self.menuInputProcessor.processInputList_0() != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (self.menuInputProcessor.processInputList_0() != J.jint(-1)):
         self.runnableCanvasRefreshHelper.process_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -294,7 +294,7 @@ func initPopupMenu_0():
         if features.isFeature_1(self.touchFeatureFactory.TOUCH_ENABLED):
             setOpenMenuPaintable_1(BasicPopupMenuPaintable.new().jinit_BasicPopupMenuPaintable_3(popupMenuRectangle, self.gameLayerManager.getBackgroundBasicColor_0(), self.gameLayerManager.getForegroundBasicColor_0()))
             if JThrowable.any_pending and JThrowable.pending != null: return
-            setPopupMenuInputProcessor_1(PopupMenuInputProcessor.new().jinit_PopupMenuInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self, popupMenuRectangle))
+            setPopupMenuInputProcessor_1(PopupMenuInputProcessor.new().jinit_PopupMenuInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1), self, popupMenuRectangle))
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
@@ -332,7 +332,7 @@ func initMenu2_0():
     var features = Features.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if features.isFeature_1(self.touchFeatureFactory.TOUCH_ENABLED):
-        self.mainMenuInputProcessor = PopupCommandFormInputProcessor.new().jinit_PopupCommandFormInputProcessor_5(BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self, scrollSelectionForm, getPopupMenuInputProcessor_0())
+        self.mainMenuInputProcessor = PopupCommandFormInputProcessor.new().jinit_PopupCommandFormInputProcessor_5(BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1), self, scrollSelectionForm, getPopupMenuInputProcessor_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         pass

@@ -19,7 +19,7 @@ static func jclinit_SimpleGeographicMapCellPositionFactory():
     if jclinitstate_SimpleGeographicMapCellPositionFactory:
         return
     jclinitstate_SimpleGeographicMapCellPositionFactory = true
-    NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition.new().jinit_GeographicMapCellPosition_6((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition.new().jinit_GeographicMapCellPosition_6(J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1))
 
 func jfields_SimpleGeographicMapCellPositionFactory():
     return self

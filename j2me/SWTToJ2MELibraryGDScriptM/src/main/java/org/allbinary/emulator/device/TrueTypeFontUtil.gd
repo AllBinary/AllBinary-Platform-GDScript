@@ -158,7 +158,7 @@ func getFontBitmap_3(filename, cellSize, basicColor):
             x = ((J.jfrem(index, self.CELLS_PER_ROW)) * cellSize)
             x = (((int(x + ((cellSize >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             x = (((int(x - ((self._characterWidth[index] >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-            y = (((int(-((cellSize >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            y = J.jint(-((cellSize >> (1 & 31))))
             if (index >= self.CELLS_PER_ROW):
                 y = (((int(y + cellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if (index >= cellsPerRow2):

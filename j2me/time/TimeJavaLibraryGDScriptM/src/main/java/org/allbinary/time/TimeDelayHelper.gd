@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_TimeDelayHelper = " "
 const jclassname_TimeDelayHelper = "org.allbinary.time.TimeDelayHelper"
-var startTime = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var startTime = J.jint(-1)
 var elapsedTimeAtPause = 0
 var delay = 0
 

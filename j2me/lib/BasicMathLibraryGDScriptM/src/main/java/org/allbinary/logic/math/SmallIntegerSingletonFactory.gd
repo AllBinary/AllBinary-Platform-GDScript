@@ -89,7 +89,7 @@ func initWithRange_2(value, negativeValue):
     if true:
         var index = (((int(negativeValue - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= self.lastNegativeMin):
-            self.INTEGER_ARRAY[index] = (((int(-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            self.INTEGER_ARRAY[index] = J.jint(-index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -111,7 +111,7 @@ func init_0():
         if true:
             var index = (((int(self.NEGATIVE_MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= self.lastNegativeMin):
-                self.INTEGER_ARRAY[index] = (((int(-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                self.INTEGER_ARRAY[index] = J.jint(-index)
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 index = J.jint(index - 1)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -133,7 +133,7 @@ func getAt_1(index):
 
 func getAtNoThrow_1(index):
     if ((((int(index + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > (((int(J.jlen(self.INTEGER_ARRAY) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
-        return self.INTEGER_ARRAY[(((int((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
+        return self.INTEGER_ARRAY[(((int(J.jint(-1) + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
     return self.INTEGER_ARRAY[(((int(index + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
 
 func createInstance_1(index):

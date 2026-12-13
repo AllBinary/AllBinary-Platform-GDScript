@@ -110,12 +110,12 @@ func target_1(allBinaryLayerManager):
     if (self.mathUtil.abs_1(yDistance) > self.mathUtil.abs_1(xDistance)):
         if (yDistance > self.MIN_DISTANCE):
             self.directionOfTarget = directionFactory.UP
-        elif (yDistance < (((int(-self.MIN_DISTANCE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        elif (yDistance < J.jint(-self.MIN_DISTANCE)):
             self.directionOfTarget = directionFactory.DOWN
     else:
         if (xDistance > self.MIN_DISTANCE):
             self.directionOfTarget = directionFactory.LEFT
-        elif (xDistance < (((int(-self.MIN_DISTANCE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        elif (xDistance < J.jint(-self.MIN_DISTANCE)):
             self.directionOfTarget = directionFactory.RIGHT
     if JThrowable.any_pending and JThrowable.pending != null: return
     if ((not self.initialDropped) and not J.jsame(self.directionOfTarget, directionFactory.NOT_BORDERED_WITH)):

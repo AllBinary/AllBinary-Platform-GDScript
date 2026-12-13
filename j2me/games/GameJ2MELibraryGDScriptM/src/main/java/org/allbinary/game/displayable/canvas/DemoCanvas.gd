@@ -42,7 +42,7 @@ var gameRunnable = null
 var isSingleKeyRepeatableProcessing = false
 var NONE = null
 var gameKeyEventFactory = null
-var lastKeyNotMapped = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var lastKeyNotMapped = J.jint(-1)
 var SET_STATE = "setState"
 var baseGameStatistics = null
 static var id = 0
@@ -260,7 +260,7 @@ func initMenu_0():
     scrollSelectionForm.init_2(rectangle2, formType2)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if not J.jsame(getMenuForm_0(), ScrollSelectionFormNoneFactory.getInstance_0()):
-        setMenuInputProcessor_1(CommandFormInputProcessor.new().jinit_CommandFormInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self, getMenuForm_0()))
+        setMenuInputProcessor_1(CommandFormInputProcessor.new().jinit_CommandFormInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1), self, getMenuForm_0()))
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     open_0()
@@ -691,11 +691,7 @@ func run_0():
             currentDisplayableFactory.setMyCanvas_1(self)
             if JThrowable.any_pending and JThrowable.pending != null: break
         else:
-            while isRunning_0():
-                run3_0()
-                if JThrowable.any_pending and JThrowable.pending != null: break
-            if JThrowable.any_pending and JThrowable.pending != null: break
-            end_0()
+            runCanvasLoop_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
@@ -705,6 +701,14 @@ func run_0():
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+
+func runCanvasLoop_0():
+    while isRunning_0():
+        run3_0()
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    end_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func run3_0():

@@ -110,7 +110,7 @@ func clearRunnable_0():
 
 func update_0():
     if true:
-        var jguardN106064 = JMonitor.acquire(self)
+        var jguardN106070 = JMonitor.acquire(self)
         var commonSeps = CommonSeps.getInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         var features = Features.getInstance_0()
@@ -140,7 +140,7 @@ func update_0():
             setUsedRunnable_1(NullWaitGameRunnable.getInstance_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
-        jguardN106064.release()
+        jguardN106070.release()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDisplayable_0():

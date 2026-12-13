@@ -91,13 +91,13 @@ func paintDebug_1(graphics):
 func moveDXY_2(dx, dy):
     self.tiledLayerP.move_2(dx, dy)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    super.moveDXY_2((((int(-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    super.moveDXY_2(J.jint(-dx), J.jint(-dy))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPosition_3(x, y, z):
     self.tiledLayerP.setPosition_2(x, y)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    super.setPosition_3((((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+    super.setPosition_3(J.jint(-x), J.jint(-y), z)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTiledLayer_0():

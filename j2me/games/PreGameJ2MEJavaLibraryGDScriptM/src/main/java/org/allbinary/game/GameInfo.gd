@@ -37,7 +37,7 @@ static func jclinit_GameInfo():
     if jclinitstate_GameInfo:
         return
     jclinitstate_GameInfo = true
-    NONE = GameInfo.new().jinit_GameInfo_5(GameTypeFactory.getInstance_0().NONE, GameMode.jget_NONE(), PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    NONE = GameInfo.new().jinit_GameInfo_5(GameTypeFactory.getInstance_0().NONE, GameMode.jget_NONE(), PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, J.jint(-1), J.jint(-1))
 
 func jfields_GameInfo():
     self.logUtil = LogUtil.getInstance_0()

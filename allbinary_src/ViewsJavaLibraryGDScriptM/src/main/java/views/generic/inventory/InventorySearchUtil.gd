@@ -120,7 +120,7 @@ func search_3(abeClientInformation, searchRequest, column):
             var inventoryNodes = J.jnewarray(MAXPAGES, null)
             keyword = J.s_toUpperCase_0(keyword)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var lastPage = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            var lastPage = J.jint(-1)
             var numberOfResultsOnCurrentPage = 0
             var numberOfResults = 0
             var viewDocumentInterface = TransformStoreDocumentFactory.getInstance_1(searchRequest)
@@ -135,7 +135,7 @@ func search_3(abeClientInformation, searchRequest, column):
                 inventoryNode.appendChild_1(searchRequest.getFileBaseNameNode_1(viewDocumentInterface.getDoc_0()))
                 if JThrowable.any_pending and JThrowable.pending != null: break
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var currentPage = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            var currentPage = J.jint(-1)
             var size = column.size_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
             if true:
@@ -149,7 +149,7 @@ func search_3(abeClientInformation, searchRequest, column):
                     if JThrowable.any_pending and JThrowable.pending != null: break
                     keywords = J.s_toUpperCase_0(keywords)
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    if (J.s_indexOf_1(keywords, keyword) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                    if (J.s_indexOf_1(keywords, keyword) != J.jint(-1)):
                         if (((((int(currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= startPage) and ((((int(currentPage + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= endPage)):
                             var itemNode = BasicItemView.new().jinit_BasicItemView_2(itemInterface, BasicArrayListD.new().jinit_BasicArrayListD_0()).toXmlNode_1(viewDocumentInterface.getDoc_0())
                             if JThrowable.any_pending and JThrowable.pending != null: break

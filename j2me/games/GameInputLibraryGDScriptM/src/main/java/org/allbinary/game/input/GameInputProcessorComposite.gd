@@ -13,7 +13,7 @@ func jfields_GameInputProcessorComposite():
     return self
 
 func jinit_GameInputProcessorComposite_2(name, gameInputProcessorInterface):
-    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1))
     self.jfields_GameInputProcessorComposite()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.name = name

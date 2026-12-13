@@ -610,13 +610,13 @@ func keyPressed_1(keyEvent):
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 if graphicItemInterface.isActive_0():
                     if (keyCode == keyEvent.VK_UP):
-                        graphicItemInterface.translate_2(0, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                        graphicItemInterface.translate_2(0, J.jint(-1))
                         if JThrowable.any_pending and JThrowable.pending != null: break
                     elif (keyCode == keyEvent.VK_DOWN):
                         graphicItemInterface.translate_2(0, 1)
                         if JThrowable.any_pending and JThrowable.pending != null: break
                     elif (keyCode == keyEvent.VK_LEFT):
-                        graphicItemInterface.translate_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+                        graphicItemInterface.translate_2(J.jint(-1), 0)
                         if JThrowable.any_pending and JThrowable.pending != null: break
                     elif (keyCode == keyEvent.VK_RIGHT):
                         graphicItemInterface.translate_2(1, 0)

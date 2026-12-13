@@ -23,7 +23,7 @@ static func jclinit_ShaderManager():
     if jclinitstate_ShaderManager:
         return
     jclinitstate_ShaderManager = true
-    instance = ShaderManager.new().jinit_ShaderManager_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    instance = ShaderManager.new().jinit_ShaderManager_2(J.jint(-1), J.jint(-1))
 
 func jfields_ShaderManager():
     self.commonStrings = CommonStrings.getInstance_0()
@@ -42,8 +42,8 @@ func jinit_ShaderManager_2(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER):
     return self
 
 func load_4(gl, resource, shaderAsStringArray, shaderType):
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func loadShader_4(gl, resource, stringList, shaderType):
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 

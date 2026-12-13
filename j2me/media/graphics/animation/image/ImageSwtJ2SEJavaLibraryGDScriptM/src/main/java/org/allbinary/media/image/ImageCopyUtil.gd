@@ -210,7 +210,7 @@ func createImage2_4(originalImage, width, height, mutable):
                     openGLESImage.openGLESImageTranslate = OpenGLESDeviceImageTranslate.new().jinit_OpenGLESDeviceImageTranslate_0()
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     var openGLESDeviceImageTranslate = openGLESImage.openGLESImageTranslate
-                    openGLESDeviceImageTranslate.translateX = J.jtofloat(J.jtofloat(J.jdiv((((int(-displayInfoSingleton.getLastWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 40)) / openGLESImageProperties.scaleX)
+                    openGLESDeviceImageTranslate.translateX = J.jtofloat(J.jtofloat(J.jdiv(J.jint(-displayInfoSingleton.getLastWidth_0()), 40)) / openGLESImageProperties.scaleX)
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 if J.s_startsWith_1(image.getName_0(), self.LEADERBOARD):

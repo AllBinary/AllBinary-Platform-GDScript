@@ -48,7 +48,7 @@ func init_1(geographicMapInterface):
                     var geographicMapCellType = geographicMapInterface.getCellTypeAt_1(basicGeographicMapCellPositionFactory.getAt_2(column, row))
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     var raceTrackGeographicMapCellType = geographicMapCellType
-                    node = PathFindingNodeCost.new().jinit_PathFindingNodeCost_3(NullUtil.getInstance_0().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt_2(column, row), PathFindingNodeCostInfo.new().jinit_PathFindingNodeCostInfo_2(J.jd2l(raceTrackGeographicMapCellType.getTravelCost_0()), J.jd2l((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+                    node = PathFindingNodeCost.new().jinit_PathFindingNodeCost_3(NullUtil.getInstance_0().NULL_OBJECT, basicGeographicMapCellPositionFactory.getAt_2(column, row), PathFindingNodeCostInfo.new().jinit_PathFindingNodeCostInfo_2(J.jd2l(raceTrackGeographicMapCellType.getTravelCost_0()), J.jd2l(J.jint(-1))))
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     self.costArray[column][row] = node
                     row = J.jint(row + 1)

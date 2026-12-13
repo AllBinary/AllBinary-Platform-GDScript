@@ -19,7 +19,7 @@ func jinit_BasicDirectionAIHelper_2(name, angleInfo):
     return self
 
 func turnAI_1(frame):
-    var keyDirection = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var keyDirection = J.jint(-1)
     var directionAngle = self.angleInfo.getAngleIncrementInfo_0().getFrameAngle_1(frame)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     var angle = self.angleInfo.getAngle_0()
@@ -48,7 +48,7 @@ func getAIKeyPressed_1(frame):
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func getAIKeyPressedFromDirection_1(geographicMapDirectionData):
-    var keyDirection = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var keyDirection = J.jint(-1)
     var angleIncrementInfo = self.angleInfo.getAngleIncrementInfo_0()
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     var directionFactory = DirectionFactory.getInstance_0()

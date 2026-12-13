@@ -33,7 +33,7 @@ func jinit_ResizeImageJPanel_1(imageProcessorInput):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.imageProcessorInput = imageProcessorInput
     var numberStringArray = J.jnewarray(101, null)
-    numberStringArray[0] = Integer.toString_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    numberStringArray[0] = Integer.toString_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     if true:
         var index = 1
@@ -179,10 +179,10 @@ class JAnon1 extends JThread:
             var files = imageProcessorInput.getFiles_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
             var generatedBufferedImageArray = null
-            if (J.d_intValue_0(percentAsFloat) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (J.d_intValue_0(percentAsFloat) != J.jint(-1)):
                 generatedBufferedImageArray = imageUtil.createBufferedImage2_3(imageProcessorInput.getBufferedImageArray_0(), percentAsFloat, true)
                 if JThrowable.any_pending and JThrowable.pending != null: break
-            elif (J.d_intValue_0(percent) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            elif (J.d_intValue_0(percent) != J.jint(-1)):
                 generatedBufferedImageArray = imageUtil.createBufferedImageForResize_3(imageProcessorInput.getBufferedImageArray_0(), percent, true)
                 if JThrowable.any_pending and JThrowable.pending != null: break
             else:

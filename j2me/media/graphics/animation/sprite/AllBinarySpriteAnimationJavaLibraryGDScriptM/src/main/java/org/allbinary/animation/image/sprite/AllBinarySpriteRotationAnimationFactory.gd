@@ -58,8 +58,8 @@ func init_2(dx, dy):
 func initWH_2(dx, dy):
     init_2(dx, dy)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.animationFactoryInitializationVisitor.dx = (((int(self.animationFactoryInitializationVisitor.dx + J.jdiv((((int(-self.animationFactoryInitializationVisitor.width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-    self.animationFactoryInitializationVisitor.dy = (((int(self.animationFactoryInitializationVisitor.dy + J.jdiv((((int(-self.animationFactoryInitializationVisitor.height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.animationFactoryInitializationVisitor.dx = (((int(self.animationFactoryInitializationVisitor.dx + J.jdiv(J.jint(-self.animationFactoryInitializationVisitor.width), 5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.animationFactoryInitializationVisitor.dy = (((int(self.animationFactoryInitializationVisitor.dy + J.jdiv(J.jint(-self.animationFactoryInitializationVisitor.height), 5)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getInstance_1(instanceId):
     var sprite = self.animationFactorySpriteScaleUtil.createImage_5(getImage_0(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)

@@ -64,7 +64,7 @@ func nextFrame_0():
 func isComplete_0():
     var indexedAnimationBehavior = getAnimationBehavior_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (((indexedAnimationBehavior.loopTotal == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) or (indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal)) or (getFrame_0() != 0)):
+    if (((indexedAnimationBehavior.loopTotal == J.jint(-1)) or (indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal)) or (getFrame_0() != 0)):
         return false
     else:
         return true

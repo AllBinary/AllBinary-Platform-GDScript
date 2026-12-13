@@ -44,30 +44,30 @@ func gravity_4(velocityProperties, geographicMapInterfaceArray, geographicMapCel
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getPositionTopLeft_4(geographicMapInterfaceArray, layer, x, y):
-    var xCellPosition = (((int(layer.getXP_0() + (((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var xCellPosition = (((int(layer.getXP_0() + J.jint(-x)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var yCellPosition = (((int(layer.getYP_0() + (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var yCellPosition = (((int(layer.getYP_0() + J.jint(-y)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition)
 
 func getPositionTopRight_4(geographicMapInterfaceArray, layer, x, y):
-    var xCellPosition = (((int((((int(layer.getXP_0() + (((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var xCellPosition = (((int((((int(layer.getXP_0() + J.jint(-x)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var yCellPosition = (((int(layer.getYP_0() + (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var yCellPosition = (((int(layer.getYP_0() + J.jint(-y)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition)
 
 func getPositionBottomLeft_4(geographicMapInterfaceArray, layer, x, y):
-    var xCellPosition = (((int(layer.getXP_0() + (((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var xCellPosition = (((int(layer.getXP_0() + J.jint(-x)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var yCellPosition = (((int((((int(layer.getYP_0() + (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var yCellPosition = (((int((((int(layer.getYP_0() + J.jint(-y)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition)
 
 func getPositionBottomRight_4(geographicMapInterfaceArray, layer, x, y):
-    var xCellPosition = (((int((((int(layer.getXP_0() + (((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var xCellPosition = (((int((((int(layer.getXP_0() + J.jint(-x)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var yCellPosition = (((int((((int(layer.getYP_0() + (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var yCellPosition = (((int((((int(layer.getYP_0() + J.jint(-y)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + layer.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapInterfaceArray[0].getCellPositionAtXYNoThrow_2(xCellPosition, yCellPosition)
 

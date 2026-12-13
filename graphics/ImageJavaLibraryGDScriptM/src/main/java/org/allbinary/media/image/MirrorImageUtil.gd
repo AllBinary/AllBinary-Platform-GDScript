@@ -47,7 +47,7 @@ func getImage_3(bufferedImage, verticle, horizontal):
     var g = newBufferedImage.createGraphics_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if verticle:
-        var tx = AffineTransform.getScaleInstance_2(1, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        var tx = AffineTransform.getScaleInstance_2(1, J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         tx.translate_2(0, (-bufferedImage.getHeight_1(null)))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -57,7 +57,7 @@ func getImage_3(bufferedImage, verticle, horizontal):
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if horizontal:
-        var tx = AffineTransform.getScaleInstance_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 1)
+        var tx = AffineTransform.getScaleInstance_2(J.jint(-1), 1)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         tx.translate_2((-bufferedImage.getWidth_1(null)), 0)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

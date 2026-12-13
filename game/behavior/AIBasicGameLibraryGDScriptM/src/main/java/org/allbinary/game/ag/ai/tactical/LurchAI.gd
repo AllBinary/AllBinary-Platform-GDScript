@@ -18,10 +18,10 @@ func jinit_LurchAI_2(ownerLayerInterface, gameInput):
     return self
 
 func processAI_1(allBinaryLayerManager):
-    if (self.currentSpeed == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (self.currentSpeed == J.jint(-1)):
         self.currentSpeed = 5
     else:
-        self.currentSpeed = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.currentSpeed = J.jint(-1)
     var ownerLayerInterface = getOwnerLayerInterface_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var x = ownerLayerInterface.getXP_0()

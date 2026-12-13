@@ -60,7 +60,7 @@ func write_0():
         while true:
             b = inputStream.read_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if (b == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (b == J.jint(-1)):
                 break
             fileOutputStream.write_1(b)
             if JThrowable.any_pending and JThrowable.pending != null: break

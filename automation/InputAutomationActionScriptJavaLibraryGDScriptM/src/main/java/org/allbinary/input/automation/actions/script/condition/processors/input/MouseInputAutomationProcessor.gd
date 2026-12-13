@@ -24,7 +24,7 @@ static func process_1(mouseActionScriptInputInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var inputRobotInterface = mouseActionScriptInputInterface.getInputRobotInterface_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if ((mouseActionScriptInputInterface.getPoint_0().x != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) and (mouseActionScriptInputInterface.getPoint_0().y != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
+    if ((mouseActionScriptInputInterface.getPoint_0().x != J.jint(-1)) and (mouseActionScriptInputInterface.getPoint_0().y != J.jint(-1))):
         inputRobotInterface.mouseMove_1(mouseActionScriptInputInterface.getPoint_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return

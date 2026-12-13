@@ -385,13 +385,13 @@ func keyPressed_1(keyEvent):
             deactivate_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
         elif (keyCode == keyEvent.VK_UP):
-            translate_2(0, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            translate_2(0, J.jint(-1))
             if JThrowable.any_pending and JThrowable.pending != null: break
         elif (keyCode == keyEvent.VK_DOWN):
             translate_2(0, 1)
             if JThrowable.any_pending and JThrowable.pending != null: break
         elif (keyCode == keyEvent.VK_LEFT):
-            translate_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+            translate_2(J.jint(-1), 0)
             if JThrowable.any_pending and JThrowable.pending != null: break
         elif (keyCode == keyEvent.VK_RIGHT):
             translate_2(1, 0)

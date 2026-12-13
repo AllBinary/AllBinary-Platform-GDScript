@@ -65,7 +65,7 @@ func delay_1(ms):
     pass
 
 func getAutoDelay_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getPixelColor_2(x, y):
     return J.jnil()

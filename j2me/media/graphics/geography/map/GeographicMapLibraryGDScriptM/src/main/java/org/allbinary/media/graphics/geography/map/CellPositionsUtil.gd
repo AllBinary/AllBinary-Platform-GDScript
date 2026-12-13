@@ -25,7 +25,7 @@ static func jclinit_CellPositionsUtil():
 
 func jfields_CellPositionsUtil():
     self.reusableSingleThreadedSurroundingList = BasicArrayListS.new().jinit_BasicArrayListS_1(8)
-    self.surroundArray = [[(((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)], [0, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)], [1, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)], [(((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 1], [0, 1], [1, 1], [1, 0], [(((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0]]
+    self.surroundArray = [[J.jint(-1), J.jint(-1)], [0, J.jint(-1)], [1, J.jint(-1)], [J.jint(-1), 1], [0, 1], [1, 1], [1, 0], [J.jint(-1), 0]]
     return self
 
 func jinit_CellPositionsUtil_0():

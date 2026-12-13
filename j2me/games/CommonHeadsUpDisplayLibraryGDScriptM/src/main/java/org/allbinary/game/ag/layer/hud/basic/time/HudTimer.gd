@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_HudTimer = " "
 const jclassname_HudTimer = "org.allbinary.game.ag.layer.hud.basic.time.HudTimer"
-var startTime = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var startTime = J.jint(-1)
 var hundredthTime = 0
 var maxTime = 0
 var modifier = 0

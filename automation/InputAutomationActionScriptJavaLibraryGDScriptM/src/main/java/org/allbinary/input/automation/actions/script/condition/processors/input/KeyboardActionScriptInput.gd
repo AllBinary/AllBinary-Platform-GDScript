@@ -181,7 +181,7 @@ func integerArrayValue_1(text):
             if (J.s_charAt_1(text, (((int(index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) == 35):
                 var endIndex = J.s_indexOf_2(text, 59, (((int(index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                if (endIndex != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                if (endIndex != J.jint(-1)):
                     var nextCharString = J.s_substring_2(text, (((int(index + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), endIndex)
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     self.logUtil.putF_3((J.jstrs((J.jstrs(CommonLabels.getInstance_0().NEXT) + J.jstrs(" Char String: "))) + J.jstrs(nextCharString)), self, "integerArrayValue")

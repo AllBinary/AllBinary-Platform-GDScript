@@ -48,9 +48,15 @@ func init_2(indent, ignoreDeclaration):
 func createTransformer_2(indent, ignoreDeclaration):
     var booleanFactory = BooleanFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var transformerFactory = TransformerFactory.newInstance_0()
+    var transformerFactory = XslHelper.getInstance_0().newTransformerFactory_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    transformerFactory.setAttribute_2(self.INDENT_NUMBER, indent)
+    while true:
+        transformerFactory.setAttribute_2(self.INDENT_NUMBER, indent)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        break
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "IllegalArgumentException")):
+        var e = JThrowable.take()
+        pass
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var transformer = transformerFactory.newTransformer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -66,10 +72,10 @@ func createTransformer_0():
     var currentIndent = 0
     var currentIgnoreDeclaration = false
     if true:
-        var jguardN67960 = JMonitor.acquire(self)
+        var jguardN68041 = JMonitor.acquire(self)
         currentIndent = self.indent
         currentIgnoreDeclaration = self.ignoreDeclaration
-        jguardN67960.release()
+        jguardN68041.release()
     return createTransformer_2(currentIndent, currentIgnoreDeclaration)
 
 func format_1(xmlString):
@@ -95,15 +101,15 @@ static func toString_1(document):
         if JThrowable.any_pending and JThrowable.pending != null: break
         var streamResult = StreamResult.new().jinit_StreamResult_1(byteArrayOutputStream)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var copyTransformerFactory = TransformerFactory.newInstance_0()
+        var copyTransformerFactory = XslHelper.getInstance_0().newTransformerFactory_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         var copyTransformer = copyTransformerFactory.newTransformer_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         copyTransformer.transform_2(domSource, streamResult)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var jreturnN68893 = J.d_toString_0(byteArrayOutputStream)
+        var jreturnN68982 = J.d_toString_0(byteArrayOutputStream)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        return jreturnN68893
+        return jreturnN68982
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()

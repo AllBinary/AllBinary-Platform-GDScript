@@ -28,7 +28,7 @@ static func jclinit_CellPositionFactory():
 
 func jfields_CellPositionFactory():
     self.logUtil = LogUtil.getInstance_0()
-    self.NONE = CellPosition.new().jinit_CellPosition_4((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.NONE = CellPosition.new().jinit_CellPosition_4(J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1))
     self.cellPositionArray = J.jnewarray2(0, 0, null)
     return self
 

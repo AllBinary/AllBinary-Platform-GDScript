@@ -11,7 +11,7 @@ var bufferSize = 0
 
 func jfields_AndroidDebug():
     self.startTime = Long.MAX_VALUE
-    self.bufferSize = (((int((((int(32 * 1024) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 1024) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.bufferSize = (((int(J.jint(32 * 1024) * 1024) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     return self
 
 func jinit_AndroidDebug_0():

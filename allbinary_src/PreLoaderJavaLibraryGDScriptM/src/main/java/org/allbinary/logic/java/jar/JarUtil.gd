@@ -32,7 +32,7 @@ func show_0():
                     var i = [0]
                     while true:
                         i[0] = jis.read_3(cache, offset, (((int(J.jlen(cache) - offset) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-                        if not (((i[0]) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))): break
+                        if not (((i[0]) != J.jint(-1))): break
                         offset = (((int(offset + i[0]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                         if (offset >= J.jlen(cache)):
                             var newcache = J.jnewarray((((int(J.jlen(cache) + 1024) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)

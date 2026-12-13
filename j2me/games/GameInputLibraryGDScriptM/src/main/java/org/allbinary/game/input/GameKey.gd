@@ -19,7 +19,7 @@ static func jclinit_GameKey():
     if jclinitstate_GameKey:
         return
     jclinitstate_GameKey = true
-    NULL_GAME_KEY = GameKey.new().jinit_GameKey_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StringUtil.getInstance_0().NULL_STRING)
+    NULL_GAME_KEY = GameKey.new().jinit_GameKey_2(J.jint(-1), StringUtil.getInstance_0().NULL_STRING)
 
 func jfields_GameKey():
     return self

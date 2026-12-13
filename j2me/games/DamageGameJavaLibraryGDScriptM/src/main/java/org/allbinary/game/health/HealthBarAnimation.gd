@@ -65,5 +65,5 @@ func getY_0():
     elif (self.location == basicHudFactory.BOTTOMLEFT):
         return (((int(self.allbinaryLayer.getViewPosition_0().getY2_0() + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 

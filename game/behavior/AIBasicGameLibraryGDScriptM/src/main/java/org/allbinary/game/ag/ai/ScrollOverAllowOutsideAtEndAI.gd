@@ -29,18 +29,18 @@ func processAI_1(allBinaryLayerManager):
     var displayInfo = DisplayInfoSingleton.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (x > displayInfo.getLastWidth_0()):
-        ownerLayerInterface.setPosition_3((((int(-width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, ownerLayerInterface.getZP_0())
+        ownerLayerInterface.setPosition_3(J.jint(-width), y, ownerLayerInterface.getZP_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (y > displayInfo.getLastHeight_0()):
-        ownerLayerInterface.setPosition_3(x, (((int(-height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ownerLayerInterface.getZP_0())
+        ownerLayerInterface.setPosition_3(x, J.jint(-height), ownerLayerInterface.getZP_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (x < (((int(-width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (x < J.jint(-width)):
         ownerLayerInterface.setPosition_3((((int(displayInfo.getLastWidth_0() + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, ownerLayerInterface.getZP_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (y < (((int(-height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (y < J.jint(-height)):
         ownerLayerInterface.setPosition_3(x, (((int(displayInfo.getLastHeight_0() + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), ownerLayerInterface.getZP_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return

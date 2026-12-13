@@ -142,7 +142,7 @@ func isValid_0():
         if (not stringValidationUtil.isValidRequired_3(self.lastName, 1, UserData.MAXLEN)):
             valid = false
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if ((not stringValidationUtil.isValidRequired_3(self.mainEmail, 1, UserData.MAXLEN)) or (J.s_indexOf_1(self.mainEmail, "@") == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
+        if ((not stringValidationUtil.isValidRequired_3(self.mainEmail, 1, UserData.MAXLEN)) or (J.s_indexOf_1(self.mainEmail, "@") == J.jint(-1))):
             valid = false
         if JThrowable.any_pending and JThrowable.pending != null: break
         return valid
@@ -176,7 +176,7 @@ func validationInfo_0():
             stringBuffer.append_1("Please enter a valid Last Name.<br />")
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if ((not stringValidationUtil.isValidRequired_3(self.mainEmail, 1, UserData.MAXLEN)) or (J.s_indexOf_1(self.mainEmail, "@") == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
+        if ((not stringValidationUtil.isValidRequired_3(self.mainEmail, 1, UserData.MAXLEN)) or (J.s_indexOf_1(self.mainEmail, "@") == J.jint(-1))):
             stringBuffer.append_1("Please enter a valid email address.<br />")
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break

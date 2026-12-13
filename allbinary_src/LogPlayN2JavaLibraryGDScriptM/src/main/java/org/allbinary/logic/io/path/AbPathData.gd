@@ -46,9 +46,9 @@ func getExtensionIndex_1(filePath):
     var indexOfLatDelimiter = J.s_lastIndexOf_1(filePath, self.SEPARATORCHAR)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (indexOfFileExtensionDelmiter < 0):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if (indexOfFileExtensionDelmiter < indexOfLatDelimiter):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     return indexOfFileExtensionDelmiter
 
 func getExtensionWithDot_1(filePath):

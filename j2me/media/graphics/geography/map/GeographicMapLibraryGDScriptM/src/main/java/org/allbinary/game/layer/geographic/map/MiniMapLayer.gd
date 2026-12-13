@@ -62,7 +62,7 @@ func onRemoveGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent):
 func onGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent):
     var colorCompositeInterface = geographicMapCellPositionEvent.getSource_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var layerIndex = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var layerIndex = J.jint(-1)
     var size = self.list.size_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var nextColorCompositeInterface = null
@@ -80,7 +80,7 @@ func onGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var point = geographicMapCellPosition.getPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (layerIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (layerIndex == J.jint(-1)):
         self.list.add_1(colorCompositeInterface)
         if JThrowable.any_pending and JThrowable.pending != null: return
         var basicColor = colorCompositeInterface.getBasicColorP_0()

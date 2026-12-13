@@ -101,7 +101,7 @@ func createHashMap_2(transformInfoHttpStoreInterface, objectConfigDocumentString
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var templateNameKey = (TransformInfoObjectConfigData.getInstance_0().VARKEY + TransformInfoData.getInstance_0().OWNER)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    if (J.s_indexOf_1(objectConfigDocumentString, templateNameKey) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (J.s_indexOf_1(objectConfigDocumentString, templateNameKey) != J.jint(-1)):
         var templateInterface = TransformTemplateFactory.getInstance_0().getInstance_4(self.abeClientInformation, J.d_toString_0(templateNameStringBuffer), transformInfoHttpStoreInterface.getPropertiesHashMap_0(), transformInfoHttpStoreInterface.getPageContext_0())
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var selectedTemplate = templateInterface.getName_0()

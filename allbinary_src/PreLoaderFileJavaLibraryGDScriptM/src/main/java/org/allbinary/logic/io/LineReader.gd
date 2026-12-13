@@ -44,7 +44,7 @@ func hasNext_0():
     while true:
         var nextIndex = J.s_indexOf_2(self.string, CommonSeps.getInstance_0().NEW_LINE, self.index)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if (nextIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (nextIndex == J.jint(-1)):
             return false
         return true
         break
@@ -61,7 +61,7 @@ func next_0():
     while true:
         var nextIndex = J.s_indexOf_2(self.string, CommonSeps.getInstance_0().NEW_LINE, self.index)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if (nextIndex == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (nextIndex == J.jint(-1)):
             JThrowable.jraise(Exception.new().jinit_Exception_1("next() should have been called first"))
             break
         if JThrowable.any_pending and JThrowable.pending != null: break

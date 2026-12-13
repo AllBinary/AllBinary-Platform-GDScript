@@ -80,7 +80,7 @@ func collideUnit_2(ownerLayer, unitLayer):
     if ((ownerLayer.getXP_0() < unitLayer.getXP_0()) and (ownerLayer.getX2_0() > unitLayer.getXP_0())):
         var diff = (((int(ownerLayer.getWidth_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, (((int(-diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, partialPositionList)
+        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, J.jint(-diff), 0, partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = (((int(unitLayer.getXP_0() - diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -112,7 +112,7 @@ func collideUnit_2(ownerLayer, unitLayer):
     if ((ownerLayer.getYP_0() < unitLayer.getYP_0()) and (ownerLayer.getY2_0() > unitLayer.getYP_0())):
         var diff = (((int(ownerLayer.getHeight_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, 0, (((int(-diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), partialPositionList)
+        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, 0, J.jint(-diff), partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = ownerLayer.getXP_0()

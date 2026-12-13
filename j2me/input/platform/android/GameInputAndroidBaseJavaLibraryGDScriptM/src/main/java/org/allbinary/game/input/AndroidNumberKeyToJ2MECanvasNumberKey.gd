@@ -26,16 +26,16 @@ func jfields_AndroidNumberKeyToJ2MECanvasNumberKey():
 
 static func init_0():
     jclinit_AndroidNumberKeyToJ2MECanvasNumberKey()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_0] = Canvas.jget_KEY_NUM0()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_1] = Canvas.jget_KEY_NUM1()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_2] = Canvas.jget_KEY_NUM2()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_3] = Canvas.jget_KEY_NUM3()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_4] = Canvas.jget_KEY_NUM4()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_5] = Canvas.jget_KEY_NUM5()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_6] = Canvas.jget_KEY_NUM6()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_7] = Canvas.jget_KEY_NUM7()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_8] = Canvas.jget_KEY_NUM8()
-    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.KEYCODE_9] = Canvas.jget_KEY_NUM9()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_0()] = Canvas.jget_KEY_NUM0()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_1()] = Canvas.jget_KEY_NUM1()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_2()] = Canvas.jget_KEY_NUM2()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_3()] = Canvas.jget_KEY_NUM3()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_4()] = Canvas.jget_KEY_NUM4()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_5()] = Canvas.jget_KEY_NUM5()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_6()] = Canvas.jget_KEY_NUM6()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_7()] = Canvas.jget_KEY_NUM7()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_8()] = Canvas.jget_KEY_NUM8()
+    AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap[KeyEvent.jget_KEYCODE_9()] = Canvas.jget_KEY_NUM9()
 
 func jinit_AndroidNumberKeyToJ2MECanvasNumberKey_0():
     jclinit_AndroidNumberKeyToJ2MECanvasNumberKey()

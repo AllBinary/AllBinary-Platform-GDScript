@@ -62,7 +62,7 @@ func processCommand_0():
         if JThrowable.any_pending and JThrowable.pending != null: return 0
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     if J.jsame(command, GameCommandsFactory.getInstance_0().QUIT_COMMAND):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     else:
         return 1
     if JThrowable.any_pending and JThrowable.pending != null: return 0
@@ -95,13 +95,13 @@ func processInputList_0():
         if ((size > 0) or (motionInputsIndex >= 0)):
             return 1
         else:
-            return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            return J.jint(-1)
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
         if JThrowable.any_pending and JThrowable.pending != null: return 0
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func processMotionInputs_0():
@@ -127,7 +127,7 @@ func processMotionInput_1(motionGestureEvent):
         if self.form.isInForm_1(point):
             var index = self.form.getSelectedIndexForPoint_1(point)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (index != J.jint(-1)):
                 PrimaryPlayerQueueFactory.getInstance_0().add_1(SelectSound.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 if (index == self.form.getSelectedIndex_0()):

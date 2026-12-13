@@ -16,7 +16,7 @@ func jinit_ComparableObject_0():
 
 func compareTo_1(anyType):
     if (TsUtil.getInstance_0().hashCode_1(self) < TsUtil.getInstance_0().hashCode_1(anyType)):
-        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        return J.jint(-1)
     elif (TsUtil.getInstance_0().hashCode_1(self) > TsUtil.getInstance_0().hashCode_1(anyType)):
         return 1
     if JThrowable.any_pending and JThrowable.pending != null: return 0

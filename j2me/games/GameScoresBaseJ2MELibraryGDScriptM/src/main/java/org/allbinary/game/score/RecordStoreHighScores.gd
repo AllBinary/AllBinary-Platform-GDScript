@@ -121,7 +121,7 @@ func removeLowestHighScore_0():
         var recordEnum = recordStore.enumerateRecords_3(NullRecordFilter.jget_NULL_RECORD_FILTER(), NullRecordComparator.jget_NULL_RECORD_COMPARATOR(), true)
         if JThrowable.any_pending and JThrowable.pending != null: break
         var scoreComparator = (self.recordComparatorInterface)
-        var bestHighScore = HighScore.new().jinit_HighScore_4((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "none", GameInfo.jget_NONE(), scoreComparator.getBestScore_0())
+        var bestHighScore = HighScore.new().jinit_HighScore_4(J.jint(-1), "none", GameInfo.jget_NONE(), scoreComparator.getBestScore_0())
         if JThrowable.any_pending and JThrowable.pending != null: break
         var recordAsBytes = null
         var byteArrayInputStream = null
@@ -147,7 +147,7 @@ func removeLowestHighScore_0():
                 if JThrowable.any_pending and JThrowable.pending != null: break
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if (bestHighScore.getId_0() != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (bestHighScore.getId_0() != J.jint(-1)):
             self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Removing Lowest HighScore: ").appendlong_1(bestHighScore.getScore_0())), self, self.commonStrings.LOAD)
             if JThrowable.any_pending and JThrowable.pending != null: break
             recordStore.deleteRecord_1(bestHighScore.getId_0())

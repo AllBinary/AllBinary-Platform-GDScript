@@ -14,11 +14,11 @@ var regionTextureVertexFloatBuffer = null
 
 func jfields_OpenGLESGL11VBOImage():
     self.glUtil = GLUtil.getInstance_0()
-    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
     self.regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-    self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+    self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
     self.regionTextureRectangleFloatArray = J.jnewarray(8, 0.0)
-    self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+    self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
     return self
 
 func jinit_OpenGLESGL11VBOImage_3(image, bitmapFactory, textureFactory):

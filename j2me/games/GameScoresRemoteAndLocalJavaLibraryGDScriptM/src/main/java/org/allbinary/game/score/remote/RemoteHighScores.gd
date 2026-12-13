@@ -98,7 +98,7 @@ func update_1(hashtable):
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 var longScore = Long.parseLong_1(score)
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                var highScore = HighScore.new().jinit_HighScore_4((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), displayName, null, longScore)
+                var highScore = HighScore.new().jinit_HighScore_4(J.jint(-1), displayName, null, longScore)
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 getList_0().add_1(highScore)
                 if JThrowable.any_pending and JThrowable.pending != null: return

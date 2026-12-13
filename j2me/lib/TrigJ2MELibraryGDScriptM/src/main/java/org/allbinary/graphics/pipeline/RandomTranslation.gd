@@ -17,7 +17,7 @@ func jinit_RandomTranslation_0():
 static func getInstance_2(vector, howMuch):
     var myRandomFactory = MyRandomFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var x = (((int(-myRandomFactory.getNextInt_1(howMuch)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var x = J.jint(-myRandomFactory.getNextInt_1(howMuch))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var y = myRandomFactory.getNextInt_1(howMuch)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

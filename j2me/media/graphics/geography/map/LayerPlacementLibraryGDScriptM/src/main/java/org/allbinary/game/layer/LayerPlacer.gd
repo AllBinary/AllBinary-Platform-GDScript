@@ -87,7 +87,7 @@ func getPoint_1(layerPlacementInterface):
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var x = (J.jdiv(((((int(self.dimension.getX_0() - width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        var y = (((int(-height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var y = J.jint(-height)
         return pointFactory.createXY_2(x, y)
     else:
         JThrowable.jraise(Exception.new().jinit_Exception_1("PlacementType Not Recognized"))

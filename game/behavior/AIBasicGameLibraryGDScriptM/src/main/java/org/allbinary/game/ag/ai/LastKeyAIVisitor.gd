@@ -24,7 +24,7 @@ func visit_1(anyType):
         var basicAI = anyType
         var key = basicAI.getLastKey_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (key != J.jint(-1)):
             basicAI.processKeyAI_1(key)
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break

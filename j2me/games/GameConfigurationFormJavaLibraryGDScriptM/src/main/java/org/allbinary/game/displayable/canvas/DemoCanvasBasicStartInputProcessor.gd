@@ -10,7 +10,7 @@ func jfields_DemoCanvasBasicStartInputProcessor():
     return self
 
 func jinit_DemoCanvasBasicStartInputProcessor_2(gameKeyEventList, gameCanvas):
-    super.jinit_BasicMenuInputProcessor_3(gameKeyEventList, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), gameCanvas)
+    super.jinit_BasicMenuInputProcessor_3(gameKeyEventList, J.jint(-1), gameCanvas)
     self.jfields_DemoCanvasBasicStartInputProcessor()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self

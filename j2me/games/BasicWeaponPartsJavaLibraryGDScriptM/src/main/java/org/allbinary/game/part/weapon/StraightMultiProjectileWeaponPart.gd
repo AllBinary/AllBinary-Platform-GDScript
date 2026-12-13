@@ -40,7 +40,7 @@ func processScore_5(allbinaryLayerManager, angle, otherAngle, weaponProperties, 
     var beamY = 0
     var weaponLayer = null
     var increment = J.jdiv(reducedWidth, ((((int(self.total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
-    var next = (((int(-halfWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var next = J.jint(-halfWidth)
     if true:
         var index = 0
         while (index < self.total):
@@ -49,7 +49,7 @@ func processScore_5(allbinaryLayerManager, angle, otherAngle, weaponProperties, 
             beamX = J.jd2i((J.jdiv(sine, self.noDecimalTrigTable.SCALE)))
             cosine = ((next * self.noDecimalTrigTable.cos_1(J.jd2i(angle))))
             if JThrowable.any_pending and JThrowable.pending != null: return
-            beamY = (((int(-J.jd2i((J.jdiv(cosine, self.noDecimalTrigTable.SCALE)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            beamY = J.jint(-J.jd2i((J.jdiv(cosine, self.noDecimalTrigTable.SCALE))))
             weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(sourceLayerInterface, (((int(x + beamX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + beamY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, J.jd2i(angle), J.jd2i(otherAngle), weaponProperties, scoreableInterface)
             if JThrowable.any_pending and JThrowable.pending != null: return
             allbinaryLayerManager.append_1(weaponLayer)

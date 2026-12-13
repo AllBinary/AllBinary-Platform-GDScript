@@ -14,7 +14,7 @@ func jinit_AppTest_0():
     return self
 
 func testAddition_0():
-    Assertions.assertEquals_2(2, (((int(1 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    Assertions.assertEquals_2(2, J.jint(1 + 1))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func testStringEquality_0():

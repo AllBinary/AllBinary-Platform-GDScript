@@ -505,7 +505,7 @@ func autoRotateGenerationJMenuItemMousePressed_1(evt):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func zoomOutJMenuItemMousePressed_1(evt):
-    getSelectedWorkArea_0().changeZoom_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    getSelectedWorkArea_0().changeZoom_1(J.jint(-1))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func zoomInJMenuItemMousePressed_1(evt):

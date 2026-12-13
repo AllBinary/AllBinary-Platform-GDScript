@@ -10,7 +10,7 @@ var realOpenGLESImageDraw = null
 var openGLESImageDraw = null
 
 func jfields_OpenGLESGL10Image():
-    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
     self.realOpenGLESImageDraw = OpenGLESGL10Image.JAnon1.jnew(self).jinit_OpenGLESImageDraw_0().jfields_JAnon1()
     self.openGLESImageDraw = OpenGLESImageDraw.getInstance_0()
     return self
@@ -76,9 +76,9 @@ class JAnon1 extends OpenGLESImageDraw:
         self.displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
         self.textureVertexFloatBuffer = self.textureVertexFloatBuffer
         self.regionTextureRectangleFloatArray = J.jnewarray(8, 0.0)
-        self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+        self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
         self.regionRectangleFloatArray = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-        self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int((((int(4 * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
+        self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect_1((((int(J.jint(4 * 4) * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)).order_1(ByteOrder.nativeOrder_0()).asFloatBuffer_0()
         self.openGLESImageProperties = self.openGLESImageProperties
         return self
     var glUtil = null
@@ -111,7 +111,7 @@ class JAnon1 extends OpenGLESImageDraw:
         self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[5]
         var u_center = (((self.regionTextureRectangleFloatArray[0] + self.regionTextureRectangleFloatArray[2])) / 2.0)
         var v_center = (((self.regionTextureRectangleFloatArray[5] + self.regionTextureRectangleFloatArray[1])) / 2.0)
-        self.glUtil.rotateUVs_4(self.regionTextureRectangleFloatArray, J.jtofloat((((int(-self.openGLESImageProperties.angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), u_center, v_center)
+        self.glUtil.rotateUVs_4(self.regionTextureRectangleFloatArray, J.jtofloat(J.jint(-self.openGLESImageProperties.angle)), u_center, v_center)
         if JThrowable.any_pending and JThrowable.pending != null: return
         gl.glPushMatrix_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -200,7 +200,7 @@ class JAnon1 extends OpenGLESImageDraw:
         if JThrowable.any_pending and JThrowable.pending != null: return
         gl.glEnableClientState_1(GL10.jget_GL_TEXTURE_COORD_ARRAY())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.glUtil.rotateUVs_4(self.regionTextureRectangleFloatArray, J.jtofloat((((int(-self.openGLESImageProperties.angle) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 0.5, 0.5)
+        self.glUtil.rotateUVs_4(self.regionTextureRectangleFloatArray, J.jtofloat(J.jint(-self.openGLESImageProperties.angle)), 0.5, 0.5)
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.glUtil.position_2(self.textureVertexFloatBuffer, 0)
         if JThrowable.any_pending and JThrowable.pending != null: return

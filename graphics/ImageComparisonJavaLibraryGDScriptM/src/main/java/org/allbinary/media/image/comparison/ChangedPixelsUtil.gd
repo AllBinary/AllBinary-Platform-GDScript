@@ -51,7 +51,7 @@ static func jclinit_ChangedPixelsUtil():
     if jclinitstate_ChangedPixelsUtil:
         return
     jclinitstate_ChangedPixelsUtil = true
-    CLEAR_INT_ARRAY = J.jnewarray((((int(1800 * 1600) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+    CLEAR_INT_ARRAY = J.jnewarray(J.jint(1800 * 1600), 0)
 
 func jfields_ChangedPixelsUtil():
     return self

@@ -20,7 +20,7 @@ static func createFactoryA_5(image, width, height, angleIncrement, animationBeha
 static func createFactoryU_2(image, animationBehaviorFactory):
     var androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new().jinit_AllBinaryAndroidImageRotationAnimationFactory_6(image, image.getWidth_0(), image.getHeight_0(), J.jshort((J.jdiv(AngleFactory.getInstance_0().TOTAL_ANGLE, GameConfigurationCentral.getInstance_0().getGameControlFidelity_0()))), animationBehaviorFactory, false)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    androidImageRotationAnimationFactory.init_2((((int(-((image.getWidth_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-((image.getHeight_0() >> (2 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    androidImageRotationAnimationFactory.init_2(J.jint(-((image.getWidth_0() >> (2 & 31)))), J.jint(-((image.getHeight_0() >> (2 & 31)))))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return androidImageRotationAnimationFactory
 

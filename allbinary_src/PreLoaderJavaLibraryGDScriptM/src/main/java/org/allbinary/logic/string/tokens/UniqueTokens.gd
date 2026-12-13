@@ -85,13 +85,13 @@ func getWhithoutDashesAndSkipNumberOnlyTokens_1(stringVector):
                     if JThrowable.any_pending and JThrowable.pending != null: break
                     cleanString = J.s_trim_0(cleanString)
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    if (J.s_indexOf_1(cleanString, 45) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                    if (J.s_indexOf_1(cleanString, 45) != J.jint(-1)):
                         cleanString = Replace.new().jinit_Replace_2("-", commonSeps.SPACE).all_1(cleanString)
                         if JThrowable.any_pending and JThrowable.pending != null: break
                     if JThrowable.any_pending and JThrowable.pending != null: break
                     hashSet.add_1(cleanString)
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    if (J.s_indexOf_1(cleanString, 32) != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                    if (J.s_indexOf_1(cleanString, 32) != J.jint(-1)):
                         var spaceTokenizer = Tokenizer.new().jinit_Tokenizer_1(commonSeps.SPACE)
                         if JThrowable.any_pending and JThrowable.pending != null: break
                         var subKeywordVector = spaceTokenizer.getTokensFromString_2(cleanString, BasicArrayListD.new().jinit_BasicArrayListD_0())

@@ -121,7 +121,7 @@ func initMenu_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.menuForm = form
     if not J.jsame(form, ScrollSelectionFormNoneFactory.getInstance_0()):
-        setMenuInputProcessor_1(ImmediateCommandFormInputProcessor.new().jinit_ImmediateCommandFormInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self, form))
+        setMenuInputProcessor_1(ImmediateCommandFormInputProcessor.new().jinit_ImmediateCommandFormInputProcessor_4(BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1), self, form))
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.menuPaintable = FormPaintable.new().jinit_FormPaintable_1(form)
         if JThrowable.any_pending and JThrowable.pending != null: return

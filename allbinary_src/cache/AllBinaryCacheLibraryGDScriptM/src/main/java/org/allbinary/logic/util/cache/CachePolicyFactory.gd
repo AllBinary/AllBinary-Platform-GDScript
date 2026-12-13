@@ -30,11 +30,11 @@ static func jclinit_CachePolicyFactory():
 
 func jfields_CachePolicyFactory():
     self.MAX_TIME_THOUSAND_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, Long.MAX_VALUE, 1000)
-    self.THIRTY_MINUTES_TEN_THOUSAND_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int((((int(1000 * 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000)
-    self.THIRTY_MINUTES_FIFTY_THOUSAND_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int((((int(1000 * 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100000)
-    self.ONE_MINUTE_FIVE_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int((((int(1000 * 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 5)
-    self.ONE_MINUTE_TEN_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int((((int(1000 * 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
-    self.ONE_MINUTE_ONE_HUNDRED_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int((((int(1000 * 60) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
+    self.THIRTY_MINUTES_TEN_THOUSAND_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int(J.jint(1000 * 60) * 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10000)
+    self.THIRTY_MINUTES_FIFTY_THOUSAND_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int(J.jint(1000 * 60) * 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100000)
+    self.ONE_MINUTE_FIVE_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int(J.jint(1000 * 60) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 5)
+    self.ONE_MINUTE_TEN_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int(J.jint(1000 * 60) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
+    self.ONE_MINUTE_ONE_HUNDRED_MAX = CachePolicy.new().jinit_CachePolicy_3(self.NAME, (((int(J.jint(1000 * 60) * 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
     return self
 
 func jinit_CachePolicyFactory_0():

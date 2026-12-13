@@ -77,10 +77,10 @@ func getVoiceMailNumber_0():
     return self.commonStrings.DISABLE
 
 func getNetworkType_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getPhoneType_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getBoard_0():
     return Build.BOARD

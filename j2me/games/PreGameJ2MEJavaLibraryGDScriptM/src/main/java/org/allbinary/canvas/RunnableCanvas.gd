@@ -218,5 +218,5 @@ func end2_0():
     pass
 
 func getType_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 

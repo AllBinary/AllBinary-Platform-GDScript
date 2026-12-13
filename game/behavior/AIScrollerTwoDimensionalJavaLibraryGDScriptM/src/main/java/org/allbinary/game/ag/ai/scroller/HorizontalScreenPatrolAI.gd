@@ -58,7 +58,7 @@ func processAI_1(allBinaryLayerManager):
         if JThrowable.any_pending and JThrowable.pending != null: return
         var currentOwnerLayerX = layerInterface.getXP_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if (currentOwnerLayerX < (((int(-layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        if (currentOwnerLayerX < J.jint(-layerInterface.getWidth_0())):
             var y = MyRandomFactory.getInstance_0().getAbsoluteNextIntAllowZero_1(50)
             if JThrowable.any_pending and JThrowable.pending != null: return
             layerInterface.setPosition_3((((int((((int(self.displayInfoSingleton.getLastWidth_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + 50) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, layerInterface.getZP_0())
@@ -69,7 +69,7 @@ func processAI_1(allBinaryLayerManager):
             self.secondaryPlayerQueue.add_1(self.sound)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if ((currentOwnerLayerX < self.firingX) and (currentOwnerLayerX > (((int(-layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
+        if ((currentOwnerLayerX < self.firingX) and (currentOwnerLayerX > J.jint(-layerInterface.getWidth_0()))):
             super.processKeyAI_1(Canvas.jget_KEY_NUM1())
             if JThrowable.any_pending and JThrowable.pending != null: return
             var gameLayerManager = allBinaryLayerManager

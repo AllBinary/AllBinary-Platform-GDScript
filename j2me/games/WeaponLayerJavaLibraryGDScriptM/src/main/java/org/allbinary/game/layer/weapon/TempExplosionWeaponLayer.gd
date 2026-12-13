@@ -14,7 +14,7 @@ func jfields_TempExplosionWeaponLayer():
     return self
 
 func jinit_TempExplosionWeaponLayer_6(name, movement, animationInterface, rectangle, viewPosition, timeDelay):
-    super.jinit_SimpleWeaponLayer_8(name, RemoteInfo.jget_REMOTE_INFO(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), movement, animationInterface, SimpleWeaponLayer.createDestroyed_0(), rectangle, viewPosition)
+    super.jinit_SimpleWeaponLayer_8(name, RemoteInfo.jget_REMOTE_INFO(), J.jint(-1), movement, animationInterface, SimpleWeaponLayer.createDestroyed_0(), rectangle, viewPosition)
     self.jfields_TempExplosionWeaponLayer()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.timeDelayHelper.delay = timeDelay

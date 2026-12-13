@@ -43,7 +43,7 @@ func getNextInstance_4(hashtable, x, y, z):
     return J.jnil()
 
 func getTotal_0():
-    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return J.jint(-1)
 
 func getId_0():
     return self.id

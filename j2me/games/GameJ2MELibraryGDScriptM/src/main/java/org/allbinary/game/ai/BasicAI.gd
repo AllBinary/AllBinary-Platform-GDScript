@@ -10,7 +10,7 @@ var commonStrings = null
 var gameKeyEventFactory = null
 var ownerLayerInterface = null
 var gameInput = null
-var lastKey = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+var lastKey = J.jint(-1)
 static var AI_VISITOR = null
 static func jget_AI_VISITOR():
     jclinit_BasicAI()
@@ -55,7 +55,7 @@ func processAI_1(allBinaryLayerManager):
     return
 
 func processKeyAI_1(key):
-    if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (key != J.jint(-1)):
         self.gameInput.add_1(self.gameKeyEventFactory.getInstanceForKey_2(self, key))
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return

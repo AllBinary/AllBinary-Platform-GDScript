@@ -24,7 +24,7 @@ static func jclinit_AnalogLocationInput():
     if jclinitstate_AnalogLocationInput:
         return
     jclinitstate_AnalogLocationInput = true
-    NULL_ANALOG_LOCATION_INPUT = AnalogLocationInput.new().jinit_AnalogLocationInput_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    NULL_ANALOG_LOCATION_INPUT = AnalogLocationInput.new().jinit_AnalogLocationInput_1(J.jint(-1))
 
 func jfields_AnalogLocationInput():
     return self

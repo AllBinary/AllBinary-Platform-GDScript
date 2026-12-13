@@ -65,7 +65,7 @@ func remove_1(cellPosition):
 
 func removeLayer_1(layerInterface):
     var index = 0
-    while (index != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    while (index != J.jint(-1)):
         index = self.layerList.indexOf_1(layerInterface)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (index >= 0):

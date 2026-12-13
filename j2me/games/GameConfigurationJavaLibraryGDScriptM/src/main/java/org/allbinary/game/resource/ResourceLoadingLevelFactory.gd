@@ -34,7 +34,7 @@ func jfields_ResourceLoadingLevelFactory():
     self.LOAD_GAME = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Game", (((int(Integer.MAX_VALUE - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Level", (((int(Integer.MAX_VALUE - 99) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.MAX_LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Max Level", (((int(Integer.MAX_VALUE - 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
-    self.LOAD_ALL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load All", (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.LOAD_ALL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load All", J.jint(-1))
     self.RESOURCE_LOADING_LEVEL_ARRAY = [self.LOAD_ALL, self.MAX_LEVEL, self.LEVEL, self.LOAD_GAME, self.LOAD_TOUCH, self.LOAD_EARLY]
     return self
 

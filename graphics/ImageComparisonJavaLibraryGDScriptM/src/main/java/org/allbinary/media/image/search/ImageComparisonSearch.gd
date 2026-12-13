@@ -16,7 +16,7 @@ var imageWidth = 0
 var tolerance = 0
 var nonMatchingPixelVector = null
 var bufferedImages = null
-var matchingPercent = J.jtofloat((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+var matchingPercent = J.jtofloat(J.jint(-1))
 
 func jfields_ImageComparisonSearch():
     self.logUtil = LogUtil.getInstance_0()
@@ -69,7 +69,7 @@ func jinit_ImageComparisonSearch_3(bufferedImage, bufferedImage2, tolerance):
     return self
 
 func getMatchingPercent_0():
-    if (self.matchingPercent == J.jtofloat((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
+    if (self.matchingPercent == J.jtofloat(J.jint(-1))):
         self.matchingPercent = J.jtofloat(J.jtofloat(self.pixelsThatMatch) / J.jtofloat(((((int(self.imageWidth * self.imageHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
     return self.matchingPercent
 

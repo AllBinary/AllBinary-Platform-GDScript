@@ -35,9 +35,9 @@ func jinit_ScrollMapPlayerGameInput_3(geographicMapInterface, list, playerInputI
 func move_2(dx, dy):
     var terrainTiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    terrainTiledLayer.moveDXY_2((((int(-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    terrainTiledLayer.moveDXY_2(J.jint(-dx), J.jint(-dy))
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.scrollMapEvent.setDxDy_2((((int(-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.scrollMapEvent.setDxDy_2(J.jint(-dx), J.jint(-dy))
     if JThrowable.any_pending and JThrowable.pending != null: return
     ScrollMapEventHandler.getInstance_0().fireEvent_1(self.scrollMapEvent)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -53,12 +53,12 @@ func scrollMiddleX_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     var displayInfo = DisplayInfoSingleton.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    move_2((((int(-terrainTiledLayer.getXP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+    move_2(J.jint(-terrainTiledLayer.getXP_0()), 0)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (terrainTiledLayer.getWidth_0() < displayInfo.getLastWidth_0()):
         var diffX = ((((((int(displayInfo.getLastWidth_0() - terrainTiledLayer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31)))
         if JThrowable.any_pending and JThrowable.pending != null: return
-        move_2((((int(-diffX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        move_2(J.jint(-diffX), 0)
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         var diffX = ((((((int(terrainTiledLayer.getWidth_0() - displayInfo.getLastWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31)))
@@ -98,12 +98,12 @@ func up_0():
     var y = (((int(self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0() - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if keepOnMapMinY_1(y):
-        move_2(0, (((int(-10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        move_2(0, J.jint(-10))
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func down_0():
-    var y = (((int((((int(-self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var y = J.jint(J.jint(-self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) + 10)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if keepOnMapMaxY_1(y):
         move_2(0, 10)
@@ -119,10 +119,10 @@ func right_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func left_0():
-    var x = (((int((((int(-self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var x = J.jint(J.jint(-self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()) - 10)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if keepOnMapMaxX_1(x):
-        move_2((((int(-10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+        move_2(J.jint(-10), 0)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -205,7 +205,7 @@ func keepOnMapMaxY_1(newY):
 func keepOnMapMinY_1(newY):
     var y = self.geographicMapInterface.getAllBinaryTiledLayer_0().getYP_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (y < (((int(-self.border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (y < J.jint(-self.border)):
         return false
     else:
         return true
@@ -213,7 +213,7 @@ func keepOnMapMinY_1(newY):
 func keepOnMapMaxX_1(newX):
     var x = self.geographicMapInterface.getAllBinaryTiledLayer_0().getXP_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (x < (((int((((int(-self.maxRight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - self.border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+    if (x < (((int(J.jint(-self.maxRight) - self.border) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
         return false
     else:
         return true

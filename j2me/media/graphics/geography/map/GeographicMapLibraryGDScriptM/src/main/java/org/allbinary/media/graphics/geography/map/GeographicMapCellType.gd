@@ -49,7 +49,7 @@ func jinit_GeographicMapCellType_2(type, reset):
         if ((geographicMapCellTypeArray[type] == null) or (reset == 1)):
             geographicMapCellTypeArray[type] = self
         else:
-            if (reset != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if (reset != J.jint(-1)):
                 JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
                 return self
             if JThrowable.any_pending and JThrowable.pending != null: return self

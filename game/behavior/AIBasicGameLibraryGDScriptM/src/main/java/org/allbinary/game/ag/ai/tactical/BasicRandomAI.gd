@@ -31,7 +31,7 @@ func processAI_1(allBinaryLayerManager):
         var repeat = false
         var repeatLikelyhoodIntegerArray = self.inputProbability.getRepeatLikelyhoodIntegerArray_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if ((getLastKey_0() != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) and (J.d_intValue_0(repeatLikelyhoodIntegerArray[getLastKey_0()]) >= self.i_random)):
+        if ((getLastKey_0() != J.jint(-1)) and (J.d_intValue_0(repeatLikelyhoodIntegerArray[getLastKey_0()]) >= self.i_random)):
             repeat = true
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not repeat):
