@@ -19,6 +19,6 @@ func jinit_InitGameProcessor_1(gameCanvas):
 func process_0():
     if ProgressCanvasFactory.getInstance_0().isInGame_0():
         self.gameCanvas.setProcessGameProcessorInit_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

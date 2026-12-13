@@ -22,21 +22,21 @@ func printAllPaths_3(raceTrackGeographicMapInterfaceFactoryInterface, pathFindin
             var index = 0
             while (index < size):
                 var geographicMapInterface = raceTrackGeographicMapInterfaceFactoryInterface.getTrackInstance_1(SmallIntegerSingletonFactory.getInstance_0().getAt_1(index))
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 var list = PathGenerator.getInstance_0().createList_4(geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance_0(), pathFindingInfo, 10)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 System.out.println_1((J.jstrs("Track ") + J.jstr(index)))
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 printPaths_1(list)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index + 1)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.PROCESS, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

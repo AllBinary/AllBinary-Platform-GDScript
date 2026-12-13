@@ -39,39 +39,39 @@ static func getInstance_0():
 
 func getRelativeRelationshipList_2(resource, layer):
     var featureReleaseList = getList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = getList_0().size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             var featureInterface = featureReleaseList.objectArray[index]
             if featureInterface.isFeature_0():
                 var list = featureInterface.getResourceRelativeRelationshipList_1(resource)
-                if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 if not J.jsame(list, self.basicArrayListUtil.getImmutableInstance_0()):
                     return duplicate_2(list, layer)
-                if JThrowable.pending != null: return J.jnil()
-            if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
-    JThrowable.jraise(Exception.new().jinit_Exception_1(StringMaker.new().jinit_StringMaker_0().append_1("Not available for current feature selection or Resource: ").append_1(resource).toString_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Not available for current feature selection or Resource: ").append_1(resource))))
     return J.jnil()
 
 func duplicate_2(list, layer):
     var pointFactory = PointFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var newList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = list.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             var relativeRelationship = list.objectArray[index]
             newList.add_1(RelativeLayerRelationship.new().jinit_RelativeLayerRelationship_3(layer, pointFactory.createXY_2(relativeRelationship.getX_0(), relativeRelationship.getY_0()), BasicArrayListUtil.getInstance_0().getImmutableInstance_0()))
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return newList
 

@@ -32,6 +32,6 @@ func jinit_TouchButtonStartResource_0():
     jclinit_TouchButtonStartResource()
     super.jinit_TouchButtonResource_2("/touch_button_start_64_by_64.png", "/touch_button_start_hint_64_by_64.png")
     self.jfields_TouchButtonStartResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

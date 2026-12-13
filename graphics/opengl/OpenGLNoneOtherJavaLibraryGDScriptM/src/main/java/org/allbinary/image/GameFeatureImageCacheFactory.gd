@@ -19,9 +19,9 @@ static func getInstance_0():
 
 static func init_0():
     ImageCacheFactory.init_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func releaseAll_0():
     ImageCacheFactory.getInstance_0().releaseAll_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

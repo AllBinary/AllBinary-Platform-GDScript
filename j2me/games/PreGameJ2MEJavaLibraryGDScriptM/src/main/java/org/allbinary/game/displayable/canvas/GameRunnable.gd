@@ -10,7 +10,7 @@ var FAST = 60
 var waitInMillis = 0
 
 func jfields_GameRunnable():
-    self.waitInMillis = self.WAIT
+    self.waitInMillis = J.jd2l(self.WAIT)
     return self
 
 func jinit_GameRunnable_0():
@@ -21,9 +21,9 @@ func jinit_GameRunnable_0():
 
 func run_0():
     DisplayInfoSingleton.getInstance_0().process_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processLoopSleep_0():
     JThread.sleep_1(self.waitInMillis)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -14,7 +14,7 @@ func jinit_XmlRpcClient_1(url):
     super.jinit_JObject_0()
     self.jfields_XmlRpcClient()
     self.url = URL.new().jinit_URL_1(url)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getURL_0():

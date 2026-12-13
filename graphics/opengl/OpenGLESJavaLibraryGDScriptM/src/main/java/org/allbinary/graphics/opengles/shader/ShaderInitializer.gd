@@ -37,5 +37,5 @@ static func getInstance_0():
     return ShaderInitializer.instance
 
 func init_3(gl, shader, attributeArray):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

@@ -36,9 +36,9 @@ func jinit_TestingInputSingleton_0():
     jclinit_TestingInputSingleton()
     super.jinit_AllBinaryGameLayer_3(StringUtil.getInstance_0().EMPTY_STRING, RectangleFactory.jget_SINGLETON(), ViewPosition.getInstanceD_0())
     self.jfields_TestingInputSingleton()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     GameInputProcessorUtil.init_1(self.inputProcessorArray)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initInputProcessors_0():
@@ -48,45 +48,45 @@ func initInputProcessorsForTestInput_1(aTestInputInterface):
     var testInputInterface = aTestInputInterface
     self.testInputPaintable = testInputInterface
     self.inputProcessorArray[Canvas.jget_UP()] = TestingInputSingleton.JAnon1.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon1()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.inputProcessorArray[Canvas.jget_DOWN()] = TestingInputSingleton.JAnon2.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon2()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.inputProcessorArray[Canvas.jget_LEFT()] = TestingInputSingleton.JAnon3.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon3()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.inputProcessorArray[Canvas.jget_RIGHT()] = TestingInputSingleton.JAnon4.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon4()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.inputProcessorArray[Canvas.jget_KEY_NUM7()] = TestingInputSingleton.JAnon5.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon5()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.inputProcessorArray[Canvas.jget_KEY_NUM9()] = TestingInputSingleton.JAnon6.jnew(self, testInputInterface).jinit_GameInputProcessor_0().jfields_JAnon6()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     GameInputProcessorUtil.init_1(self.inputProcessorArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processInputList_2(allbinaryLayerManager, list):
     var key = 0
     var gameKeyEvent = null
     var size = list.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             gameKeyEvent = (list.objectArray[index])
             key = gameKeyEvent.getKey_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.inputProcessorArray[key].processEvent_2(allbinaryLayerManager, GameKeyEvent.jget_NONE())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processInput_1(allbinaryLayerManager):
     processInputList_2(allbinaryLayerManager, getGameKeyEventList_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     getGameKeyEventList_0().clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.testInputPaintable.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func implmentsGameInputInterface_0():
     return true
@@ -106,7 +106,7 @@ class JAnon1 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.up_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon2 extends GameInputProcessor:
     const jinterfaces_JAnon2 = " "
@@ -123,7 +123,7 @@ class JAnon2 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.down_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon3 extends GameInputProcessor:
     const jinterfaces_JAnon3 = " "
@@ -140,7 +140,7 @@ class JAnon3 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.left_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon4 extends GameInputProcessor:
     const jinterfaces_JAnon4 = " "
@@ -157,7 +157,7 @@ class JAnon4 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.right_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon5 extends GameInputProcessor:
     const jinterfaces_JAnon5 = " "
@@ -174,7 +174,7 @@ class JAnon5 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.strafeLeft_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon6 extends GameInputProcessor:
     const jinterfaces_JAnon6 = " "
@@ -191,5 +191,5 @@ class JAnon6 extends GameInputProcessor:
     
     func processEvent_2(allbinaryLayerManager, gameKeyEvent):
         testInputInterface.strafeRight_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 

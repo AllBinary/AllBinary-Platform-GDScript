@@ -38,7 +38,7 @@ static func getInstance_0():
 
 func get_1(resourceName):
     var resourceName2 = self.hashtable.get_1(resourceName)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (resourceName2 != null):
         return resourceName2
     return resourceName

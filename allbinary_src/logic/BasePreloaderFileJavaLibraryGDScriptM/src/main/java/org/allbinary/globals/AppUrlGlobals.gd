@@ -42,7 +42,7 @@ func setWebappPath_1(path):
     self.path = path
     if (not ((J.s_endsWith_1(self.path, "\\") or J.s_endsWith_1(self.path, "/")))):
         self.path = (J.jstrs(self.path) + J.jstrs("\\"))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTestHtmlPath_0():
     return StringUtil.getInstance_0().EMPTY_STRING

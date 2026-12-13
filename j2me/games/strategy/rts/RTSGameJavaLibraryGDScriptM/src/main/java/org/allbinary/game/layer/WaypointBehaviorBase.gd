@@ -11,7 +11,7 @@ var waypoint = null
 var steeringVisitorList = null
 
 func jfields_WaypointBehaviorBase():
-    self.waypoint = WaypointBase.jget_NULL_WAYPOINT_BASE()
+    self.waypoint = WaypointBase.NULL_WAYPOINT_BASE
     self.steeringVisitorList = BasicArrayListD.new().jinit_BasicArrayListD_0()
     return self
 
@@ -19,7 +19,7 @@ func jinit_WaypointBehaviorBase_0():
     super.jinit_JObject_0()
     self.jfields_WaypointBehaviorBase()
     self.ownedWaypointList = BasicArrayListS.new().jinit_BasicArrayListS_1(1)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getName_0():

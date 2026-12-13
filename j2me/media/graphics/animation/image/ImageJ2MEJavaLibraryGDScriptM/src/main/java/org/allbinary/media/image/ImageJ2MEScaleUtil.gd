@@ -49,23 +49,23 @@ func scaleArray_3(images, width, height):
             var jtemp1 = index
             if not ((jtemp1 >= 0)): break
             scaledImages[index] = scale_3(images[index], width, height)
-            if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return scaledImages
 
 func scale_3(image, width, height):
     var sourceWidth = image.getWidth_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var sourceHeight = image.getHeight_0()
-    if JThrowable.pending != null: return J.jnil()
-    var originalData = J.jnewarray(J.jint(image.getWidth_0() * image.getHeight_0()), 0)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var originalData = J.jnewarray((((int(image.getWidth_0() * image.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     image.getRGB_7(originalData, 0, image.getWidth_0(), 0, 0, image.getWidth_0(), image.getHeight_0())
-    if JThrowable.pending != null: return J.jnil()
-    var scaledData = J.jnewarray(J.jint(width * height), 0)
-    var heightRatioFactor = J.jdiv((J.jint(8 * sourceHeight)), height)
-    var widthRatioFactor = J.jdiv((J.jint(8 * sourceWidth)), width)
-    var scaledIndex = J.jint(J.jlen(scaledData) - 1)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var scaledData = J.jnewarray((((int(width * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+    var heightRatioFactor = J.jdiv(((((int(8 * sourceHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), height)
+    var widthRatioFactor = J.jdiv(((((int(8 * sourceWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), width)
+    var scaledIndex = (((int(J.jlen(scaledData) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     var dx = 0
     var dy = 0
     if true:
@@ -79,7 +79,7 @@ func scale_3(image, width, height):
             index = J.jint(index - 1)
             var jtemp4 = index
             if not ((jtemp4 >= 0)): break
-            dy = ((J.jint(index * heightRatioFactor)) >> (3 & 31))
+            dy = (((((int(index * heightRatioFactor) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (3 & 31))
             if true:
                 var index2 = width
                 var jfor2 = true
@@ -91,11 +91,11 @@ func scale_3(image, width, height):
                     index2 = J.jint(index2 - 1)
                     var jtemp3 = index2
                     if not ((jtemp3 >= 0)): break
-                    dx = ((J.jint(index2 * widthRatioFactor)) >> (3 & 31))
+                    dx = (((((int(index2 * widthRatioFactor) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (3 & 31))
                     var jtemp2 = scaledIndex
                     scaledIndex = J.jint(scaledIndex - 1)
-                    scaledData[jtemp2] = originalData[J.jint((J.jint(sourceWidth * dy)) + dx)]
+                    scaledData[jtemp2] = originalData[(((int(((((int(sourceWidth * dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
     var scaledImage = JImage.createRGBImage_4(scaledData, width, height, true)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return scaledImage
 

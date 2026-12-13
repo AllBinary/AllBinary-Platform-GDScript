@@ -37,7 +37,7 @@ func getTotal_0():
 
 func addHighScore_1(newHighScore):
     self.orderedHighScoresList.add_1(newHighScore)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getHeading_0():
     return self.heading
@@ -53,16 +53,16 @@ func isBestScore_1(newHighScore):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("HighScores: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.heading)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonLabels.getInstance_0().TOTAL_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.orderedHighScoresList.size_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

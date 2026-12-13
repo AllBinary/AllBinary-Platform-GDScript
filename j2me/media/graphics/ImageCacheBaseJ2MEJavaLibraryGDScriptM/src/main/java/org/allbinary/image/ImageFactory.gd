@@ -42,7 +42,7 @@ func createImage_3(caller, width, height):
 
 func createImageFromInputStream_2(key, inputStream):
     var image = MIDPUtil.getInstance_0().createImageFromInputStream_1(inputStream)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 
 func createImageFromInputStream_1(inputStream):

@@ -23,7 +23,7 @@ static func jclinit_AngleIncrementInfoFactory():
     instance = AngleIncrementInfoFactory.new().jinit_AngleIncrementInfoFactory_0()
 
 func jfields_AngleIncrementInfoFactory():
-    self.angleIncrementInfo = J.jnewarray(AngleFactory.getInstance_0().TOTAL_ANGLE, null)
+    self.angleIncrementInfo = J.jnewarray(J.jd2i(AngleFactory.getInstance_0().TOTAL_ANGLE), null)
     return self
 
 func jinit_AngleIncrementInfoFactory_0():
@@ -37,16 +37,16 @@ static func getInstance_0():
     return AngleIncrementInfoFactory.instance
 
 func getAt_1(angleIncrement):
-    var halfAngleIncrement = ((angleIncrement >> (1 & 31)))
+    var halfAngleIncrement = ((J.jd2i(angleIncrement) >> (1 & 31)))
     var angleIncrementInfo = null
     var angleIncrementInfoCanBeNull = self.angleIncrementInfo[halfAngleIncrement]
     if (angleIncrementInfoCanBeNull == null):
         angleIncrementInfo = AngleIncrementInfo.new().jinit_AngleIncrementInfo_1(angleIncrement)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.angleIncrementInfo[halfAngleIncrement] = angleIncrementInfo
         return angleIncrementInfo
     else:
         angleIncrementInfo = angleIncrementInfoCanBeNull
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return angleIncrementInfo
 

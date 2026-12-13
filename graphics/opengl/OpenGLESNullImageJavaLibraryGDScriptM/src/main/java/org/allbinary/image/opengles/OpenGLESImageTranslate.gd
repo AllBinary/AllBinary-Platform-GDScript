@@ -36,7 +36,7 @@ static func getInstance_0():
 
 func translate_4(gl, openGLESImage, x, y):
     openGLESImage.imageProcessor.translate_3(gl, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func translate2_2(gl, openGLESImage):
     pass

@@ -34,7 +34,7 @@ func jinit_TrueTypeFontUtil_0():
     jclinit_TrueTypeFontUtil()
     super.jinit_TrueTypeFontUtilBase_1(1)
     self.jfields_TrueTypeFontUtil()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAsTextureSize_1(textureSize):

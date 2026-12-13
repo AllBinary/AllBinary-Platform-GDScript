@@ -36,24 +36,24 @@ func jinit_CommonButtons_0():
     super.jinit_JObject_0()
     self.jfields_CommonButtons()
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var commonButtonSize = 128
     while (commonButtonSize > 64):
         var totalColumns = J.jdiv(displayInfo.getLastWidth_0(), commonButtonSize)
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         var totalRows = J.jdiv(displayInfo.getLastHeight_0(), commonButtonSize)
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         var max = totalColumns
         if (totalRows > max):
             max = totalRows
         if (max > 9):
             break
         commonButtonSize = (commonButtonSize >> (1 & 31))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.STANDARD_BUTTON_SIZE = commonButtonSize
     self.NORMAL_BUTTON = Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, self.STANDARD_BUTTON_SIZE, self.STANDARD_BUTTON_SIZE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.LARGE_BUTTON = Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, J.jint(self.STANDARD_BUTTON_SIZE << (1 & 31)), J.jint(self.STANDARD_BUTTON_SIZE << (1 & 31)))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

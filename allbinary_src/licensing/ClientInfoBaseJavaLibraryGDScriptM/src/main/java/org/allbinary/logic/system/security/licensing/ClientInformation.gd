@@ -28,10 +28,10 @@ func jinit_ClientInformation_4(name, version, specialName, shortName):
     self.name = name
     self.version = version
     self.specialName = specialName
-    self.shortName = StringMaker.new().jinit_StringMaker_0().append_1(shortName).append_1(CommonSeps.getInstance_0().UNDERSCORE).append_1(version).toString_0()
-    if JThrowable.pending != null: return self
+    self.shortName = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(shortName).append_1(CommonSeps.getInstance_0().UNDERSCORE).append_1(version))
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     init_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
@@ -63,33 +63,33 @@ func getNumberOfLicenseServers_0():
 
 func toHashtable_0():
     var abeClientInformationData = AbeClientInformationData.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var genericOperatingSystem = getOperatingSystemInterface_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var clientInfoHashtable = StdUtil.getInstance_0().createHashtable_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.NAME, self.name)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.VERSION, self.version)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.SPECIALNAME, self.specialName)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.LICENSEID, getLicenseId_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.OSNAME, genericOperatingSystem.getName_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.OSARCH, genericOperatingSystem.getArch_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.OSVERSION, genericOperatingSystem.getVersion_0())
-    if JThrowable.pending != null: return J.jnil()
-    clientInfoHashtable.put_2(abeClientInformationData.OS_, genericOperatingSystem.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    clientInfoHashtable.put_2(abeClientInformationData.OS_, J.d_toString_0(genericOperatingSystem))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var hardwareInterface = SystemHardwareFactory.getInstance_0().getInstance_1(genericOperatingSystem)
-    if JThrowable.pending != null: return J.jnil()
-    var hardwareString = hardwareInterface.toString_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var hardwareString = J.d_toString_0(hardwareInterface)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     clientInfoHashtable.put_2(abeClientInformationData.HARDWARE, hardwareString)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return clientInfoHashtable
 
 func isSameId_1(alicenseId):
@@ -97,13 +97,13 @@ func isSameId_1(alicenseId):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func isLargerOrDifferentServerList_1(list):
-    var size = J.jint(list.size_0() - 1)
-    if JThrowable.pending != null: return false
-    var currentSize = J.jint(self.licenseServers.size_0() - 1)
-    if JThrowable.pending != null: return false
+    var size = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return false
+    var currentSize = (((int(self.licenseServers.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if (size > currentSize):
         return true
     if true:
@@ -116,11 +116,11 @@ func isLargerOrDifferentServerList_1(list):
                     var nextOldServerName = self.licenseServers.objectArray[index]
                     if (self.tsUtil.compareTo_2(newServerName, nextOldServerName) != 0):
                         return true
-                    if JThrowable.pending != null: return false
+                    if JThrowable.any_pending and JThrowable.pending != null: return false
                     index2 = J.jint(index2 - 1)
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 
 func setHardSale_1(hardSale):

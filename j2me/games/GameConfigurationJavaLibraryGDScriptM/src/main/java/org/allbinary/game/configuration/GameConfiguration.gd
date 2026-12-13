@@ -41,26 +41,26 @@ func jinit_GameConfiguration_4(name, defaultValue, minValue, maxValue):
     super.jinit_JObject_0()
     self.jfields_GameConfiguration()
     setName_1(name)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setDefaultValue_1(defaultValue)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.value = getDefaultValue_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setMinValue_1(minValue)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setMaxValue_1(maxValue)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     GameConfigurationSingleton.getInstance_0().getHashtable_0().put_2(getName_0(), self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setValue_1(value):
     if not J.jsame(self.value, value):
         var oldValue = self.value
         self.value = value
-        GameFeatureEventHandler.getInstance_0().fireEvent_1(GameFeatureEvent.new().jinit_GameFeatureEvent_2(self, StringMaker.new().jinit_StringMaker_0().append_1(self.name).append_1(" value: from: ").appendint_1(J.d_intValue_0(oldValue)).append_1(" to ").appendint_1(J.d_intValue_0(self.value)).toString_0()))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        GameFeatureEventHandler.getInstance_0().fireEvent_1(GameFeatureEvent.new().jinit_GameFeatureEvent_2(self, J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.name).append_1(" value: from: ").appendint_1(J.d_intValue_0(oldValue)).append_1(" to ").appendint_1(J.d_intValue_0(self.value)))))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getValue_0():
     return self.value
@@ -91,36 +91,36 @@ func getDefaultValue_0():
 
 func setDefault_0():
     setValue_1(getDefaultValue_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("Name: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.name)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Min: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(J.d_intValue_0(getMinValue_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Max: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(J.d_intValue_0(getMaxValue_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Value: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(J.d_intValue_0(getValue_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Default: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(J.d_intValue_0(getDefaultValue_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Modifiable: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendboolean_1(J.d_booleanValue_0(isModifiable_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func setModifiable_1(modifiable):
     self.modifiable = modifiable

@@ -37,8 +37,8 @@ static func getInstance_0():
     jclinit_GameStateFactory()
     if J.jsame(GameStateFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         GameStateFactory.instance = GameStateFactory.new().jinit_GameStateFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GameStateFactory.instance
 
 func jinit_GameStateFactory_0():

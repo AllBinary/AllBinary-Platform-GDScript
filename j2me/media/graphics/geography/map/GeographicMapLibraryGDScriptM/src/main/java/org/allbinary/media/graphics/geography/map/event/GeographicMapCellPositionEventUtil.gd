@@ -16,18 +16,18 @@ func jinit_GeographicMapCellPositionEventUtil_1(anyType):
     super.jinit_JObject_0()
     self.jfields_GeographicMapCellPositionEventUtil()
     self.geographicMapCellPositionEvent = GeographicMapCellPositionEvent.new().jinit_GeographicMapCellPositionEvent_2(anyType, CellPositionFactory.getInstance_0().NONE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func update_1(geographicMapCellPositionTracking):
     self.geographicMapCellPositionEvent.setGeographicMapCellPosition_1(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.geographicMapCellPositionEventHandler.fireEvent_1(self.geographicMapCellPositionEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(geographicMapCellPositionTracking):
     self.geographicMapCellPositionEvent.setGeographicMapCellPosition_1(geographicMapCellPositionTracking.getCurrentGeographicMapCellPosition_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.geographicMapCellPositionEventHandler.fireRemoveEvent_1(self.geographicMapCellPositionEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

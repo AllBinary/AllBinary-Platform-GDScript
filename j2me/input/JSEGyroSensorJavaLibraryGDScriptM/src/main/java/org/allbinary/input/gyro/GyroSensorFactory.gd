@@ -22,7 +22,7 @@ func jinit_GyroSensorFactory_0():
 
 static func init_0():
     GyroSensorFactory.allBinaryGyroSensor = NoGyroSensor.new().jinit_NoGyroSensor_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     return GyroSensorFactory.allBinaryGyroSensor

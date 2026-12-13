@@ -14,7 +14,7 @@ func jfields_RaceTrackGeographicMapCellType():
 func jinit_RaceTrackGeographicMapCellType_4(name, type, travelCost, reset):
     super.jinit_GeographicMapCellType_2(type, reset)
     self.jfields_RaceTrackGeographicMapCellType()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.name = name
     self.travelCost = travelCost
     return self

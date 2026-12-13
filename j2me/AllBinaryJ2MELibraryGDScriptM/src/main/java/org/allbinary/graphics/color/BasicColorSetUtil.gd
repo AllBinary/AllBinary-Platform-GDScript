@@ -37,9 +37,9 @@ func jinit_BasicColorSetUtil_0():
 
 func setBasicColorP_2(graphics, basicColor):
     graphics.setColor_1(basicColor.intValue_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setBasicColorP3_3(graphics, basicColor, value):
     graphics.setColor_1(value)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

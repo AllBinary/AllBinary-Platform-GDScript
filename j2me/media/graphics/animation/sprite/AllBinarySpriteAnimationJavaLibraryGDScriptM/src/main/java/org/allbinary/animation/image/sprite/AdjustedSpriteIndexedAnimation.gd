@@ -14,28 +14,28 @@ func jfields_AdjustedSpriteIndexedAnimation():
 func jinit_AdjustedSpriteIndexedAnimation_6(sprite, image, basicColorArray, dx, dy, animationBehavior):
     super.jinit_SpriteIndexedAnimation_4(sprite, image, basicColorArray, animationBehavior)
     self.jfields_AdjustedSpriteIndexedAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.dx = dx
     self.dy = dy
     return self
 
 func paintFrame_4(graphics, frame, x, y):
     setFrame_1(frame)
-    if JThrowable.pending != null: return
-    self.sprite.setPosition_2(J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.sprite.setPosition_2((((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(g, x, y):
-    self.sprite.setPosition_2(J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    self.sprite.setPosition_2((((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.paint_1(g)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(g):
     self.sprite.setPosition_2(self.dx, self.dy)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.paint_1(g)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

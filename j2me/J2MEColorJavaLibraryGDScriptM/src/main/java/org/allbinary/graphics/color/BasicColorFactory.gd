@@ -103,5 +103,5 @@ func createInstanceAN_3(alphaValue, value, name):
 
 func createInstanceARGB_5(alphaValue, r, g, b, name):
     var ALPHA_MASK = J.jint(0xFF000000)
-    return BasicColor.new().jinit_BasicColor_3(alphaValue, J.jint(J.jint(J.jint((((J.jint(alphaValue << (24 & 31))) & ALPHA_MASK)) + (((J.jint(r << (16 & 31))) & 0x00FF0000))) + (((J.jint(g << (8 & 31))) & 0x0000FF00))) + ((b & 0x000000FF))), StringUtil.getInstance_0().EMPTY_STRING)
+    return BasicColor.new().jinit_BasicColor_3(alphaValue, (((int((((int((((int((((J.jint(alphaValue << (24 & 31))) & ALPHA_MASK)) + (((J.jint(r << (16 & 31))) & 0x00FF0000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (((J.jint(g << (8 & 31))) & 0x0000FF00))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((b & 0x000000FF))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StringUtil.getInstance_0().EMPTY_STRING)
 

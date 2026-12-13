@@ -16,9 +16,9 @@ func jinit_GameInputProcessorUtil_0():
 
 static func init_1(inputProcessorArray):
     var noInputProcessor = GameInputProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var total = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < total):

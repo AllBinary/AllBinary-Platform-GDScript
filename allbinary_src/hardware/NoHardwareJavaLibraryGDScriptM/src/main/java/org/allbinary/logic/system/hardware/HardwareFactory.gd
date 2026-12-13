@@ -41,9 +41,9 @@ func getInstance_1(os):
     while true:
         return self.SINGLETON
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         JThrowable.jraise(e)
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

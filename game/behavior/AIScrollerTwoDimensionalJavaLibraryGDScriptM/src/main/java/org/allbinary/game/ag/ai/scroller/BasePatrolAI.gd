@@ -62,36 +62,36 @@ func jinit_BasePatrolAI_3(hashtable, ownerLayerInterface, gameInput):
     jclinit_BasePatrolAI()
     super.jinit_BasicAI_2(ownerLayerInterface, gameInput)
     self.jfields_BasePatrolAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.maxDistance = hashtable.get_1(BasePatrolAI.MAX_DISTANCE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.currentDistance = J.d_intValue_0(self.maxDistance)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func update_0():
     updateTotalDistance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     changeDirectionIfReachedPacingAreaMax_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateTotalDistance_0():
     var velocityInterfaceCompositeInterface = getOwnerLayerInterface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var velocityProperties = velocityInterfaceCompositeInterface.getVelocityProperties_0()
-    if JThrowable.pending != null: return
-    self.xTotalDistance = J.jint(self.xTotalDistance + velocityProperties.getVelocityXBasicDecimalP_0().getScaled_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.xTotalDistance = (((int(self.xTotalDistance + velocityProperties.getVelocityXBasicDecimalP_0().getScaled_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func changeDirectionIfReachedPacingAreaMax_0():
     var mathUtil = MathUtil.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var totalDistance = mathUtil.abs_1(self.xTotalDistance)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (totalDistance > self.currentDistance):
         nextDirection_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextDirection_0():
     if (self.lastKeyDirection == Canvas.jget_LEFT()):

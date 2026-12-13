@@ -38,54 +38,54 @@ func jinit_PATH_GLOBALS_0():
     super.jinit_JObject_0()
     self.jfields_PATH_GLOBALS()
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var abPathData = AbPathData.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1("data")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(abPathData.SEPARATOR)
-    if JThrowable.pending != null: return self
-    self.DATA_PATH = stringBuffer.toString_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DATA_PATH = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.DATA_PATH)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(CommonStrings.getInstance_0().INIT)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(abPathData.SEPARATOR)
-    if JThrowable.pending != null: return self
-    self.INIT_PATH = stringBuffer.toString_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.INIT_PATH = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.DATA_PATH)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1("log")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(abPathData.SEPARATOR)
-    if JThrowable.pending != null: return self
-    self.LOG_PATH = stringBuffer.toString_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LOG_PATH = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.DATA_PATH)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1("backup")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(abPathData.SEPARATOR)
-    if JThrowable.pending != null: return self
-    self.BACKUP_PATH = stringBuffer.toString_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.BACKUP_PATH = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.INIT_PATH)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1("views")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(abPathData.SEPARATOR)
-    if JThrowable.pending != null: return self
-    self.VIEWS_PATH = stringBuffer.toString_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.VIEWS_PATH = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

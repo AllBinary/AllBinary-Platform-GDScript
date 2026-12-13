@@ -16,7 +16,7 @@ func jfields_AllBinaryCustomCustomItem():
 func jinit_AllBinaryCustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor):
     super.jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
     self.jfields_AllBinaryCustomCustomItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func updateMeasurement_1(graphics):

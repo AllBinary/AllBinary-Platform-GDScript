@@ -18,10 +18,10 @@ func getRatio_1(ratio):
     return 1.0
 
 func getLeft_1(xOffset):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getTop_1(yOffset):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func scale_1(ratio):
     pass

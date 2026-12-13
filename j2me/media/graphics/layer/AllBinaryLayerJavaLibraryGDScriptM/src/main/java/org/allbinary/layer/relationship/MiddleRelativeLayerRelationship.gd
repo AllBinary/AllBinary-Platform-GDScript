@@ -12,6 +12,6 @@ func jfields_MiddleRelativeLayerRelationship():
 func jinit_MiddleRelativeLayerRelationship_1(layer):
     super.jinit_RelativeLayerRelationship_3(layer, PointFactory.getInstance_0().createXY_2(layer.getHalfWidth_0(), layer.getHalfHeight_0()), BasicArrayListUtil.getInstance_0().getImmutableInstance_0())
     self.jfields_MiddleRelativeLayerRelationship()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

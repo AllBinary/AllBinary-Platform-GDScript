@@ -30,8 +30,8 @@ static func getInstance_0():
     jclinit_CancelTouchButtonInputFactory()
     if J.jsame(CancelTouchButtonInputFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         CancelTouchButtonInputFactory.instance = CancelTouchButtonInputFactory.new().jinit_CancelTouchButtonInputFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return CancelTouchButtonInputFactory.instance
 
 func jinit_CancelTouchButtonInputFactory_0():
@@ -39,20 +39,20 @@ func jinit_CancelTouchButtonInputFactory_0():
     super.jinit_JObject_0()
     self.jfields_CancelTouchButtonInputFactory()
     var basicTouchInputFactory = BasicTouchInputFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if true:
-        var index = J.jint(J.jlen(self.cancelInputArray) - 1)
+        var index = (((int(J.jlen(self.cancelInputArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             self.cancelInputArray[index] = basicTouchInputFactory.NONE
             index = J.jint(index - 1)
     self.cancelInputArray[basicTouchInputFactory.UP.getId_0()] = basicTouchInputFactory.DOWN
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.cancelInputArray[basicTouchInputFactory.DOWN.getId_0()] = basicTouchInputFactory.UP
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.cancelInputArray[basicTouchInputFactory.LEFT.getId_0()] = basicTouchInputFactory.RIGHT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.cancelInputArray[basicTouchInputFactory.RIGHT.getId_0()] = basicTouchInputFactory.LEFT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getCancel_1(touchButtonInput):

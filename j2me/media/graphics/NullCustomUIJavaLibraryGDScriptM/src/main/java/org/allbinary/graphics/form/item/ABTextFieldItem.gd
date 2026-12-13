@@ -13,7 +13,7 @@ func jfields_ABTextFieldItem():
 func jinit_ABTextFieldItem_10(canvas, visitor, label, value, maxSize, layout, altText, font, backgroundBasicColor, foregroundBasicColor):
     super.jinit_ABTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
     self.jfields_ABTextFieldItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.font = font
     return self
 

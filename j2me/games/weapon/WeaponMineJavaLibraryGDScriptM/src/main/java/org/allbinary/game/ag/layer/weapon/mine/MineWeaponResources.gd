@@ -31,8 +31,8 @@ static func getInstance_0():
     jclinit_MineWeaponResources()
     if J.jsame(MineWeaponResources.instance, NullUtil.getInstance_0().NULL_OBJECT):
         MineWeaponResources.instance = MineWeaponResources.new().jinit_MineWeaponResources_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return MineWeaponResources.instance
 
 func jinit_MineWeaponResources_0():
@@ -47,6 +47,6 @@ func jinit_MineWeaponResources_0():
     var SIZE_SIX = SMALL
     var SIZE = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
     super.init_2(ROOT, SIZE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

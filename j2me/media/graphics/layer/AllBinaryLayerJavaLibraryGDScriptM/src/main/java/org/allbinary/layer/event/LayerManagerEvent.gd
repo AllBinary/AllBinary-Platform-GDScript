@@ -15,7 +15,7 @@ func jfields_LayerManagerEvent():
 func jinit_LayerManagerEvent_2(layerManager, crud):
     super.jinit_AllBinaryEventObject_1(layerManager)
     self.jfields_LayerManagerEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.crud = crud
     return self
 
@@ -27,16 +27,16 @@ func setLayerInterface_1(layerInterface):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("LayerManagerEvent: \n")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("LayerInterface: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(getLayerInterface_0().toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(getLayerInterface_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("\nCRUD: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.crud)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

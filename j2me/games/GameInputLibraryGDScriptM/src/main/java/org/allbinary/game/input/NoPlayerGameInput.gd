@@ -30,9 +30,9 @@ static func getInstance_0():
 
 func jinit_NoPlayerGameInput_0():
     jclinit_NoPlayerGameInput()
-    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1))
+    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.jfields_NoPlayerGameInput()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func onDownGameKeyEvent_1(gameKeyEvent):

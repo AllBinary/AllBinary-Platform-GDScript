@@ -42,8 +42,8 @@ static func getNullInstance_0():
     jclinit_AllBinaryGameLayerManager()
     if J.jsame(AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER, NullUtil.getInstance_0().NULL_OBJECT):
         AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER = AllBinaryGameLayerManager.new().jinit_AllBinaryGameLayerManager_3(BasicColorFactory.getInstance_0().BLACK, BasicColorFactory.getInstance_0().WHITE, GameInfo.jget_NONE())
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
 
 func jinit_AllBinaryGameLayerManager_3(backgroundBasicColor, foregroundBasicColor, gameInfo):
@@ -53,11 +53,11 @@ func jinit_AllBinaryGameLayerManager_3(backgroundBasicColor, foregroundBasicColo
     self.backgroundBasicColor = backgroundBasicColor
     self.foregroundBasicColor = foregroundBasicColor
     var itemColorFactory = ItemColorFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     itemColorFactory.INVERT_PAINT = self.backgroundBasicColor.intValue_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     itemColorFactory.PAINT = self.foregroundBasicColor.intValue_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.gameInfo = gameInfo
     return self
 
@@ -73,7 +73,7 @@ func getBackgroundBasicColor_0():
 func setBackgroundBasicColor_1(backgroundBasicColor):
     self.backgroundBasicColor = backgroundBasicColor
     ItemColorFactory.getInstance_0().INVERT_PAINT = self.backgroundBasicColor.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getForegroundBasicColor_0():
     return self.foregroundBasicColor
@@ -81,7 +81,7 @@ func getForegroundBasicColor_0():
 func setForegroundBasicColor_1(foregroundBasicColor):
     self.foregroundBasicColor = foregroundBasicColor
     ItemColorFactory.getInstance_0().PAINT = self.foregroundBasicColor.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getGameInfo_0():
     return self.gameInfo
@@ -91,7 +91,7 @@ func setGameInfo_1(gameInfo):
 
 func setLayerProcessorList_1(list):
     var layerProcessorInterfaceArray = J.jnewarray(list.size_0(), null)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(layerProcessorInterfaceArray)
     if true:
         var index = 0
@@ -99,7 +99,7 @@ func setLayerProcessorList_1(list):
             layerProcessorInterfaceArray[index] = list.objectArray[index]
             index = J.jint(index + 1)
     setLayerProcessorArray_1(layerProcessorInterfaceArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPlayerGameInputCompositeInterface_1(playerGameInputCompositeInterface):
     self.playerGameInputCompositeInterface = playerGameInputCompositeInterface

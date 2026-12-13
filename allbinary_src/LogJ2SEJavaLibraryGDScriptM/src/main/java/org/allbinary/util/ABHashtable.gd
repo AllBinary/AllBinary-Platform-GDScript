@@ -12,12 +12,12 @@ func jfields_ABHashtable():
 func jinit_ABHashtable_1(initialCapacity):
     super.jinit_Hashtable_1(initialCapacity)
     self.jfields_ABHashtable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func jinit_ABHashtable_0():
     super.jinit_Hashtable_0()
     self.jfields_ABHashtable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

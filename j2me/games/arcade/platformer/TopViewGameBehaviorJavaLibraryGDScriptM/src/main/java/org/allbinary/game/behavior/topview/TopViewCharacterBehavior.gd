@@ -27,11 +27,11 @@ func hasSolidBlock_2(geographicMapInterfaceArray, geographicMapCellTypeArray):
         var index = 0
         while (index < size):
             basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory_0()
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType_1(geographicMapCellTypeArray[index]):
                 return true
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 

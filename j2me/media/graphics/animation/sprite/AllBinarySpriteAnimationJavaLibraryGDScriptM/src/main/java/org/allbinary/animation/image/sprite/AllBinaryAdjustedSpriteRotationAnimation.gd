@@ -14,14 +14,14 @@ func jfields_AllBinaryAdjustedSpriteRotationAnimation():
 func jinit_AllBinaryAdjustedSpriteRotationAnimation_5(sprite, image, dx, dy, animationBehavior):
     super.jinit_AllBinarySpriteRotationAnimation_3(sprite, image, animationBehavior)
     self.jfields_AllBinaryAdjustedSpriteRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.dx = dx
     self.dy = dy
     return self
 
 func paintXY_3(g, x, y):
-    self.sprite.setPosition_2(J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    self.sprite.setPosition_2((((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     paint_1(g)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -39,5 +39,5 @@ func getExitInstance_1(midlet):
         return Processor.getInstance_0()
     else:
         return MidletExitProcessor.new().jinit_MidletExitProcessor_1(midlet)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

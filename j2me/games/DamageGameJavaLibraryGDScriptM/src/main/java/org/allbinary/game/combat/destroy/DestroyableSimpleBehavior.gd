@@ -24,6 +24,6 @@ func setDestroyed_1(destroyed):
     self.destroyed = destroyed
     if isDestroyed_0():
         DestroyedLayerProcessor.getInstance_0().add_1(self.ownerLayer)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

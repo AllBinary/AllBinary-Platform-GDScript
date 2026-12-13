@@ -46,7 +46,7 @@ static func getInstance_0():
 
 func createImage_5(image, width, height, scaleWidth, scaleHeight):
     var spriteFactory = SpriteFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var sprite = null
     var scaledImage = null
     if ((scaleWidth != 0) and (scaleHeight != 0)):
@@ -54,36 +54,36 @@ func createImage_5(image, width, height, scaleWidth, scaleHeight):
         var scaleY = J.jtofloat((J.jtofloat(scaleHeight)) / (J.jtofloat(height)))
         if ((((scaleX == 1.0) and (scaleY == 1.0))) or (((scaleX == 0.0) or (scaleY == 0.0)))):
             scaledImage = self.openGLUtil.addImage_1(image)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             sprite = spriteFactory.createSprite_3(scaledImage, width, height)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         else:
             if self.openGLESImageExclusionUtil.isCustomScaling_1(image):
                 var width2 = self.j2seMath.round_1(J.jtofloat(J.jtofloat((scaleWidth)) - 0.5))
-                if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 var height2 = self.j2seMath.round_1(J.jtofloat(J.jtofloat((scaleHeight)) - 0.5))
-                if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 var multiplesOf16Width = J.jdiv(width2, 16)
-                var by16Width = J.jint(multiplesOf16Width * 16)
+                var by16Width = (((int(multiplesOf16Width * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 scaleX = J.jtofloat((J.jtofloat(by16Width)) / J.jtofloat(width))
                 var multiplesOf16Height = J.jdiv(height2, 16)
-                var by16Height = J.jint(multiplesOf16Height * 16)
+                var by16Height = (((int(multiplesOf16Height * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 scaleY = J.jtofloat((J.jtofloat(by16Height)) / J.jtofloat(height))
                 if (scaleWidth < width):
                     scaleX = J.jtofloat(scaleX * 2.35)
                 if (scaleHeight < height):
                     scaleY = J.jtofloat(scaleY * 2.35)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             scaledImage = self.imageScaleUtil.createImage2_7(self.imageCache, image, scaleX, 1.0, scaleY, 1.0, true)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             sprite = spriteFactory.createSprite_3(scaledImage, J.jd2i((J.jtofloat(J.jtofloat(width) * scaleX))), J.jd2i((J.jtofloat(J.jtofloat(height) * scaleY))))
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         scaledImage = self.openGLUtil.addImage_1(image)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         sprite = spriteFactory.createSprite_3(scaledImage, width, height)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return sprite
 

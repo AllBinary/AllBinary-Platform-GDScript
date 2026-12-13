@@ -36,33 +36,33 @@ static func getInstance_0():
 
 func initOnRun_2(fullScreenInterface, commandListener):
     (fullScreenInterface).waitOnNotify_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (commandListener != null):
         init_1(fullScreenInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func init_1(fullScreenInterface):
     var mainFeatureFactory = MainFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if features.isFeature_1(mainFeatureFactory.FULL_SCREEN):
         fullScreenInterface.setFullScreenMode_1(true)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         fullScreenInterface.setFullScreenMode_1(false)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isScreenChange_1(isFullScreen):
     var mainFeatureFactory = MainFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if (features.isFeature_1(mainFeatureFactory.FULL_SCREEN) != isFullScreen):
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 
 func isScreenChangeCanvas_1(fullScreenInterface):

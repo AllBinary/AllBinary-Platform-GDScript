@@ -32,12 +32,12 @@ func jinit_GameSpeed_0():
 
 func getSpeed_0():
     var speedGameConfiguration = GameConfigurationCentral.getInstance_0().SPEED
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return (((J.d_intValue_0(speedGameConfiguration.getMaxValue_0()) - J.d_intValue_0(speedGameConfiguration.getValue_0())) + 1))
 
 func getDelay_0():
     var speedGameConfiguration = GameConfigurationCentral.getInstance_0().SPEED
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return (19 * ((J.d_intValue_0(speedGameConfiguration.getMaxValue_0()) - J.d_intValue_0(speedGameConfiguration.getValue_0()))))
 
 static func getInstance_0():

@@ -39,7 +39,7 @@ func jinit_CustomGPoint_3(x, y, z):
     jclinit_CustomGPoint()
     super.jinit_GPoint_3(x, y, z)
     self.jfields_CustomGPoint()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setX_1(x):

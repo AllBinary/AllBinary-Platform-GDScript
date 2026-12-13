@@ -12,20 +12,20 @@ func jfields_ResourceWaypointLayer():
 func jinit_ResourceWaypointLayer_10(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y):
     super.jinit_WaypointLayer_10(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
     self.jfields_ResourceWaypointLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func createHudPaintable_0():
     var rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     rtsLayerHudPaintable.setBasicColorP_1(self.allBinaryGameLayerManagerP.getForegroundBasicColor_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     rtsLayerHudPaintable.setRtsLayer_1(self)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return rtsLayerHudPaintable
 
 func getHudPaintable_0():
     var rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return rtsLayerHudPaintable
 

@@ -52,6 +52,6 @@ func getNumberFromChar_1(numberAsChar):
             if (self.NUMBER_CHAR_ARRAY[index] == numberAsChar):
                 return self.NUMBER_ARRAY[index]
             index = J.jint(index + 1)
-    JThrowable.jraise(Exception.new().jinit_Exception_1(StringMaker.new().jinit_StringMaker_0().append_1("numberAsChar was not in array: ").appendchar_1(numberAsChar).toString_0()))
+    JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("numberAsChar was not in array: ").appendchar_1(numberAsChar))))
     return 0
 

@@ -36,5 +36,5 @@ func jinit_ScaleProperties_0():
     return self
 
 func toString_0():
-    return StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().COLON_SEP).appendboolean_1(self.shouldScale).append_1("scaleX: ").appendfloat_1(self.scaleX).append_1("scaleY: ").appendfloat_1(self.scaleY).append_1("scaleWidth: ").appendint_1(self.scaleWidth).append_1("scaleHeight: ").appendint_1(self.scaleHeight).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().COLON_SEP).appendboolean_1(self.shouldScale).append_1("scaleX: ").appendfloat_1(self.scaleX).append_1("scaleY: ").appendfloat_1(self.scaleY).append_1("scaleWidth: ").appendint_1(self.scaleWidth).append_1("scaleHeight: ").appendint_1(self.scaleHeight))
 

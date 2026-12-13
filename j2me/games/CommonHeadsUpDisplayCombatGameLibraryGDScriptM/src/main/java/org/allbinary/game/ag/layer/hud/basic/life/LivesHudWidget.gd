@@ -15,45 +15,45 @@ func jfields_LivesHudWidget():
 func jinit_LivesHudWidget_4(animationInterface, lifeInterface, location, direction):
     super.jinit_BasicHud_4(location, direction, 2, BasicColorFactory.getInstance_0().WHITE)
     self.jfields_LivesHudWidget()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.lifeInterface = lifeInterface
-    var size = getLifeInterface_0().getMaxlives_0()
-    if JThrowable.pending != null: return self
+    var size = J.jd2i(getLifeInterface_0().getMaxlives_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.xArray = J.jnewarray(size, 0)
     self.animationInterface = animationInterface
-    self.updateMaxWidth = J.jint(self.lifeInterface.getMaxlives_0() * 16)
-    if JThrowable.pending != null: return self
+    self.updateMaxWidth = (((int(self.lifeInterface.getMaxlives_0() * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.updateMaxHeight = 16
     return self
 
 func updateMeasurement_1(graphics):
     super.updateMeasurement_1(graphics)
-    if JThrowable.pending != null: return
-    var maxLives = getLifeInterface_0().getMaxlives_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    var maxLives = J.jd2i(getLifeInterface_0().getMaxlives_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < maxLives):
-            self.xArray[index] = J.jint(getX_0() + (J.jint(index * 16)))
-            if JThrowable.pending != null: return
+            self.xArray[index] = (((int(getX_0() + ((((int(index * 16) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onDisplayChangeEvent_1(displayChangeEvent):
     super.onDisplayChangeEvent_1(displayChangeEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
 
 func setX_1(x):
     super.setX_1(x)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = getLifeInterface_0().get_0()
+        var index = J.jd2i(getLifeInterface_0().get_0())
         var jfor1 = true
         while true:
             if jfor1:
@@ -64,8 +64,8 @@ func paint_1(graphics):
             var jtemp4 = index
             if not ((jtemp4 >= 0)): break
             self.animationInterface.paintXY_3(graphics, self.xArray[index], getY_0())
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     pass

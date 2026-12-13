@@ -14,11 +14,11 @@ func jfields_CircleFilledAnimation():
 func jinit_CircleFilledAnimation_3(width, height, basicColor):
     super.jinit_JAnimation_0()
     self.jfields_CircleFilledAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.width = width
     self.height = height
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -26,14 +26,14 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.fillRect_4(x, y, self.width, self.height)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBasicColorP_0():
     return super.getBasicColorP_0()
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

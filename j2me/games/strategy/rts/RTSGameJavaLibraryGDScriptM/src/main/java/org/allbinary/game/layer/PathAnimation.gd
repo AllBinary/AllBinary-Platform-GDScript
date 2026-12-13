@@ -37,61 +37,61 @@ func nextFrame_0():
 func paintXY_3(graphics, x, y):
     while true:
         var waypointBehaviorBase = self.pathFindingLayer.getWaypointBehavior_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (waypointBehaviorBase != null):
             var geographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             var list = geographicMapCellHistory.getTracked_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             var size = list.size_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             if (size > 0):
                 var geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
                 var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-                if JThrowable.pending != null: break
-                var geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                if JThrowable.any_pending and JThrowable.pending != null: break
+                var geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 var nextPoint = null
                 var point = null
-                var start = J.jint(size - 2)
+                var start = (((int(size - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 if true:
                     var index = 0
-                    while (index < J.jint(size - 1)):
+                    while (index < (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                         if (index == start):
                             setBasicColorP_1(self.startColor)
-                            if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-                            if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
                         elif geographicMapCellHistory.isVisited_1(geographicMapCellPosition):
                             setBasicColorP_1(self.endColor)
-                            if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-                            if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
                         else:
                             setBasicColorP_1(self.middleColor)
-                            if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-                            if JThrowable.pending != null: break
-                        if JThrowable.pending != null: break
+                            if JThrowable.any_pending and JThrowable.pending != null: break
+                        if JThrowable.any_pending and JThrowable.pending != null: break
                         geographicMapCellPosition = list.get_1(index)
-                        if JThrowable.pending != null: break
+                        if JThrowable.any_pending and JThrowable.pending != null: break
                         point = geographicMapCellPosition.getMidPoint_0()
-                        if JThrowable.pending != null: break
-                        geographicMapCellPosition = list.get_1(J.jint(index + 1))
-                        if JThrowable.pending != null: break
+                        if JThrowable.any_pending and JThrowable.pending != null: break
+                        geographicMapCellPosition = list.get_1((((int(index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                        if JThrowable.any_pending and JThrowable.pending != null: break
                         nextPoint = geographicMapCellPosition.getMidPoint_0()
-                        if JThrowable.pending != null: break
+                        if JThrowable.any_pending and JThrowable.pending != null: break
                         self.linePathAnimation.paint_4(graphics, point, nextPoint, tiledLayer)
-                        if JThrowable.pending != null: break
+                        if JThrowable.any_pending and JThrowable.pending != null: break
                         index = J.jint(index + 1)
-                if JThrowable.pending != null: break
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.putF_3("Cleared Target", self, CanvasStrings.getInstance_0().PAINT)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

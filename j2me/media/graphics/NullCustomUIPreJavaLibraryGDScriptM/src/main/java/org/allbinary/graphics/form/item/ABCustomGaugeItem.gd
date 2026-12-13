@@ -28,6 +28,6 @@ func jinit_ABCustomGaugeItem_5(label, maxValue, initialValue, backgroundBasicCol
     jclinit_ABCustomGaugeItem()
     super.jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
     self.jfields_ABCustomGaugeItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

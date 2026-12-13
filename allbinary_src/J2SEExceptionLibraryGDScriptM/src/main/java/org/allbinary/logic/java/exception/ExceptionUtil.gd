@@ -48,14 +48,14 @@ func jinit_ExceptionUtil_0():
 func getStackTrace_1(e):
     if (e != null):
         var byteArrayOutputStream = ByteArrayOutputStream.new().jinit_ByteArrayOutputStream_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var printStream = PrintStream.new().jinit_PrintStream_1(byteArrayOutputStream)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         e.printStackTrace_1(printStream)
-        if JThrowable.pending != null: return J.jnil()
-        var output = byteArrayOutputStream.toString_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        var output = J.d_toString_0(byteArrayOutputStream)
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return J.jnewstring(output)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.NONE
 

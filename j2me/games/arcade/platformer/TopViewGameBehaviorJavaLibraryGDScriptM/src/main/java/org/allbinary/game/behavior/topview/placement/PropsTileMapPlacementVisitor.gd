@@ -21,9 +21,9 @@ func jinit_PropsTileMapPlacementVisitor_0():
 func visit_2(lastMap, mapData):
     var layerIndex = 0
     var tileLayer = (lastMap.getLayer_1(layerIndex))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var mapArray = tileLayer.getMapArray_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(mapData)
     var size2 = J.jlen(mapData[0])
     if true:
@@ -36,12 +36,12 @@ func visit_2(lastMap, mapData):
                         pass
                     else:
                         visit2_4(mapArray, mapData, index, index2)
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     if (J.jrem(index, 7) == 0):
                         if (mapArray[index][index2] == 19):
                             var randomInt = self.randomFactory.getAbsoluteNextIntAllowZero_1(3)
-                            if JThrowable.pending != null: return
+                            if JThrowable.any_pending and JThrowable.pending != null: return
                             if (randomInt == 0):
                                 mapData[index][index2] = 1
                             elif (randomInt == 1):
@@ -50,19 +50,19 @@ func visit_2(lastMap, mapData):
                                 mapData[index][index2] = 97
                         elif (mapArray[index][index2] == 17):
                             var randomInt = self.randomFactory.getAbsoluteNextIntAllowZero_1(3)
-                            if JThrowable.pending != null: return
+                            if JThrowable.any_pending and JThrowable.pending != null: return
                             if (randomInt == 0):
                                 mapData[index][index2] = 17
                             elif (randomInt == 1):
                                 mapData[index][index2] = 81
                             elif (randomInt == 2):
                                 mapData[index][index2] = 97
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     if (J.jrem(index2, 7) == 0):
                         if (mapArray[index][index2] == 34):
                             var randomInt = self.randomFactory.getAbsoluteNextIntAllowZero_1(4)
-                            if JThrowable.pending != null: return
+                            if JThrowable.any_pending and JThrowable.pending != null: return
                             if (randomInt == 0):
                                 mapData[index][index2] = 33
                             elif (randomInt == 1):
@@ -71,21 +71,21 @@ func visit_2(lastMap, mapData):
                                 mapData[index][index2] = 81
                             elif (randomInt == 3):
                                 mapData[index][index2] = 97
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index2 = J.jint(index2 + 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func visit2_4(mapArray, mapData, index, index2):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var countX = 0
     var countY = 0
-    var index3 = J.jint(index - 1)
+    var index3 = (((int(index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if true:
-        var index4 = J.jint(index2 - 1)
+        var index4 = (((int(index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index4 > 0):
             index3 = J.jint(index3 - 1)
             if ((index3 < 0) or (index4 < 0)):
@@ -93,17 +93,17 @@ func visit2_4(mapArray, mapData, index, index2):
             if ((mapArray[index3][index4] != 14) or (mapData[index3][index4] != 0)):
                 if ((countX > 10) and (countY > 10)):
                     if true:
-                        var index5 = J.jint(index3 + 1)
-                        while (index5 < J.jint(index - 1)):
+                        var index5 = (((int(index3 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                        while (index5 < (((int(index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                             if true:
-                                var index6 = J.jint(index4 + 1)
-                                while (index6 < J.jint(index2 - 1)):
+                                var index6 = (((int(index4 + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                                while (index6 < (((int(index2 - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                                     if ((mapArray[index5][index6] != 14) or (mapData[index5][index6] != 0)):
                                         return
                                     index6 = J.jint(index6 + 1)
                             index5 = J.jint(index5 + 1)
-                    var x = J.jint(index - (J.jdiv(countX, 2)))
-                    var y = J.jint(index2 - (J.jdiv(countY, 2)))
+                    var x = (((int(index - (J.jdiv(countX, 2))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    var y = (((int(index2 - (J.jdiv(countY, 2))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if ((((x >= 0) and (y >= 0)) and (x < J.jlen(mapData))) and (y < J.jlen(mapData[0]))):
                         pass
                 return

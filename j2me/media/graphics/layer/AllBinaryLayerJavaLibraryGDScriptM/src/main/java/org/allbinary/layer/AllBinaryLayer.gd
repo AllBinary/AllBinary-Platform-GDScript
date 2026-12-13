@@ -43,31 +43,31 @@ func jinit_AllBinaryLayer_3(name, rectangle, viewPosition):
     jclinit_AllBinaryLayer()
     super.jinit_Layer_2(rectangle.getWidth_0(), rectangle.getHeight_0())
     self.jfields_AllBinaryLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var localName = null
-    localName = StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(CommonSeps.getInstance_0().COLON).append_1(Integer.toHexString_1(TsUtil.getInstance_0().hashCode_1(self))).toString_0()
-    if JThrowable.pending != null: return self
+    localName = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(CommonSeps.getInstance_0().COLON).append_1(Integer.toHexString_1(TsUtil.getInstance_0().hashCode_1(self))))
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.name = localName
     var point = rectangle.getPoint_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setPosition_3(point.getX_0(), point.getY_0(), point.getZ_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setHalfWidth_1(((getWidth_0() >> (1 & 31))))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setHalfHeight_1(((getHeight_0() >> (1 & 31))))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.viewPosition = viewPosition
     self.viewPosition.setAllbinaryLayer_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setPosition_3(x, y, z):
     super.setPosition_3(x, y, z)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func moveDXYZ_3(dx, dy, dz):
     super.moveDXYZ_3(dx, dy, dz)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getXP_0():
     return super.getXP_0()
@@ -86,14 +86,14 @@ func getHeight_0():
 
 func setVisible_1(visible):
     super.setVisible_1(visible)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isVisible_0():
     return super.isVisible_0()
 
 func paint_1(graphics):
     super.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onChangeEvent_1(layerManagerEvent):
     pass
@@ -102,13 +102,13 @@ func paintThreed_1(graphics):
     pass
 
 func getX2_0():
-    return J.jint(getXP_0() + getWidth_0())
+    return (((int(getXP_0() + getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getY2_0():
-    return J.jint(getYP_0() + getHeight_0())
+    return (((int(getYP_0() + getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getZ2_0():
-    return J.jint(((getZP_0() + getDepth_0())))
+    return J.jd2i(((getZP_0() + getDepth_0())))
 
 func getName_0():
     return self.name
@@ -126,7 +126,7 @@ func getHalfHeight_0():
     return self.halfHeight
 
 func getHalfDepth_0():
-    return J.jdiv(J.jint(getDepth_0()), 2)
+    return J.jdiv(J.jd2i(getDepth_0()), 2)
 
 func getViewPosition_0():
     return self.viewPosition
@@ -153,61 +153,61 @@ func implementsThreedInterface_0():
     return OpenGLFeatureUtil.getInstance_0().isAnyThreed_0()
 
 func getType_0():
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getMultiPlayerType_0():
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func toStringAppend_1(stringBuffer):
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var positionStrings = PositionStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var commonLabels = CommonLabels.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(getName_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.COLON)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(AllBinaryLayer.TYPE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getType_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.X_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getXP_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.Y_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getYP_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.Z_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getZP_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonLabels.WIDTH_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getWidth_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonLabels.HEIGHT_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(getHeight_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     toStringAppend_1(stringBuffer)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

@@ -26,11 +26,11 @@ func jinit_AllBinaryVisualDebugVibration_0():
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.width = font.stringWidth_1(self.VIBRATING)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func vibrate_3(duration, type, volume):
     self.timeDelayHelper.delay = duration
@@ -39,8 +39,8 @@ func paint_1(graphics):
     if self.timeDelayHelper.isTimeTNT_0():
         self.timeDelayHelper.delay = Integer.MAX_VALUE
         self.myFontProcessor.process_1(graphics)
-        if JThrowable.pending != null: return
-        graphics.drawString_4(self.VIBRATING, J.jint(self.displayInfoSingleton.getLastHalfWidth_0() - ((self.width >> (1 & 31)))), 0, self.anchor)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        graphics.drawString_4(self.VIBRATING, (((int(self.displayInfoSingleton.getLastHalfWidth_0() - ((self.width >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0, self.anchor)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

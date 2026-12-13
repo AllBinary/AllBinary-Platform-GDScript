@@ -12,6 +12,6 @@ func jfields_SensorFeature():
 func jinit_SensorFeature_1(name):
     super.jinit_Feature_1(name)
     self.jfields_SensorFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

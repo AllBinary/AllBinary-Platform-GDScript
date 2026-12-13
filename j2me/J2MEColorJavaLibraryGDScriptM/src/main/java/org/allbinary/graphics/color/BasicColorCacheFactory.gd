@@ -39,16 +39,16 @@ func jinit_BasicColorCacheFactory_0():
 
 func add_1(basicDefaultColor):
     self.hashtable.put_2(basicDefaultColor.intValue_0(), basicDefaultColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAndOrCreate_1(integer):
     var basicColor = self.hashtable.get_1(integer)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (basicColor == null):
         basicColor = BasicColorFactory.getInstance_0().createInstance_1(J.d_intValue_0(integer))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.hashtable.put_2(integer, basicColor)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return basicColor
 

@@ -37,25 +37,25 @@ func jinit_DirectionUtil_0():
     super.jinit_JObject_0()
     self.jfields_DirectionUtil()
     var angleFactory = AngleFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var directionFactory = DirectionFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray[directionFactory.LEFT.getValue_0()] = angleFactory.LEFT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray[directionFactory.RIGHT.getValue_0()] = angleFactory.RIGHT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray[directionFactory.UP.getValue_0()] = angleFactory.UP
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray[directionFactory.DOWN.getValue_0()] = angleFactory.DOWN
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray2[directionFactory.LEFT.getValue_0()] = angleFactory.LEFT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray2[directionFactory.RIGHT.getValue_0()] = angleFactory.RIGHT
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray2[directionFactory.UP.getValue_0()] = angleFactory.UP
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.directionArray2[directionFactory.DOWN.getValue_0()] = angleFactory.DOWN
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAngle_1(direction):

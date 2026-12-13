@@ -48,82 +48,82 @@ func jinit_AllMotionRecognizer_0():
     AllMotionRecognizer.index = J.jint(AllMotionRecognizer.index + 1)
     self.id = jtemp1
     self.motionGestureRecognizer = MotionGestureRecognizer.new().jinit_MotionGestureRecognizer_1(self.id)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.touchButtonRecognizer = TouchButtonRecognizer.new().jinit_TouchButtonRecognizer_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processStartMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonRecognizer.pressTouchButtonInput_3(x, y, deviceId):
         self.touchButtonProcessing = true
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (not self.touchButtonProcessing):
         var point = AllMotionRecognizer.pointCircularPool.getNextInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setX_1(x)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setY_1(y)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.motionGestureRecognizer.processPressedMotionEvent_3(point, deviceId, modifiers)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processEndMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonRecognizer.releaseTouchButtonInput_3(x, y, deviceId):
         pass
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (not self.touchButtonProcessing):
         var point = AllMotionRecognizer.pointCircularPool.getNextInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setX_1(x)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setY_1(y)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.motionGestureRecognizer.processReleasedMotionEvent_3(point, deviceId, modifiers)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if self.touchButtonProcessing:
         self.touchButtonProcessing = false
 
 func processDraggedMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonProcessing:
         self.touchButtonRecognizer.pressTouchButtonInput_3(x, y, deviceId)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (not self.touchButtonProcessing):
         var point = AllMotionRecognizer.pointCircularPool.getNextInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setX_1(x)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setY_1(y)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.motionGestureRecognizer.processDraggedMotionEvent_3(point, deviceId, modifiers)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processMovedMotionEvent_4(x, y, deviceId, modifiers):
     if ((x != self.lastX) or (y != self.lastY)):
         self.lastX = x
         self.lastY = y
         var point = AllMotionRecognizer.pointCircularPool.getNextInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setX_1(x)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         point.setY_1(y)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.motionGestureRecognizer.processMovedMotionEvent_3(point, deviceId, modifiers)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processScrolledMotionEvent_4(x, y, deviceId, modifiers):
     var point = AllMotionRecognizer.pointCircularPool.getNextInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setX_1(x)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setY_1(y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.motionGestureRecognizer.processScrolledMotionEvent_3(point, deviceId, modifiers)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getMotionGestureRecognizer_0():
     return self.motionGestureRecognizer

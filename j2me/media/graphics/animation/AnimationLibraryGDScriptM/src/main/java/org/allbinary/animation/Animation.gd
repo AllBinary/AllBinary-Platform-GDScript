@@ -32,7 +32,7 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreedXYZ_4(graphics, x, y, z):
     pass
@@ -46,7 +46,7 @@ func getBasicColorP_0():
 func setBasicColorP_1(basicColor):
     self.basicColor = basicColor
     self.colorP = self.basicColor.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setBackgroundBasicColorP_1(basicColor):
     pass
@@ -57,7 +57,7 @@ func getChangeBasicColor_0():
 func changeBasicColor_1(basicColor):
     self.changeBasicColorP = basicColor
     self.changeColorP = self.changeBasicColorP.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getChangeColor_0():
     return self.changeColorP

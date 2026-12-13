@@ -48,22 +48,22 @@ func getNextGroup_0():
 
 func getNextGroupByName_1(name):
     var group = getNextGroup_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     group.setName_1(name)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return group
 
 func init_2(groups, nameArray):
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringUtil = StringUtil.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var TEAM = "Team "
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.index = 0
     var size = self.list.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var name = null
     while (size < groups):
         name = stringUtil.EMPTY_STRING
@@ -71,12 +71,12 @@ func init_2(groups, nameArray):
             name = nameArray[size]
         else:
             stringMaker.delete_2(0, stringMaker.length_0())
-            if JThrowable.pending != null: return
-            name = stringMaker.append_1(TEAM).appendint_1(size).toString_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        self.list.add_1(Group.new().jinit_Group_2(name, J.jshort((J.jint(size + 3)))))
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            name = J.d_toString_0(stringMaker.append_1(TEAM).appendint_1(size))
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        self.list.add_1(Group.new().jinit_Group_2(name, J.jshort(((((int(size + 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))))
+        if JThrowable.any_pending and JThrowable.pending != null: return
         size = J.jint(size + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

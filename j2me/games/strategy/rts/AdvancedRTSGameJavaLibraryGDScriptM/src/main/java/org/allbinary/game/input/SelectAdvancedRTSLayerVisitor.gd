@@ -21,25 +21,25 @@ func visit_1(anyType):
     if (not J.jsame(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance_0()) and (selectedLayer.getType_0() == BuildingLayer.getStaticType_0())):
         var rtsGameLayer = selectedLayer
         var assignWaypointsUtil = AssignWaypointsUtil.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var list = self.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var currentRTSLayer = null
         var unitLayer = null
         if true:
-            var index = J.jint(list.size_0() - 1)
+            var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
                 currentRTSLayer = list.get_1(index)
-                if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 if (currentRTSLayer.getType_0() == UnitLayer.getStaticType_0()):
                     unitLayer = currentRTSLayer
                     unitLayer.setParentLayer_1(rtsGameLayer)
-                    if JThrowable.pending != null: return J.jnil()
+                    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     assignWaypointsUtil.set_2(unitLayer, rtsGameLayer)
-                    if JThrowable.pending != null: return J.jnil()
-                if JThrowable.pending != null: return J.jnil()
+                    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 index = J.jint(index - 1)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return NullUtil.getInstance_0().NULL_OBJECT
 

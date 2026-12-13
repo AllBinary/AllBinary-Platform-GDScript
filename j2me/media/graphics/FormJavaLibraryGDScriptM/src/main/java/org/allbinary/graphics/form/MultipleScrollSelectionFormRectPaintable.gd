@@ -18,5 +18,5 @@ func jinit_MultipleScrollSelectionFormRectPaintable_1(multipleScrollSelectionFor
 
 func paint_1(graphics):
     self.multipleScrollSelectionForm.fillRect_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -28,11 +28,11 @@ func jinit_MotionGestureConfiguration_0():
 
 func addMotionGestureAction_2(list, commandAction):
     self.activeCommands.add_1(MotionGestureToMotionGestureActionAssociation.new().jinit_MotionGestureToMotionGestureActionAssociation_2(list, commandAction))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func clearMotionGestureAction_0():
     self.activeCommands.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAssociateCommandActionsList_0():
     return self.activeCommands

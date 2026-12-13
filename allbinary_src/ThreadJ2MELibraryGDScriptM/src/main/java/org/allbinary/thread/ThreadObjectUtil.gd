@@ -38,19 +38,19 @@ static func getInstance_0():
 
 func notifyObject_1(anyType):
     anyType.notify_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func waitObject_1(anyType):
     anyType.wait_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func waitObjectFor_2(anyType, delay):
     TsUtil.getInstance_0().waitFor_2(anyType, delay)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processThread_1(runnable):
     var thread = JThread.new().jinit_JThread_1(runnable)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     thread.start_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -32,17 +32,17 @@ func jinit_WaypointEventHandlerFactory_0():
 
 static func getInstance_1(groupInterface):
     jclinit_WaypointEventHandlerFactory()
-    var groupId = groupInterface.getGroupId_0()
-    if JThrowable.pending != null: return J.jnil()
+    var groupId = J.jd2i(groupInterface.getGroupId_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return WaypointEventHandlerFactory.eventHandlerArray[groupId]
 
 static func removeAll_0():
     jclinit_WaypointEventHandlerFactory()
     if true:
-        var index = J.jint(J.jlen(WaypointEventHandlerFactory.eventHandlerArray) - 1)
+        var index = (((int(J.jlen(WaypointEventHandlerFactory.eventHandlerArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             WaypointEventHandlerFactory.eventHandlerArray[index].removeAllListeners_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

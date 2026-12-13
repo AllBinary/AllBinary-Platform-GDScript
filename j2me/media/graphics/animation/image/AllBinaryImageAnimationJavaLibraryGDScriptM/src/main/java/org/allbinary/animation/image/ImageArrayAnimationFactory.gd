@@ -27,7 +27,7 @@ func getInstance_1(instanceId):
         return AdjustedImageArrayAnimation.new().jinit_AdjustedImageArrayAnimation_4(self.imageArray, self.dx, self.dy, self.animationBehaviorFactory.getOrCreateInstance_0())
     else:
         return ImageArrayAnimation.new().jinit_ImageArrayAnimation_2(self.imageArray, AnimationBehavior.getInstance_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func setInitialScale_1(scaleProperties):
     pass

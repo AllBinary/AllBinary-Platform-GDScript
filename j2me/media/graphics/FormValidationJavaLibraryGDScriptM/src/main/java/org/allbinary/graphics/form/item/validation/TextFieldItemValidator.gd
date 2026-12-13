@@ -24,12 +24,12 @@ func jinit_TextFieldItemValidator_4(textFieldItem, min, max, allowOnEmpty):
 
 func isValid_0():
     var booleanFactory = BooleanFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var result = booleanFactory.TRUE
     var string = self.textFieldItem.getString_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var textLength = J.s_length_0(string)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if ((((textLength == 0) and self.allowOnEmpty)) or ((textLength > self.min) and (textLength < self.max))):
         pass
     else:
@@ -41,25 +41,25 @@ func isValid_0():
 
 func toList_0():
     var list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var string = self.textFieldItem.getString_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var textLength = J.s_length_0(string)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if ((textLength > self.min) and (textLength < self.max)):
         pass
     else:
         var label = self.textFieldItem.getLabel_0()
-        if JThrowable.pending != null: return J.jnil()
-        var name = J.s_substring_2(label, 0, J.jint(J.s_length_0(label) - 2))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        var name = J.s_substring_2(label, 0, (((int(J.s_length_0(label) - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if (textLength < self.min):
-            list.add_1(StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(" is to short").toString_0())
-            if JThrowable.pending != null: return J.jnil()
+            list.add_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(" is to short")))
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         elif (textLength > self.max):
-            list.add_1(StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(" is to long").toString_0())
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+            list.add_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(name).append_1(" is to long")))
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return list
 

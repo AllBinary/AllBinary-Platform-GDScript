@@ -32,9 +32,9 @@ func jinit_HudGraphicsPosition_2(point, anchor):
     super.jinit_JObject_0()
     self.jfields_HudGraphicsPosition()
     setAnchor_1(anchor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setPoint_1(point)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAnchor_0():

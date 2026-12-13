@@ -22,13 +22,13 @@ func jfields_AllBinaryGameLayer():
 static func createPaintable_0():
     if SWTUtil.jget_isSWT():
         return SWTBlackPaintable.new().jinit_SWTBlackPaintable_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return NullPaintable.getInstance_0()
 
 func jinit_AllBinaryGameLayer_3(name, layerInfo, viewPosition):
     super.jinit_AllBinaryLayer_3(name, layerInfo, viewPosition)
     self.jfields_AllBinaryGameLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func set_1(gl):
@@ -51,46 +51,46 @@ func processTick_1(allBinaryLayerManager):
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onViewPositionChangeEvent_0():
     onChangeEvent_1(self.viewPositionEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onChangeEvent_1(layerManagerEvent):
     if GameLayerUtil.isOnScreen_1(self):
         setVisible_1(true)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setVisible_1(false)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintFirst_1(graphics):
     self.paintable.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintDebug_1(graphics):
     var viewPosition = getViewPosition_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var viewX = viewPosition.getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var viewY = viewPosition.getY_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.basicSetColorUtil.setBasicColorP_2(graphics, self.RED)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawRect_4(viewX, viewY, getWidth_0(), getHeight_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setWidth_1(width):
     super.setLayerWidth_1(width)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setHalfWidth_1((width >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setHeight_1(height):
     super.setLayerHeight_1(height)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setHalfHeight_1((height >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

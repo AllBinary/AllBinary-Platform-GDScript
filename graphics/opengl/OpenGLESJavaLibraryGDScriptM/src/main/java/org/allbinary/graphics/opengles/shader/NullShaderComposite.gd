@@ -32,9 +32,9 @@ func jinit_NullShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeSh
     jclinit_NullShaderComposite()
     super.jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
     self.jfields_NullShaderComposite()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 class JAnon1 extends NullShaderComposite:

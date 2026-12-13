@@ -42,15 +42,15 @@ func getPersistentInputMappingInstance_0():
     while true:
         if J.jsame(self.inputToGameKeyMapping, PersistentInputMapping.getNullInstance_0()):
             self.inputToGameKeyMapping = MotionLaptopGameInputMapping.new().jinit_MotionLaptopGameInputMapping_0()
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.inputToGameKeyMapping
 

@@ -28,8 +28,8 @@ static func getInstance_0():
     jclinit_Unit3DecalGameResources()
     if J.jsame(Unit3DecalGameResources.instance, NullUtil.getInstance_0().NULL_OBJECT):
         Unit3DecalGameResources.instance = Unit3DecalGameResources.new().jinit_Unit3DecalGameResources_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return Unit3DecalGameResources.instance
 
 func jinit_Unit3DecalGameResources_0():
@@ -44,17 +44,17 @@ func jinit_Unit3DecalGameResources_0():
     var SIZE_SIX = SMALL
     var SIZE = [SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]
     super.init_2(ROOT, SIZE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func append_2(ROOT, sizeString):
     super.append_2(ROOT, sizeString)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getString_0():
     if AndroidUtil.isAndroid_0():
         return GameGraphicsResourceUtil.getInstance_0().getStringForFeature_1(GraphicsFeatureFactory.getInstance_0().SPRITE_QUARTER_ROTATION_GRAPHICS)
     else:
         return super.getString_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

@@ -50,10 +50,10 @@ func read_0():
 
 func readAgain_1(initializeCounter):
     var licenseInitInfo = LicenseInitInfo.new().jinit_LicenseInitInfo_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     licenseInitInfo.clearServers_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     licenseInitInfo.addServer_1(self.OFFICIAL_ALLBINARY_SERVICES_SERVER)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return licenseInitInfo
 

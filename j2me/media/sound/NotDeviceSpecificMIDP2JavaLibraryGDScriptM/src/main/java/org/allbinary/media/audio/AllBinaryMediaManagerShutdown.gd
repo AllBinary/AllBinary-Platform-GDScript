@@ -33,11 +33,11 @@ func jinit_AllBinaryMediaManagerShutdown_0():
 static func shutdown_1(soundsFactoryInterface):
     jclinit_AllBinaryMediaManagerShutdown()
     var logUtil = LogUtil.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     logUtil.putF_3(commonStrings.START, AllBinaryMediaManagerShutdown.instance, "shutdown")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     AllBinaryMediaManager.shutdown_1(soundsFactoryInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

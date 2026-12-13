@@ -34,16 +34,16 @@ func jinit_LayerCollisionUtil_0():
     super.jinit_JObject_0()
     self.jfields_LayerCollisionUtil()
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var gameFeatureFactory = GameFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if (OpenGLFeatureUtil.getInstance_0().isAnyThreed_0() and (not features.isFeature_1(gameFeatureFactory.COLLISIONS_FORCED_TWO_DIMENSIONAL))):
         self.collisionProcessor = CollisionThreedProcessor.new().jinit_CollisionThreedProcessor_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
     else:
         self.collisionProcessor = Collision2DProcessor.new().jinit_Collision2DProcessor_0()
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isCollision_2(myLayer, myLayer2):

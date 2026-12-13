@@ -31,8 +31,8 @@ func jinit_ImageCaptionIndexedAnimationFactory_11(captionImage, spriteMovieImage
     self.jfields_ImageCaptionIndexedAnimationFactory()
     if J.jsame(animationBehaviorFactory, AnimationBehaviorFactory.getInstance_0()):
         ForcedLogUtil.log_2("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.captionImage = captionImage
     self.spriteMovieImage = spriteMovieImage
     self.frameWidth = frameWidth
@@ -48,19 +48,19 @@ func jinit_ImageCaptionIndexedAnimationFactory_11(captionImage, spriteMovieImage
 
 func getInstance_1(instanceId):
     var scaledImage = self.animationFactoryImageScaleUtil.createImage_5(self.captionImage, self.captionImage.getWidth_0(), self.captionImage.getHeight_0(), self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var animationInterface = ImageAnimation.new().jinit_ImageAnimation_2(scaledImage, self.animationBehaviorFactory.getOrCreateInstance_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var sprite = self.animationFactorySpriteScaleUtil.createImage_5(self.spriteMovieImage, self.frameWidth, self.frameHeight, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var movieIndexedAnimationInterface = SpriteIndexedAnimation.new().jinit_SpriteIndexedAnimation_4(sprite, self.spriteMovieImage, BasicColorUtil.getInstance_0().ZERO_ARRAY, self.animationBehaviorFactory.getOrCreateInstance_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var player = self.soundInterface.getPlayerP_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (player == null):
         JThrowable.jraise(Exception.new().jinit_Exception_1("Sound Was not Initialized"))
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return CaptionIndexedAnimation.new().jinit_CaptionIndexedAnimation_9(animationInterface, movieIndexedAnimationInterface, player, self.captionDx, self.captionDy, self.dx, self.dy, self.time, self.animationBehaviorFactory.getOrCreateInstance_0())
 
 func setInitialScale_1(scaleProperties):

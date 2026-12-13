@@ -20,14 +20,14 @@ func jinit_TouchButtonsPaintable_1(basicColor):
     self.jfields_TouchButtonsPaintable()
     self.foregroundBasicColor = basicColor
     self.foregroundColor = basicColor.intValue_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_1(graphics):
     var list = self.touchButtonFactory.getList_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.basicSetColorUtil.setBasicColorP3_3(graphics, self.foregroundBasicColor, self.foregroundColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var touchButton = null
     if true:
         var index = list.size_0()
@@ -42,8 +42,8 @@ func paint_1(graphics):
             if not ((jtemp1 >= 0)): break
             touchButton = list.objectArray[index]
             touchButton.paint_1(graphics)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = list.size_0()
         var jfor1 = true
@@ -57,6 +57,6 @@ func paint_1(graphics):
             if not ((jtemp2 >= 0)): break
             touchButton = list.objectArray[index]
             touchButton.paintHint_1(graphics)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

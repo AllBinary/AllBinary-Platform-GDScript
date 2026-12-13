@@ -16,12 +16,12 @@ func jinit_ClientInformationFactory_0():
 
 func getInstance_0():
     var logUtil = LogUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     logUtil.putF_3(commonStrings.NOT_IMPLEMENTED, self, commonStrings.GET_INSTANCE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var stringUtil = StringUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return ClientInformation.new().jinit_ClientInformation_4(stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING, stringUtil.NULL_STRING)
 

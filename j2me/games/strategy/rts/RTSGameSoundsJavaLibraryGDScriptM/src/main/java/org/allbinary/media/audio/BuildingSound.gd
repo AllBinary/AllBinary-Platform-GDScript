@@ -28,7 +28,7 @@ func jinit_BuildingSound_0():
     jclinit_BuildingSound()
     super.jinit_CompositeSound_1("resource:/wav/building.wav")
     self.jfields_BuildingSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

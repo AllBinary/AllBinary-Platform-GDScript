@@ -10,7 +10,7 @@ var commonStrings = null
 var gameKeyEventFactory = null
 var ownerLayerInterface = null
 var gameInput = null
-var lastKey = J.jint(-1)
+var lastKey = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 static var AI_VISITOR = null
 static func jget_AI_VISITOR():
     jclinit_BasicAI()
@@ -55,10 +55,10 @@ func processAI_1(allBinaryLayerManager):
     return
 
 func processKeyAI_1(key):
-    if (key != J.jint(-1)):
+    if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
         self.gameInput.add_1(self.gameKeyEventFactory.getInstanceForKey_2(self, key))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setLastKey_1(lastKey):
     self.lastKey = lastKey
@@ -77,16 +77,16 @@ func getName_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().NEW_LINE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(getName_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" LastKey: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CanvasUtil.getKeyName_1(getLastKey_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func getSourceId_0():
     return 1

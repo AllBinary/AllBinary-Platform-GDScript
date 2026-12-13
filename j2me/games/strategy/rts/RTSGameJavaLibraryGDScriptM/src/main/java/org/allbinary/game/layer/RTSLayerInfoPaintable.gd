@@ -19,17 +19,17 @@ func jinit_RTSLayerInfoPaintable_0():
 
 func update_0():
     self.initUpdatePaintable.update_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.initUpdatePaintable.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateRTSLayerInfoInit_1(hudPaintable):
     self.initUpdatePaintable = hudPaintable
 
 func updateRTSLayerInfoSelection_1(hudPaintable):
     hudPaintable.updateSelectionInfo_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.initUpdatePaintable = hudPaintable
 

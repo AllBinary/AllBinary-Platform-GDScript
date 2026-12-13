@@ -17,24 +17,24 @@ static func createAnimation_2(anyType, animationBehavior):
 func jinit_ImageArrayRotationAnimation_4(imageArray, angleInfo, totalAngle, animationBehavior):
     super.jinit_ImageArrayBaseRotationAnimation_3(imageArray, angleInfo, animationBehavior)
     self.jfields_ImageArrayRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     initImageArray_3(imageArray, angleInfo, totalAngle)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initImageArray_3(imageArray, angleInfo, totalAngle):
     self.expectedTotalFrames = J.jdiv(totalAngle, self.angleInfo.getAngleIncrementInfo_0().getAngleIncrement_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.angleInfo.adjustAngle_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.expectedTotalFrames != getSize_0()):
         JThrowable.jraise(Exception.new().jinit_Exception_1("Wrong Number of Frames"))
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setImageArray_1(imageArray):
     super.setImageArray_1(imageArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.angleInfo.adjustAngle_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

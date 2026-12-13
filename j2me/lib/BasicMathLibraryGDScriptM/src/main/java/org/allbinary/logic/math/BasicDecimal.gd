@@ -40,94 +40,94 @@ func jinit_BasicDecimal_1(units):
     self.jfields_BasicDecimal()
     self.units = units
     updateScaled_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setint_1(value):
-    self.units = value
+    self.units = J.jd2l(value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setlong_1(value):
     self.units = value
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func set_1(bigDecimal):
     self.units = bigDecimal.getUnscaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addint_1(value):
     self.units = (self.units + value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addlong_1(value):
     self.units = (self.units + value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(bigDecimal):
     self.units = (self.units + bigDecimal.getUnscaled_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func subtractint_1(value):
     self.units = (self.units - value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func subtractlong_1(value):
     self.units = (self.units - value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func subtract_1(bigDecimal):
     self.units = (self.units - bigDecimal.getUnscaled_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func multiplyint_1(value):
     self.units = (self.units * value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func multiplylong_1(value):
     self.units = (self.units * value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func multiply_1(bigDecimal):
     self.units = (self.units * bigDecimal.getUnscaled_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func divideint_1(value):
     self.units = J.jdiv(self.units, value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func dividelong_1(value):
     self.units = J.jdiv(self.units, value)
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func divide_1(bigDecimal):
     self.units = J.jdiv(self.units, bigDecimal.getUnscaled_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     updateScaled_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getUnscaled_0():
     return self.units
 
 func updateScaled_0():
-    self.scaled = J.jint((J.jdiv(self.units, self.factorValue)))
+    self.scaled = J.jd2i((J.jdiv(self.units, self.factorValue)))
 
 func getScaled_0():
     return self.scaled

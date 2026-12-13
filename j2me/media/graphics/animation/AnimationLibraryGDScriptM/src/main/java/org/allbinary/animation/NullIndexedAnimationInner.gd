@@ -12,7 +12,7 @@ func jfields_NullIndexedAnimationInner():
 func jinit_NullIndexedAnimationInner_0():
     super.jinit_NullIndexedAnimation_1(IndexedAnimationBehavior.new().jinit_IndexedAnimationBehavior_2(1, 250))
     self.jfields_NullIndexedAnimationInner()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paintXY_3(graphics, x, y):

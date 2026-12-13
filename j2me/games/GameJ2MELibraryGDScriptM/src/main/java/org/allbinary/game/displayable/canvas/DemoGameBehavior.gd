@@ -50,7 +50,7 @@ func updateTouch_1(allBinaryGameCanvas):
 
 func updateScreenButtonPaintable_1(allBinaryGameCanvas):
     allBinaryGameCanvas.setTouchPaintableP_1(NullPaintable.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setGameState_1(allBinaryGameCanvas):
     pass
@@ -66,9 +66,9 @@ func buildGame_1(allBinaryGameCanvas):
 
 func run_1(allBinaryGameCanvas):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(GameTypeFactory.getInstance_0().BOT), self, commonStrings.RUN)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setHighScore_6(abeClientInformation, allBinaryGameCanvas, name, score, autoSubmit, isLast):
     pass

@@ -47,42 +47,42 @@ func jinit_PathFindingInfoFactory_0():
     super.jinit_BasePathFindingInfoFactory_0()
     self.jfields_PathFindingInfoFactory()
     self.pathFindingInfo = PathFindingInfo.new().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactory.new().jinit_PathFindingNodeCostInfoFactory_1(PathFindingInfoFactory.MAX), BasicArrayListS.new().jinit_BasicArrayListS_1(1), BasicArrayListS.new().jinit_BasicArrayListS_1(1))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.pathFinder = PathFinder.new().jinit_PathFinder_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getInstancePathFindingInfo_2(geographicMapInterface, mapArray):
     var pathFindingInfo = PathFindingInfo.new().jinit_PathFindingInfo_3(self.pathFindingInfo.getPathFindingNodeCostInfoFactoryInterface_0(), BasicArrayListS.new().jinit_BasicArrayListS_1(1), BasicArrayListS.new().jinit_BasicArrayListS_1(1))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance_0().init_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     init_3(geographicMapInterface, pathFindingInfo, mapArray)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.pathFinder.init_1(geographicMapInterface)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     pathFindingInfo.setPathFinder_1(self.pathFinder)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return pathFindingInfo
 
 func init_3(geographicMapInterface, pathFindingInfo, mapArray):
     super.init_3(geographicMapInterface, pathFindingInfo, mapArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     buildPathFindingNodes_3(geographicMapInterface, pathFindingInfo, mapArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildPathFindingNodesForCellPosition_4(geographicMapInterface, pathFindingInfo, mapArray, cellPosition):
     pass
 
 func buildPathFindingNodes_3(geographicMapInterface, pathFindingInfo, mapArray):
     var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var totalColumns = allBinaryTiledLayer.getColumns_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var totalRows = allBinaryTiledLayer.getRows_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var column = 0
         while (column < totalColumns):
@@ -90,9 +90,9 @@ func buildPathFindingNodes_3(geographicMapInterface, pathFindingInfo, mapArray):
                 var row = 0
                 while (row < totalRows):
                     buildPathFindingNodesForCellPosition_4(geographicMapInterface, pathFindingInfo, mapArray, geographicMapCellPositionFactory.getAt_2(column, row))
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     row = J.jint(row + 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             column = J.jint(column + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

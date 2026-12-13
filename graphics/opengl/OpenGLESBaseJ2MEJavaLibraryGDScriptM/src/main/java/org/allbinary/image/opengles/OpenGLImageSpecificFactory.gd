@@ -39,8 +39,8 @@ static func getInstance_0():
 
 func setImageFactory_1(imageFactory):
     self.imageFactory = imageFactory
-    PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1("Selected Image Factory: ").append_1(StringUtil.getInstance_0().toString_1(self.imageFactory)).toString_0(), self, "setImageFactory")
-    if JThrowable.pending != null: return
+    PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Selected Image Factory: ").append_1(StringUtil.getInstance_0().toString_1(self.imageFactory))), self, "setImageFactory")
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getImageFactory_0():
     return self.imageFactory

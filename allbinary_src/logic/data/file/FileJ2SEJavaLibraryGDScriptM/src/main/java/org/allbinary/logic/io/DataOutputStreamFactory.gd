@@ -36,17 +36,17 @@ static func getInstance_0():
 
 func getInstanceForAbFile_1(file):
     var idFileOutputStream = AbFileOutputStream.createFromAbFile_1(file)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var idOutData = AbDataOutputStream.new().jinit_AbDataOutputStream_1(idFileOutputStream)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return idOutData
 
 func getInstance_2(filePath, fileName):
     var fileStreamFactory = FileStreamFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var fileOutputStream = fileStreamFactory.getFileOutputStreamInstance_2(filePath, fileName)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var idOutData = AbDataOutputStream.new().jinit_AbDataOutputStream_1(fileOutputStream)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return idOutData
 

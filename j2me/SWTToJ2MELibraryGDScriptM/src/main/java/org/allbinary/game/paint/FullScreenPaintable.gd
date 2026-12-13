@@ -29,21 +29,21 @@ func jinit_FullScreenPaintable_0():
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
-    self.Y = J.jint(4 * font.getHeight_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.Y = (((int(4 * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.beginWidth = ((font.stringWidth_1(self.FULLSCREEN_TEXT) >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var halfWidth = self.displayInfo.getLastHalfWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var height = self.displayInfo.getLastHeight_0()
-    if JThrowable.pending != null: return
-    graphics.drawString_4(self.FULLSCREEN_TEXT, J.jint(halfWidth - self.beginWidth), J.jint(height - self.Y), self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(self.FULLSCREEN_TEXT, (((int(halfWidth - self.beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(height - self.Y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

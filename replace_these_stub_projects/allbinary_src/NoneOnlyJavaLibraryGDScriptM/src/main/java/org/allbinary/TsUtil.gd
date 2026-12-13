@@ -35,12 +35,12 @@ static func getInstance_0():
     return TsUtil.instance
 
 func hashCode_1(anyType):
-    return anyType.hashCode_0()
+    return J.d_hashCode_0(anyType)
 
 func waitFor_2(any, timeoutMillis):
     var anyType = any
     anyType.wait_1(timeoutMillis)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getRecord_2(anyType, recordId):
     return J.jnewarray(0, 0)
@@ -55,7 +55,7 @@ func equalsNotstring_2(anyType, object2):
     return anyType.equals_1(object2)
 
 func toNumberFromChar_1(value):
-    return value
+    return J.jd2i(value)
 
 func toNumber_1(value):
     return value
@@ -71,5 +71,5 @@ func printAvailableMethods_1(anyType):
 
 func gc_0():
     System.gc_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

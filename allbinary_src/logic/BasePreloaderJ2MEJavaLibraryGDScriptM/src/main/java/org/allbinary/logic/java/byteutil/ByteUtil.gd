@@ -42,7 +42,7 @@ func xor_2(array, mask):
     var currentByte = 0
     while (index < size):
         currentByte = array[index]
-        bytes[index] = J.jbyte(((currentByte ^ mask)))
+        bytes[index] = (((int(((currentByte ^ mask))) + 0x80) & 0xFF) - 0x80)
         index = J.jint(index + 1)
     return bytes
 
@@ -51,7 +51,7 @@ func not__1(array):
     var size = J.jlen(array)
     var index = 0
     while (index < size):
-        bytes[index] = J.jbyte((~array[index]))
+        bytes[index] = (((int((~array[index])) + 0x80) & 0xFF) - 0x80)
         index = J.jint(index + 1)
     return bytes
 
@@ -72,7 +72,7 @@ func xorByte_2(array, index):
     if (index == 6):
         mask = 64
     if (index == 7):
-        mask = J.jbyte(J.jint(-127))
+        mask = (((int((((int(-127) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80) & 0xFF) - 0x80)
     return xor_2(array, mask)
 
 func compare_2(newByteArray, oldByteArray):
@@ -91,7 +91,7 @@ func compare_2(newByteArray, oldByteArray):
 
 func compareWithStats_4(newByteArray, newSize, oldByteArray, stats):
     if (newSize != J.jlen(oldByteArray)):
-        stats[0] = J.jint(-1)
+        stats[0] = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         stats[2] = newSize
         stats[3] = J.jlen(oldByteArray)
         return false

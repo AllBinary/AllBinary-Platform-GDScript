@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_LeftTrackballInputToGameKeyEventAction()
     if J.jsame(LeftTrackballInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         LeftTrackballInputToGameKeyEventAction.instance = LeftTrackballInputToGameKeyEventAction.new().jinit_LeftTrackballInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return LeftTrackballInputToGameKeyEventAction.instance
 
 func jinit_LeftTrackballInputToGameKeyEventAction_0():
     jclinit_LeftTrackballInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Left Action", TrackballMotionGestureFactory.getInstance_0().LEFT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_LeftTrackballInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

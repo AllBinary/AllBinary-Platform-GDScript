@@ -14,7 +14,7 @@ func jfields_ColorChangeEvent():
 func jinit_ColorChangeEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_ColorChangeEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setBasicColorP_1(basicColor):

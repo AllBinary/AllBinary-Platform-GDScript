@@ -49,12 +49,12 @@ func scaleArray_3(images, width, height):
             var jtemp1 = index
             if not ((jtemp1 >= 0)): break
             scaledImages[index] = scale_3(images[index], width, height)
-            if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return scaledImages
 
 func scale_3(image, width, height):
     var scaledImage = ImageCopyUtil.getInstance_0().createImageWH_4(image, width, height, true)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return scaledImage
 

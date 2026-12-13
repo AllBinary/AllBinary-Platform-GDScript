@@ -41,20 +41,20 @@ static func getInstance_0():
 
 func init_0():
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNexInstance_4(hashtable, x, y, z):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.HASHTABLE_LABEL).append_1(StringUtil.getInstance_0().toString_1(hashtable)).toString_0(), self, commonStrings.GET_INSTANCE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.HASHTABLE_LABEL).append_1(StringUtil.getInstance_0().toString_1(hashtable))), self, commonStrings.GET_INSTANCE)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var typeInteger = hashtable.get_1(Layer.jget_ID())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var layerInterfaceFactoryInterface = self.list.objectArray[(J.d_intValue_0(typeInteger) - 1)]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return layerInterfaceFactoryInterface.getNextInstance_4(hashtable, x, y, z)
 
 func add_1(layerInterfaceFactoryInterface):
     self.list.add_1(layerInterfaceFactoryInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -37,8 +37,8 @@ func jinit_TimeStampUtil_0():
 
 func getAsString_0():
     var calendar = Calendar.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var date = calendar.getTime_0()
-    if JThrowable.pending != null: return J.jnil()
-    return date.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(date)
 

@@ -34,7 +34,7 @@ func jinit_DestroyedLayerProcessor_0():
 static func init_0():
     jclinit_DestroyedLayerProcessor()
     DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSOR = DestroyedLayerProcessor.new().jinit_DestroyedLayerProcessor_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_DestroyedLayerProcessor()
@@ -42,13 +42,13 @@ static func getInstance_0():
 
 func process_1(allBinaryLayerManager):
     var list = getList_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = list.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var destroyedEventHandler = DestroyedEventHandler.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var destroyEventCircularStaticPool = DestroyEventCircularStaticPool.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var destroyedEvent = null
     var layerInterface = null
     if true:
@@ -58,17 +58,17 @@ func process_1(allBinaryLayerManager):
             if (layerInterfaceCanBeNull != null):
                 layerInterface = layerInterfaceCanBeNull
                 allBinaryLayerManager.remove_1(layerInterface)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 destroyedEvent = destroyEventCircularStaticPool.getInstanceForLayer_1(layerInterface)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 destroyedEventHandler.fireEvent_1(destroyedEvent)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
             else:
                 var commonStrings = CommonStrings.getInstance_0()
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

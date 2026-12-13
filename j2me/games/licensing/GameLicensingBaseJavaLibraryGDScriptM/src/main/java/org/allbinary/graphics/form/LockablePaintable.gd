@@ -21,8 +21,8 @@ func jinit_LockablePaintable_1(lockedIndex):
 func paint_4(graphics, currentIndex, x, y):
     if (LockedUtil.getInstance_0().isLocked_0() and (currentIndex >= getLockedIndex_0())):
         getAnimation_0().paintXY_3(graphics, x, y)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getLockedIndex_0():
     return self.lockedIndex

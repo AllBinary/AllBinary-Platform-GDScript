@@ -32,6 +32,6 @@ func jinit_TouchButtonUpResource_0():
     jclinit_TouchButtonUpResource()
     super.jinit_TouchButtonResource_2("/touch_button_up_arrow_64_by_64.png", "/touch_button_up_arrow_hint_64_by_64.png")
     self.jfields_TouchButtonUpResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

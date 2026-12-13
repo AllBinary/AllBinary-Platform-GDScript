@@ -25,7 +25,7 @@ func jinit_BasicColor_3(alphaValue, value, name):
     self.name = name
     var tempValue = 0
     var basicColorUtil = BasicColorUtil.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if basicColorUtil.isAlpha:
         if basicColorUtil.ffOpaque:
             tempValue = (alphaValue | value)
@@ -56,30 +56,30 @@ func toInt_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("BasicColor: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("Alpha: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendshort_1(self.alpha)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Red: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendshort_1(self.red)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Green: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendshort_1(self.green)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Blue: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendshort_1(self.blue)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Value: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.value)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func getName_0():
     return self.name

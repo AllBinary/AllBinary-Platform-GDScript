@@ -17,5 +17,5 @@ func jinit_FrictionProperties_0():
 
 func friction_2(velocityProperties, nominator):
     DragVelocityBehavior.jget_instance().reduce_3(velocityProperties, nominator, FrictionData.getFrictionDenominator_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

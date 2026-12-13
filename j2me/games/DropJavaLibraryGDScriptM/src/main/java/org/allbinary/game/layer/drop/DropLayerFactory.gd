@@ -37,7 +37,7 @@ func jinit_DropLayerFactory_0():
 
 func clear_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_DropLayerFactory()
@@ -51,7 +51,7 @@ func getRandomInstance_0():
 
 func add_1(layerInterfaceFactoryInterface):
     self.list.add_1(layerInterfaceFactoryInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getList_0():
     return self.list

@@ -25,23 +25,23 @@ func process_0():
             if J.jsame(self.gameCanvas.getGameState_0(), self.gameStateFactory.SHOW_END_RESULT_GAME_STATE):
                 var highScoresBase = self.gameCanvas.highScoresHelper
                 var highScores = highScoresBase.getSelectedHighScores_0()
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 if not J.jsame(highScores, NullHighScoresSingletonFactory.getInstance_0()):
                     highScoresBase.selectHighScores_0()
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     self.gameCanvas.getRealHighScoresPaintable_0().setHighScores_1(highScores)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     self.gameCanvas.setGameState_1(self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     self.gameCanvas.setHighScoresPaintable_1(self.gameCanvas.getRealHighScoresPaintable_0())
-                    if JThrowable.pending != null: return
-                if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
             elif J.jsame(self.gameCanvas.getGameState_0(), self.gameStateFactory.SHOW_HIGH_SCORE_GAME_STATE):
                 self.gameCanvas.setGameState_1(self.gameStateFactory.SHOW_END_RESULT_GAME_STATE)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 self.gameCanvas.setHighScoresPaintable_1(NullPaintable.getInstance_0())
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -21,5 +21,5 @@ func getCustomMapArray_0():
     return NullUtil.getInstance_0().NULL_INT_ARRAY_ARRAY
 
 func getCustomType_3(column, row, currentType):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

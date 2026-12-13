@@ -19,11 +19,11 @@ func jinit_Aggression_3(ram, projectile, drops):
     super.jinit_JObject_0()
     self.jfields_Aggression()
     setRam_1(ram)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setProjectile_1(projectile)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setDrops_1(drops)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getRam_0():

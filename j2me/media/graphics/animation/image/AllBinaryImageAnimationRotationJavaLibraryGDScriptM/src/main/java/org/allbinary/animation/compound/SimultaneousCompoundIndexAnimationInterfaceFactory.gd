@@ -25,9 +25,9 @@ func getInstance_1(instanceId):
         var index = 0
         while (index < size):
             animationInterfaceArray[index] = self.basicAnimationInterfaceFactoryInterfaceArray[index].getInstance_1(instanceId)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return getOrCreate_1(animationInterfaceArray)
 
 func getOrCreate_1(animationInterfaceArray):

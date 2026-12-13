@@ -12,6 +12,6 @@ func jfields_AnalogControllerConfigurationEvent():
 func jinit_AnalogControllerConfigurationEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_AnalogControllerConfigurationEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

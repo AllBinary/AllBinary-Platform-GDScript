@@ -39,11 +39,11 @@ func jinit_MathData_0():
     super.jinit_JObject_0()
     self.jfields_MathData()
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.EQUALS = commonSeps.EQUALS
     self.MINUS = commonSeps.DASH
     self.DIVIDE = commonSeps.FORWARD_SLASH
     self.MULTIPLY = CommonPhoneStrings.getInstance_0().STAR
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -48,7 +48,7 @@ static func jclinit_FlagGameResources():
     if jclinitstate_FlagGameResources:
         return
     jclinitstate_FlagGameResources = true
-    ICON_BUILD = (J.jstrs("_icon") + J.jstrs(FlagGameResources.BUILD))
+    ICON_BUILD = (J.jstrs("_icon") + J.jstr(FlagGameResources.BUILD))
 
 func jfields_FlagGameResources():
     self.NAME = StringUtil.getInstance_0().EMPTY_STRING
@@ -66,51 +66,51 @@ func jinit_FlagGameResources_0():
 
 func append_2(ROOT, sizeString):
     super.append_2(ROOT, sizeString)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var string = GameGraphicsResourceUtil.getInstance_0().getName_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().delete_2(0, J.d_length_0(BasicGameResources.jget_stringBuffer()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(ROOT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(FlagGameResources.DESTROY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(string)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(sizeString)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_DESTROY = J.d_toString_0(BasicGameResources.jget_stringBuffer())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().delete_2(0, J.d_length_0(BasicGameResources.jget_stringBuffer()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(FlagGameResources.ICON)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(ROOT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_ICON_ANIMATION = J.d_toString_0(BasicGameResources.jget_stringBuffer())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().delete_2(0, J.d_length_0(BasicGameResources.jget_stringBuffer()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(ROOT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(FlagGameResources.ICON)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(string)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_ICON = J.d_toString_0(BasicGameResources.jget_stringBuffer())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().delete_2(0, J.d_length_0(BasicGameResources.jget_stringBuffer()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(ROOT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(FlagGameResources.ICON_BUILD)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(string)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_ICON_BUILD = J.d_toString_0(BasicGameResources.jget_stringBuffer())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

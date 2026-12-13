@@ -12,10 +12,10 @@ func jfields_ScrollMapDownGameInputProcessor():
 func jinit_ScrollMapDownGameInputProcessor_1(scrollMapPlayerGameInput):
     super.jinit_ScrollMapGameInputProcessor_1(scrollMapPlayerGameInput)
     self.jfields_ScrollMapDownGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.scrollMapPlayerGameInput.down_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

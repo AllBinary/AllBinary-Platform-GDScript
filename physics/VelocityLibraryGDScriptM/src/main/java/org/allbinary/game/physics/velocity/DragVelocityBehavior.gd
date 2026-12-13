@@ -33,38 +33,38 @@ func jinit_DragVelocityBehavior_0():
 func reduce_3(velocityProperties, nominator, denominator):
     if (velocityProperties.getVelocityXBasicDecimalP_0().getUnscaled_0() != 0):
         var basicDecimal = velocityProperties.getVelocityXBasicDecimalP_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.multiplyint_1(nominator)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.divideint_1(denominator)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (velocityProperties.getVelocityYBasicDecimalP_0().getUnscaled_0() != 0):
         var basicDecimal = velocityProperties.getVelocityYBasicDecimalP_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.multiplyint_1(nominator)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.divideint_1(denominator)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reduceX_3(velocityProperties, nominator, denominator):
     var basicDecimal = velocityProperties.getVelocityXBasicDecimalP_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (basicDecimal.getUnscaled_0() != 0):
         basicDecimal.multiplyint_1(nominator)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.divideint_1(denominator)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reduceY_3(velocityProperties, nominator, denominator):
     if (velocityProperties.getVelocityYBasicDecimalP_0().getUnscaled_0() != 0):
         var basicDecimal = velocityProperties.getVelocityYBasicDecimalP_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.multiplyint_1(nominator)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         basicDecimal.divideint_1(denominator)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

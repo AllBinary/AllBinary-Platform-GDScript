@@ -39,5 +39,5 @@ func jinit_SWTProcessor_0():
 
 func process_1(display):
     display.sleep_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

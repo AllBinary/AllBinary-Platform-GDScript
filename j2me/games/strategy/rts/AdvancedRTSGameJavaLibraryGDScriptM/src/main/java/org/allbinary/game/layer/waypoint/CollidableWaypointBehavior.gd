@@ -12,7 +12,7 @@ func jfields_CollidableWaypointBehavior():
 func jinit_CollidableWaypointBehavior_1(collidable):
     super.jinit_CollidableRTSBehavior_1(collidable)
     self.jfields_CollidableWaypointBehavior()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isCollision_2(ownerLayer, collisionLayer):

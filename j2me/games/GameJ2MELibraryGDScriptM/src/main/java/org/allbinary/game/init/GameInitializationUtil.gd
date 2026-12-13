@@ -34,45 +34,45 @@ func jinit_GameInitializationUtil_0():
 
 func initDemo_3(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface):
     var mainFeatureFactory = MainFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if ChangedGameFeatureListener.getInstance_0().isChangedFeature_1(mainFeatureFactory.STATIC):
         var gameInitializationInterface = gameInitializationInterfaceFactoryInterface.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var features = Features.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if features.isFeature_1(mainFeatureFactory.LOAD_ALL):
             initGame_3(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         elif features.isFeature_1(mainFeatureFactory.LOAD_ONDEMAND):
             var resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             gameInitializationInterface.init_3(abeClientInformation, canvas.getCustomCommandListener_0(), resourceLoadingLevelFactory.LOAD_EARLY.getLevel_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.EVENT.setResourceLoadingLevel_1(resourceLoadingLevelFactory.LOAD_EARLY)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         else:
             JThrowable.jraise(Exception.new().jinit_Exception_1("No Loading Feature Available"))
             return
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         GameInitializedEventHandler.getInstance_0().fireEvent_1(self.EVENT)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initGame_3(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface):
     if ChangedGameFeatureListener.getInstance_0().isChangedFeature_1(MainFeatureFactory.getInstance_0().STATIC):
         var gameInitializationInterface = gameInitializationInterfaceFactoryInterface.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         gameInitializationInterface.init_3(abeClientInformation, canvas.getCustomCommandListener_0(), resourceLoadingLevelFactory.LOAD_ALL.getLevel_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.EVENT.setResourceLoadingLevel_1(resourceLoadingLevelFactory.LOAD_ALL)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         GameInitializedEventHandler.getInstance_0().fireEvent_1(self.EVENT)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         ChangedGameFeatureListener.getInstance_0().remove_1(MainFeatureFactory.getInstance_0().STATIC)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_GameInitializationUtil()

@@ -37,7 +37,7 @@ static func getInstance_0():
     return DistanceUtil.instance
 
 func getDistance_4(x1, y1, x2, y2):
-    var dx = J.jint(x1 - x2)
-    var dy = J.jint(y1 - y2)
-    return self.mathUtil.sqrt_1(J.jint((J.jint(dx * dx)) + (J.jint(dy * dy))))
+    var dx = (((int(x1 - x2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var dy = (((int(y1 - y2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    return self.mathUtil.sqrt_1((((int(((((int(dx * dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + ((((int(dy * dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 

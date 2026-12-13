@@ -42,21 +42,21 @@ func isDowngradeable_0():
     return false
 
 func getUpgradeCost_0():
-    return J.jint((J.jint(getLevel_0() * getLevel_0())) * 1000)
+    return (((int(((((int(getLevel_0() * getLevel_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * 1000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func isUpgradeable_0():
     if (getLevel_0() < getMaxLevel_0()):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
     self.level = J.jint(self.level + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
-    if JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setSpeed_1(J.jint(unitTechnologySingletonFactory.getSpeed_0() + (J.jint(getLevel_0() * 100))))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    unitTechnologySingletonFactory.setSpeed_1((unitTechnologySingletonFactory.getSpeed_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():
     return false

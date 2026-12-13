@@ -51,27 +51,27 @@ static func getNullInstance_0():
     jclinit_CollidableDestroyableDamageableLayer()
     if J.jsame(CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER, NullUtil.getInstance_0().NULL_OBJECT):
         CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = CollidableDestroyableDamageableLayer.new().jinit_CollidableDestroyableDamageableLayer_4(BasicGroupFactory.getInstance_0().NONE_ARRAY, StringUtil.getInstance_0().EMPTY_STRING, RectangleFactory.jget_SINGLETON(), ViewPositionBase.jget_NULL_VIEW_POSITION())
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
 
 func jinit_CollidableDestroyableDamageableLayer_4(groupInterface, name, layerInfo, viewPosition):
     jclinit_CollidableDestroyableDamageableLayer()
     super.jinit_CollidableCompositeLayer_4(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance_0())
     self.jfields_CollidableDestroyableDamageableLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.initWidth = layerInfo.getWidth_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.initHeight = layerInfo.getHeight_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.groupInterface = groupInterface
     self.pickupBehavior = PickupBehavior.getNullInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initPosition_0():
     setPosition_3(self.initX, self.initY, self.initZ)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initPositionXYZ_3(x, y, z):
     self.initX = x
@@ -80,7 +80,7 @@ func initPositionXYZ_3(x, y, z):
 
 func paint_1(graphics):
     super.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func damage_2(damage, damageType):
     JThrowable.jraise(Exception.new().jinit_Exception_1(self.commonStrings.NOT_IMPLEMENTED))
@@ -105,7 +105,7 @@ func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     if (self.allBinaryGameLayerManagerP == null):
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isReadyForExplosion_0():
     return self.readyForExplosion
@@ -199,62 +199,62 @@ func getPartInterfaceArray_0():
 
 func toStringAppend_1(stringBuffer):
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var positionStrings = PositionStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.toStringAppend_1(stringBuffer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.NEW_LINE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var groupInterfaceArray = getGroupInterface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(groupInterfaceArray)
     if true:
         var index = 0
         while (index < size):
             stringBuffer.append_1(J.d_toString_0(groupInterfaceArray[index]))
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             stringBuffer.append_1(commonSeps.COMMA)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var pickupBehavior = getPickupBehavior_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (pickupBehavior != null):
         stringBuffer.append_1(commonSeps.NEW_LINE)
-        if JThrowable.pending != null: return
-        stringBuffer.append_1(pickupBehavior.toString_0())
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        stringBuffer.append_1(J.d_toString_0(pickupBehavior))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.NEW_LINE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(CollidableDestroyableDamageableLayer.READYFOREXPLOSION)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendboolean_1(self.readyForExplosion)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.NEW_LINE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(self.commonStrings.INIT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.X_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(self.initX)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.Y_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(self.initX)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(positionStrings.Z_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(self.initZ)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     toStringAppend_1(stringBuffer)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

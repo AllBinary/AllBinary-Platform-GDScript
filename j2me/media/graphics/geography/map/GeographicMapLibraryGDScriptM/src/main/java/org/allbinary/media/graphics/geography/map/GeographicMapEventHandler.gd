@@ -40,20 +40,20 @@ func jinit_GeographicMapEventHandler_0():
 func addListener_1(gameLayer):
     if (not self.list.contains_1(gameLayer)):
         self.list.add_1(gameLayer)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_0():
     if true:
@@ -69,14 +69,14 @@ func fireEvent_0():
             if not ((jtemp2 >= 0)): break
             while true:
                 var gameLayer = self.list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 gameLayer.move_0()
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

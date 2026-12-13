@@ -37,28 +37,28 @@ static func getInstance_0():
 
 func process_3(layerManager, collidableInterfaceCompositeInterface, startIndex):
     var size = layerManager.getSize_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(startIndex + 1)
+        var index = (((int(startIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index < size):
             var collidableInterfaceCompositeInterface2 = layerManager.getLayerAt_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             collide_3(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func collide_3(layerManager, collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2):
     var collidableBase2 = collidableInterfaceCompositeInterface2.getCollidableInferface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var collidableBase = collidableInterfaceCompositeInterface.getCollidableInferface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if collidableBase2.isCollidable_1(collidableInterfaceCompositeInterface):
         if collidableBase.isCollisionInterface_2(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2):
             collidableBase.collideInterface_2(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface2)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             collidableBase2.collideInterface_2(collidableInterfaceCompositeInterface, collidableInterfaceCompositeInterface)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

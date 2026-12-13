@@ -14,9 +14,9 @@ func jfields_AdjustedImageBaseRotationAnimation():
 func jinit_AdjustedImageBaseRotationAnimation_6(image, angleInfo, totalAngle, dx, dy, animationBehavior):
     super.jinit_ImageBaseRotationAnimation_4(image, angleInfo, totalAngle, animationBehavior)
     self.jfields_AdjustedImageBaseRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     init_2(dx, dy)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_2(dx, dy):
@@ -24,6 +24,6 @@ func init_2(dx, dy):
     self.dy = dy
 
 func paintXY_3(graphics, x, y):
-    super.paintXY_3(graphics, J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    super.paintXY_3(graphics, (((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

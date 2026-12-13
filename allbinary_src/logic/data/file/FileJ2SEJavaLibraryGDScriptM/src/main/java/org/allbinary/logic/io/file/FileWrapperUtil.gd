@@ -18,29 +18,31 @@ static func wrapFiles_1(files):
     while true:
         var abFileArray = J.jnewarray(J.jlen(files), null)
         if true:
-            var index = J.jint(J.jlen(files) - 1)
+            var index = (((int(J.jlen(files) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
                 abFileArray[index] = AbFile.new().jinit_AbFile_1(files[index])
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index - 1)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         return abFileArray
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putSE_4("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return J.jnewarray(0, null)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 static func wrapFile_1(file):
     while true:
-        return AbFile.new().jinit_AbFile_1(file)
+        var jreturnN66787 = AbFile.new().jinit_AbFile_1(file)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN66787
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putSE_4("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return AbFile.jget_NULL_FILE()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

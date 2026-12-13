@@ -30,13 +30,15 @@ func jfields_Life():
 static func createLife_0():
     jclinit_Life()
     while true:
-        return Life.new().jinit_Life_2(J.jshort(0), J.jshort(0))
+        var jreturnN65763 = Life.new().jinit_Life_2(J.jshort(0), J.jshort(0))
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN65763
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func jinit_Life_2(lives, maxlives):
     jclinit_Life()
@@ -46,7 +48,7 @@ func jinit_Life_2(lives, maxlives):
     if (lives > self.maxlives):
         JThrowable.jraise(Exception.new().jinit_Exception_1("To Many Lives"))
         return self
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.lives = lives
     self.startLives = lives
     return self
@@ -62,13 +64,13 @@ func reset_0():
 
 func add_1(lives):
     if (not reachedLimit_0()):
-        if (J.jint(self.lives + lives) <= getMaxlives_0()):
-            self.lives = J.jshort((J.jint(self.lives + lives)))
+        if ((((int(self.lives + lives) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) <= getMaxlives_0()):
+            self.lives = J.jshort(((((int(self.lives + lives) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
             self.lives = getMaxlives_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isAlive_0():
     if (self.lives <= 0):
@@ -87,11 +89,11 @@ func reachedLimit_0():
 
 func deaths_1(lives):
     if (not reachedLimit_0()):
-        if (J.jint(self.lives - lives) >= 0):
-            self.lives = J.jshort((J.jint(self.lives - lives)))
+        if ((((int(self.lives - lives) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= 0):
+            self.lives = J.jshort(((((int(self.lives - lives) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
         else:
             self.lives = 0
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getStartLives_0():
     return self.startLives

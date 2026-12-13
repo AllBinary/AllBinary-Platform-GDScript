@@ -16,9 +16,9 @@ func jfields_DestroyedEvent():
 func jinit_DestroyedEvent_1(combatGameCanvas):
     super.jinit_AllBinaryEventObject_1(DestroyedEventHandler.getInstance_0())
     self.jfields_DestroyedEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setAllBinaryGameCanvas_1(combatGameCanvas)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAllBinaryGameCanvas_0():
@@ -35,16 +35,16 @@ func setLayerInterfaceForCircularStaticPool_1(allBinaryLayerInterface):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("DestroyedEvent: \n")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("AllBinaryLayerInterface: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.allBinaryLayerInterface.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.allBinaryLayerInterface))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("\nAllBinaryGameCanvas: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(getAllBinaryGameCanvas_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

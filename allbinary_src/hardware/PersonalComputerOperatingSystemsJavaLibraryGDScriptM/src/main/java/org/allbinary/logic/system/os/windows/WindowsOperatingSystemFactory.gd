@@ -40,47 +40,47 @@ func jinit_WindowsOperatingSystemFactory_0():
 func getOperatingSystemInstance_0():
     while true:
         var operatingSystems = OperatingSystems.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var osName = SystemProperties.getInstance_0().getName_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var operatingSystemInterface = null
         if (J.s_compareTo_1(osName, operatingSystems.WINDOWS_NT) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         elif (J.s_compareTo_1(osName, operatingSystems.WINDOWS_10) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         elif (J.s_compareTo_1(osName, operatingSystems.WINDOWS_11) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         elif (J.s_compareTo_1(osName, operatingSystems.WINDOWS2000) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         elif (J.s_compareTo_1(osName, operatingSystems.WINDOWS_XP) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         elif (J.s_compareTo_1(osName, operatingSystems.WINDOWS_VISTA) == 0):
             operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         else:
             if operatingSystems.isUnknownSpecificOSAllowed_0():
                 operatingSystemInterface = WindowsOS.new().jinit_WindowsOS_0()
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
             else:
                 JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("Specific Windows OS Not Supported: ") + J.jstrs(osName))))
                 break
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         return operatingSystemInterface
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         if LogConfigTypes.jget_LOGGING().contains_1(LogConfigTypeFactory.getInstance_0().FACTORYERROR):
             var commonStrings = CommonStrings.getInstance_0()
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return NoOperatingSystem.jget_NO_OPERATING_SYSTEM()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

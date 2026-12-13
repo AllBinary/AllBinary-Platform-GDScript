@@ -42,25 +42,25 @@ static func getInstance_0():
 
 func fireError_1(message):
     PrimaryPlayerQueueFactory.getInstance_0().add_1(ErrorSound.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     fire_1(message)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireNew_1(message):
     PrimaryPlayerQueueFactory.getInstance_0().add_1(SelectSound.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     fire_1(message)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireSuccess_1(message):
     PrimaryPlayerQueueFactory.getInstance_0().add_1(SelectSound.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     fire_1(message)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fire_1(message):
     var gameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, message, self.TWO, BasicColorFactory.getInstance_0().RED, self.FALSE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.gameNotificationEventHandler.fireEvent_1(gameNotificationEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

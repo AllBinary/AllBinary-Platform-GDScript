@@ -28,8 +28,8 @@ static func getInstance_0():
     jclinit_FileStreamFactory()
     if J.jsame(FileStreamFactory.SINGLETON, NullUtil.getInstance_0().NULL_OBJECT):
         FileStreamFactory.SINGLETON = FileStreamFactory.new().jinit_FileStreamFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return FileStreamFactory.SINGLETON
 
 func jinit_FileStreamFactory_0():
@@ -41,29 +41,29 @@ func jinit_FileStreamFactory_0():
 
 func getFileInputStreamInstance_2(path, fileName):
     var FILEABPATH = AbPath.new().jinit_AbPath_2(path, fileName)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var file = AbFile.createAbFileFromAbPath_1(FILEABPATH)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AbFileInputStream.createFromAbFile_1(file)
 
 func getFileOutputStreamInstance_2(path, fileName):
     var FILEABPATH = AbPath.new().jinit_AbPath_2(path, fileName)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var file = AbFile.createAbFileFromAbPath_1(FILEABPATH)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if file.exists_0():
         file.delete_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         file.createNewFile_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AbFileOutputStream.createFromAbFile_1(file)
 
 func delete_2(path, fileName):
     var FILEABPATH = AbPath.new().jinit_AbPath_2(path, fileName)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var file = AbFile.createAbFileFromAbPath_1(FILEABPATH)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     file.delete_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

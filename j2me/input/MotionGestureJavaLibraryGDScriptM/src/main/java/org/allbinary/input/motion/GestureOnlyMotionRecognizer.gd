@@ -42,36 +42,36 @@ func jinit_GestureOnlyMotionRecognizer_0():
     GestureOnlyMotionRecognizer.index = J.jint(GestureOnlyMotionRecognizer.index + 1)
     self.id = jtemp1
     self.motionGestureRecognizer = MotionGestureRecognizer.new().jinit_MotionGestureRecognizer_1(self.id)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processStartMotionEvent_4(x, y, deviceId, modifiers):
     var point = GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setX_1(x)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setY_1(y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.motionGestureRecognizer.processPressedMotionEvent_3(point, deviceId, modifiers)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processEndMotionEvent_4(x, y, deviceId, modifiers):
     var point = GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setX_1(x)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setY_1(y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.motionGestureRecognizer.processReleasedMotionEvent_3(point, deviceId, modifiers)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processDraggedMotionEvent_4(x, y, deviceId, modifiers):
     var point = GestureOnlyMotionRecognizer.pointCircularPool.getNextInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setX_1(x)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     point.setY_1(y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.motionGestureRecognizer.processDraggedMotionEvent_3(point, deviceId, modifiers)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

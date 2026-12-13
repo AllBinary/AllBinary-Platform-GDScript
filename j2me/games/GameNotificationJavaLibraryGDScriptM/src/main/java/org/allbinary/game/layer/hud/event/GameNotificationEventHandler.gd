@@ -37,13 +37,13 @@ func removeAllListeners_0():
     var list = self.eventListenerInterfaceList
     if (list.size_0() > 0):
         eventListenerInterface = list.objectArray[0]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if not J.jsame(eventListenerInterface, NullEventListener.jget_NULL_EVENT_LISTENER()):
         addListenerInterface_1(eventListenerInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_GameNotificationEventHandler()
@@ -54,5 +54,5 @@ func process_2(eventObject, eventListenerInterface):
         return
     var gameNotificationListenerInterface = eventListenerInterface
     gameNotificationListenerInterface.onGameNotificationEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

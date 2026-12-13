@@ -16,7 +16,7 @@ func jfields_GameKeyCompleteMotionGestureInputEvent():
 func jinit_GameKeyCompleteMotionGestureInputEvent_3(name, motionGestureInput, inputToGameKeyMapping):
     super.jinit_CompleteMotionGestureInputEvent_2(name, motionGestureInput)
     self.jfields_GameKeyCompleteMotionGestureInputEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getSourceId_0():

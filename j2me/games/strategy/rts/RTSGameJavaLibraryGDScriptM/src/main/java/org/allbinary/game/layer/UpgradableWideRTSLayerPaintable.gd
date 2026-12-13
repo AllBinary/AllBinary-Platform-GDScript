@@ -14,18 +14,18 @@ func jfields_UpgradableWideRTSLayerPaintable():
 func jinit_UpgradableWideRTSLayerPaintable_1(upgradableRTSLayerHudPaintable):
     super.jinit_RTSLayerCompositePaintable_1(upgradableRTSLayerHudPaintable)
     self.jfields_UpgradableWideRTSLayerPaintable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func update_1(rtsLayer):
     super.update_1(rtsLayer)
-    if JThrowable.pending != null: return
-    setCost_1(StringMaker.new().jinit_StringMaker_0().append_1(getUpgradeCost_0()).append_1(CommonSeps.getInstance_0().SPACE).append_1(getDownGradeCost_0()).toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    setCost_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(getUpgradeCost_0()).append_1(CommonSeps.getInstance_0().SPACE).append_1(getDownGradeCost_0())))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     graphics.drawString_4(getCost_0(), self.upgradableRTSLayerHudPaintable.textX, self.upgradableRTSLayerHudPaintable.costY, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setCost_1(cost):
     self.cost = cost

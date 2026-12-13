@@ -20,23 +20,23 @@ func jinit_BaseCircularPool_0():
 
 func getNextInstance_0():
     var anyType = self.OBJECT_ARRAY[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return anyType
 
 func init_1(allBinaryObjectFactoryInterface):
     self.circularIndexUtil.setIndex_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = self.circularIndexUtil.getSize_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             self.OBJECT_ARRAY[index] = allBinaryObjectFactoryInterface.getInstance_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstance_1(index):
     return self.OBJECT_ARRAY[index]

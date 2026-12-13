@@ -40,30 +40,30 @@ static func getInstance_0():
 func get_0():
     while true:
         var resourceUtil = ResourceUtil.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var inputStream = resourceUtil.getResourceAsStream_1(self.FILE_NAME)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var inputStreamReader = InputStreamReader.new().jinit_InputStreamReader_1(inputStream)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var chars = J.jnewarray(30, 0)
         var size = inputStreamReader.read_1(chars)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var partnerString = StringUtil.getInstance_0().EMPTY_STRING
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (size > 0):
             partnerString = J.jnewstring(chars, 0, size)
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         inputStreamReader.close_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         return partnerString
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.GET, e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return StringUtil.getInstance_0().NULL_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

@@ -23,18 +23,18 @@ func visit_1(anyType):
     while true:
         var basicAI = anyType
         var key = basicAI.getLastKey_0()
-        if JThrowable.pending != null: break
-        if (key != J.jint(-1)):
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        if (key != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
             basicAI.processKeyAI_1(key)
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.VISIT, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.TRUE
 

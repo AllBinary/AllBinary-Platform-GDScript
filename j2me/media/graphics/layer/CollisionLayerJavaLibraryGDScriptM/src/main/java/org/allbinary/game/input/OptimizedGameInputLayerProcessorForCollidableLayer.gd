@@ -12,18 +12,18 @@ func jfields_OptimizedGameInputLayerProcessorForCollidableLayer():
 func jinit_OptimizedGameInputLayerProcessorForCollidableLayer_0():
     super.jinit_LayerProcessor_1(OptimizedGameInputLayerManager.new().jinit_OptimizedGameInputLayerManager_0())
     self.jfields_OptimizedGameInputLayerProcessorForCollidableLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAt_3(allBinaryLayerManager, layerInterface, index):
     var gameInputInterface = layerInterface
     gameInputInterface.processInput_1(allBinaryLayerManager)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isProcessorLayer_1(layerInterface):
     if layerInterface.implmentsGameInputInterface_0():
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

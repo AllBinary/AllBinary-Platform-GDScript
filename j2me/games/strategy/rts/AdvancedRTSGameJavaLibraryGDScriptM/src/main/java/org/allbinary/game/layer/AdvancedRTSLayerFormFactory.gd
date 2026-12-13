@@ -16,20 +16,20 @@ func jinit_AdvancedRTSLayerFormFactory_2(label, itemArrayFactoryInterface):
     super.jinit_RTSLayerFormFactory_0()
     self.jfields_AdvancedRTSLayerFormFactory()
     var scrollSelectionForm = ScrollSelectionForm.getNullScrollSelectionForm_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     while true:
         var items = itemArrayFactoryInterface.getItems_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance_2(label, items)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.scrollSelectionForm = scrollSelectionForm
     return self
 

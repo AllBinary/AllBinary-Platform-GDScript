@@ -16,9 +16,9 @@ func jinit_ProgressMidlet_1(clientInformationFactory):
     super.jinit_AllBinaryMidlet_0()
     self.jfields_ProgressMidlet()
     preInit_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.abeClientInformation = clientInformationFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func preInit_0():
@@ -26,27 +26,27 @@ func preInit_0():
 
 func exitProgress_1(isProgress):
     var processor = MidletExitProcessorFactory.getInstance_0().getExitInstance_1(self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     while true:
         var primaryThreadPool = PrimaryThreadPool.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var runnable = ExitRunnable.new().jinit_ExitRunnable_3(self, processor, isProgress)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         primaryThreadPool.runTask_1(runnable)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil_ProgressMidlet.put_4(self.commonStrings.EXCEPTION, self, "exit", e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         while true:
             processor.process_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             break
-        if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+        if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e2 = JThrowable.take()
             self.logUtil_ProgressMidlet.put_4(self.commonStrings.EXCEPTION, self, "exit", e)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

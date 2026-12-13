@@ -28,7 +28,7 @@ func jinit_WorkSound_0():
     jclinit_WorkSound()
     super.jinit_CompositeSound_1("resource:/wav/work.wav")
     self.jfields_WorkSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

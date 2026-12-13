@@ -18,5 +18,5 @@ func jinit_MidletExitProcessor_1(midlet):
 
 func process_0():
     System.exit_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

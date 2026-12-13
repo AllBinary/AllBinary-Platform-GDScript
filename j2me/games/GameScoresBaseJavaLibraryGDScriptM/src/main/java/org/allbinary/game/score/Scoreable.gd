@@ -33,10 +33,10 @@ func jinit_Scoreable_1(points):
     return self
 
 func addPoints_1(points):
-    self.points = J.jint(self.points + points)
+    self.points = (((int(self.points + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func removePoints_1(points):
-    self.points = J.jint(self.points - points)
+    self.points = (((int(self.points - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func setPoints_1(points):
     self.points = points

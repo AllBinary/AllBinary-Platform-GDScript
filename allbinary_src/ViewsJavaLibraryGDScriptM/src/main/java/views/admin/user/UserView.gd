@@ -1,0 +1,42 @@
+# Generated Code Do Not Modify
+# package views.admin.user
+class_name UserView
+extends HttpContextView
+
+const jinterfaces_UserView = " "
+const jclassname_UserView = "views.admin.user.UserView"
+var logUtil = null
+var user = null
+
+func jfields_UserView():
+    self.logUtil = LogUtil.getInstance_0()
+    return self
+
+func jinit_UserView_1(transformInfoInterface):
+    super.jinit_HttpContextView_1(transformInfoInterface)
+    self.jfields_UserView()
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    return self
+
+func addDomNodeInterfaces_0():
+    addDomNodeInterface_1(UserDomNode.new().jinit_UserDomNode_1(self.user))
+    if JThrowable.any_pending and JThrowable.pending != null: return
+
+func view_0():
+    while true:
+        addDomNodeInterfaces_0()
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var jreturnN67489 = super.view_0()
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN67489
+        break
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+        var e = JThrowable.take()
+        if LogConfigTypes.jget_LOGGING().contains_1(LogConfigTypeFactory.getInstance_0().TAGHELPERERROR):
+            self.logUtil.put_4(self.commonStrings.EXCEPTION, self, "view()", e)
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        JThrowable.jraise(e)
+        return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+

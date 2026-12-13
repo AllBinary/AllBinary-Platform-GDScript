@@ -36,5 +36,5 @@ static func getInstance_0():
     return PlatformRecordIdUtil.instance
 
 func getRecordId_2(abeClientInformation, baseRecordId):
-    return StringMaker.new().jinit_StringMaker_0().append_1(abeClientInformation.toShortString_0()).append_1(CommonSeps.getInstance_0().UNDERSCORE).append_1(self.PLATFORM_SHORT_NAME).append_1(baseRecordId).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(abeClientInformation.toShortString_0()).append_1(CommonSeps.getInstance_0().UNDERSCORE).append_1(self.PLATFORM_SHORT_NAME).append_1(baseRecordId))
 

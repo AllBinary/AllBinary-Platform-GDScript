@@ -32,7 +32,7 @@ func jinit_NullLayer_0():
     jclinit_NullLayer()
     super.jinit_Layer_2(0, 0)
     self.jfields_NullLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_1(graphics):

@@ -12,8 +12,8 @@ func jfields_CustomTextBox2():
 func jinit_CustomTextBox2_8(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor):
     super.jinit_CustomTextBox_8(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
     self.jfields_CustomTextBox2()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     getTextFieldItem_0().setFocus_1(true)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

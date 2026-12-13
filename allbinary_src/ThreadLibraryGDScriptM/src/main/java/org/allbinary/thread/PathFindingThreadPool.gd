@@ -32,16 +32,16 @@ func jinit_PathFindingThreadPool_3(poolName, numThreads, priority):
     jclinit_PathFindingThreadPool()
     super.jinit_ThreadPool_3(poolName, numThreads, ThreadPool.jget_NORMAL_PRIORITY())
     self.jfields_PathFindingThreadPool()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func runTaskWithPriority_1(task):
     super.runTaskWithPriority_1(task)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func runTask_1(task):
     super.runTask_1(task)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func startTask_1(task):
     pass

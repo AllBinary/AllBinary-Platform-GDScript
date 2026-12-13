@@ -31,16 +31,16 @@ func jinit_PathFindingNodeCost_3(parent, geographicMapCellPosition, pathFindingN
     jclinit_PathFindingNodeCost()
     super.jinit_PathFindingNode_2(parent, geographicMapCellPosition)
     self.jfields_PathFindingNodeCost()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.pathFindingNodeCostInfoP = pathFindingNodeCostInfo
     if (self.geographicMapCellPosition == null):
         JThrowable.jraise(Exception.new().jinit_Exception_1("No GeographicMapCellPosition"))
         return self
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if (getPathFindingNodeCostInfo_0() == null):
         JThrowable.jraise(Exception.new().jinit_Exception_1("No PathFindingNodeCostInfo"))
         return self
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getPathFindingNodeCostInfo_0():
@@ -54,24 +54,24 @@ func compareTo_1(pathFindingNodeCost):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(getClass_0().getName_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonLabels.getInstance_0().COLON_SEP)
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(getPathFindingNodeCostInfo_0().toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(getPathFindingNodeCostInfo_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Path: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(J.d_toString_0(self.geographicMapCellPosition))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var pathFindingNode = self.parent
     while (pathFindingNode != null):
         stringBuffer.append_1(J.d_toString_0(pathFindingNode.geographicMapCellPosition))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.append_1(self.commonSeps.SPACE)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         pathFindingNode = pathFindingNode.parent
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

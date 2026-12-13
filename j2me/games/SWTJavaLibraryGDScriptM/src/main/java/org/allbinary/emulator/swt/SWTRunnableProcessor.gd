@@ -37,5 +37,5 @@ func jinit_SWTRunnableProcessor_0():
 
 func process_1(display):
     self.runnable.run_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

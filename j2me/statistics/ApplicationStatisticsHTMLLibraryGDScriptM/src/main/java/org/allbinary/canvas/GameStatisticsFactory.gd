@@ -39,13 +39,13 @@ static func getInstance_0():
 func add_1(string):
     if (self.stringBuffer.length_0() > 12000):
         self.stringBuffer.delete_2(0, self.stringBuffer.length_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.stringBuffer.append_1("Old Stats Cleared")
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.stringBuffer.append_1(string)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
-    return StringMaker.new().jinit_StringMaker_0().append_1(super.toString_0()).append_1(self.stringBuffer.toString_0()).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(super.toString_0()).append_1(J.d_toString_0(self.stringBuffer)))
 

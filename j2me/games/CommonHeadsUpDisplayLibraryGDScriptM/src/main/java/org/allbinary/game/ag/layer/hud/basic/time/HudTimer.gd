@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_HudTimer = " "
 const jclassname_HudTimer = "org.allbinary.game.ag.layer.hud.basic.time.HudTimer"
-var startTime = J.jint(-1)
+var startTime = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 var hundredthTime = 0
 var maxTime = 0
 var modifier = 0
@@ -25,8 +25,8 @@ func jinit_HudTimer_1(maxTime):
     super.jinit_JObject_0()
     self.jfields_HudTimer()
     self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(maxTime)
-    if JThrowable.pending != null: return self
-    self.maxTime = maxTime
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.maxTime = J.jd2l(maxTime)
     return self
 
 func start_0():
@@ -46,11 +46,11 @@ func update_0():
         if (self.startTime > 0):
             self.hundrethsString = self.MAX
     elif (lastLowerTime != self.hundredthTime):
-        self.hundrethsString = self.primitiveLongUtil.getCharArray_1(J.jint(self.hundredthTime))
-        if JThrowable.pending != null: return
+        self.hundrethsString = self.primitiveLongUtil.getCharArray_1(J.jd2i(self.hundredthTime))
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.totalDigits = self.primitiveLongUtil.getCurrentTotalDigits_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reduce_1(value):
     self.modifier = (self.modifier - value)

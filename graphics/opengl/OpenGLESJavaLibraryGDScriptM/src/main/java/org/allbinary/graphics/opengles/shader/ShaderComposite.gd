@@ -61,5 +61,5 @@ func jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShader
 
 func init_1(gl):
     self.programHandle = self.shaderInitializer.init_3(gl, self.shaderArray, self.compositeShaderUpdater.attributeArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

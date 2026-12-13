@@ -19,17 +19,17 @@ func jinit_VectorExplosionAnimationFactory_2(basicColor, animationBehaviorFactor
     self.jfields_VectorExplosionAnimationFactory()
     self.animationBehaviorFactory = animationBehaviorFactory
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getInstanceAnimation_1(animationInterface):
     var vectorRotationAnimationInterface = animationInterface
     var frame = vectorRotationAnimationInterface.getFrame_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var framePoints = vectorRotationAnimationInterface.getPoints_1(frame)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var points = self.vectorExplosionGenerator.getInstance_3(framePoints, 6, self.vectorExplosionGenerator.ROTATION)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return VectorRotationAnimation.new().jinit_VectorRotationAnimation_3(points, getBasicColorP_0(), self.animationBehaviorFactory.getOrCreateInstance_0())
 
 func setBasicColorP_1(basicColor):

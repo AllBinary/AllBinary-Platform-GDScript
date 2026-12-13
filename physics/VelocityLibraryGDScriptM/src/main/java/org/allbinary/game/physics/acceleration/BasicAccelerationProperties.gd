@@ -15,9 +15,9 @@ func jinit_BasicAccelerationProperties_2(forward, reverse):
     super.jinit_JObject_0()
     self.jfields_BasicAccelerationProperties()
     setForward_1(forward)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setReverse_1(reverse)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setReverse_1(reverse):

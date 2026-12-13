@@ -18,5 +18,5 @@ func jinit_NextUnremoveableProcessor_1(updateMeasurementProcessor):
 
 func process_0():
     self.updateMeasurementProcessor.setNextUnremoveableProcess_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

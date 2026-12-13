@@ -38,12 +38,12 @@ func getThrowable_0():
 
 func toString_0():
     var className = CommonStrings.getInstance_0().EMPTY
-    if JThrowable.pending != null: return J.jnil()
-    var clazz = self.anyType.getClass_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var clazz = J.d_getClass_0(self.anyType)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (clazz.getName_0() != null):
         className = clazz.getName_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.logFormatUtil.get_4(className, self.functionName, self.specialMessage, self.exception)
 

@@ -32,26 +32,26 @@ func jinit_UpGameKeyEventHandlerBase_0():
 func addListener_1(playerGameInput):
     if (not self.list.contains_1(playerGameInput)):
         self.list.add_1(playerGameInput)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListenerSingleThreaded_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_1(eventObject):
     if true:
@@ -68,50 +68,50 @@ func fireEvent_1(eventObject):
             while true:
                 var playerGameInput = self.list.objectArray[index]
                 playerGameInput.onUpGameKeyEvent_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.fireEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_2(eventObject, eventListenerInterface):
     var upGameKeyEventListenerInterface = eventListenerInterface
     upGameKeyEventListenerInterface.onUpGameKeyEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = self.list.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(super.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(UpGameKeyEventHandlerBase.TOTAL_LISTENERS)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(size)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             while true:
                 var eventListenerInterface = self.list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 stringBuffer.append_1(UpGameKeyEventHandlerBase.LISTENER_LABEL)
-                if JThrowable.pending != null: break
-                stringBuffer.append_1(eventListenerInterface.toString_0())
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
+                stringBuffer.append_1(J.d_toString_0(eventListenerInterface))
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.TOSTRING, e)
-                if JThrowable.pending != null: return J.jnil()
-            if JThrowable.pending != null: return J.jnil()
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

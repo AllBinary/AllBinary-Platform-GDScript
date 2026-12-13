@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_DownOrientationInputToGameKeyEventAction()
     if J.jsame(DownOrientationInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         DownOrientationInputToGameKeyEventAction.instance = DownOrientationInputToGameKeyEventAction.new().jinit_DownOrientationInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return DownOrientationInputToGameKeyEventAction.instance
 
 func jinit_DownOrientationInputToGameKeyEventAction_0():
     jclinit_DownOrientationInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Down Action", OrientationMotionGestureFactory.getInstance_0().DOWN, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_DownOrientationInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

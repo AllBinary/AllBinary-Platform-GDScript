@@ -20,7 +20,7 @@ func jinit_SingleSensorGameUpdateProcessor_0():
 
 func process_1(anyType):
     setNoSensors_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func sendNotifications_1(anyType):
     pass

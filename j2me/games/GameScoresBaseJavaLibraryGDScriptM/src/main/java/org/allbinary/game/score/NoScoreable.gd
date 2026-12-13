@@ -32,7 +32,7 @@ func jinit_NoScoreable_0():
     jclinit_NoScoreable()
     super.jinit_Scoreable_1(0)
     self.jfields_NoScoreable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func addPoints_1(points):

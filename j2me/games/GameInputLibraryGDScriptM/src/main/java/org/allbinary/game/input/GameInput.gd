@@ -22,31 +22,31 @@ func jinit_GameInput_2(gameKeyEventList, removalGameKeyEventList):
     self.gameKeyEventList = gameKeyEventList
     self.removalGameKeyEventList = removalGameKeyEventList
     self.isRemoveDuplicateKeyPresses = Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().REMOVE_DUPLICATE_KEY_PRESSES)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func add_1(gameKeyEvent):
     if (self.isRemoveDuplicateKeyPresses and self.gameKeyEventList.contains_1(gameKeyEvent)):
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (gameKeyEvent != null):
         self.gameKeyEventList.add_1(gameKeyEvent)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         self.logUtil.putF_3("Danger Passed Null GameKeyEvent", self, self.commonStrings.ADD)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addForRemoval_1(gameKeyEvent):
     self.removalGameKeyEventList.add_1(gameKeyEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isForRemoval_1(gameKeyEvent):
     return self.removalGameKeyEventList.contains_1(gameKeyEvent)
 
 func clear_0():
     self.gameKeyEventList.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeNonAIInputGameKeyEvents_0():
     var list = self.gameKeyEventList
@@ -65,15 +65,15 @@ func removeNonAIInputGameKeyEvents_0():
             gameKeyEvent = list.objectArray[index]
             if (gameKeyEvent.getSourceId_0() != 1):
                 list.removeAt_1(index)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
     var removeList = self.removalGameKeyEventList
     var list = self.gameKeyEventList
     var size = removeList.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
@@ -91,13 +91,13 @@ func update_0():
                     if not ((jtemp4 >= 0)): break
                     if J.jsame(list.objectArray[index2], anyType):
                         list.removeAt_1(index2)
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     removeList.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getRemovalGameKeyEventList_0():
     return self.removalGameKeyEventList

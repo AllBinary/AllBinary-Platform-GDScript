@@ -29,13 +29,13 @@ func jfields_HealPickedUpLayerInterfaceFactory():
 static func init_0():
     jclinit_HealPickedUpLayerInterfaceFactory()
     HealPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = HealPickedUpLayerInterfaceFactory.new().jinit_HealPickedUpLayerInterfaceFactory_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func jinit_HealPickedUpLayerInterfaceFactory_0():
     jclinit_HealPickedUpLayerInterfaceFactory()
     super.jinit_PickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance_0().HEAL, IconLayerFactory.getInstance_3(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(HealthResources.getInstance_0().RESOURCE).getInstance_1(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(HealthResources.getInstance_0().RESOURCE).getInstance_1(0))
     self.jfields_HealPickedUpLayerInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getTotal_0():
@@ -47,5 +47,5 @@ static func getInstance_0():
 
 func process_1(sourceLayerInterface):
     self.pool.visit_1(sourceLayerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

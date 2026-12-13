@@ -12,10 +12,10 @@ func jfields_SpecialDownGameInputProcessor():
 func jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer):
     super.jinit_SpecialGameInputProcessor_1(collidableDestroyableDamageableLayer)
     self.jfields_SpecialDownGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.collidableDestroyableDamageableLayer.down_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

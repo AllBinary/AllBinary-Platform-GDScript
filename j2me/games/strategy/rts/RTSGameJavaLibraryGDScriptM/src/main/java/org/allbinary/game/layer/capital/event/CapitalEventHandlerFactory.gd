@@ -33,26 +33,26 @@ func jinit_CapitalEventHandlerFactory_0():
 
 static func jstaticinit0():
     if true:
-        var index = J.jint(J.jlen(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1)
+        var index = (((int(J.jlen(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             CapitalEventHandlerFactory.capitalEventHandlerArray[index] = CapitalEventHandler.new().jinit_CapitalEventHandler_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_1(groupInterface):
     jclinit_CapitalEventHandlerFactory()
-    var groupId = groupInterface.getGroupId_0()
-    if JThrowable.pending != null: return J.jnil()
+    var groupId = J.jd2i(groupInterface.getGroupId_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return CapitalEventHandlerFactory.capitalEventHandlerArray[groupId]
 
 static func removeAll_0():
     jclinit_CapitalEventHandlerFactory()
     if true:
-        var index = J.jint(J.jlen(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1)
+        var index = (((int(J.jlen(CapitalEventHandlerFactory.capitalEventHandlerArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             CapitalEventHandlerFactory.capitalEventHandlerArray[index].removeAllListeners_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

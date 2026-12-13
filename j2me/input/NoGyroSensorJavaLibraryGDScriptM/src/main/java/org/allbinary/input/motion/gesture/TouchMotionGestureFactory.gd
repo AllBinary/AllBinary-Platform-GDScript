@@ -42,8 +42,8 @@ static func getInstance_0():
     jclinit_TouchMotionGestureFactory()
     if J.jsame(TouchMotionGestureFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         TouchMotionGestureFactory.instance = TouchMotionGestureFactory.new().jinit_TouchMotionGestureFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return TouchMotionGestureFactory.instance
 
 func jinit_TouchMotionGestureFactory_0():
@@ -51,34 +51,34 @@ func jinit_TouchMotionGestureFactory_0():
     super.jinit_JObject_0()
     self.jfields_TouchMotionGestureFactory()
     var MAX = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return self
-    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 3), "Left Touch")
-    if JThrowable.pending != null: return self
-    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 4), "Right Touch")
-    if JThrowable.pending != null: return self
-    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 5), "Up Touch")
-    if JThrowable.pending != null: return self
-    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 6), "Down Touch")
-    if JThrowable.pending != null: return self
-    self.PRESSED = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 7), "Screen Press")
-    if JThrowable.pending != null: return self
-    self.RELEASED = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 8), "Released")
-    if JThrowable.pending != null: return self
-    self.DIAGONAL_DOWN_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 9), "Diagonal Dn R")
-    if JThrowable.pending != null: return self
-    self.DIAGONAL_DOWN_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 10), "Diagonal Dn L")
-    if JThrowable.pending != null: return self
-    self.DIAGONAL_UP_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 11), "Diagonal Up R")
-    if JThrowable.pending != null: return self
-    self.DIAGONAL_UP_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 12), "Diagonal Up L")
-    if JThrowable.pending != null: return self
-    self.SCROLL_UP = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 13), "Scroll Up")
-    if JThrowable.pending != null: return self
-    self.SCROLL_DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 14), "Scroll Down")
-    if JThrowable.pending != null: return self
-    self.NO_MOTION = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 2), "No Motion")
-    if JThrowable.pending != null: return self
-    self.LAST_MOTION = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 19), "Last Motion")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Touch")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Touch")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Touch")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 6) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Touch")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.PRESSED = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Screen Press")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.RELEASED = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 8) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Released")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DIAGONAL_DOWN_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Dn R")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DIAGONAL_DOWN_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Dn L")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DIAGONAL_UP_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 11) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Up R")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DIAGONAL_UP_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 12) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Diagonal Up L")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SCROLL_UP = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 13) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Scroll Up")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SCROLL_DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 14) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Scroll Down")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.NO_MOTION = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Motion")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LAST_MOTION = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 19) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Last Motion")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

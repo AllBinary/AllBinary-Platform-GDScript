@@ -22,23 +22,23 @@ func jinit_EmulatorCustomRenderer_0():
 
 func onSurfaceCreated_2(gl, eglConfig):
     self.logUtil.putF_3(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var initEmulatorFactory = InitEmulatorFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (not initEmulatorFactory.isInitEmulator_0()):
         while true:
             var WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
             while (not initEmulatorFactory.isInitEmulator_0()):
                 PreLogUtil.put_3(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 JThread.sleep_1(180)
-                if JThrowable.pending != null: break
-            if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             break
-        if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+        if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e = JThrowable.take()
             self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

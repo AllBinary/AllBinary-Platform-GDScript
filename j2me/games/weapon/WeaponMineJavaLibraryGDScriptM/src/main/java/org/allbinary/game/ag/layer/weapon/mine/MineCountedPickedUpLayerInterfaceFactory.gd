@@ -33,13 +33,13 @@ func jfields_MineCountedPickedUpLayerInterfaceFactory():
 static func init_0():
     jclinit_MineCountedPickedUpLayerInterfaceFactory()
     MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = MineCountedPickedUpLayerInterfaceFactory.new().jinit_MineCountedPickedUpLayerInterfaceFactory_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func jinit_MineCountedPickedUpLayerInterfaceFactory_0():
     jclinit_MineCountedPickedUpLayerInterfaceFactory()
     super.jinit_CountedPickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance_0().MINE, IconLayerFactory.getInstance_3(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(MineWeaponResources.getInstance_0().DROP_ICON_RESOURCE).getInstance_1(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(MineWeaponResources.getInstance_0().DROP_RESOURCE).getInstance_1(0))
     self.jfields_MineCountedPickedUpLayerInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():
@@ -51,9 +51,9 @@ func getTotal_0():
 
 func getNextInstance_4(hashtable, x, y, z):
     var sourceLayerInterface = hashtable.get_1(self.smallIntegerSingletonFactory.getAt_1(0))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var angle = hashtable.get_1(self.smallIntegerSingletonFactory.getAt_1(1))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var scoreableInterface = sourceLayerInterface
     return self.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(sourceLayerInterface, x, y, z, J.d_intValue_0(angle), 0, self.weaponProperties, scoreableInterface)
 

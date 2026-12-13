@@ -16,15 +16,15 @@ func jinit_AllAnalogControllerVisitor_0():
 
 func process_2(allbinaryLayerManager, analogLocationInputProcessor):
     var analogLocationInputList = AnalogLocationInputFactory.getInstance_0().getList_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var analogLocationInput = null
     if true:
-        var index = J.jint(analogLocationInputList.size_0() - 1)
+        var index = (((int(analogLocationInputList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             analogLocationInput = analogLocationInputList.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             analogLocationInputProcessor.process_2(allbinaryLayerManager, analogLocationInput)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

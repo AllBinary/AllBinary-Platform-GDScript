@@ -37,9 +37,9 @@ func jinit_Layer_2(width, height):
     super.jinit_JObject_0()
     self.jfields_Layer()
     setLayerWidth_1(width)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setLayerHeight_1(height)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setPosition_3(x, y, z):
@@ -48,13 +48,13 @@ func setPosition_3(x, y, z):
     self.z = z
 
 func moveDXY_2(dx, dy):
-    self.x = J.jint(self.x + dx)
-    self.y = J.jint(self.y + dy)
+    self.x = (((int(self.x + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.y = (((int(self.y + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func moveDXYZ_3(dx, dy, dz):
-    self.x = J.jint(self.x + dx)
-    self.y = J.jint(self.y + dy)
-    self.z = J.jint(self.z + dz)
+    self.x = (((int(self.x + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.y = (((int(self.y + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.z = (((int(self.z + dz) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getXP_0():
     return self.x
@@ -82,24 +82,24 @@ func isVisible_0():
 
 func paint_1(graphics):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var canvasStrings = CanvasStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(commonStrings.NOT_IMPLEMENTED, self, canvasStrings.PAINT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setLayerWidth_1(width):
     if (width < 0):
         JThrowable.jraise(IllegalArgumentException.new().jinit_IllegalArgumentException_0())
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.width = width
 
 func setLayerHeight_1(height):
     if (height < 0):
         JThrowable.jraise(IllegalArgumentException.new().jinit_IllegalArgumentException_0())
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.height = height
 
 func toStringAppend_1(stringBuffer):

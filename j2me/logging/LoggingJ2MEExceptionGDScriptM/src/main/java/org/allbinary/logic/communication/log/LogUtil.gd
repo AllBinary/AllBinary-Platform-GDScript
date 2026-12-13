@@ -42,17 +42,17 @@ func putL_1(log):
     if J.jsame(log, LogFactory.jget_LOG()):
         return
     var exception = log.getThrowable_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (exception == null):
         return
     var specialMessage = log.getSpecialMessage_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var anyType = log.getObject_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var functionName = log.getFunctionName_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     put_4(specialMessage, anyType, functionName, exception)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func putF_3(specialMessage, anyType, functionName):
     pass
@@ -62,15 +62,15 @@ func putFS_3(specialMessage, className, functionName):
 
 func put_4(specialMessage, anyType, functionName, exception):
     var className = CommonStrings.getInstance_0().EMPTY
-    if JThrowable.pending != null: return
-    if (anyType.getClass_0().getName_0() != null):
-        className = J.jnewstring(anyType.getClass_0().getName_0())
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    if (J.d_getClass_0(anyType).getName_0() != null):
+        className = J.jnewstring(J.d_getClass_0(anyType).getName_0())
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var message = self.logFormatUtil.get_4(className, functionName, specialMessage, exception)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     System.out.print_1(self.LOG_SUCCESS)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     System.out.println_1(message)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

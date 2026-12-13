@@ -16,31 +16,31 @@ func jinit_GeologicalResource_1(initTotal):
     self.jfields_GeologicalResource()
     self.initTotal = initTotal
     init_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
     setTotal_1(self.initTotal)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(value):
     var max = Integer.MAX_VALUE
-    if (J.jint(getTotal_0() + value) > max):
+    if ((((int(getTotal_0() + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > max):
         setTotal_1(max)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        setTotal_1(J.jint(getTotal_0() + value))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        setTotal_1((((int(getTotal_0() + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(value):
-    if (J.jint(getTotal_0() - value) < 0):
+    if ((((int(getTotal_0() - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < 0):
         setTotal_1(0)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        setTotal_1(J.jint(getTotal_0() - value))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        setTotal_1((((int(getTotal_0() - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTotal_0():
     return self.total

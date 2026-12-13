@@ -17,7 +17,7 @@ func jinit_RectangleCollisionPointUtil_0():
 
 static func allPointsInside_5(rectX1, rectY1, rectX2, rectY2, list):
     var rectangleCollisionUtil = RectangleCollisionUtil.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var point = null
     if true:
         var index = list.size_0()
@@ -33,13 +33,13 @@ static func allPointsInside_5(rectX1, rectY1, rectX2, rectY2, list):
             point = list.objectArray[index]
             if (not rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, point.getX_0(), point.getY_0())):
                 return false
-            if JThrowable.pending != null: return false
-    if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return true
 
 static func allPointsInsideCell_7(rectX1, rectY1, rectX2, rectY2, list, xCellSize, yCellSize):
     var rectangleCollisionUtil = RectangleCollisionUtil.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var point = null
     if true:
         var index = list.size_0()
@@ -53,9 +53,9 @@ static func allPointsInsideCell_7(rectX1, rectY1, rectX2, rectY2, list, xCellSiz
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             point = list.objectArray[index]
-            if (not rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, J.jint(point.getX_0() * xCellSize), J.jint(point.getY_0() * yCellSize))):
+            if (not rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, (((int(point.getX_0() * xCellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(point.getY_0() * yCellSize) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
                 return false
-            if JThrowable.pending != null: return false
-    if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return true
 

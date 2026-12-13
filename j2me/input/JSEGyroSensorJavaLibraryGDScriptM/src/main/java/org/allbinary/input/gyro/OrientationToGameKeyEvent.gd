@@ -16,11 +16,11 @@ func jinit_OrientationToGameKeyEvent_0():
     self.jfields_OrientationToGameKeyEvent()
     if Features.getInstance_0().isFeature_1(SensorFeatureFactory.getInstance_0().NO_ORIENTATION):
         self.allBinaryGyroSensor = NoGyroSensor.new().jinit_NoGyroSensor_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
     else:
         JThrowable.jraise(Exception.new().jinit_Exception_1("Not Such Feature"))
         return self
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setAllBinaryGyroSensor_1(allBinaryGyroSensor):

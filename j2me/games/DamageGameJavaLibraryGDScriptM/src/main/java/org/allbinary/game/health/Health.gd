@@ -57,60 +57,60 @@ func jinit_Health_1(maxHealth):
     super.jinit_JObject_0()
     self.jfields_Health()
     setMaxHealth_1(maxHealth)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setHealth_1(maxHealth)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func heal_1(ahealth):
-    var newHealth = J.jint(getHealth_0() + ahealth)
-    if JThrowable.pending != null: return
+    var newHealth = (((int(getHealth_0() + ahealth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (newHealth > getMaxHealth_0()):
         setHealth_1(getMaxHealth_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setHealth_1(newHealth)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func healMax_0():
     setHealth_1(getMaxHealth_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isDamaged_0():
     if (getHealth_0() != getMaxHealth_0()):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func damage_1(ahealth):
     if (ahealth < 0):
         var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1("******* Trying to heal when damaging. Damage: ")
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendint_1(ahealth)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(toString_0())
-        if JThrowable.pending != null: return
-        ForcedLogUtil.log_2(stringBuffer.toString_0(), self)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        ForcedLogUtil.log_2(J.d_toString_0(stringBuffer), self)
+        if JThrowable.any_pending and JThrowable.pending != null: return
         return
-    if JThrowable.pending != null: return
-    var health = J.jint(getHealth_0() - ahealth)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    var health = (((int(getHealth_0() - ahealth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setHealth_1(health)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isAlive_0():
     if (getHealth_0() <= 0):
         return false
     else:
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func getMaxHealth_0():
     return self.maxHealth
@@ -121,16 +121,16 @@ func setMaxHealth_1(maxHealth):
 func setHealth_1(health):
     if (health > getMaxHealth_0()):
         self.health = getMaxHealth_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     elif (health < 0):
         self.health = 0
     else:
         self.health = health
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.healthListenerInterface != null):
         self.healthListenerInterface.onHealthChange_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getHealth_0():
     return self.health
@@ -140,14 +140,14 @@ func addListener_1(healthGraphic):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(Health.HEALTH_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.health)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(Health.MAX_HEALTH_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.maxHealth)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

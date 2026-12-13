@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_RightOrientationInputToGameKeyEventAction()
     if J.jsame(RightOrientationInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         RightOrientationInputToGameKeyEventAction.instance = RightOrientationInputToGameKeyEventAction.new().jinit_RightOrientationInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return RightOrientationInputToGameKeyEventAction.instance
 
 func jinit_RightOrientationInputToGameKeyEventAction_0():
     jclinit_RightOrientationInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", OrientationMotionGestureFactory.getInstance_0().RIGHT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_RightOrientationInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

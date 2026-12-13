@@ -19,7 +19,7 @@ func jinit_Group_2(teamName, teamId):
     self.jfields_Group()
     self.teamId = teamId
     setName_1(teamName)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getGroupName_0():
@@ -28,19 +28,19 @@ func getGroupName_0():
 func setName_1(name):
     self.name = name
     var groupCommonFactory = GroupCommonFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(groupCommonFactory.GROUP_NAME_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(self.name)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(groupCommonFactory.ID_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendshort_1(self.teamId)
-    if JThrowable.pending != null: return
-    self.string = stringBuffer.toString_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.string = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getGroupId_0():
     return self.teamId

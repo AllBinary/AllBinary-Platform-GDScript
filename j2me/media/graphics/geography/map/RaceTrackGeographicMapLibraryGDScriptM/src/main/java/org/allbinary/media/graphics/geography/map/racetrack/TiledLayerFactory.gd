@@ -16,11 +16,11 @@ func jinit_TiledLayerFactory_0():
 
 func getInstance_1(raceTrackData):
     var mapArray = raceTrackData.getMapArray_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return TiledLayer.new().jinit_TiledLayer_5(J.jlen(mapArray[0]), J.jlen(mapArray), raceTrackData.getTileSetImage_0(), raceTrackData.getCellWidth_0(), raceTrackData.getCellHeight_0())
 
 func getMiniInstance_1(raceTrackData):
     var mapArray = raceTrackData.getMapArray_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return TiledLayer.new().jinit_TiledLayer_5(J.jlen(mapArray[0]), J.jlen(mapArray), raceTrackData.getMiniTileSetImage_0(), raceTrackData.getMiniCellWidth_0(), raceTrackData.getMiniCellHeight_0())
 

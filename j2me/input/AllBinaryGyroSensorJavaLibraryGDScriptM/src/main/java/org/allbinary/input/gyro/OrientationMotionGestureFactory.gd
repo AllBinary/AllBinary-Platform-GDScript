@@ -34,8 +34,8 @@ static func getInstance_0():
     jclinit_OrientationMotionGestureFactory()
     if J.jsame(OrientationMotionGestureFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         OrientationMotionGestureFactory.instance = OrientationMotionGestureFactory.new().jinit_OrientationMotionGestureFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return OrientationMotionGestureFactory.instance
 
 func jinit_OrientationMotionGestureFactory_0():
@@ -43,18 +43,18 @@ func jinit_OrientationMotionGestureFactory_0():
     super.jinit_JObject_0()
     self.jfields_OrientationMotionGestureFactory()
     var MAX = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return self
-    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 20), "Left Orient")
-    if JThrowable.pending != null: return self
-    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 21), "Right Orient")
-    if JThrowable.pending != null: return self
-    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 22), "Up Orient")
-    if JThrowable.pending != null: return self
-    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 23), "Down Orient")
-    if JThrowable.pending != null: return self
-    self.ROLL_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 24), "Roll Left")
-    if JThrowable.pending != null: return self
-    self.ROLL_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 25), "Roll Right")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 20) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Orient")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 21) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Orient")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 22) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Orient")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 23) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Orient")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.ROLL_LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 24) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Roll Left")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.ROLL_RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 25) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Roll Right")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

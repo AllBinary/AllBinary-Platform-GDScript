@@ -16,11 +16,11 @@ func jinit_TileLayerPositionIntoViewPositionUtil_0():
 
 static func init_2(gameCanvasInterface, viewPosition):
     var geographicMapCompositeInterface = gameCanvasInterface.getLayerManager_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     viewPosition.setTiledLayer_1(tiledLayer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

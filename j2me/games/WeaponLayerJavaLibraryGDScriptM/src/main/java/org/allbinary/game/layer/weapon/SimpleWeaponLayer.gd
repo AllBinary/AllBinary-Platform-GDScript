@@ -15,8 +15,8 @@ static func createDestroyed_0():
 func jinit_SimpleWeaponLayer_8(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition):
     super.jinit_WeaponLayer_8(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
     self.jfields_SimpleWeaponLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setCollidableInferface_1(CollidableWeaponBehavior.new().jinit_CollidableWeaponBehavior_1(true))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

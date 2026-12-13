@@ -42,13 +42,13 @@ func isRunning_1(thread):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func join_1(thread):
     if ThreadUtil.getInstance_0().isRunning_1(thread):
         self.logUtil.putF_3("Waiting for Thread To Join/End", self, self.JOIN)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         thread.join_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

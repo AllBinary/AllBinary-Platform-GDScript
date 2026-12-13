@@ -35,6 +35,6 @@ static func getInstance_0():
     return LinePathRelativeAnimation.instanceC
 
 func paint_4(graphics, point, nextPoint, tiledLayer):
-    graphics.drawLine_4(J.jint(nextPoint.getX_0() - tiledLayer.getXP_0()), J.jint(nextPoint.getY_0() - tiledLayer.getYP_0()), J.jint(point.getX_0() - tiledLayer.getXP_0()), J.jint(point.getY_0() - tiledLayer.getYP_0()))
-    if JThrowable.pending != null: return
+    graphics.drawLine_4((((int(nextPoint.getX_0() - tiledLayer.getXP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(nextPoint.getY_0() - tiledLayer.getYP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(point.getX_0() - tiledLayer.getXP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(point.getY_0() - tiledLayer.getYP_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

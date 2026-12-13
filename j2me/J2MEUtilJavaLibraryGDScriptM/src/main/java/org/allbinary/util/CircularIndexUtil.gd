@@ -32,9 +32,9 @@ func jinit_CircularIndexUtil_2(index, size):
     super.jinit_JObject_0()
     self.jfields_CircularIndexUtil()
     setSize_1(size)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setIndex_1(index)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func next_0():
@@ -69,12 +69,12 @@ static func createInstanceAt_2(index, max):
 
 func setSize_1(size):
     self.size = size
-    self.lastIndex = J.jint(size - 1)
+    self.lastIndex = (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     self.index = 0
 
 func getSize_0():
     return self.size
 
 func toString_0():
-    return StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().INDEX_LABEL).appendint_1(self.index).append_1("lastIndex: ").appendint_1(self.lastIndex).append_1("size: ").appendint_1(self.size).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().INDEX_LABEL).appendint_1(self.index).append_1("lastIndex: ").appendint_1(self.lastIndex).append_1("size: ").appendint_1(self.size))
 

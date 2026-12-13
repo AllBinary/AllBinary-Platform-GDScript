@@ -38,17 +38,17 @@ func jinit_NoGameNotificationHudSingleton_0():
     self.jfields_NoGameNotificationHudSingleton()
     while true:
         var basicHudFactory = BasicHudFactory.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.gameNotificationHud = NoGameGameNotificationHud.new().jinit_NoGameGameNotificationHud_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getGameNotificationHud_0():

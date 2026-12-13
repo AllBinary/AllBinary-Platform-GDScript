@@ -33,7 +33,7 @@ func jinit_NoCompleteMotionGestureInputEventListener_0():
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onCompleteMotionGestureInputEvent_1(completeMotionGestureInputEvent):
     pass

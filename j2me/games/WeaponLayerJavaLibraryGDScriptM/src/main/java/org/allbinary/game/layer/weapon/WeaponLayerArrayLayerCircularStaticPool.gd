@@ -28,7 +28,7 @@ static func jclinit_WeaponLayerArrayLayerCircularStaticPool():
 
 func jfields_WeaponLayerArrayLayerCircularStaticPool():
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(self.MAX)
-    self.WEAPONLAYER_ARRAY = J.jnewarray(J.jint(self.MAX * 2), null)
+    self.WEAPONLAYER_ARRAY = J.jnewarray((((int(self.MAX * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), null)
     self.TWO_WEAPONLAYER_ARRAY = J.jnewarray(self.MAX, null)
     self.THREE_WEAPONLAYER_ARRAY = J.jnewarray(self.MAX, null)
     return self
@@ -67,8 +67,8 @@ func getWeaponLayerArrays_1(size):
 
 func getInstanceArray_1(size):
     var weaponLayerArray = getWeaponLayerArrays_1(size)[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return weaponLayerArray
 

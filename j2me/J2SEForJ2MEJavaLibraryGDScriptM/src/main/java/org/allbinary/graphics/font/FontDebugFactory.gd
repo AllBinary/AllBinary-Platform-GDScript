@@ -36,5 +36,5 @@ static func getInstance_0():
 
 func setFont_2(font, graphics):
     graphics.setFont_1(font)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

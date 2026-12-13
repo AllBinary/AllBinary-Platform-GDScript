@@ -18,5 +18,5 @@ func jinit_ProgressPaintable_1(progressCanvas):
 
 func paint_1(graphics):
     self.progressCanvas.paint2_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

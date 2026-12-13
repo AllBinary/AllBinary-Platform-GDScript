@@ -19,22 +19,22 @@ func jfields_SequenceAI():
 func jinit_SequenceAI_3(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput):
     super.jinit_ArrayAI_3(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
     self.jfields_SequenceAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAI_1(allBinaryLayerManager):
     getArtificialIntelligenceInterface_0()[self.index].processAI_1(allBinaryLayerManager)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func next_0():
     self.index = J.jint(self.index + 1)
     var artificialIntelligenceInterface = getSelectedArtificialIntelligenceInterface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (artificialIntelligenceInterface.getId_0() == ArtificialIntelligence.jget_AI_ID()):
         var artificialIntelligenceTransitionInterface = artificialIntelligenceInterface
         artificialIntelligenceTransitionInterface.transition_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getIndex_0():
     return self.index
@@ -50,12 +50,12 @@ func getName_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(super.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Selected AI: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(getSelectedArtificialIntelligenceInterface_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

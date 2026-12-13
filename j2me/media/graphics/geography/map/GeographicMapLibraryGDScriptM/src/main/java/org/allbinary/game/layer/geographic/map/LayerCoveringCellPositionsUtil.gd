@@ -38,16 +38,16 @@ static func getInstance_0():
 
 func getAllXY_5(geographicMapInterface, layerInterface, x, y, reusableList):
     var topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY_2(x, y)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return getAll_4(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
 
 func getAll_4(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList):
     reusableList.clear_0()
-    if JThrowable.pending != null: return J.jnil()
-    var columns = J.jdiv(layerInterface.getWidth_0(), geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0())
-    if JThrowable.pending != null: return J.jnil()
-    var rows = J.jdiv(layerInterface.getHeight_0(), geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var columns = (layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var rows = (layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (columns == 0):
         columns = 1
     if (rows == 0):

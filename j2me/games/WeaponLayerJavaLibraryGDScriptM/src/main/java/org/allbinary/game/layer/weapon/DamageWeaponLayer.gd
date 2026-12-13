@@ -12,8 +12,8 @@ func jfields_DamageWeaponLayer():
 func jinit_DamageWeaponLayer_11(name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id, multiPlayerType):
     super.jinit_WeaponLayer_8(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
     self.jfields_DamageWeaponLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setCollidableInferface_1(CollidableDamageWeaponBehavior.new().jinit_CollidableDamageWeaponBehavior_1(true))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

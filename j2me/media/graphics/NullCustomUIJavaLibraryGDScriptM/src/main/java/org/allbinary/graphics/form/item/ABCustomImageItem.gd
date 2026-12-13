@@ -13,7 +13,7 @@ func jfields_ABCustomImageItem():
 func jinit_ABCustomImageItem_6(label, image, layout, altText, basicColor, yOffset):
     super.jinit_ABCustomItem_3(label, basicColor, basicColor)
     self.jfields_ABCustomImageItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getImage_0():

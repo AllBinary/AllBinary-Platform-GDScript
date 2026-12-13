@@ -14,7 +14,7 @@ func jfields_AdjustCustomTextAnimation():
 func jinit_AdjustCustomTextAnimation_5(text, fontSize, dx, dy, animationBehavior):
     super.jinit_CustomTextAnimation_3(text, fontSize, animationBehavior)
     self.jfields_AdjustCustomTextAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.dx = dx
     self.dy = dy
     return self
@@ -32,6 +32,6 @@ func setDy_1(dy):
     self.dy = dy
 
 func paintXY_3(graphics, x, y):
-    super.paintXY_3(graphics, J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    super.paintXY_3(graphics, (((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

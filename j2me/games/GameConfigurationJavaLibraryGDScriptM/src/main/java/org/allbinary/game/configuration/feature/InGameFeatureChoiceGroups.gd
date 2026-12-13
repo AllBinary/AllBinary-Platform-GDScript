@@ -55,5 +55,5 @@ func get_0():
 
 func add_2(name, list):
     self.hashtable.put_2(name, list)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

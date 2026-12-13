@@ -38,15 +38,15 @@ static func getInstance_0():
 
 func fire_0():
     PrimaryPlayerQueueFactory.getInstance_0().add_1(ErrorSound.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     GameNotificationEventHandler.getInstance_0().fireEvent_1(self.gameNotificationEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireWithColor_1(basicColor):
     PrimaryPlayerQueueFactory.getInstance_0().add_1(ErrorSound.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.gameNotificationEvent.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     GameNotificationEventHandler.getInstance_0().fireEvent_1(self.gameNotificationEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

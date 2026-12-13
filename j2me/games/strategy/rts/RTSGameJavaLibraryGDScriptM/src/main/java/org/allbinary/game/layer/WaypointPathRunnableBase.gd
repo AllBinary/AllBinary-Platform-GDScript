@@ -13,8 +13,8 @@ var runningP = false
 
 func jfields_WaypointPathRunnableBase():
     self.layerDistanceUtil = LayerDistanceUtil.getInstance_0()
-    self.pathFindingLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
-    self.targetPathFindingLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
+    self.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
     self.priorityP = Integer.MAX_VALUE
     return self
 
@@ -35,17 +35,17 @@ func setThread_1(thread):
 func setTargetLayer_1(waypointLayer):
     self.targetPathFindingLayer = waypointLayer
     setPriority_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPriority_0():
     var pathFindingLayer = self.pathFindingLayer
     var targetLayer = self.targetPathFindingLayer
     if (targetLayer != null):
         var distance = self.layerDistanceUtil.getDistance_2(targetLayer, pathFindingLayer)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var distanceCategory = J.jdiv(distance, 70)
         self.priorityP = distanceCategory
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTargetLayer_0():
     return self.targetPathFindingLayer

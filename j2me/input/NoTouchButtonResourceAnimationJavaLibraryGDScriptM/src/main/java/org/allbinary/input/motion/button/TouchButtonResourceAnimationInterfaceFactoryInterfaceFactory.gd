@@ -15,33 +15,33 @@ static func createFactory_0():
 func jinit_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_1(name):
     super.jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory_4(name, StdUtil.getInstance_0().createHashtable_0(), StdUtil.getInstance_0().createHashtable_0(), StdUtil.getInstance_0().createHashtable_0())
     self.jfields_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_1(level):
     initImageCache_2(ImageCacheFactory.getInstance_0(), level)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initImageCache_2(imageCache, level):
     if isInitialized_0():
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.init_1(level)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isLoadingLevel_1(level):
     var resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if (level == resourceLoadingLevelFactory.LOAD_TOUCH.getLevel_0()):
         return true
     else:
         return super.isLoadingLevel_1(level)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func isFeature_0():
     if (not Features.getInstance_0().isDefault_1(OpenGLFeatureFactory.getInstance_0().OPENGL)):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

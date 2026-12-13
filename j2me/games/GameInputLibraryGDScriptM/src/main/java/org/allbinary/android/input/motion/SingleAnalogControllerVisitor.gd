@@ -18,7 +18,7 @@ func jinit_SingleAnalogControllerVisitor_1(playerInputId):
 
 func process_2(allbinaryLayerManager, analogLocationInputProcessor):
     var analogLocationInput = AnalogLocationInputFactory.getInstance_0().getInstanceForPlayer_1(self.playerInputId)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     analogLocationInputProcessor.process_2(allbinaryLayerManager, analogLocationInput)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

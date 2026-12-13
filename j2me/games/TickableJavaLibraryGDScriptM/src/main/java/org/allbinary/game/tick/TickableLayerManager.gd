@@ -12,6 +12,6 @@ func jfields_TickableLayerManager():
 func jinit_TickableLayerManager_0():
     super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance_0())
     self.jfields_TickableLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

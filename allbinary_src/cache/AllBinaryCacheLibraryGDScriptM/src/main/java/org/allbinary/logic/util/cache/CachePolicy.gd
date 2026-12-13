@@ -17,9 +17,9 @@ func jinit_CachePolicy_3(name, maxTime, maxSize):
     self.jfields_CachePolicy()
     self.name = name
     setMaxTime_1(maxTime)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setMaxSize_1(maxSize)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getMaxTime_0():

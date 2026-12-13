@@ -29,17 +29,17 @@ func jinit_IconLayer_3(animationInterface, width, height):
     jclinit_IconLayer()
     super.jinit_AllBinaryLayer_3(StringUtil.getInstance_0().EMPTY_STRING, Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, width, height), ViewPosition.getInstanceD_0())
     self.jfields_IconLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.animationInterface = animationInterface
     return self
 
 func paint_1(graphics):
     self.animationInterface.paintXY_3(graphics, self.x, self.y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     self.animationInterface.paintThreedXYZ_4(graphics, self.x, self.y, self.z)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAnimationInterface_0():
     return self.animationInterface

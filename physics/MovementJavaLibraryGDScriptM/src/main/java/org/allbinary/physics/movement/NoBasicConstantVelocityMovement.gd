@@ -12,7 +12,7 @@ func jfields_NoBasicConstantVelocityMovement():
 func jinit_NoBasicConstantVelocityMovement_0():
     super.jinit_BasicConstantVelocityMovement_2(BasicDecimal.jget_ZERO_BIGDECIMAL(), BasicVelocityProperties.new().jinit_BasicVelocityProperties_0())
     self.jfields_NoBasicConstantVelocityMovement()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func process_1(layer):

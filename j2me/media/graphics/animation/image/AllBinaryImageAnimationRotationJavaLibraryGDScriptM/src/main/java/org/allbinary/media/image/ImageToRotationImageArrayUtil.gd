@@ -37,16 +37,16 @@ func jinit_ImageToRotationImageArrayUtil_0():
 
 func generate_3(image, angleIncrement, totalAngle):
     var imageRotationUtil = ImageRotationUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var totalFrames = J.jdiv(totalAngle, angleIncrement)
     var imageArray = J.jnewarray(totalFrames, null)
     imageArray[0] = image
     if true:
         var index = 1
         while (index < totalFrames):
-            imageArray[index] = imageRotationUtil.createRotatedImage_2(image, J.jint(index * angleIncrement))
-            if JThrowable.pending != null: return J.jnil()
+            imageArray[index] = imageRotationUtil.createRotatedImage_2(image, (((int(index * angleIncrement) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return imageArray
 

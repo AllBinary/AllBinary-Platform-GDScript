@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_RollLeftOrientationInputToGameKeyEventAction()
     if J.jsame(RollLeftOrientationInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         RollLeftOrientationInputToGameKeyEventAction.instance = RollLeftOrientationInputToGameKeyEventAction.new().jinit_RollLeftOrientationInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return RollLeftOrientationInputToGameKeyEventAction.instance
 
 func jinit_RollLeftOrientationInputToGameKeyEventAction_0():
     jclinit_RollLeftOrientationInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Roll Left Action", OrientationMotionGestureFactory.getInstance_0().ROLL_LEFT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_RollLeftOrientationInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

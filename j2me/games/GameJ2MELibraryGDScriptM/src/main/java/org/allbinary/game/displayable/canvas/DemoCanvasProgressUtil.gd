@@ -16,19 +16,19 @@ func jinit_DemoCanvasProgressUtil_0():
 
 static func showProgress_1(demoCanvas):
     DemoCanvasProgressUtil.showProgressOptionallyInTheBackground_2(demoCanvas, false)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func showProgressOptionallyInTheBackground_2(demoCanvas, background):
     var progressCanvas = ProgressCanvasFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     progressCanvas.startBackground_1(background)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var paintableArray = J.jnewarray(2, null)
     paintableArray[0] = progressCanvas
     paintableArray[1] = demoCanvas.getDefaultPaintableInterface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     demoCanvas.setDefaultPaintableInterface_1(PaintableComposite.new().jinit_PaintableComposite_1(paintableArray))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     demoCanvas.setPaintableInterface_1(demoCanvas.getDefaultPaintableInterface_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

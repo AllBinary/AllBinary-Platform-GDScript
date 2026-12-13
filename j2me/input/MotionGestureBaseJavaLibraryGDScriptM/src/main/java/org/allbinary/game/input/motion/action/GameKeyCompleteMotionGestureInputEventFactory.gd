@@ -40,17 +40,17 @@ static func getInstance_0():
 
 func add_1(gameKeyCompleteMotionGestureInputEvent):
     self.eventList.add_1(gameKeyCompleteMotionGestureInputEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateAll_0():
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).appendint_1(self.eventList.size_0()).toString_0(), self, "updateAll")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).appendint_1(self.eventList.size_0())), self, "updateAll")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(self.eventList.size_0() - 1)
+        var index = (((int(self.eventList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             var gameKeyCompleteMotionGestureInputEvent = self.eventList.objectArray[index]
             gameKeyCompleteMotionGestureInputEvent.update_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

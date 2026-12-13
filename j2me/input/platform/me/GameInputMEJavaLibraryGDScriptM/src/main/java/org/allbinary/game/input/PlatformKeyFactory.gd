@@ -34,8 +34,8 @@ static func getInstance_0():
     jclinit_PlatformKeyFactory()
     if J.jsame(PlatformKeyFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         PlatformKeyFactory.instance = PlatformKeyFactory.new().jinit_PlatformKeyFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return PlatformKeyFactory.instance
 
 func getString_1(keyCode):

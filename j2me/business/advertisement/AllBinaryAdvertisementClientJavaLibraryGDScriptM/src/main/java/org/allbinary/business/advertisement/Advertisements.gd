@@ -23,32 +23,32 @@ func jinit_Advertisements_0():
 func addPage_1(advertisementProcessorInterface):
     if (not self.pageList.contains_1(advertisementProcessorInterface)):
         self.pageList.add_1(advertisementProcessorInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func startRandomPage_0():
     var size = self.pageList.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (size > 0):
         var random = self.myRandomFactory.getAbsoluteNextInt_1(size)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var advertisementProcessorInterface = self.pageList.objectArray[random]
         advertisementProcessorInterface.start_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processRandomPage_0():
     if LockedUtil.getInstance_0().isLocked_0():
         var size = self.pageList.size_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (size > 0):
             var random = self.myRandomFactory.getAbsoluteNextInt_1(size)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var advertisementProcessorInterface = self.pageList.objectArray[random]
             advertisementProcessorInterface.process_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func stopAllPage_0():
     if true:
@@ -64,14 +64,14 @@ func stopAllPage_0():
             if not ((jtemp2 >= 0)): break
             var advertisementProcessorInterface = self.pageList.objectArray[index]
             advertisementProcessorInterface.stop_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addBanner_1(advertisementProcessorInterface):
     if (not self.bannerList.contains_1(advertisementProcessorInterface)):
         self.bannerList.add_1(advertisementProcessorInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func startAll_0():
     if true:
@@ -87,8 +87,8 @@ func startAll_0():
             if not ((jtemp3 >= 0)): break
             var advertisementProcessorInterface = self.bannerList.objectArray[index]
             advertisementProcessorInterface.start_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func stopAllBanner_0():
     if true:
@@ -104,8 +104,8 @@ func stopAllBanner_0():
             if not ((jtemp4 >= 0)): break
             var advertisementProcessorInterface = self.bannerList.objectArray[index]
             advertisementProcessorInterface.stop_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBanner_1(index):
     var advertisementProcessorInterface = self.bannerList.objectArray[index]
@@ -113,7 +113,7 @@ func getBanner_1(index):
 
 func stopAll_0():
     stopAllBanner_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stopAllPage_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

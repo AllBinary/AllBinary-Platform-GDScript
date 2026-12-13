@@ -73,7 +73,7 @@ func isActive_0():
     return false
 
 func getFormat_0():
-    return NullAudioFormat.jget_NULL_AUDIO_FORMAT()
+    return NullAudioFormat.NULL_AUDIO_FORMAT
 
 func getBufferSize_0():
     return 0
@@ -94,7 +94,7 @@ func getLevel_0():
     return 0.0
 
 func getLineInfo_0():
-    return DataLine.Info.new().jinit_Info_2(getClass_0(), NullAudioFormat.jget_NULL_AUDIO_FORMAT())
+    return DataLine.Info.new().jinit_Info_2(getClass_0(), NullAudioFormat.NULL_AUDIO_FORMAT)
 
 func open_0():
     pass

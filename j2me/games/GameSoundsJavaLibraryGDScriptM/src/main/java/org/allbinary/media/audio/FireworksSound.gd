@@ -28,7 +28,7 @@ func jinit_FireworksSound_0():
     jclinit_FireworksSound()
     super.jinit_CompositeSound_1("resource:/wav/fireworks.wav")
     self.jfields_FireworksSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

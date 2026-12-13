@@ -37,7 +37,7 @@ func jinit_HttpData_0():
     super.jinit_JObject_0()
     self.jfields_HttpData()
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.EQUALS = commonSeps.EQUALS
     self.PARAM_SEP = commonSeps.AMPERSAND
     self.URL_PARAM_SEP = commonSeps.QUESTION

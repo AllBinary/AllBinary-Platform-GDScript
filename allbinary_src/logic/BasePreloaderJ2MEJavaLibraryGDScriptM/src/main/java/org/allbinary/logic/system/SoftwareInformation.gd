@@ -17,8 +17,8 @@ func jinit_SoftwareInformation_3(name, version, shortName):
     self.jfields_SoftwareInformation()
     self.name = name
     self.version = version
-    self.shortName = StringMaker.new().jinit_StringMaker_0().append_1(shortName).append_1(KotlinUtil.getShortName_0()).toString_0()
-    if JThrowable.pending != null: return self
+    self.shortName = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(shortName).append_1(KotlinUtil.getShortName_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getName_0():
@@ -34,16 +34,16 @@ func toString_0():
     var NAME = "Name: "
     var VERSION = "Version: "
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(NAME)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(getName_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(VERSION)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(getVersion_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

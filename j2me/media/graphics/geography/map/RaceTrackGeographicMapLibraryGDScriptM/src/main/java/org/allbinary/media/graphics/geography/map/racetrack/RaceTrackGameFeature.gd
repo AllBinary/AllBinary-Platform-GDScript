@@ -37,6 +37,6 @@ func jinit_RaceTrackGameFeature_1(name):
     jclinit_RaceTrackGameFeature()
     super.jinit_GameFeature_1(name)
     self.jfields_RaceTrackGameFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

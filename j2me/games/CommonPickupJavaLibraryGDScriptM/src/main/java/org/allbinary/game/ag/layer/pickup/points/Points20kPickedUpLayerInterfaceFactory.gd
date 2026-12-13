@@ -23,19 +23,19 @@ static func jclinit_Points20kPickedUpLayerInterfaceFactory():
     pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.jget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
 
 func jfields_Points20kPickedUpLayerInterfaceFactory():
-    self.pool = PointsLayerCircularStaticPool.new().jinit_PointsLayerCircularStaticPool_2(PointsLayerFactory.new().jinit_PointsLayerFactory_1(J.jint(GameConfigurationUtil.getInstance_0().getCompetitionValue_0() * 20000)), 1)
+    self.pool = PointsLayerCircularStaticPool.new().jinit_PointsLayerCircularStaticPool_2(PointsLayerFactory.new().jinit_PointsLayerFactory_1((((int(GameConfigurationUtil.getInstance_0().getCompetitionValue_0() * 20000) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 1)
     return self
 
 static func init_0():
     jclinit_Points20kPickedUpLayerInterfaceFactory()
     Points20kPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = Points20kPickedUpLayerInterfaceFactory.new().jinit_Points20kPickedUpLayerInterfaceFactory_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func jinit_Points20kPickedUpLayerInterfaceFactory_0():
     jclinit_Points20kPickedUpLayerInterfaceFactory()
     super.jinit_PickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance_0().POINTS, IconLayerFactory.getInstance_3(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(PointsResources.getInstance_0().RESOURCE_2).getInstance_1(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(PointsResources.getInstance_0().RESOURCE_2).getInstance_1(0))
     self.jfields_Points20kPickedUpLayerInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getTotal_0():
@@ -47,5 +47,5 @@ static func getInstance_0():
 
 func process_1(sourceLayerInterface):
     self.pool.visit_1(sourceLayerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

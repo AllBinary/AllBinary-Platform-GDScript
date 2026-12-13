@@ -16,44 +16,44 @@ func jfields_AllBinaryJ2METiledLayer():
 func jinit_AllBinaryJ2METiledLayer_4(dataId, tiledLayer, mapTwoDArray, debugColor):
     super.jinit_AllBinaryTiledLayer_5(dataId, tiledLayer.getWidth_0(), tiledLayer.getHeight_0(), tiledLayer.getCellWidth_0(), tiledLayer.getCellHeight_0())
     self.jfields_AllBinaryJ2METiledLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.tiledLayerP = tiledLayer
     self.debugColor = debugColor
     setCells_1(mapTwoDArray)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_1(graphics):
     self.tiledLayerP.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintDebug_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setFont_1(self.font2)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(self.debugColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var x = self.tiledLayerP.getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var y = self.tiledLayerP.getY_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var firstColumn = 0
     var firstRow = 0
     var totalColumns = self.tiledLayerP.getColumns_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var totalRows = self.tiledLayerP.getRows_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var x0 = x
     var tile = 0
     var tileHeight = self.tiledLayerP.getCellHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var tileWidth = self.tiledLayerP.getCellWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var rowIndex = firstRow
         while (rowIndex < totalRows):
@@ -66,39 +66,39 @@ func paintDebug_1(graphics):
                         jfor1 = false
                     else:
                         columnIndex = J.jint(columnIndex + 1)
-                        x = J.jint(x + tileWidth)
+                        x = (((int(x + tileWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     if not ((columnIndex < totalColumns)): break
                     tile = self.tiledLayerP.getCell_2(columnIndex, rowIndex)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     if (tile < 0):
                         tile = self.tiledLayerP.getAnimatedTile_1(tile)
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     if (tile == 0):
                         continue
                     tile = J.jint(tile - 1)
                     stringMaker.delete_2(0, stringMaker.length_0())
-                    if JThrowable.pending != null: return
-                    graphics.drawString_4(stringMaker.appendint_1(columnIndex).append_1(commonSeps.COMMA).appendint_1(rowIndex).append_1(commonSeps.COLON).appendint_1(tile).toString_0(), J.jint(x + 5), J.jint(y + 10), 0)
-                    if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+                    graphics.drawString_4(J.d_toString_0(stringMaker.appendint_1(columnIndex).append_1(commonSeps.COMMA).appendint_1(rowIndex).append_1(commonSeps.COLON).appendint_1(tile)), (((int(x + 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             rowIndex = J.jint(rowIndex + 1)
-            y = J.jint(y + tileHeight)
-    if JThrowable.pending != null: return
+            y = (((int(y + tileHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setFont_1(font)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func moveDXY_2(dx, dy):
     self.tiledLayerP.move_2(dx, dy)
-    if JThrowable.pending != null: return
-    super.moveDXY_2(J.jint(-dx), J.jint(-dy))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    super.moveDXY_2((((int(-dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPosition_3(x, y, z):
     self.tiledLayerP.setPosition_2(x, y)
-    if JThrowable.pending != null: return
-    super.setPosition_3(J.jint(-x), J.jint(-y), z)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    super.setPosition_3((((int(-x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTiledLayer_0():
     return self.tiledLayerP
@@ -120,7 +120,7 @@ func getRows_0():
 
 func setCell_3(col, row, index):
     self.tiledLayerP.setCell_3(col, row, index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAnimatedTile_1(animationTileIndex):
     return self.tiledLayerP.getAnimatedTile_1(animationTileIndex)

@@ -18,8 +18,8 @@ func jinit_GeologicalGeographicMapCellPositionFactory_1(resourcePerMapCellType):
 
 func getInstance_7(geographicMapInterface, i_column, i_row, columns, rows, width, height):
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-    if JThrowable.pending != null: return J.jnil()
-    var resources = J.jint(self.resourcePerMapCellType[tiledLayer.getCell_2(i_column, i_row)] + MyRandomFactory.getInstance_0().getAbsoluteNextInt_1(1000))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var resources = (((int(self.resourcePerMapCellType[tiledLayer.getCell_2(i_column, i_row)] + MyRandomFactory.getInstance_0().getAbsoluteNextInt_1(1000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GeologicalGeographicMapCellPosition.new().jinit_GeologicalGeographicMapCellPosition_7(i_column, i_row, columns, rows, width, height, GeologicalResource.new().jinit_GeologicalResource_1(resources))
 

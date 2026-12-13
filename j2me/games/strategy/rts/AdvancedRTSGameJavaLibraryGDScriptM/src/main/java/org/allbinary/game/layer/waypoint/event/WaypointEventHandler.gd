@@ -18,5 +18,5 @@ func jinit_WaypointEventHandler_0():
 func process_2(eventObject, eventListenerInterface):
     var waypointEventListenerInterface = (eventListenerInterface)
     waypointEventListenerInterface.onWaypointEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

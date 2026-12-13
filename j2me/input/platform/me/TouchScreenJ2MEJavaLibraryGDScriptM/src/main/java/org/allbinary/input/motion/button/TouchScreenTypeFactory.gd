@@ -33,8 +33,8 @@ func jinit_TouchScreenTypeFactory_0():
     super.jinit_JObject_0()
     self.jfields_TouchScreenTypeFactory()
     var touchScreenFactory = TouchScreenFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     touchScreenFactory.setTouch_1(true)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

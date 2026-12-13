@@ -18,5 +18,5 @@ func jinit_StringLocationPaintable_1(value):
 
 func paintXY_3(graphics, x, y):
     graphics.drawString_4(self.value, x, y, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

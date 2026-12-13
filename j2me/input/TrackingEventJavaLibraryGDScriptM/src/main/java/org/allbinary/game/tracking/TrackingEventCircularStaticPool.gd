@@ -38,12 +38,12 @@ static func getInstance_0():
 
 func init_0():
     self.EVENT_POOL.initAllBinaryEventCircularPool_1(TrackingEventFactory.new().jinit_TrackingEventFactory_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNextInstance_1(layerInterface):
     var trackingEvent = self.EVENT_POOL.getNextInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     trackingEvent.setLayerInterfaceForCircularStaticPool_1(layerInterface)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return trackingEvent
 

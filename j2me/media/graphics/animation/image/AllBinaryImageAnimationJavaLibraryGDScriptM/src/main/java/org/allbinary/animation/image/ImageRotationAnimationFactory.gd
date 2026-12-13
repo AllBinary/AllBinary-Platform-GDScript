@@ -13,7 +13,7 @@ func jfields_ImageRotationAnimationFactory():
 func jinit_ImageRotationAnimationFactory_7(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory):
     super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance_0(), width, height, 0, 0, animationBehaviorFactory)
     self.jfields_ImageRotationAnimationFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.angleIncrement = angleIncrement
     self.animationFactoryInitializationVisitor.dx = dx
     self.animationFactoryInitializationVisitor.dy = dy
@@ -22,11 +22,11 @@ func jinit_ImageRotationAnimationFactory_7(image, width, height, dx, dy, angleIn
 func getInstance_1(instanceId):
     if ((self.animationFactoryInitializationVisitor.dx != 0) or (self.animationFactoryInitializationVisitor.dy != 0)):
         self.animationFactoryImageScaleUtil.processAdjust_1(self)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return AdjustedImageBaseRotationAnimation.new().jinit_AdjustedImageBaseRotationAnimation_6(getImage_0(), AngleInfo.getInstance_1(self.angleIncrement), AngleFactory.getInstance_0().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory.getOrCreateInstance_0())
     else:
         return ImageBaseRotationAnimation.new().jinit_ImageBaseRotationAnimation_4(getImage_0(), AngleInfo.getInstance_1(self.angleIncrement), AngleFactory.getInstance_0().TOTAL_ANGLE, self.animationBehaviorFactory.getOrCreateInstance_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func getAngleIncrementP_0():
     return self.angleIncrement

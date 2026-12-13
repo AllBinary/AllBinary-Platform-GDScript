@@ -34,8 +34,8 @@ static func getInstance_0():
     jclinit_ProgressCanvasFactory()
     if J.jsame(ProgressCanvasFactory.PROGRESS_FORM_SCREEN, NullUtil.getInstance_0().NULL_OBJECT):
         ProgressCanvasFactory.PROGRESS_FORM_SCREEN = ProgressCanvas.new().jinit_ProgressCanvas_3(StringUtil.getInstance_0().EMPTY_STRING, BasicColorFactory.getInstance_0().BLACK, BasicColorFactory.getInstance_0().WHITE)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return ProgressCanvasFactory.PROGRESS_FORM_SCREEN
 
 static func getLazyInstance_0():

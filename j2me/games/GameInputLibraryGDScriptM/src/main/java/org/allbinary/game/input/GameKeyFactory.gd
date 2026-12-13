@@ -46,7 +46,7 @@ static func jclinit_GameKeyFactory():
     instance = NullUtil.getInstance_0().NULL_OBJECT
 
 func jfields_GameKeyFactory():
-    self.NONE = GameKey.new().jinit_GameKey_2(J.jint(InputFactory.getInstance_0().MAX - 1), "None")
+    self.NONE = GameKey.new().jinit_GameKey_2((((int(InputFactory.getInstance_0().MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "None")
     self.UP = GameKey.new().jinit_GameKey_2(Canvas.jget_UP(), CommonPhoneStrings.getInstance_0().UP)
     self.DOWN = GameKey.new().jinit_GameKey_2(Canvas.jget_DOWN(), CommonPhoneStrings.getInstance_0().DOWN)
     self.LEFT = GameKey.new().jinit_GameKey_2(Canvas.jget_LEFT(), CommonPhoneStrings.getInstance_0().LEFT)
@@ -82,7 +82,7 @@ static func getInstance_0():
     jclinit_GameKeyFactory()
     if J.jsame(GameKeyFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         GameKeyFactory.instance = GameKeyFactory.new().jinit_GameKeyFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GameKeyFactory.instance
 

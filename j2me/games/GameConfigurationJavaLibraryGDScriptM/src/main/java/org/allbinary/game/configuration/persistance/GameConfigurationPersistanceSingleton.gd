@@ -32,6 +32,6 @@ func jinit_GameConfigurationPersistanceSingleton_0():
     jclinit_GameConfigurationPersistanceSingleton()
     super.jinit_KeyValuePersistance_1(GamePersistanceStrings.getInstance_0().SAVED_GAME_CONFIGURATION_RECORD_ID)
     self.jfields_GameConfigurationPersistanceSingleton()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

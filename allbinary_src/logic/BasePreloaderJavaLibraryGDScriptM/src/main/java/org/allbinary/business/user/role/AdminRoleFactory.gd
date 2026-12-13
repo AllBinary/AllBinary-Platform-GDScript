@@ -55,77 +55,77 @@ func jinit_AdminRoleFactory_0():
     super.jinit_JObject_0()
     self.jfields_AdminRoleFactory()
     var basicUserRoleFactory = BasicUserRoleFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.adminRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeAdminRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeAdminRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.CUSTOMERMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.ADJUSTER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.PRODUCTMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.REVIEWER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.storeManagementRoles.add_1(basicUserRoleFactory.SHIPPING)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.productManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.productManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.productManagementRoles.add_1(basicUserRoleFactory.PRODUCTMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.reviewManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.reviewManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.reviewManagementRoles.add_1(basicUserRoleFactory.REVIEWER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.customerManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.customerManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.customerManagementRoles.add_1(basicUserRoleFactory.CUSTOMERMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.workflowManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.workflowManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.workflowManagementRoles.add_1(basicUserRoleFactory.WORKFLOWEDITOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.orderManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.orderManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.adjusterManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.adjusterManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.adjusterManagementRoles.add_1(basicUserRoleFactory.ADJUSTER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.shippingManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.shippingManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.shippingManagementRoles.add_1(basicUserRoleFactory.SHIPPING)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.webManagementRoles.add_1(basicUserRoleFactory.ADMINISTRATOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.webManagementRoles.add_1(basicUserRoleFactory.STOREMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.webManagementRoles.add_1(basicUserRoleFactory.WEBMANAGER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.webManagementRoles.add_1(basicUserRoleFactory.WORKFLOWEDITOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.webManagementRoles.add_1(basicUserRoleFactory.VIEWEDITOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getProductManagementRoles_0():

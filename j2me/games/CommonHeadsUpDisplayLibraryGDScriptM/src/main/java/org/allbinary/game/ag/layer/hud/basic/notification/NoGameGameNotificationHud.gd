@@ -12,7 +12,7 @@ func jfields_NoGameGameNotificationHud():
 func jinit_NoGameGameNotificationHud_0():
     super.jinit_GameNotificationHud_4(BasicHudFactory.getInstance_0().TOPCENTER, BasicHudFactory.getInstance_0().HORIZONTAL, 2, BasicColorFactory.getInstance_0().RED)
     self.jfields_NoGameGameNotificationHud()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.updateMaxWidth = 40
     self.updateMaxHeight = 14
     return self

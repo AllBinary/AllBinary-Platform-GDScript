@@ -12,7 +12,7 @@ func jfields_LifeLayer():
 func jinit_LifeLayer_0():
     super.jinit_AllBinaryLayer_3(StringUtil.getInstance_0().EMPTY_STRING, Rectangle.new().jinit_Rectangle_3(PointFactory.getInstance_0().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD_0())
     self.jfields_LifeLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_1(graphics):
@@ -20,5 +20,5 @@ func paint_1(graphics):
 
 func visit_1(lifeInterface):
     lifeInterface.add_1(J.jshort(1))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

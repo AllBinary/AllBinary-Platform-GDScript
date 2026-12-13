@@ -69,30 +69,30 @@ func jinit_WeaponProperties_5(reloadTime, targetingTime, speed, damage, dissipat
     if (((speed < self.MAX) and (speed != 0)) and (not WeaponProperties.messageSent)):
         var MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return self
-        PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(MESSAGE).appendlong_1(speed).toString_0(), self, commonStrings.CONSTRUCTOR)
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+        PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(MESSAGE).appendlong_1(speed)), self, commonStrings.CONSTRUCTOR)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         WeaponProperties.messageSent = true
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setReloadTime_1(reloadTime)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setTargetingTime_1(targetingTime)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setDamage_1(damage)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setDissipation_1(dissipation)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setSpeed_1(BasicDecimal.new().jinit_BasicDecimal_1(speed))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if (dissipation != self.ZERO):
         var unscaledDamage = (self.speed.getUnscaled_0() * damage)
-        if JThrowable.pending != null: return self
-        var scaledDissipation = J.jint(dissipation * self.speed.getScaledFactorValue_0())
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+        var scaledDissipation = (((int(dissipation * self.speed.getScaledFactorValue_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         var value = (J.jdiv(unscaledDamage, scaledDissipation))
-        setRange_1(J.jdiv(J.jint(((value * 9))), 10))
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        setRange_1(J.jdiv(J.jd2i(((value * 9))), 10))
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setReloadTime_1(reloadTime):
@@ -114,43 +114,43 @@ func setSpeed_1(speed):
     self.speed = speed
 
 func getDamageI_1(range):
-    return J.jint(getDamage_0() - (J.jdiv((J.jint(getDissipation_0() * range)), self.speed.getScaled_0())))
+    return (((int(getDamage_0() - (J.jdiv(((((int(getDissipation_0() * range) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.speed.getScaled_0()))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func toStringArray_0():
     var index = 0
     var stringArray = J.jnewarray(3, null)
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var jtemp4 = index
     index = J.jint(index + 1)
-    stringArray[jtemp4] = stringBuffer.append_1(WeaponProperties.DAMAGE).appendint_1(getDamage_0()).toString_0()
-    if JThrowable.pending != null: return J.jnil()
+    stringArray[jtemp4] = J.d_toString_0(stringBuffer.append_1(WeaponProperties.DAMAGE).appendint_1(getDamage_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var jtemp7 = index
     index = J.jint(index + 1)
-    stringArray[jtemp7] = stringBuffer.append_1(WeaponProperties.RANGE).appendint_1(getRange_0()).toString_0()
-    if JThrowable.pending != null: return J.jnil()
+    stringArray[jtemp7] = J.d_toString_0(stringBuffer.append_1(WeaponProperties.RANGE).appendint_1(getRange_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var jtemp10 = index
     index = J.jint(index + 1)
-    stringArray[jtemp10] = stringBuffer.append_1(WeaponProperties.RELOAD).appendlong_1(getReloadTime_0()).toString_0()
-    if JThrowable.pending != null: return J.jnil()
+    stringArray[jtemp10] = J.d_toString_0(stringBuffer.append_1(WeaponProperties.RELOAD).appendlong_1(getReloadTime_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return stringArray
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(WeaponProperties.DAMAGE).appendint_1(getDamage_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(WeaponProperties.RANGE).appendint_1(getRange_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(WeaponProperties.RELOAD).appendlong_1(getReloadTime_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

@@ -45,16 +45,16 @@ func init_2(lower, higher):
 
 func update_0():
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var gameAdState = GameAdStateFactory.getInstance_0().getCurrentInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if gameAdState.isShowingAt_0():
         self.deltaY = self.higher
     else:
         self.deltaY = self.lower
-    if JThrowable.pending != null: return
-    self.bottom = J.jint(displayInfo.getLastHeight_0() - self.deltaY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.bottom = (((int(displayInfo.getLastHeight_0() - self.deltaY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDeltaY_0():
     return self.deltaY

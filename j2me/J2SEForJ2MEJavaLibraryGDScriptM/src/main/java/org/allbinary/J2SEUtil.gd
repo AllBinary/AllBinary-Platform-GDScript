@@ -36,16 +36,16 @@ static func getInstance_0():
 
 func getHashMapAsArray_1(hashMap):
     var objectArray = hashMap.keySet_0().toArray_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return objectArray
 
 func getMapAsArray_1(map):
     var objectArray = map.keySet_0().toArray_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return objectArray
 
 func getSetAsArray_1(set):
     var objectArray = set.toArray_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return objectArray
 

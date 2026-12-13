@@ -46,56 +46,56 @@ func jinit_VisibleCellPositionsSingleton_0():
     super.jinit_JObject_0()
     self.jfields_VisibleCellPositionsSingleton()
     LocalPlayerBuildingEventHandler.getInstance_0().addListenerInterface_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     ScrollMapEventHandler.getInstance_0().addListenerInterface_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_1(simpleTiledLayer):
     self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
     self.currentIndex = 0
     var rows = simpleTiledLayer.getRows_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var columns = simpleTiledLayer.getColumns_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.stationaryVisibleCellPositions = J.jnewarray2(rows, columns, 0)
     self.visibleCellPositions = J.jnewarray2(rows, columns, 0)
     self.currentlyVisibleCellPositions = J.jnewarray2(rows, columns, 0)
     setSimpleTiledLayer_1(simpleTiledLayer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onBuildingEvent_1(event):
     self.paintSimpleTiledLayer = self.simpleTiledLayer
 
 func onMoveEvent_1(scrollMapEvent):
     move_2(scrollMapEvent.getDx_0(), scrollMapEvent.getDy_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addStationaryCellPositions_1(list):
     if true:
-        var index = J.jint(list.size_0() - 1)
+        var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             var cellPosition = list.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeStationaryCellPositions_1(list):
     if true:
-        var index = J.jint(list.size_0() - 1)
+        var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             var cellPosition = list.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] - 1
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
     if (self.currentIndex == 0):
@@ -103,10 +103,10 @@ func update_0():
         self.currentlyVisibleCellPositions = self.visibleCellPositions
         self.visibleCellPositions = temp
         if true:
-            var index = J.jint(J.jlen(self.visibleCellPositions) - 1)
+            var index = (((int(J.jlen(self.visibleCellPositions) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
                 if true:
-                    var index2 = J.jint(J.jlen(self.visibleCellPositions[0]) - 1)
+                    var index2 = (((int(J.jlen(self.visibleCellPositions[0]) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     while (index2 >= 0):
                         self.visibleCellPositions[index][index2] = self.stationaryVisibleCellPositions[index][index2]
                         index2 = J.jint(index2 - 1)
@@ -123,29 +123,29 @@ func shouldProcess_0():
 
 func addCellPositions_1(list):
     if true:
-        var index = J.jint(list.size_0() - 1)
+        var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             var cellPosition = list.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isVisible_1(cellPosition):
     if (self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] > 0):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func move_2(dx, dy):
     getSimpleTiledLayer_0().moveDXY_2(dx, dy)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.paintSimpleTiledLayer.paint_2(graphics, self.currentlyVisibleCellPositions)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setSimpleTiledLayer_1(simpleTiledLayer):
     self.simpleTiledLayer = simpleTiledLayer

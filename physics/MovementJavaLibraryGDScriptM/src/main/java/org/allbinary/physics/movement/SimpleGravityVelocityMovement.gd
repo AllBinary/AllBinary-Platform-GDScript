@@ -12,14 +12,14 @@ func jfields_SimpleGravityVelocityMovement():
     return self
 
 func jinit_SimpleGravityVelocityMovement_1(speedBasicDecimal):
-    super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, VelocityProperties.new().jinit_VelocityProperties_2(J.jint(speedBasicDecimal.getUnscaled_0()), J.jint(speedBasicDecimal.getUnscaled_0())))
+    super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, VelocityProperties.new().jinit_VelocityProperties_2(J.jd2i(speedBasicDecimal.getUnscaled_0()), J.jd2i(speedBasicDecimal.getUnscaled_0())))
     self.jfields_SimpleGravityVelocityMovement()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func process_1(layer):
     self.gravityUtil.process_2(getVelocityProperties_0(), self.gravityUtil.GAME_GRAVITY_VELOCITY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.process_1(layer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

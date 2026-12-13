@@ -41,9 +41,9 @@ func jinit_NoHighScoresFactory_0():
 
 func fetchHighScores_2(gameInfo, highScoresResultsListener):
     self.logUtil.putF_3("Getting No HighScores", self, "fetchHighScores")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     highScoresResultsListener.setHighScoresArray_1(self.NO_HIGH_SCORES)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func createHighScoresHelper_0():
     return HighScoresHelperBase.new().jinit_HighScoresHelperBase_0()

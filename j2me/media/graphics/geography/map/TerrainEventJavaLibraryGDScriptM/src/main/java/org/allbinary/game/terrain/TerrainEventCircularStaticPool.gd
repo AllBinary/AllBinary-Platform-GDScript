@@ -38,12 +38,12 @@ static func getInstance_0():
 
 func init_0():
     self.EVENT_POOL.initAllBinaryEventCircularPool_1(TerrainEventFactory.new().jinit_TerrainEventFactory_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNext_1(basicTerrainInfo):
     var trackingEvent = self.EVENT_POOL.getNextInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     trackingEvent.setBasicTerrainInfoForCircularStaticPool_1(basicTerrainInfo)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return trackingEvent
 

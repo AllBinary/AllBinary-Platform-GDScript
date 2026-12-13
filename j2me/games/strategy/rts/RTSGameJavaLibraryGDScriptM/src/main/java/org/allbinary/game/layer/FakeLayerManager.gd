@@ -9,14 +9,14 @@ var geographicMapInterfaceArray = null
 var cachedGeographicMapCellTypes = null
 
 func jfields_FakeLayerManager():
-    self.geographicMapInterfaceArray = BasicGeographicMap.jget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY()
-    self.cachedGeographicMapCellTypes = GeographicMapCellType.jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY()
+    self.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+    self.cachedGeographicMapCellTypes = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
     return self
 
 func jinit_FakeLayerManager_1(gameInfo):
     super.jinit_AllBinaryGameLayerManager_3(BasicColorFactory.getInstance_0().BLACK, BasicColorFactory.getInstance_0().WHITE, gameInfo)
     self.jfields_FakeLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getGeographicMapInterface_0():

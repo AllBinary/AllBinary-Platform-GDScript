@@ -16,16 +16,16 @@ func jinit_RandomTranslation_0():
 
 static func getInstance_2(vector, howMuch):
     var myRandomFactory = MyRandomFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    var x = J.jint(-myRandomFactory.getNextInt_1(howMuch))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var x = (((int(-myRandomFactory.getNextInt_1(howMuch)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var y = myRandomFactory.getNextInt_1(howMuch)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var graphicsPipe = BasicGraphicsPipeline.new().jinit_BasicGraphicsPipeline_1(vector)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     graphicsPipe.createMatrix_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     graphicsPipe.translate_2(x, y)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return graphicsPipe.getMatrix_0()
 

@@ -16,10 +16,10 @@ func jinit_KeyPressesAIFactory_0():
 
 func getInstance_3(hashtable, ownerLayerInterface, gameInput):
     var isSingleKeyProcessing = InputFeatureFactory.getInstance_0().isSingleKeyProcessing_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if isSingleKeyProcessing:
         return KeyPressesAI.new().jinit_KeyPressesAI_3(hashtable, ownerLayerInterface, gameInput)
     else:
         return MultiKeyPressesAI.new().jinit_MultiKeyPressesAI_3(hashtable, ownerLayerInterface, gameInput)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

@@ -14,7 +14,7 @@ func jfields_InputMappingEvent():
 func jinit_InputMappingEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_InputMappingEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setInputToGameKeyMapping_1(inputToGameKeyMapping):

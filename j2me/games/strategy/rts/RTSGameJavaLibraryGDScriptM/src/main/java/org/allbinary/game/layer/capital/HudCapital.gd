@@ -18,16 +18,16 @@ func jinit_HudCapital_1(moneyGraphic):
 
 func removeMoney_1(points):
     super.removeMoney_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.capitalGraphic.reduce_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTotalMoney_0():
     return self.capitalGraphic.get_0()
 
 func addMoney_1(points):
     super.addMoney_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.capitalGraphic.add_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

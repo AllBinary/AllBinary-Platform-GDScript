@@ -16,8 +16,8 @@ func jinit_TrueTypeFontUtilBase_1(scale):
     return self
 
 func getAsTextureSize_1(textureSize):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getCellSize_1(cellSize):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

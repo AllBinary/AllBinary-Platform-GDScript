@@ -18,7 +18,7 @@ func jinit_FormPaintable_1(form):
 
 func paint_1(graphics):
     self.form.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getForm_0():
     return self.form

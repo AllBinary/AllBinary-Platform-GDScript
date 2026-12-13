@@ -14,19 +14,19 @@ func jinit_AllBinaryEventCircularPool_1(max):
     self.jfields_AllBinaryEventCircularPool()
     self.OBJECT_ARRAY = J.jnewarray(max, null)
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(max)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initAllBinaryEventCircularPool_1(allBinaryEventObjectFactoryInterface):
     self.circularIndexUtil.setIndex_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = self.circularIndexUtil.getSize_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             self.OBJECT_ARRAY[index] = allBinaryEventObjectFactoryInterface.getInstance_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

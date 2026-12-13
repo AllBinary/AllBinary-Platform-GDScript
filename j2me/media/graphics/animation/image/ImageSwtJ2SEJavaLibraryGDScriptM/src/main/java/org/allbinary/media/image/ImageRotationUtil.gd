@@ -44,30 +44,30 @@ func rotateImage_3(originalImage, image, totalAngle):
     if self.features.isFeature_1(OpenGLFeatureFactory.getInstance_0().OPENGL):
         if (image.getType_0() >= OpenGLESImage.jget_TYPE()):
             var openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage_1(image)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             openGLESImage.openGLESImageProperties.angle = totalAngle
             return
         else:
             PreLogUtil.put_3((J.jstrs((J.jstrs((J.jstrs("OpenGL but image is: ") + J.jstr(image))) + J.jstrs(" type: "))) + J.jstr(image.getType_0())), self, "rotateImage")
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var originalSwtImage = (originalImage2.getImage_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var gc = null
     var copySwtImage = null
     if image.isMutable_0():
         var swtImage = image
         copySwtImage = swtImage.getImage_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         gc = swtImage.getGc_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.imageSwtRotationUtil.rotateImage_4(originalSwtImage, copySwtImage, gc, totalAngle)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        PreLogUtil.put_3((J.jstrs("No rotation for: ") + J.jstrs(image.toString_0())), self, "rotateImage")
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        PreLogUtil.put_3((J.jstrs("No rotation for: ") + J.jstrs(J.d_toString_0(image))), self, "rotateImage")
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func createRotatedImage_2(originalImage, rotationInDegrees):
     return originalImage

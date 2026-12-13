@@ -14,7 +14,7 @@ func jfields_RelativeLayerRelationship():
 func jinit_RelativeLayerRelationship_3(layer, point, typesAllowedList):
     super.jinit_RelativeRelationship_2(point, typesAllowedList)
     self.jfields_RelativeLayerRelationship()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.layer = layer
     return self
 

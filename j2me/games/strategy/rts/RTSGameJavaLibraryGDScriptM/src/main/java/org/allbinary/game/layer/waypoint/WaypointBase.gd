@@ -47,7 +47,7 @@ func getConnectedWaypointList_0():
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getPathFindingInfo_1(geographicMapCellPosition):
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

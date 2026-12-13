@@ -46,39 +46,39 @@ static func getInstance_0():
 
 func removeAllListeners_0():
     self.pressGameKeyEventHandler.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.upGameKeyEventHandler.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.downGameKeyEventHandler.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addListenerForPlayer_2(eventListenerInterface, playerInputId):
-    self.logUtil.putF_3(eventListenerInterface.toString_0(), self, self.commonStrings.ADD_LISTENER)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(eventListenerInterface), self, self.commonStrings.ADD_LISTENER)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.pressGameKeyEventHandler.addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.upGameKeyEventHandler.getInstanceForPlayer_1(playerInputId).addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.downGameKeyEventHandler.getInstanceForPlayer_1(playerInputId).addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addListener_1(eventListenerInterface):
-    self.logUtil.putF_3(eventListenerInterface.toString_0(), self, self.commonStrings.ADD_LISTENER)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(eventListenerInterface), self, self.commonStrings.ADD_LISTENER)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.pressGameKeyEventHandler.addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.upGameKeyEventHandler.addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.downGameKeyEventHandler.addListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
-    self.logUtil.putF_3(eventListenerInterface.toString_0(), self, self.commonStrings.REMOVE_LISTENER)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(eventListenerInterface), self, self.commonStrings.REMOVE_LISTENER)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.pressGameKeyEventHandler.removeListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.upGameKeyEventHandler.removeListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.downGameKeyEventHandler.removeListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

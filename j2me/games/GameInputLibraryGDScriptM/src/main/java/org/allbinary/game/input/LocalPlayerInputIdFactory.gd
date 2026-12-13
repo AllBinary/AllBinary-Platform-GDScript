@@ -40,9 +40,9 @@ func jinit_LocalPlayerInputIdFactory_0():
     super.jinit_JObject_0()
     self.jfields_LocalPlayerInputIdFactory()
     if true:
-        var index = J.jint(J.jlen(self.deviceIdToplayerId) - 1)
+        var index = (((int(J.jlen(self.deviceIdToplayerId) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            self.deviceIdToplayerId[index] = J.jint(-1)
+            self.deviceIdToplayerId[index] = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             index = J.jint(index - 1)
     return self
 
@@ -57,11 +57,11 @@ func getPlayerForDevice_1(deviceId):
     var index = 0
     if (deviceId < self.MAX_FAST_DEVICEID):
         var playerInputId = self.deviceIdToplayerId[deviceId]
-        if (playerInputId != J.jint(-1)):
+        if (playerInputId != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
             return playerInputId
     else:
         if true:
-            index = J.jint(self.totalDevicesMapped - 1)
+            index = (((int(self.totalDevicesMapped - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
                 if (self.playerIdToDeviceId[index] == deviceId):
                     return index
@@ -70,21 +70,21 @@ func getPlayerForDevice_1(deviceId):
     if (deviceId < self.MAX_FAST_DEVICEID):
         self.deviceIdToplayerId[deviceId] = index
     else:
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Added DeviceId: ").appendint_1(deviceId).append_1(" beyond fast Id list").toString_0(), self, "getPlayerForDevice")
-        if JThrowable.pending != null: return 0
-    if JThrowable.pending != null: return 0
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Added DeviceId: ").appendint_1(deviceId).append_1(" beyond fast Id list")), self, "getPlayerForDevice")
+        if JThrowable.any_pending and JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     self.playerIdToDeviceId[index] = deviceId
     AnalogLocationInputFactory.getInstance_0().addPlayer_1(self.totalDevicesMapped)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     self.totalDevicesMapped = J.jint(self.totalDevicesMapped + 1)
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Added DeviceId: ").appendint_1(deviceId).append_1(" at: ").appendint_1(index).append_1(" Total: ").appendint_1(self.totalDevicesMapped).toString_0(), self, "getPlayerForDevice")
-    if JThrowable.pending != null: return 0
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Added DeviceId: ").appendint_1(deviceId).append_1(" at: ").appendint_1(index).append_1(" Total: ").appendint_1(self.totalDevicesMapped)), self, "getPlayerForDevice")
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return index
 
 func getTotalDevicesInPlay_0():
     var total = 0
     if true:
-        var index = J.jint(self.totalDevicesMapped - 1)
+        var index = (((int(self.totalDevicesMapped - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             if (self.playersInPlay[index] == true):
                 total = J.jint(total + 1)
@@ -95,13 +95,13 @@ func isPlayerInPlay_1(playerInputId):
     return self.playersInPlay[playerInputId]
 
 func setPlayerInPlay_1(playerInputId):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Setting PlayerInPlay with playerInputId: ").appendint_1(playerInputId).toString_0(), self, "setPlayerInPlay")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Setting PlayerInPlay with playerInputId: ").appendint_1(playerInputId)), self, "setPlayerInPlay")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.playersInPlay[playerInputId] = true
 
 func setPlayerOutOfPlay_1(playerInputId):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Setting PlayerOutOfPlay with playerInputId: ").appendint_1(playerInputId).toString_0(), self, "setPlayerOutOfPlay")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Setting PlayerOutOfPlay with playerInputId: ").appendint_1(playerInputId)), self, "setPlayerOutOfPlay")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.playersInPlay[playerInputId] = false
 
 func getPlayersInPlay_0():

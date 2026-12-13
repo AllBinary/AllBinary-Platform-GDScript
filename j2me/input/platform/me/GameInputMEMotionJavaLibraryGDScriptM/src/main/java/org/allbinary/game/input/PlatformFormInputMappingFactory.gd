@@ -38,36 +38,36 @@ static func getInstance_0():
     jclinit_PlatformFormInputMappingFactory()
     if J.jsame(PlatformFormInputMappingFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         PlatformFormInputMappingFactory.instance = PlatformFormInputMappingFactory.new().jinit_PlatformFormInputMappingFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return PlatformFormInputMappingFactory.instance
 
 func getOrCreate_0():
     while true:
         if J.jsame(self.inputToGameKeyMapping, InputToGameKeyMapping.getNullInstance_0()):
             var inputToGameKeyMapping = InputToGameKeyMapping.new().jinit_InputToGameKeyMapping_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             var gameKeyFactory = GameKeyFactory.getInstance_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             inputToGameKeyMapping.add_2(gameKeyFactory.UP, gameKeyFactory.UP)
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             inputToGameKeyMapping.add_2(gameKeyFactory.DOWN, gameKeyFactory.DOWN)
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             inputToGameKeyMapping.add_2(gameKeyFactory.LEFT, gameKeyFactory.LEFT)
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             inputToGameKeyMapping.add_2(gameKeyFactory.RIGHT, gameKeyFactory.RIGHT)
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             inputToGameKeyMapping.add_2(gameKeyFactory.KEY_NUM1, gameKeyFactory.GAME_A)
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
             self.inputToGameKeyMapping = inputToGameKeyMapping
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.inputToGameKeyMapping
 

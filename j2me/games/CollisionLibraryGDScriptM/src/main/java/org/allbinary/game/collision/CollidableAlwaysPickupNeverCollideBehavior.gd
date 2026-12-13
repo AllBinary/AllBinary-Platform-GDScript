@@ -12,7 +12,7 @@ func jfields_CollidableAlwaysPickupNeverCollideBehavior():
 func jinit_CollidableAlwaysPickupNeverCollideBehavior_0():
     super.jinit_CollidableNeverCollideBehavior_1(true)
     self.jfields_CollidableAlwaysPickupNeverCollideBehavior()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getCollisionTypeWith_1(layerInterface):

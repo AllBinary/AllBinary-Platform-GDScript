@@ -49,17 +49,17 @@ func jinit_ImageSwtRotationUtil_0():
 func getRotatedImage_2(bufferedImage, totalAngle):
     if (not self.features.isFeature_1(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
         self.logUtil.putF_3(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return bufferedImage
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return bufferedImage
 
 func getRotatedImage2_4(bufferedImage, newBufferedImage, gc, angle):
     if (not self.features.isFeature_1(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
         self.logUtil.putF_3(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return bufferedImage
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return bufferedImage
 
 func rotateImage_4(originalSwtImage, newSwtImage, gc, totalAngle):
@@ -75,11 +75,11 @@ func getRotatedImages_3(bufferedImage, numberOfFrames, totalAngle):
     if true:
         var index = 0
         while (index < size):
-            angle = J.jint((J.jdiv(totalAngle, size)) * index)
+            angle = (((int((J.jdiv(totalAngle, size)) * index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             bufferedImageArray[index] = getRotatedImage_2(bufferedImage, angle)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return bufferedImageArray
 
 func createSpriteImage_1(bufferedImageArray):
@@ -93,15 +93,15 @@ func createSpriteImage_1(bufferedImageArray):
         rows = J.jint(rows + 1)
     var firstBufferedImage = bufferedImageArray[0]
     var imageData = firstBufferedImage.getImageData_0()
-    if JThrowable.pending != null: return J.jnil()
-    var bufferedImage = self.imageUtil.create_2(J.jint(imageData.width * columns), J.jint(imageData.height * rows))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var bufferedImage = self.imageUtil.create_2((((int(imageData.width * columns) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(imageData.height * rows) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var gc = EclipseGC.new().jinit_EclipseGC_1(bufferedImage)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     gc.setAntialias_1(EclipseSWT.jget_ON())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     gc.setInterpolation_1(EclipseSWT.jget_HIGH())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var columnIndex = 0
     var rowIndex = 0
     var nextBufferedImage = null
@@ -113,13 +113,13 @@ func createSpriteImage_1(bufferedImageArray):
                 columnIndex = 0
             nextBufferedImage = bufferedImageArray[index]
             imageData = nextBufferedImage.getImageData_0()
-            if JThrowable.pending != null: return J.jnil()
-            gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, J.jint(imageData.width * columnIndex), J.jint(imageData.height * rowIndex), imageData.width, imageData.height)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            gc.drawImage_9(bufferedImage, 0, 0, bufferedImage.getBounds_0().width, bufferedImage.getBounds_0().height, (((int(imageData.width * columnIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(imageData.height * rowIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), imageData.width, imageData.height)
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             columnIndex = J.jint(columnIndex + 1)
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     gc.dispose_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return bufferedImage
 

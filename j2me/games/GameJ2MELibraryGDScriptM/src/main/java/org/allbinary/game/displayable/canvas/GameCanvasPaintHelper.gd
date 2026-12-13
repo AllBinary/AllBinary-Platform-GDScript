@@ -21,5 +21,5 @@ func process_0():
 
 func paint_1(graphics):
     self.gameCanvas.draw_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

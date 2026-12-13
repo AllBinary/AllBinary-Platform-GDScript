@@ -21,15 +21,15 @@ func jinit_HighScoresHelperBase_0():
 func setHighScoresArray_1(highScoresArrayP):
     if (highScoresArrayP != null):
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(commonStrings.START).appendint_1(J.jlen(highScoresArrayP)).toString_0(), self, "setHighScoresArray")
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(commonStrings.START).appendint_1(J.jlen(highScoresArrayP))), self, "setHighScoresArray")
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.putF_3(commonStrings.START, self, "setHighScoresArray")
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.highScoresArrayP = highScoresArrayP
 
 func getNextHighScores_0():

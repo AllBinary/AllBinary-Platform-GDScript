@@ -16,12 +16,12 @@ func jinit_BasicColorArrayIndexer_1(basicColorArray):
     self.jfields_BasicColorArrayIndexer()
     self.basicColorArray = basicColorArray
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(J.jlen(self.basicColorArray))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func next_0():
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func get_0():
     return self.basicColorArray[self.circularIndexUtil.getIndex_0()]

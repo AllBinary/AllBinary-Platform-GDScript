@@ -12,6 +12,6 @@ func jfields_NullJ2SEControl():
 func jinit_NullJ2SEControl_1(type):
     super.jinit_SampledControl_1(type)
     self.jfields_NullJ2SEControl()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

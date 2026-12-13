@@ -49,49 +49,49 @@ func jinit_XmlRpcAbeClient_2(clientInfo, remoteMethod):
     self.remoteMethod = remoteMethod
     self.clientInfo = clientInfo
     if (clientInfo.getNumberOfLicenseServers_0() > 1):
-        self.maxServers = J.jint(clientInfo.getNumberOfLicenseServers_0() - 2)
-        if JThrowable.pending != null: return self
-        self.start = J.jint(self.myRandomFactory.getAbsoluteNextInt_1(self.maxServers) + 1)
-        if JThrowable.pending != null: return self
+        self.maxServers = (((int(clientInfo.getNumberOfLicenseServers_0() - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+        self.start = (((int(self.myRandomFactory.getAbsoluteNextInt_1(self.maxServers) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if JThrowable.any_pending and JThrowable.pending != null: return self
     elif (clientInfo.getNumberOfLicenseServers_0() == 1):
         self.maxServers = 0
         self.start = 0
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.isDone = false
     self.server = self.start
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.START_SERVER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.appendint_1(getServer_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(self.SEP)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.append_1(clientInfo.getLicenseServer_1(getServer_0()))
-    if JThrowable.pending != null: return self
-    self.logUtil.putF_3(stringBuffer.toString_0(), self, self.commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, self.commonStrings.CONSTRUCTOR)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func get_1(anyType):
     ForcedLogUtil.log_2(self.commonStrings.NOT_IMPLEMENTED, self)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return NullUtil.getInstance_0().NULL_OBJECT
 
 func tryAnother_1(anyType):
     if (getServer_0() < getMaxServers_0()):
-        setServer_1(J.jint(getServer_0() + 1))
-        if JThrowable.pending != null: return J.jnil()
+        setServer_1((((int(getServer_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         setServer_1(0)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if ((getServer_0() != getStart_0()) and (not isIsDone_0())):
         return get_1(anyType)
     else:
         setIsDone_1(true)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     JThrowable.jraise(Exception.new().jinit_Exception_1("Tried All Servers But Still Failed"))
     return J.jnil()
 

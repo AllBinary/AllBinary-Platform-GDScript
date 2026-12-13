@@ -29,18 +29,18 @@ func jfields_TerrainEventHandler():
 static func init_0():
     jclinit_TerrainEventHandler()
     TerrainEventHandler.hashtable = StdUtil.getInstance_0().createHashtable_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_1(anyType):
     jclinit_TerrainEventHandler()
     var eventHandlerCanBeNull = TerrainEventHandler.hashtable.get_1(anyType)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (eventHandlerCanBeNull == null):
         eventHandlerCanBeNull = TerrainEventHandler.new().jinit_TerrainEventHandler_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         TerrainEventHandler.hashtable.put_2(anyType, eventHandlerCanBeNull)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return eventHandlerCanBeNull
 
 func jinit_TerrainEventHandler_0():
@@ -53,20 +53,20 @@ func jinit_TerrainEventHandler_0():
 func addListener_1(terrainEventListener):
     if (not self.list.contains_1(terrainEventListener)):
         self.list.add_1(terrainEventListener)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_1(eventObject):
     if true:
@@ -82,21 +82,21 @@ func fireEvent_1(eventObject):
             if not ((jtemp4 >= 0)): break
             while true:
                 var terrainEventListener = self.list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 terrainEventListener.onTerrainEvent_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.fireEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_2(eventObject, eventListenerInterface):
     var terrainEventListenerInterface = eventListenerInterface
     terrainEventListenerInterface.onTerrainEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

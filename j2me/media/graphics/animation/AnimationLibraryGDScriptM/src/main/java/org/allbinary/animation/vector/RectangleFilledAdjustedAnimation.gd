@@ -14,11 +14,11 @@ func jfields_RectangleFilledAdjustedAnimation():
 func jinit_RectangleFilledAdjustedAnimation_5(width, height, offsetX, offsetY, basicColor):
     super.jinit_RectangleFilledAnimation_3(width, height, basicColor)
     self.jfields_RectangleFilledAdjustedAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.offsetX = offsetX
     self.offsetY = offsetY
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -26,9 +26,9 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
-    super.paintXY_3(graphics, J.jint(x + self.offsetX), J.jint(y + self.offsetY))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    super.paintXY_3(graphics, (((int(x + self.offsetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setOffsetX_1(offsetX):
     self.offsetX = offsetX
@@ -41,5 +41,5 @@ func getBasicColorP_0():
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

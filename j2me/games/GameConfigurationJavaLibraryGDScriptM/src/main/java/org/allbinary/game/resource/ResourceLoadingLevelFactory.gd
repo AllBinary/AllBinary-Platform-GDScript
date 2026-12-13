@@ -30,11 +30,11 @@ static func jclinit_ResourceLoadingLevelFactory():
 
 func jfields_ResourceLoadingLevelFactory():
     self.LOAD_EARLY = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Early", Integer.MAX_VALUE)
-    self.LOAD_TOUCH = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Touch", J.jint(Integer.MAX_VALUE - 1))
-    self.LOAD_GAME = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Game", J.jint(Integer.MAX_VALUE - 2))
-    self.LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Level", J.jint(Integer.MAX_VALUE - 99))
-    self.MAX_LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Max Level", J.jint(Integer.MAX_VALUE - 100))
-    self.LOAD_ALL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load All", J.jint(-1))
+    self.LOAD_TOUCH = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Touch", (((int(Integer.MAX_VALUE - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.LOAD_GAME = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load Game", (((int(Integer.MAX_VALUE - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Level", (((int(Integer.MAX_VALUE - 99) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.MAX_LEVEL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Max Level", (((int(Integer.MAX_VALUE - 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.LOAD_ALL = ResourceLoadingLevel.new().jinit_ResourceLoadingLevel_2("Load All", (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.RESOURCE_LOADING_LEVEL_ARRAY = [self.LOAD_ALL, self.MAX_LEVEL, self.LEVEL, self.LOAD_GAME, self.LOAD_TOUCH, self.LOAD_EARLY]
     return self
 
@@ -54,8 +54,8 @@ func getLevelString_1(level):
         while (index < J.jlen(self.RESOURCE_LOADING_LEVEL_ARRAY)):
             if (level == self.RESOURCE_LOADING_LEVEL_ARRAY[index].getLevel_0()):
                 return self.RESOURCE_LOADING_LEVEL_ARRAY[index].getName_0()
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return Integer.toString_1(level)
 

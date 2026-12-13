@@ -12,7 +12,7 @@ func jfields_ABTextItem():
 func jinit_ABTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor):
     super.jinit_AllBinaryCustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
     self.jfields_ABTextItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func keyPressed_1(keyCode):
@@ -35,5 +35,5 @@ func getLabel_0():
 
 func paintXY_3(graphics, x, y):
     super.paintXY_3(graphics, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

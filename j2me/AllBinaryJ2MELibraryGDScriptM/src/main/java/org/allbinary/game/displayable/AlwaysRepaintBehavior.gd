@@ -37,18 +37,18 @@ static func getInstance_0():
 
 func repaint_1(canvas):
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var openGLFeatureFactory = OpenGLFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if features.isFeature_1(openGLFeatureFactory.OPENGL):
         DisplayInfoSingleton.getInstance_0().process_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         var thread = JThread.new().jinit_JThread_2(RepaintRunnable.new().jinit_RepaintRunnable_1(canvas), self.NAME_AlwaysRepaintBehavior)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         thread.start_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onChangeRepaint_1(canvas):
     pass

@@ -6,7 +6,7 @@ extends HighScoresHelperBase
 const jinterfaces_HighScoresHelper = " "
 const jclassname_HighScoresHelper = "org.allbinary.game.score.HighScoresHelper"
 var circularIndexUtil = null
-var lastIndex = J.jint(-1)
+var lastIndex = (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func jfields_HighScoresHelper():
     self.circularIndexUtil = CircularIndexUtil.createInstanceAt_2(0, 0)
@@ -19,23 +19,23 @@ func jinit_HighScoresHelper_0():
 
 func setHighScoresArray_1(highScoresArrayP):
     super.setHighScoresArray_1(highScoresArrayP)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.setSize_1(J.jlen(self.highScoresArrayP))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNextHighScores_0():
     var highScores = self.highScoresArrayP[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var index = 0
     while ((((highScores.getTotal_0() < 1) or (self.lastIndex == self.circularIndexUtil.getIndex_0()))) and (index < J.jlen(self.highScoresArrayP))):
         self.circularIndexUtil.next_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         highScores = self.highScoresArrayP[self.circularIndexUtil.getIndex_0()]
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.lastIndex = self.circularIndexUtil.getIndex_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return highScores
 
 func isAnyHighScores_0():
@@ -44,13 +44,13 @@ func isAnyHighScores_0():
     var anyScores = false
     var highScores = null
     if true:
-        var index = J.jint(J.jlen(self.highScoresArrayP) - 1)
+        var index = (((int(J.jlen(self.highScoresArrayP) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             highScores = self.highScoresArrayP[index]
             if (highScores.getTotal_0() > 0):
                 anyScores = true
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return anyScores
 

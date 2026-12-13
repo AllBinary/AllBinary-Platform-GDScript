@@ -40,7 +40,7 @@ static func getInstance_0():
     jclinit_GroupCommonFactory()
     if J.jsame(GroupCommonFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         GroupCommonFactory.instance = GroupCommonFactory.new().jinit_GroupCommonFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GroupCommonFactory.instance
 

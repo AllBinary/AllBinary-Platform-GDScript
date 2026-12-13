@@ -14,7 +14,7 @@ func jfields_ScrollMapEvent():
 func jinit_ScrollMapEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_ScrollMapEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setDx_1(dx):

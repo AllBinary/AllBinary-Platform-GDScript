@@ -18,20 +18,20 @@ func jfields_CompleteMotionGestureInputEvent():
 func jinit_CompleteMotionGestureInputEvent_2(name, motionGestureInput):
     super.jinit_AllBinaryEventObject_1(motionGestureInput)
     self.jfields_CompleteMotionGestureInputEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setName_1(name)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     while true:
         setMotionGestureInput_1(motionGestureInput)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         self.logUtil.put_4(commonStrings.EXCEPTION, self, "InputToGameKeyEventAction", e)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setName_1(name):

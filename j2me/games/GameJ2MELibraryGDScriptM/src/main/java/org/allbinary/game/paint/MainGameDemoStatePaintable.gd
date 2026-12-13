@@ -20,9 +20,9 @@ func jinit_MainGameDemoStatePaintable_2(ownershipPaintableInterface, menuPaintab
 
 func paint_1(graphics):
     self.menuPaintableInterface.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.ownershipPaintableInterface.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getOwnershipPaintableInterface_0():
     return self.ownershipPaintableInterface

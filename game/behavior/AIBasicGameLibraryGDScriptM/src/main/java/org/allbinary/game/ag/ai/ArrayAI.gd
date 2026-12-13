@@ -13,7 +13,7 @@ func jfields_ArrayAI():
 func jinit_ArrayAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput):
     super.jinit_BasicAI_2(ownerLayerInterface, gameInput)
     self.jfields_ArrayAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.artificialIntelligenceInterfaceArray = artificialIntelligenceInterface
     return self
 
@@ -23,9 +23,9 @@ func processAI_1(allBinaryLayerManager):
         var index = 0
         while (index < size):
             self.artificialIntelligenceInterfaceArray[index].processAI_1(allBinaryLayerManager)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getArtificialIntelligenceInterface_0():
     return self.artificialIntelligenceInterfaceArray

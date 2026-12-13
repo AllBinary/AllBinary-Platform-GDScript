@@ -29,13 +29,13 @@ func jinit_CountedPickedUpLayerInterfaceFactory_3(pickeUpLayerType, iconLayer, a
     jclinit_CountedPickedUpLayerInterfaceFactory()
     super.jinit_PickedUpLayerInterfaceFactory_3(pickeUpLayerType, iconLayer, animationInterface)
     self.jfields_CountedPickedUpLayerInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var list = CountedPickedUpLayerInterfaceFactoryPool.getInstance_0().getList_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.id = list.size_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     list.add_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getNextInstance_4(hashtable, x, y, z):
@@ -43,7 +43,7 @@ func getNextInstance_4(hashtable, x, y, z):
     return J.jnil()
 
 func getTotal_0():
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getId_0():
     return self.id

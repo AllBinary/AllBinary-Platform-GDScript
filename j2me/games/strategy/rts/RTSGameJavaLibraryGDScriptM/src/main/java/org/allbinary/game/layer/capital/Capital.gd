@@ -20,8 +20,8 @@ func getTotalMoney_0():
     return self.value
 
 func removeMoney_1(points):
-    self.value = J.jint(self.value - points)
+    self.value = (((int(self.value - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func addMoney_1(points):
-    self.value = J.jint(self.value + points)
+    self.value = (((int(self.value + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

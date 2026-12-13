@@ -39,18 +39,22 @@ static func getInstance_1(os):
     jclinit_HardwareFactory()
     while true:
         var operatingSystems = OperatingSystems.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (J.s_compareTo_1(os.getName_0(), operatingSystems.LINUX) == 0):
-            return LinuxHardware.new().jinit_LinuxHardware_0()
+            var jreturnN66815 = LinuxHardware.new().jinit_LinuxHardware_0()
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN66815
         elif (J.s_indexOf_1(os.getName_0(), operatingSystems.WINDOWS) >= 0):
-            return WindowsHardware.new().jinit_WindowsHardware_0()
-        if JThrowable.pending != null: break
+            var jreturnN66779 = WindowsHardware.new().jinit_WindowsHardware_0()
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN66779
+        if JThrowable.any_pending and JThrowable.pending != null: break
         JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("No Hardware Imp for: ") + J.jstrs(os.getName_0()))))
         break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         JThrowable.jraise(e)
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

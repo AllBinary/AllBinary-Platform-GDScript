@@ -37,7 +37,7 @@ func jinit_StaticTileLayerIntoPositionViewPosition_0():
     jclinit_StaticTileLayerIntoPositionViewPosition()
     super.jinit_ViewPosition_3(0, 0, 0)
     self.jfields_StaticTileLayerIntoPositionViewPosition()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX_0():

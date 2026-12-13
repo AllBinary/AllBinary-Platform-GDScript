@@ -27,7 +27,7 @@ static func jclinit_MyCommandsFactory():
     instance = MyCommandsFactory.new().jinit_MyCommandsFactory_0()
 
 func jfields_MyCommandsFactory():
-    self.NO_COMMAND = Command.new().jinit_Command_4(StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, J.jint(-1), J.jint(-1))
+    self.NO_COMMAND = Command.new().jinit_Command_4(StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.GAUGE_CHANGE = Command.new().jinit_Command_4("GAUGE_CHANGE", StringUtil.getInstance_0().EMPTY_STRING, Command.jget_ITEM(), 1)
     self.SET_DISPLAYABLE = Command.new().jinit_Command_4("Display", StringUtil.getInstance_0().EMPTY_STRING, Command.jget_SCREEN(), 2)
     self.PAUSE_COMMAND = Command.new().jinit_Command_4("Pause", StringUtil.getInstance_0().EMPTY_STRING, Command.jget_SCREEN(), 0)

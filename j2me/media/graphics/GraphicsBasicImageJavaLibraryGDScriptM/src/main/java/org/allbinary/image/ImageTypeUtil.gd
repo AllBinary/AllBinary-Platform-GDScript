@@ -34,26 +34,26 @@ func jinit_ImageTypeUtil_0():
     super.jinit_JObject_0()
     self.jfields_ImageTypeUtil()
     self.list.add_1(self.JPG)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.list.add_1(self.GIF)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.list.add_1(self.PNG)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isSupported_1(mediaFileType):
     mediaFileType = J.s_toLowerCase_0(mediaFileType)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if true:
-        var index = J.jint(self.list.size_0() - 1)
+        var index = (((int(self.list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             var name = self.list.get_1(index)
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             if (J.s_compareTo_1(mediaFileType, name) == 0):
                 return true
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 
 static func getInstance_0():

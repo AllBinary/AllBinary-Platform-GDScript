@@ -21,57 +21,57 @@ func jinit_AnimationDamageFloaters_4(layerInterface, animationInterfaceArray, dx
     self.jfields_AnimationDamageFloaters()
     self.animationInterfaceArray = animationInterfaceArray
     if true:
-        var index = J.jint(J.jlen(self.animationInterfaceArray) - 1)
+        var index = (((int(J.jlen(self.animationInterfaceArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            self.animationInterfaceArray[index].setFrame_1(J.jint(self.animationInterfaceArray[index].getSize_0() - 1))
-            if JThrowable.pending != null: return self
+            self.animationInterfaceArray[index].setFrame_1((((int(self.animationInterfaceArray[index].getSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.layerInterface = layerInterface
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(J.jlen(self.animationInterfaceArray))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.dx = dx
     self.dy = dy
     return self
 
 func add_1(damage):
     var i = self.circularIndexUtil.getIndex_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.animationInterfaceArray[i].setFrame_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     while true:
         var viewPosition = self.layerInterface.getViewPosition_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var x = viewPosition.getX_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var y = viewPosition.getY_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if true:
             var index = 0
             while (index < J.jlen(self.animationInterfaceArray)):
                 var animationInterface = self.animationInterfaceArray[index]
-                if (animationInterface.getFrame_0() < J.jint(animationInterface.getAnimationSize_0() - 1)):
-                    var delta = J.jint(animationInterface.getFrame_0() * 20)
-                    if JThrowable.pending != null: break
-                    animationInterface.paintXY_3(graphics, J.jint(x + self.dx), J.jint(J.jint(y - delta) + self.dy))
-                    if JThrowable.pending != null: break
+                if (animationInterface.getFrame_0() < (((int(animationInterface.getAnimationSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+                    var delta = (((int(animationInterface.getFrame_0() * 20) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    if JThrowable.any_pending and JThrowable.pending != null: break
+                    animationInterface.paintXY_3(graphics, (((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int((((int(y - delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     animationInterface.nextFrame_0()
-                    if JThrowable.pending != null: break
-                if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index + 1)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var canvasStrings = CanvasStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, canvasStrings.PAINT, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

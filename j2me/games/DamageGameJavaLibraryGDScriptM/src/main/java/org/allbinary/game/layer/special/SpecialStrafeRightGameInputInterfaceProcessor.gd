@@ -12,10 +12,10 @@ func jfields_SpecialStrafeRightGameInputInterfaceProcessor():
 func jinit_SpecialStrafeRightGameInputInterfaceProcessor_1(collidableDestroyableDamageableLayer):
     super.jinit_SpecialGameInputInterfaceProcessor_1(collidableDestroyableDamageableLayer)
     self.jfields_SpecialStrafeRightGameInputInterfaceProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.specialGameInputInterface.strafeRight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

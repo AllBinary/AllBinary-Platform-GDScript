@@ -25,7 +25,7 @@ static func jclinit_GameGlobalsFactory():
     instance = GameGlobalsFactory.new().jinit_GameGlobalsFactory_0()
 
 func jfields_GameGlobalsFactory():
-    self.newDisplaybleTime = Integer.MIN_VALUE
+    self.newDisplaybleTime = J.jd2l(Integer.MIN_VALUE)
     self.point = PointFactory.getInstance_0().ZERO_ZERO
     return self
 

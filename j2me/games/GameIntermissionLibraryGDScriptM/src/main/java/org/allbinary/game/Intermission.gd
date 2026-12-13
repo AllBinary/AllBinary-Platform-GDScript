@@ -30,10 +30,10 @@ func setEnabled_1(enabled):
     self.enabled = enabled
     if isEnabled_0():
         getTimeDelayHelper_0().setStartTimeTNT_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.intermissionEnableListener.notifyIntermission_1(enabled)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isEnabled_0():
     return self.enabled

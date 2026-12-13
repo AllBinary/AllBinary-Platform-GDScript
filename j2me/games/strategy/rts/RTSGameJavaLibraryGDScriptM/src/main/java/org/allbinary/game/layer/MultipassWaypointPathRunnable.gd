@@ -40,37 +40,37 @@ func setRunning_1(isRunning):
     self.runningP = isRunning
     if self.runningP:
         reset_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.done = false
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func run_0():
     var logUtil = LogUtil.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     while true:
         self.currentPassRunnable.run_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setRunning_1(false)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reset2_0():
     self.multipassState.step = 0
     self.multipassState.iteration = 0
     self.multipassState.iteration2 = 0
     self.pathFindingInfo = NullUtil.getInstance_0().NULL_OBJECT
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func finish_0():
     reset2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.currentPassRunnable = self.ALREADY_ENDED_RUNNABLE
     self.done = true
 
@@ -79,90 +79,90 @@ func isDone_0():
 
 func reset_0():
     reset2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.currentPassRunnable = self.FIRST_RUNNABLE
     self.done = false
 
 func processFirstRunnable_0():
     while true:
         self.pathFindingLayer.getWaypointRunnableLogHelper_0().start_1(self.pathFindingLayer)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         reset2_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var geographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (geographicMapCellPosition == null):
             JThrowable.jraise(Exception.new().jinit_Exception_1("Should never be running here"))
             break
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.pathFindingInfo = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathFindingInfo_1(geographicMapCellPosition)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var localPathFindingInfo = self.pathFindingInfo
         self.list = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if not J.jsame(self.list, self.basicArrayListUtil.getImmutableInstance_0()):
             self.END_RUNNABLE.run_0()
-            if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
         else:
             self.currentPassRunnable = self.SECOND_RUNNABLE
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setRunning_1(false)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         finish_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processSecondRunnable_0():
     while true:
         var geographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var localPathFindingInfo = self.pathFindingInfo
         self.list = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if not J.jsame(self.list, self.basicArrayListUtil.getImmutableInstance_0()):
             self.END_RUNNABLE.run_0()
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setRunning_1(false)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         finish_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processEndRunnable_0():
     while true:
         var waypointBehavior = self.pathFindingLayer.getWaypointBehavior_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         waypointBehavior.setWaypointPathsList_1(self.list)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.pathFindingLayer.getWaypointRunnableLogHelper_0().end_1(self.pathFindingLayer)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setRunning_1(false)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     finish_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 class FirstRunnable extends ARunnable:
     const jinterfaces_FirstRunnable = " "
     const jclassname_FirstRunnable = "org.allbinary.game.layer.FirstRunnable"
@@ -184,7 +184,7 @@ class FirstRunnable extends ARunnable:
     
     func run_0():
         self.multipassWaypointPathRunnable.processFirstRunnable_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 class SecondRunnable extends ARunnable:
     const jinterfaces_SecondRunnable = " "
     const jclassname_SecondRunnable = "org.allbinary.game.layer.SecondRunnable"
@@ -206,7 +206,7 @@ class SecondRunnable extends ARunnable:
     
     func run_0():
         self.multipassWaypointPathRunnable.processSecondRunnable_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 class EndRunnable extends ARunnable:
     const jinterfaces_EndRunnable = " "
     const jclassname_EndRunnable = "org.allbinary.game.layer.EndRunnable"
@@ -228,7 +228,7 @@ class EndRunnable extends ARunnable:
     
     func run_0():
         self.multipassWaypointPathRunnable.processEndRunnable_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon1 extends ARunnable:
     const jinterfaces_JAnon1 = " "

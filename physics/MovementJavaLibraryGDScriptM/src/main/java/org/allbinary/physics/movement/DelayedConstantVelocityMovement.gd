@@ -14,7 +14,7 @@ func jfields_DelayedConstantVelocityMovement():
 func jinit_DelayedConstantVelocityMovement_2(basicDecimal, velocityProperties):
     super.jinit_BasicConstantVelocityMovement_2(basicDecimal, velocityProperties)
     self.jfields_DelayedConstantVelocityMovement()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_3(speedBasicDecimal, angle, otherAngle):
@@ -23,6 +23,6 @@ func init_3(speedBasicDecimal, angle, otherAngle):
 func process_1(layer):
     if self.timeDelayHelper.isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime):
         super.process_1(layer)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

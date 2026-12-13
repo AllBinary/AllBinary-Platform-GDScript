@@ -12,6 +12,6 @@ func jfields_AppNameLicensingAdConfiguration():
 func jinit_AppNameLicensingAdConfiguration_0():
     super.jinit_AdConfiguration_1([StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING])
     self.jfields_AppNameLicensingAdConfiguration()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

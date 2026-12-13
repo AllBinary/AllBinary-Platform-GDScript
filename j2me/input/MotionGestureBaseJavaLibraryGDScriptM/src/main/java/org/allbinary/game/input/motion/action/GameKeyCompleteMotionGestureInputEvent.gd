@@ -21,12 +21,12 @@ func jfields_GameKeyCompleteMotionGestureInputEvent():
 func jinit_GameKeyCompleteMotionGestureInputEvent_3(name, motionGestureInput, inputToGameKeyMapping):
     super.jinit_CompleteMotionGestureInputEvent_2(name, motionGestureInput)
     self.jfields_GameKeyCompleteMotionGestureInputEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.inputToGameKeyMapping = inputToGameKeyMapping
     GameKeyCompleteMotionGestureInputEventFactory.getInstance_0().add_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     update_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getSourceId_0():
@@ -35,17 +35,17 @@ func getSourceId_0():
 func update_0():
     while true:
         setGameKey_1(self.inputToGameKeyMapping.getInstance_1(getMotionGestureInput_0().getId_0()))
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         setGameKeyEvent_1(self.gameKeyEventFactory.getInstanceForInput_2(self, getGameKey_0()))
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setGameKeyEvent_1(gameKeyEvent):
     self.gameKeyEvent = gameKeyEvent

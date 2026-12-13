@@ -28,7 +28,7 @@ func jinit_SelectBuildingSound_0():
     jclinit_SelectBuildingSound()
     super.jinit_CompositeSound_1("resource:/wav/select_building.wav")
     self.jfields_SelectBuildingSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

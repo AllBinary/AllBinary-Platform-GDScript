@@ -36,5 +36,5 @@ static func getInstance_0():
 
 func process_3(midletCommandListener, command, canvas):
     midletCommandListener.commandAction_2(command, canvas)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

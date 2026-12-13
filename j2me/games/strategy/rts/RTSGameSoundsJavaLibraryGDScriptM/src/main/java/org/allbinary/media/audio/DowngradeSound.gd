@@ -28,7 +28,7 @@ func jinit_DowngradeSound_0():
     jclinit_DowngradeSound()
     super.jinit_CompositeSound_1("resource:/wav/downgrade.wav")
     self.jfields_DowngradeSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

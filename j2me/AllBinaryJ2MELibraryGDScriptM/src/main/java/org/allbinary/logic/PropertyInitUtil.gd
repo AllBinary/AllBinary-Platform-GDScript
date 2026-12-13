@@ -33,10 +33,10 @@ func jinit_PropertyInitUtil_0():
 static func getInstance_1(value):
     jclinit_PropertyInitUtil()
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var logUtil = LogUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("PropertyInitUtil: ").appendint_1(value).toString_0(), logUtil, commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("PropertyInitUtil: ").appendint_1(value)), logUtil, commonStrings.CONSTRUCTOR)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return PropertyInitUtil.instance
 

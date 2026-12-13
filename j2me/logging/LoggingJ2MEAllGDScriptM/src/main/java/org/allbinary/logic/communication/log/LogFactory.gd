@@ -16,9 +16,9 @@ func jinit_LogFactory_0():
 
 static func getInstanceD_0():
     var stringUtil = StringUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var nullUtil = NullUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return Log.new().jinit_Log_4(stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT, stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT)
 
 static func getInstanceNoF_3(specialMessage, anyType, exception):
@@ -29,6 +29,6 @@ static func getInstance_4(specialMessage, anyType, functionName, exception):
 
 static func getInstanceF_3(specialMessage, anyType, functionName):
     var nullUtil = NullUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return Log.new().jinit_Log_4(specialMessage, anyType, functionName, nullUtil.NULL_OBJECT)
 

@@ -39,7 +39,7 @@ func getEfficiencyPerLevel_1(buildingLayer):
 
 func getDamageFloaters_1(buildingLayer):
     var damageFloaters = DamageFloaters.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.damageFloatersPaintableInterface = damageFloaters
     return damageFloaters
 

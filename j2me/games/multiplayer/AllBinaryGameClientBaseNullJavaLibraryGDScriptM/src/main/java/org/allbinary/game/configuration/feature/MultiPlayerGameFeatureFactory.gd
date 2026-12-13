@@ -37,8 +37,8 @@ func jinit_MultiPlayerGameFeatureFactory_0():
 
 func addCommands_1(anyType):
     var gameCommandsFactory = GameCommandsFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var canvas = anyType
     canvas.addCommand_1(gameCommandsFactory.QUIT_COMMAND)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

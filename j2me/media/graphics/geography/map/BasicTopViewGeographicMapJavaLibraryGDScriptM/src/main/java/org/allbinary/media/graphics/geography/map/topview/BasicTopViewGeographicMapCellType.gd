@@ -16,16 +16,16 @@ func jfields_BasicTopViewGeographicMapCellType():
 
 static func createType_3(name, type, cost):
     var types = BasicArrayListS.new().jinit_BasicArrayListS_1(1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     types.add_1(type)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return BasicTopViewGeographicMapCellType.new().jinit_BasicTopViewGeographicMapCellType_3(name, types, cost)
 
 func jinit_BasicTopViewGeographicMapCellType_3(name, types, cost):
     super.jinit_JObject_0()
     self.jfields_BasicTopViewGeographicMapCellType()
     var size = types.size_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var typeArray = J.jnewarray(size, 0)
     var typeAsInteger = null
     var type = 0
@@ -33,18 +33,18 @@ func jinit_BasicTopViewGeographicMapCellType_3(name, types, cost):
         var index = 0
         while (index < size):
             typeAsInteger = (types.get_1(index))
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             type = J.d_intValue_0(typeAsInteger)
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             if (GeographicMapCellTypeFactory.getInstance_0().getGeographicMapCellTypeArray_0()[type] == null):
                 RaceTrackGeographicMapCellType.new().jinit_RaceTrackGeographicMapCellType_4(name, type, cost, 0)
-                if JThrowable.pending != null: return self
+                if JThrowable.any_pending and JThrowable.pending != null: return self
             else:
                 pass
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             typeArray[index] = type
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.name = name
     self.cost = cost
     self.types = typeArray
@@ -68,14 +68,14 @@ func getTypes_0():
 
 func toString_0():
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = J.jlen(self.types)
     if true:
         var index = 0
         while (index < size):
             stringMaker.appendint_1(self.types[index]).append_1(CommonSeps.getInstance_0().COMMA)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
-    return stringMaker.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringMaker)
 

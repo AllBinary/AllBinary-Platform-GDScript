@@ -24,7 +24,7 @@ func jfields_BouncyCastleProvider():
 func jinit_BouncyCastleProvider_0():
     super.jinit_Provider_3(BouncyCastleProvider.PROVIDER_NAME, 1.41, BouncyCastleProvider.info)
     self.jfields_BouncyCastleProvider()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setParameter_2(parameterName, parameter):

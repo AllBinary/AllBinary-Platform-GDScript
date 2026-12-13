@@ -38,25 +38,25 @@ static func getInstance_0():
 
 func get_1(hashtable):
     var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var enumeration = hashtable.keys_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var layerHashtableCanBeNull = null
     var integerCanBeNull = null
     var cachedIntegerCanBeNull = null
     while self.enumerationUtil.hasMoreElements_1(enumeration):
         layerHashtableCanBeNull = hashtable.get_1(self.enumerationUtil.nextElement_1(enumeration))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         integerCanBeNull = layerHashtableCanBeNull.get_1(Layer.jget_ID())
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         cachedIntegerCanBeNull = smallIntegerSingletonFactory.getAt_1(J.d_intValue_0(integerCanBeNull))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if (not list.contains_1(cachedIntegerCanBeNull)):
             list.add_1(cachedIntegerCanBeNull)
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return list
 

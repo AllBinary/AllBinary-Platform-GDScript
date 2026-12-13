@@ -28,8 +28,8 @@ static func getNullInstance_0():
     jclinit_ABCustomItem()
     if J.jsame(ABCustomItem.NULL_CUSTOM_ITEM, NullUtil.getInstance_0().NULL_OBJECT):
         ABCustomItem.NULL_CUSTOM_ITEM = ABCustomItem.new().jinit_ABCustomItem_3(StringUtil.getInstance_0().EMPTY_STRING, BasicColorFactory.getInstance_0().BLACK, BasicColorFactory.getInstance_0().WHITE)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return ABCustomItem.NULL_CUSTOM_ITEM
 
 func jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor):

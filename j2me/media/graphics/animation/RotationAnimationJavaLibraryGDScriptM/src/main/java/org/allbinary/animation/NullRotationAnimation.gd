@@ -18,7 +18,7 @@ static func createQuarter_1(animationBehavior):
 func jinit_NullRotationAnimation_3(angleInfo, circularIndexUtil, animationBehavior):
     super.jinit_RotationAnimation_3(angleInfo, circularIndexUtil, animationBehavior)
     self.jfields_NullRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAnimationSize_0():

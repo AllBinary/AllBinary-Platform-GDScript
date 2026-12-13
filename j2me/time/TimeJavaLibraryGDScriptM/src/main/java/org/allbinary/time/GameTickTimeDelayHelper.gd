@@ -21,7 +21,7 @@ func jinit_GameTickTimeDelayHelper_1(startTime):
 
 func setStartTime_0():
     self.startTime = System.currentTimeMillis_0()
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return self.startTime
 
 func loop_0():
@@ -29,8 +29,8 @@ func loop_0():
         self.timeDelta = 0
     else:
         self.timeDelta = (System.currentTimeMillis_0() - self.lastStartTime)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTimeFromStart_0():
     return (self.startTime - self.lastStartTime)

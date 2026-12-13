@@ -64,164 +64,168 @@ func load_1(svgAsJson):
         return self.EMPTY_POINTS
     while true:
         var root = JSONObject.new().jinit_JSONObject_1_String(svgAsJson)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var svgValue = root.opt_1(self.KEY_SVG)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var svg = (root if (svgValue == null) else asObject_2(svgValue, self.KEY_SVG))
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var pointVector = BasicArrayListD.new().jinit_BasicArrayListD_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var objectArray = svg.keysAsArray_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var size = J.jlen(objectArray)
         if true:
             var index = 0
             while (index < size):
                 var key = objectArray[index]
                 var value = svg.opt_1(key)
-                if JThrowable.pending != null: break
-                if J.s_equals_1(self.shapeTypeFactory.KEY_LINE, key):
+                if JThrowable.any_pending and JThrowable.pending != null: break
+                if J.d_equals_1(self.shapeTypeFactory.KEY_LINE, key):
                     addShapes_3(pointVector, value, self.shapeTypeFactory.LINE)
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                 elif self.shapeTypeFactory.equals_1(key):
                     addShapes_3(pointVector, value, self.shapeTypeFactory.CIRCLE)
-                    if JThrowable.pending != null: break
-                elif (J.s_equals_1(self.shapeTypeFactory.KEY_RECT, key) or J.s_equals_1(self.shapeTypeFactory.KEY_RECTANGLE, key)):
+                    if JThrowable.any_pending and JThrowable.pending != null: break
+                elif (J.d_equals_1(self.shapeTypeFactory.KEY_RECT, key) or J.d_equals_1(self.shapeTypeFactory.KEY_RECTANGLE, key)):
                     addShapes_3(pointVector, value, self.shapeTypeFactory.RECTANGLE)
-                    if JThrowable.pending != null: break
-                if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index + 1)
-        if JThrowable.pending != null: break
-        return toPoints_1(pointVector)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var jreturnN69650 = toPoints_1(pointVector)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN69650
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "JSONException")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "JSONException")):
         var e = JThrowable.take()
         JThrowable.jraise(IllegalArgumentException.new().jinit_IllegalArgumentException_2(self.ERROR_PARSE_SVG_JSON, e))
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func addShapes_3(pointVector, value, shapeType):
     if J.jinstanceof(value, "JSONArray"):
         var array = value
         var size = array.length_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if true:
             var index = 0
             while (index < size):
                 addShape_3(pointVector, array.opt_1(index), shapeType)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 index = J.jint(index + 1)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         addShape_3(pointVector, value, shapeType)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addShape_3(pointVector, value, shapeType):
     var shape = asObject_2(value, shapeType.getName_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if J.jsame(shapeType, self.shapeTypeFactory.LINE):
         addLine_2(pointVector, shape)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     elif J.jsame(shapeType, self.shapeTypeFactory.CIRCLE):
         addCircle_2(pointVector, shape)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         addRectangle_2(pointVector, shape)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addLine_2(pointVector, line):
     addPoint_3(pointVector, readInt_2(line, self.KEY_X1), readInt_2(line, self.KEY_Y1))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addPoint_3(pointVector, readInt_2(line, self.KEY_X2), readInt_2(line, self.KEY_Y2))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addSeparator_1(pointVector)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addCircle_2(pointVector, circle):
     var cx = readInt_2(circle, self.KEY_CX)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var cy = readInt_2(circle, self.KEY_CY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var radius = readInt_2(circle, self.KEY_R)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index <= self.CIRCLE_SEGMENTS):
             var angle = ((((Math.PI_ * 2.0) * index)) / self.CIRCLE_SEGMENTS)
-            var x = Math.round_1((float(cx) + ((Math.cos_1(angle) * float(radius)))))
-            if JThrowable.pending != null: return
-            var y = Math.round_1((float(cy) + ((Math.sin_1(angle) * float(radius)))))
-            if JThrowable.pending != null: return
+            var x = J.jd2i(Math.round_1((float(cx) + ((Math.cos_1(angle) * float(radius))))))
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            var y = J.jd2i(Math.round_1((float(cy) + ((Math.sin_1(angle) * float(radius))))))
+            if JThrowable.any_pending and JThrowable.pending != null: return
             addPoint_3(pointVector, x, y)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addSeparator_1(pointVector)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addRectangle_2(pointVector, rectangle):
     var x = readInt_3(rectangle, self.KEY_X, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var y = readInt_3(rectangle, self.KEY_Y, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var width = readInt_2(rectangle, self.graphicsStrings.WIDTH)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var height = readInt_2(rectangle, self.graphicsStrings.HEIGHT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addPoint_3(pointVector, x, y)
-    if JThrowable.pending != null: return
-    addPoint_3(pointVector, J.jint(x + width), y)
-    if JThrowable.pending != null: return
-    addPoint_3(pointVector, J.jint(x + width), J.jint(y + height))
-    if JThrowable.pending != null: return
-    addPoint_3(pointVector, x, J.jint(y + height))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    addPoint_3(pointVector, (((int(x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    addPoint_3(pointVector, (((int(x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    addPoint_3(pointVector, x, (((int(y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addPoint_3(pointVector, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addSeparator_1(pointVector)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addPoint_3(pointVector, x, y):
     pointVector.add_1([x, y])
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addSeparator_1(pointVector):
     pointVector.add_1([self.SHAPE_SEPARATOR[0], self.SHAPE_SEPARATOR[1]])
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func readInt_2(anyType, key):
     var value = anyType.get_1(key)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (value == null):
         JThrowable.jraise(IllegalArgumentException.new().jinit_IllegalArgumentException_1((J.jstrs(self.ERROR_MISSING_KEY_PREFIX) + J.jstrs(key))))
         return 0
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return toInt_2(value, key)
 
 func readInt_3(anyType, key, defaultValue):
     while true:
         if anyType.has_1(key):
             var value = anyType.get_1(key)
-            if JThrowable.pending != null: break
-            return toInt_2(value, key)
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            var jreturnN72910 = toInt_2(value, key)
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN72910
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         e.printStackTrace_0()
-        if JThrowable.pending != null: return 0
-    if JThrowable.pending != null: return 0
+        if JThrowable.any_pending and JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return defaultValue
 
 func toInt_2(value, key):
     if J.jinstanceof(value, "Number"):
-        return Math.round_1(J.d_doubleValue_0((value)))
-    if JThrowable.pending != null: return 0
+        return J.jd2i(Math.round_1(J.d_doubleValue_0((value))))
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (value is String):
-        return Math.round_1(Double.parseDouble_1(value))
-    if JThrowable.pending != null: return 0
+        return J.jd2i(Math.round_1(Double.parseDouble_1(value)))
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     JThrowable.jraise(IllegalArgumentException.new().jinit_IllegalArgumentException_1((J.jstrs(self.ERROR_INVALID_NUMBER_PREFIX) + J.jstrs(key))))
     return 0
 
@@ -234,26 +238,26 @@ func asObject_2(value, name):
 func toPoints_1(pointVector):
     if (pointVector.size_0() == 0):
         return self.EMPTY_POINTS
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var points = J.jnewarray2(pointVector.size_0(), 2, 0)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < pointVector.size_0()):
             var point = pointVector.get_1(index)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             points[index] = point
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return points
 
 static func main_1(args):
     jclinit_SVGAsJSONSimpleLoader()
     var svgAsJson = (J.jstrs((J.jstrs((J.jstrs((J.jstrs((J.jstrs((J.jstrs((J.jstrs((J.jstrs((J.jstrs("{\"svg\": {\n") + J.jstrs("    \"rect\": {\n"))) + J.jstrs("        \"width\": 20,\n"))) + J.jstrs("        \"fill\": \"#008c00\",\n"))) + J.jstrs("        \"height\": 20\n"))) + J.jstrs("    },\n"))) + J.jstrs("    \"xmlns\": \"http://www.w3.org/2000/svg\",\n"))) + J.jstrs("    \"width\": 20,\n"))) + J.jstrs("    \"height\": 20\n"))) + J.jstrs("}}\n"))
     var points = SVGAsJSONSimpleLoader.getInstance_0().load_1(svgAsJson)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringBuilder = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(points)
     if true:
         var index = 0
@@ -263,13 +267,13 @@ static func main_1(args):
                 var index2 = 0
                 while (index2 < size2):
                     stringBuilder.appendint_1(points[index][index2])
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     stringBuilder.append_1(CommonSeps.getInstance_0().COMMA)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index2 = J.jint(index2 + 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
-    System.out.println_1(stringBuilder.toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    System.out.println_1(J.d_toString_0(stringBuilder))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

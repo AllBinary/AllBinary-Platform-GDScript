@@ -20,7 +20,7 @@ func jinit_PathFindingNodeCostInfo_2(costFromStart, costToGoal):
     self.costFromStartP = costFromStart
     self.costToEndP = costToGoal
     setCalculatedTotalCost_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setCostToEnd_1(costToEnd):
@@ -34,7 +34,7 @@ func setCalculatedTotalCost_0():
     if (self.totalCostP > self.pathFindingNodeCostInfoData.MAX_NODE_COST):
         JThrowable.jraise(Exception.new().jinit_Exception_1("Max Cost Exceeded"))
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setCostFromStart_1(cost):
     self.costFromStartP = cost
@@ -44,29 +44,29 @@ func addCostFromStart_1(cost):
 
 func compareTo_1(pathFindingNodeCostInfo):
     if (self.totalCostP < pathFindingNodeCostInfo.totalCostP):
-        return J.jint(-1)
+        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     elif (self.totalCostP > pathFindingNodeCostInfo.totalCostP):
         return 1
     return 0
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(getClass_0().getName_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonLabels.getInstance_0().COLON_SEP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("CostFromStart: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(self.costFromStartP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" CostToEnd: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(self.costToEndP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" TotalCost: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(self.totalCostP)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

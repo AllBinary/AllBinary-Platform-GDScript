@@ -36,27 +36,27 @@ static func getNullPaintableForm_0():
     jclinit_PaintableForm()
     if J.jsame(PaintableForm.NULL_PAINTABLE_FORM, NullUtil.getInstance_0().NULL_OBJECT):
         PaintableForm.NULL_PAINTABLE_FORM = PaintableForm.new().jinit_PaintableForm_4(StringUtil.getInstance_0().EMPTY_STRING, J.jnewarray(0, null), BasicColorFactory.getInstance_0().BLACK, BasicColorFactory.getInstance_0().WHITE)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return PaintableForm.NULL_PAINTABLE_FORM
 
 func jinit_PaintableForm_4(title, items, backgroundBasicColor, foregroundBasicColor):
     jclinit_PaintableForm()
     super.jinit_ABCustomForm_4(title, items, backgroundBasicColor, foregroundBasicColor)
     self.jfields_PaintableForm()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setSelectedIndex_1(0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_2(rectangle, formType):
     self.rectangle = rectangle
     var point = self.rectangle.getPoint_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.x = point.getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.y = point.getY_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.formType = formType
 
 func getWidth_0():

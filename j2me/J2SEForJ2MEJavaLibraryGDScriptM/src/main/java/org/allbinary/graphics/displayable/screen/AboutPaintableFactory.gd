@@ -35,9 +35,9 @@ func jinit_AboutPaintableFactory_0():
     super.jinit_JObject_0()
     self.jfields_AboutPaintableFactory()
     var INFO = ["Built with the", "AllBinary Platform", StringUtil.getInstance_0().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"]
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var DEVELOPERS = ["Developed By:", "Travis Berthelot"]
     self.paintableArray = AboutPaintable.getInstance_2(INFO, DEVELOPERS).getPaintableArrayInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

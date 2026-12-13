@@ -15,15 +15,15 @@ static func getInstance_3(maxscore, location, direction):
 func jinit_ScoreHudWidget_5(maxscore, location, direction, bufferZone, basicColor):
     super.jinit_NumberStringHud_6("Pts ", maxscore, location, direction, bufferZone, basicColor)
     self.jfields_ScoreHudWidget()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.updateMaxHeight = 14
     return self
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
-    self.updateMaxWidth = J.jint(font.getSize_0() * 5)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.updateMaxWidth = (((int(font.getSize_0() * 5) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.updateMeasurement_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

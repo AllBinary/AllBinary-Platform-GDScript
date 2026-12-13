@@ -12,24 +12,24 @@ func jfields_DemoGameMidlet():
 func jinit_DemoGameMidlet_1(clientInformationFactory):
     super.jinit_GameMidlet_1(clientInformationFactory)
     self.jfields_DemoGameMidlet()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isContinue_0():
     var hashtable = getStartStateHashtable_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if ((hashtable != null) and (hashtable.size_0() > 0)):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func getHighestLevel_0():
     return 1
 
 func createDemoGameCanvasRunnableInterface_0():
     self.logUtil.putF_3(self.commonStrings.NOT_IMPLEMENTED, self, self.commonStrings.CREATE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return NullGameCanvasRunnable.jget_NULL_GAME_CANVAS_RUNNABLE()
 
 func createGameCanvasRunnable_1(allBinaryGameLayerManager):
@@ -47,30 +47,30 @@ func postDemoSetup_0():
 
 func setDemo_0():
     self.logUtil.putF_3(self.commonStrings.START, self, "setDemo")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var progressCanvas = ProgressCanvasFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     progressCanvas.start_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     PrimaryThreadPool.getInstance_0().runTask_1(DemoRunnable.new().jinit_DemoRunnable_1(self))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func createGame_0():
     var CREATE_GAME = "createGame"
     self.logUtil.putF_3(self.commonStrings.START, self, CREATE_GAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var progressCanvas = ProgressCanvasFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     progressCanvas.start_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var hashtable = getStartStateHashtable_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setStartStateHashtable_1(StdUtil.getInstance_0().NULL_TABLE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     PrimaryThreadPool.getInstance_0().runTask_1(CreateGameRunnable.new().jinit_CreateGameRunnable_2(self, hashtable))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(self.commonStrings.END, self, CREATE_GAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isReady_0():
     return true

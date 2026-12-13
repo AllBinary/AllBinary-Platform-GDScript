@@ -10,7 +10,7 @@ var eventPool = null
 
 func jfields_MotionEventCircularPool():
     self.MIN = TouchMotionGestureFactory.getInstance_0().LAST_MOTION.getId_0()
-    self.eventPool = AllBinaryEventCircularPool.new().jinit_AllBinaryEventCircularPool_1(J.jint((J.jint(InputFactory.getInstance_0().MAX - 1)) - self.MIN))
+    self.eventPool = AllBinaryEventCircularPool.new().jinit_AllBinaryEventCircularPool_1((((int(((((int(InputFactory.getInstance_0().MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) - self.MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     return self
 
 static func createPool_1(id):
@@ -20,9 +20,9 @@ func jinit_MotionEventCircularPool_1(id):
     super.jinit_JObject_0()
     self.jfields_MotionEventCircularPool()
     self.eventPool.initAllBinaryEventCircularPool_1(MotionEventFactory.new().jinit_MotionEventFactory_2(self.eventPool, id))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getInstance_1(motionGestureInput):
-    return self.eventPool.getInstance_1(J.jint(motionGestureInput.getId_0() - self.MIN))
+    return self.eventPool.getInstance_1((((int(motionGestureInput.getId_0() - self.MIN) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 

@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_DownTrackballInputToGameKeyEventAction()
     if J.jsame(DownTrackballInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         DownTrackballInputToGameKeyEventAction.instance = DownTrackballInputToGameKeyEventAction.new().jinit_DownTrackballInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return DownTrackballInputToGameKeyEventAction.instance
 
 func jinit_DownTrackballInputToGameKeyEventAction_0():
     jclinit_DownTrackballInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Down Action", TrackballMotionGestureFactory.getInstance_0().DOWN, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_DownTrackballInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

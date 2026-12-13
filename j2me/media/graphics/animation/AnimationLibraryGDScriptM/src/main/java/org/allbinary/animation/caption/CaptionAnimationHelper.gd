@@ -20,7 +20,7 @@ func jinit_CaptionAnimationHelper_5(captionAnimation, captionDx, captionDy, dx, 
     super.jinit_CaptionAnimationHelperBase_0()
     self.jfields_CaptionAnimationHelper()
     self.captionAnimation = CaptionAnimation.new().jinit_CaptionAnimation_6(captionAnimation, self.textAnimation, captionDx, captionDy, dx, dy)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isShowing_0():
@@ -32,19 +32,19 @@ func isShowing_0():
 func tick_0():
     if self.timeHelper.isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime):
         self.animation = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_2(message, basicColor):
     self.textAnimation.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.textAnimation.setText_1(message)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.animation = self.captionAnimation
     self.timeHelper.setStartTimeTNT_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, x, y):
     self.animation.paintXY_3(graphics, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -40,20 +40,20 @@ func jinit_DestroyedEventHandler_0():
 func addListener_1(collidableDestroyableDamageableLayer):
     if (not self.list.contains_1(collidableDestroyableDamageableLayer)):
         self.list.add_1(collidableDestroyableDamageableLayer)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_1(eventObject):
     if true:
@@ -70,19 +70,19 @@ func fireEvent_1(eventObject):
             while true:
                 var collidableDestroyableDamageableLayer = self.list.objectArray[index]
                 collidableDestroyableDamageableLayer.onDestroyed_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.fireEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_2(eventObject, eventListenerInterface):
     var destroyedEventListenerInterface = eventListenerInterface
     destroyedEventListenerInterface.onDestroyed_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

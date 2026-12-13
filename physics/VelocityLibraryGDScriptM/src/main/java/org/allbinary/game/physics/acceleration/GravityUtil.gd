@@ -38,5 +38,5 @@ static func getInstance_0():
 
 func process_2(velocityProperties, customGravity):
     velocityProperties.getVelocityYBasicDecimalP_0().addint_1(customGravity)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -12,6 +12,6 @@ func jfields_GameFeature():
 func jinit_GameFeature_1(name):
     super.jinit_Feature_1(name)
     self.jfields_GameFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

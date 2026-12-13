@@ -17,9 +17,9 @@ func jinit_GameLayerUtil_0():
 
 static func isOnScreen_1(layer):
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var viewPosition = layer.getViewPosition_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return GameLayerUtil.isInside_8(viewPosition.getX_0(), viewPosition.getY_0(), viewPosition.getX2_0(), viewPosition.getY2_0(), 0, 0, displayInfo.getLastWidth_0(), displayInfo.getLastHeight_0())
 
 static func isInside_8(rectX1, rectY1, rectX2, rectY2, rect2X1, rect2Y1, rect2X2, rect2Y2):

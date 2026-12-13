@@ -40,10 +40,10 @@ func jinit_ShapeTypeFactory_0():
     super.jinit_JObject_0()
     self.jfields_ShapeTypeFactory()
     self.LINE = ShapeType.new().jinit_ShapeType_1(self.KEY_LINE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.CIRCLE = ShapeType.new().jinit_ShapeType_1(self.KEY_CIRCLE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.RECTANGLE = ShapeType.new().jinit_ShapeType_1(self.KEY_RECTANGLE)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

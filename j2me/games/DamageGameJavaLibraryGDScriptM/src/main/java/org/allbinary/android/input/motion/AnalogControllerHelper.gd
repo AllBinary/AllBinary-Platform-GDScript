@@ -27,30 +27,30 @@ func jinit_AnalogControllerHelper_1(reduceTimeFactor):
     return self
 
 func right_2(collidableDestroyableDamageableLayer, xAnalogValue):
-    self.rightTimeElapsedHelper.delay = (((J.jint(self.SCALE_VALUE - xAnalogValue)) >> (self.reduceTimeFactor & 31)))
+    self.rightTimeElapsedHelper.delay = ((((((int(self.SCALE_VALUE - xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (self.reduceTimeFactor & 31)))
     if self.rightTimeElapsedHelper.isTimeTNT_0():
         collidableDestroyableDamageableLayer.right_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func left_2(collidableDestroyableDamageableLayer, xAnalogValue):
-    self.leftTimeElapsedHelper.delay = (((J.jint(self.SCALE_VALUE + xAnalogValue)) >> (self.reduceTimeFactor & 31)))
+    self.leftTimeElapsedHelper.delay = ((((((int(self.SCALE_VALUE + xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (self.reduceTimeFactor & 31)))
     if self.leftTimeElapsedHelper.isTimeTNT_0():
         collidableDestroyableDamageableLayer.left_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func up_2(collidableDestroyableDamageableLayer, xAnalogValue):
-    self.upTimeElapsedHelper.delay = (((J.jint(self.SCALE_VALUE - xAnalogValue)) >> (self.reduceTimeFactor & 31)))
+    self.upTimeElapsedHelper.delay = ((((((int(self.SCALE_VALUE - xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (self.reduceTimeFactor & 31)))
     if self.upTimeElapsedHelper.isTimeTNT_0():
         collidableDestroyableDamageableLayer.up_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func down_2(collidableDestroyableDamageableLayer, xAnalogValue):
-    self.downTimeElapsedHelper.delay = (((J.jint(self.SCALE_VALUE + xAnalogValue)) >> (self.reduceTimeFactor & 31)))
+    self.downTimeElapsedHelper.delay = ((((((int(self.SCALE_VALUE + xAnalogValue) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (self.reduceTimeFactor & 31)))
     if self.downTimeElapsedHelper.isTimeTNT_0():
         collidableDestroyableDamageableLayer.down_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

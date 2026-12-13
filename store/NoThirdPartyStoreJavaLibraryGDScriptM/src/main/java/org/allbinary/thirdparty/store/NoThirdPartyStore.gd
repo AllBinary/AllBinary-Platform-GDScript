@@ -12,10 +12,10 @@ func jfields_NoThirdPartyStore():
 func jinit_NoThirdPartyStore_0():
     super.jinit_ThirdPartyStore_1(StringUtil.getInstance_0().EMPTY_STRING)
     self.jfields_NoThirdPartyStore()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func authorize_1(clientInformationInterface):
     setAuthorized_1(true)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

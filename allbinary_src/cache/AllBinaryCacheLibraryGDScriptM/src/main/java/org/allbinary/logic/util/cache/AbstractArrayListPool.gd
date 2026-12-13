@@ -30,14 +30,14 @@ func remove_1(key):
 
 func add_1(cacheableInterface):
     self.buffers.add_1(cacheableInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addArray_1(cacheableInterfaces):
     if true:
         var index = 0
         while (index < J.jlen(cacheableInterfaces)):
             self.buffers.add_1(cacheableInterfaces[index])
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

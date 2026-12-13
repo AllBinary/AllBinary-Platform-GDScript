@@ -16,7 +16,7 @@ func jinit_GameEventHandlerUtil_0():
 
 static func removeAllListeners_0():
     UpGameKeyEventHandler.getInstance_0().removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     DownGameKeyEventHandler.getInstance_0().removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

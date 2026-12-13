@@ -12,10 +12,10 @@ func jfields_SpecialAnalogLeftTriggerGameInputProcessor():
 func jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer):
     super.jinit_SpecialGameInputProcessor_1(collidableDestroyableDamageableLayer)
     self.jfields_SpecialAnalogLeftTriggerGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAnalog_3(allbinaryLayerManager, gameKeyEvent, yAnalogValue):
     self.collidableDestroyableDamageableLayer.leftTrigger_3(allbinaryLayerManager, gameKeyEvent, yAnalogValue)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

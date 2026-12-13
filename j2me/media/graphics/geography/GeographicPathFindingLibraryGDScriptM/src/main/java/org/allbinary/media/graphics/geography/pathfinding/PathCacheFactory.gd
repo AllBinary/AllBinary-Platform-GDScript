@@ -44,26 +44,26 @@ func getSize_0():
 
 func add_2(pathId, list):
     self.hashtable.put_2(pathId, list)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(pathId):
     self.hashtable.remove_1(pathId)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAll_0():
     self.hashtable.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.hashtable.size_0() > 0):
         JThrowable.jraise(Exception.new().jinit_Exception_1("Did not clear"))
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getOrCreate_1(pathIdInteger):
     var listCanBeNull = self.hashtable.get_1(pathIdInteger)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (listCanBeNull == null):
         listCanBeNull = self.basicArrayListUtil.getImmutableInstance_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return listCanBeNull
 

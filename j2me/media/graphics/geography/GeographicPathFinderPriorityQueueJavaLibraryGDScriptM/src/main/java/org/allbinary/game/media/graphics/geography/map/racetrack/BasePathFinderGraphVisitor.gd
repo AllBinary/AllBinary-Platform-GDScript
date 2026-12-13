@@ -28,16 +28,16 @@ func visit_3(graph, startPathFindingNodeList, endPathFindingNodeList):
 func fixPath_3(startPathFindingNodeList, endPathFindingNodeList, pathList):
     var startPathFindingNode = null
     if true:
-        var index = J.jint(startPathFindingNodeList.size_0() - 1)
+        var index = (((int(startPathFindingNodeList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             startPathFindingNode = startPathFindingNodeList.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             pathList.remove_1(startPathFindingNode.geographicMapCellPosition)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             pathList.addAt_2(0, startPathFindingNode.geographicMapCellPosition)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isValid_1(graphPath):
     return false

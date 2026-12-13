@@ -13,7 +13,7 @@ func jfields_TileLayerItem():
 func jinit_TileLayerItem_6(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor):
     super.jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor)
     self.jfields_TileLayerItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.tiledLayer = tiledLayer
     return self
 
@@ -40,9 +40,9 @@ func getPrefContentWidth_1(height):
 
 func paintXY_3(graphics, x, y):
     self.tiledLayer.setPosition_3(x, y, self.tiledLayer.getZP_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.tiledLayer.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintUnselected_3(graphics, x, y):
     pass

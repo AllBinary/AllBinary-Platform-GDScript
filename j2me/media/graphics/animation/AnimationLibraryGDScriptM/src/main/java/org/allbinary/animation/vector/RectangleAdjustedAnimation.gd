@@ -21,7 +21,7 @@ func jinit_RectangleAdjustedAnimation_5(width, height, offsetX, offsetY, basicCo
     self.offsetX = offsetX
     self.offsetY = offsetY
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -29,9 +29,9 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
-    graphics.drawRect_4(J.jint(x + self.offsetX), J.jint(y + self.offsetY), self.width, self.height)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawRect_4((((int(x + self.offsetX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.offsetY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.width, self.height)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setWidth_1(width):
     self.width = width
@@ -50,5 +50,5 @@ func getBasicColorP_0():
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

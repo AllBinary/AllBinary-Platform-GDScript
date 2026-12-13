@@ -14,17 +14,17 @@ func jfields_PreGameLockablePaintable():
 func jinit_PreGameLockablePaintable_2(paintableForm, lockedIndex):
     super.jinit_LockablePaintable_1(lockedIndex)
     self.jfields_PreGameLockablePaintable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.paintableForm = paintableForm
     self.halfWidth = J.jdiv(GameFeatureImageCacheFactory.getInstance_0().getWithKey_1(LockedResources.getInstance_0().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth_0(), 2)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_4(graphics, currentIndex, x, y):
     if (LockedUtil.getInstance_0().isLocked_0() and (getPaintableForm_0().getSelectedIndex_0() >= getLockedIndex_0())):
-        getAnimation_0().paintXY_3(graphics, J.jint(getPaintableForm_0().getDx_0() - self.halfWidth), J.jint(getPaintableForm_0().getDy_0() + 34))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        getAnimation_0().paintXY_3(graphics, (((int(getPaintableForm_0().getDx_0() - self.halfWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(getPaintableForm_0().getDy_0() + 34) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getPaintableForm_0():
     return self.paintableForm

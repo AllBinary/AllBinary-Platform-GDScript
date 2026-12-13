@@ -14,10 +14,10 @@ func jfields_RaceTrackFrictionProperties():
 func jinit_RaceTrackFrictionProperties_2(roadFriction, groundFriction):
     super.jinit_JObject_0()
     self.jfields_RaceTrackFrictionProperties()
-    self.ROAD_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - roadFriction)
-    if JThrowable.pending != null: return self
-    self.GROUND_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - groundFriction)
-    if JThrowable.pending != null: return self
+    self.ROAD_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - roadFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.GROUND_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - groundFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getRoadFrictionNominator_0():

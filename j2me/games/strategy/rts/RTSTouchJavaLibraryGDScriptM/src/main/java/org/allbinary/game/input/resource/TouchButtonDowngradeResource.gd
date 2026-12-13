@@ -32,6 +32,6 @@ func jinit_TouchButtonDowngradeResource_0():
     jclinit_TouchButtonDowngradeResource()
     super.jinit_TouchButtonResource_2("/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
     self.jfields_TouchButtonDowngradeResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

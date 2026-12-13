@@ -12,6 +12,6 @@ func jfields_BasicArrayListD():
 func jinit_BasicArrayListD_0():
     super.jinit_BasicArrayListS_1(7)
     self.jfields_BasicArrayListD()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

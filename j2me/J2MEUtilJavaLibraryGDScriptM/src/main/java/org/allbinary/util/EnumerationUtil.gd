@@ -42,10 +42,10 @@ func nextElement_1(enumeration):
 
 func getAsArray_1(enumeration):
     var basicArrayList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     while hasMoreElements_1(enumeration):
         basicArrayList.add_1(nextElement_1(enumeration))
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return basicArrayList.toArray_0()
 

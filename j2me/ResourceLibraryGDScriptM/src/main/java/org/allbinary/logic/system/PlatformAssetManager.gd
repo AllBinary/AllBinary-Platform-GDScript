@@ -36,8 +36,8 @@ static func getInstance_0():
 
 func getResourceAsStream_1(resource):
     var resourceUtil = ResourceUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var inputStream = resourceUtil.getResourceAsStream_1(resource)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return inputStream
 

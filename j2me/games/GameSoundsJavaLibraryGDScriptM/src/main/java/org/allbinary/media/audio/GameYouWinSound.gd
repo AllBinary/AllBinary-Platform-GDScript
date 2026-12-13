@@ -28,7 +28,7 @@ func jinit_GameYouWinSound_0():
     jclinit_GameYouWinSound()
     super.jinit_CompositeSound_1("resource:/wav/youwin.wav")
     self.jfields_GameYouWinSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

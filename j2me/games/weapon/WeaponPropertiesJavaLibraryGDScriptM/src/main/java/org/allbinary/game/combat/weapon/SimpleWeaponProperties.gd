@@ -19,11 +19,11 @@ func jinit_SimpleWeaponProperties_0():
 
 func set_1(simpleWeaponProperties):
     setDamage_1(simpleWeaponProperties.getDamage_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setDissipation_1(simpleWeaponProperties.getDissipation_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setRange_1(simpleWeaponProperties.getRange_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setDamage_1(damage):
     self.damage = damage

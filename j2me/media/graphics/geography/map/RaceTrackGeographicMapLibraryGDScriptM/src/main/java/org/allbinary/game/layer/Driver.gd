@@ -34,9 +34,9 @@ func jinit_Driver_3(turnSpeed, trackPathSelectionSkill, aggression):
     super.jinit_JObject_0()
     self.jfields_Driver()
     setTurnSpeed_1(turnSpeed)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setTrackPathSelectionSkill_1(trackPathSelectionSkill)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.aggression = aggression
     return self
 

@@ -33,7 +33,7 @@ static func jclinit_NullUtil():
 
 func jfields_NullUtil():
     self.NULL_OBJECT = JObject.new().jinit_JObject_0()
-    self.NULL_CLASS = self.NULL_OBJECT.getClass_0()
+    self.NULL_CLASS = J.d_getClass_0(self.NULL_OBJECT)
     self.NULL_OBJECT_ARRAY = J.jnewarray(0, null)
     self.NULL_CHAR_ARRAY = J.jnewarray(0, 0)
     self.NULL_BYTE_ARRAY = J.jnewarray(0, 0)

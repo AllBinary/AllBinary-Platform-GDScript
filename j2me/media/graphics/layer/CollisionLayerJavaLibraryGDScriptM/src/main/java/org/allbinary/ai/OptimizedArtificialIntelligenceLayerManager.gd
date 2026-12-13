@@ -12,6 +12,6 @@ func jfields_OptimizedArtificialIntelligenceLayerManager():
 func jinit_OptimizedArtificialIntelligenceLayerManager_0():
     super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance_0())
     self.jfields_OptimizedArtificialIntelligenceLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

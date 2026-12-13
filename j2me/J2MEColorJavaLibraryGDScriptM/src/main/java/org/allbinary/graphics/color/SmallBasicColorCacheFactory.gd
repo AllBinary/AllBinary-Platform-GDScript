@@ -44,7 +44,7 @@ func jinit_SmallBasicColorCacheFactory_0():
 func add_1(basicDefaultColor):
     self.BASIC_COLOR_ARRAY[self.colorIndex] = basicDefaultColor
     self.INDEX_TO_COLOR[self.colorIndex] = basicDefaultColor.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.colorIndex = J.jint(self.colorIndex + 1)
 
 func getAndOrCreate_1(colorAsInt):
@@ -57,8 +57,8 @@ func getAndOrCreate_1(colorAsInt):
             index = J.jint(index + 1)
     var ALPHA_MASK = J.jint(0xFF000000)
     basicColor = BasicColorFactory.getInstance_0().createInstanceAN_3((colorAsInt & ALPHA_MASK), (colorAsInt & 0x00FFFFFF), StringUtil.getInstance_0().EMPTY_STRING)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     add_1(basicColor)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return basicColor
 

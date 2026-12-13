@@ -24,7 +24,7 @@ static func jclinit_AnalogLocationInput():
     if jclinitstate_AnalogLocationInput:
         return
     jclinitstate_AnalogLocationInput = true
-    NULL_ANALOG_LOCATION_INPUT = AnalogLocationInput.new().jinit_AnalogLocationInput_1(J.jint(-1))
+    NULL_ANALOG_LOCATION_INPUT = AnalogLocationInput.new().jinit_AnalogLocationInput_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func jfields_AnalogLocationInput():
     return self
@@ -35,7 +35,7 @@ func jinit_AnalogLocationInput_1(playerId):
     self.jfields_AnalogLocationInput()
     self.playerId = playerId
     self.customGPoint = CustomGPoint.new().jinit_CustomGPoint_3(0, 0, 0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getPlayerId_0():

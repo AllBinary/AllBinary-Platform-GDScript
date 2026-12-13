@@ -40,50 +40,50 @@ static func getInstance_0():
 
 func getUpdated_1(partInterfaceArray):
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < J.jlen(partInterfaceArray)):
             self.list.add_1(partInterfaceArray[index])
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var countedBasicArrayList = CountedPickedUpLayerInterfaceFactoryPool.getInstance_0().getList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var layerInterfaceFactoryInterface = null
     var size = countedBasicArrayList.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             layerInterfaceFactoryInterface = countedBasicArrayList.objectArray[index]
             self.list.add_1(CountedLayerInterfaceFactoryPart.new().jinit_CountedLayerInterfaceFactoryPart_2(0, layerInterfaceFactoryInterface))
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("Total Parts: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.list.size_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Counted: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(countedBasicArrayList.size_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    self.logUtil.putF_3(stringBuffer.toString_0(), self, commonStrings.GET_INSTANCE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, commonStrings.GET_INSTANCE)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var newPartInterfaceArray = J.jnewarray(self.list.size_0(), null)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var newSize = J.jlen(newPartInterfaceArray)
     if true:
         var index = 0
         while (index < newSize):
             newPartInterfaceArray[index] = self.list.get_1(index)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return newPartInterfaceArray
 

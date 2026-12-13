@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_LeftOrientationInputToGameKeyEventAction()
     if J.jsame(LeftOrientationInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         LeftOrientationInputToGameKeyEventAction.instance = LeftOrientationInputToGameKeyEventAction.new().jinit_LeftOrientationInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return LeftOrientationInputToGameKeyEventAction.instance
 
 func jinit_LeftOrientationInputToGameKeyEventAction_0():
     jclinit_LeftOrientationInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Left Action", OrientationMotionGestureFactory.getInstance_0().LEFT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_LeftOrientationInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

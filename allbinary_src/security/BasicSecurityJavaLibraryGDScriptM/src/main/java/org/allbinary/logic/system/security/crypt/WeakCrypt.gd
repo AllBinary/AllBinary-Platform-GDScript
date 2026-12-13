@@ -43,40 +43,44 @@ func jinit_WeakCrypt_1(key):
     self.jfields_WeakCrypt()
     while true:
         self.abCrypt.init_1(WeakCrypt.keys[key])
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         PreLogUtil.putOE_4(commonStrings.EXCEPTION, self, "SuperCrypt(key)", e)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func encrypt_1(value):
     while true:
         var crypted = self.abCrypt.encrypt_1(self.tsUtil.getByteArray_1(value))
-        if JThrowable.pending != null: break
-        return DatabaseEncoder.encode_1(crypted)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var jreturnN67175 = DatabaseEncoder.encode_1(crypted)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN67175
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putOE_4("Encrypt Failed", self, "encrypt", e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func decrypt_1(value):
     while true:
         var decrypted = self.abCrypt.decrypt_1(DatabaseEncoder.decode_1(value))
-        if JThrowable.pending != null: break
-        return J.jnewstring(decrypted)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var jreturnN67468 = J.jnewstring(decrypted)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN67468
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putOE_4("decrypt Failed", self, "decrypt", e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

@@ -16,10 +16,10 @@ func jinit_MotionGestureReceiveInterfaceFactory_0():
 
 static func getInstance_0():
     var configuration = MotionGestureConfigurationFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (not configuration.isExecutingActionsAllowed_0()):
         return NullCompleteMotionGestureReceiver.new().jinit_NullCompleteMotionGestureReceiver_0()
     else:
         return ResolveCompleteMotionGestureListener.new().jinit_ResolveCompleteMotionGestureListener_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

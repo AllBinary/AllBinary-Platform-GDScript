@@ -55,91 +55,93 @@ func jinit_CurrentDisplayableFactory_0():
     super.jinit_JObject_0()
     self.jfields_CurrentDisplayableFactory()
     self.DEFAULT_CHILD_NAME_LIST.add_1(self.canvasStrings.ABOUT)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.DEFAULT_CHILD_NAME_LIST.add_1(self.canvasStrings.OPTIONS)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.DEFAULT_CHILD_NAME_LIST.add_1(GameInputMappingCanvas.jget_NAME())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.DEFAULT_CHILD_NAME_LIST.add_1(GameInputMappingInstructionsCanvas.jget_NAME())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.DEFAULT_CHILD_NAME_LIST.add_1(HighScoresCanvas.jget_NAME())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setMyCanvas_1(displayable):
     if J.jinstanceof(self.displayable, "MyCanvas"):
         if displayable.hasChild_1(self.displayable):
-            PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1("Child Displayable is already set for: ").append_1(self.stringUtil.toString_1(displayable)).toString_0(), self, self.SET_DISPLAYABLE)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Child Displayable is already set for: ").append_1(self.stringUtil.toString_1(displayable))), self, self.SET_DISPLAYABLE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setDisplayable_1(displayable)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setDisplayable_1(displayable):
     self.displayable = displayable
     setOpenGlReadydisplayable_1(displayable)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setOpenGlReadydisplayable_1(openGlReadydisplayable):
     self.openGlReadydisplayable = openGlReadydisplayable
     update_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getOpenGlReadydisplayable_0():
     return self.openGlReadydisplayable
 
 func setRunnable_1(runnable):
-    PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(runnable)).toString_0(), self, self.SET_RUNNABLE)
-    if JThrowable.pending != null: return
+    PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(runnable))), self, self.SET_RUNNABLE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.runnable = runnable
     if not J.jsame(self.usedRunnable, self.runnable):
         update_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE_WAS_ALREADY_IN_USE).append_1(self.stringUtil.toString_1(runnable)).toString_0(), self, self.SET_RUNNABLE)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE_WAS_ALREADY_IN_USE).append_1(self.stringUtil.toString_1(runnable))), self, self.SET_RUNNABLE)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func clearRunnable_0():
-    PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0())).toString_0(), self, self.CLEAR_RUNNABLE)
-    if JThrowable.pending != null: return
+    PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0()))), self, self.CLEAR_RUNNABLE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setUsedRunnable_1(NullWaitGameRunnable.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
     if true:
+        var jguardN106064 = JMonitor.acquire(self)
         var commonSeps = CommonSeps.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var features = Features.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var stringMaker = StringMaker.new().jinit_StringMaker_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringMaker.append_1(self.stringUtil.toString_1(self.openGlReadydisplayable))
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (SWTUtil.jget_isSWT() and (not features.isDefault_1(OpenGLFeatureFactory.getInstance_0().OPENGL))):
-            PreLogUtil.put_3(stringMaker.append_1(commonSeps.SPACE).append_1(SWTUtil.jget_SWT()).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0())).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(stringMaker.append_1(commonSeps.SPACE).append_1(SWTUtil.jget_SWT()).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0()))), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             setUsedRunnable_1(NullWaitGameRunnable.getInstance_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         elif J2MEUtil.isHTML_0():
-            PreLogUtil.put_3(stringMaker.append_1(commonSeps.SPACE).append_1(GraphicsStrings.getInstance_0().HTML).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable)).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(stringMaker.append_1(commonSeps.SPACE).append_1(GraphicsStrings.getInstance_0().HTML).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable))), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             setUsedRunnable_1(self.runnable)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         elif ((J.jinstanceof(self.openGlReadydisplayable, "DemoCanvas") or J.jinstanceof(self.openGlReadydisplayable, "AllBinaryGameCanvas")) or features.isDefault_1(OpenGLFeatureFactory.getInstance_0().OPENGL)):
-            PreLogUtil.put_3(stringMaker.append_1(commonSeps.SPACE).append_1(J.d_toString_0(OpenGLFeatureFactory.getInstance_0().OPENGL)).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable)).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(stringMaker.append_1(commonSeps.SPACE).append_1(J.d_toString_0(OpenGLFeatureFactory.getInstance_0().OPENGL)).append_1(commonSeps.SPACE).append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable))), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             setUsedRunnable_1(self.runnable)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         else:
-            PreLogUtil.put_3(stringMaker.append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0())).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(stringMaker.append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(NullRunnable.getInstance_0()))), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             setUsedRunnable_1(NullWaitGameRunnable.getInstance_0())
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN106064.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDisplayable_0():
     return self.displayable
@@ -148,7 +150,7 @@ func getUsedRunnable_0():
     return self.usedRunnable
 
 func setUsedRunnable_1(usedRunnable):
-    PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable)).append_1(CommonSeps.getInstance_0().COLON_SEP).append_1(self.stringUtil.toString_1(usedRunnable)).toString_0(), self, self.SET_USED_RUNNABLE)
-    if JThrowable.pending != null: return
+    PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.RUNNABLE).append_1(self.stringUtil.toString_1(self.runnable)).append_1(CommonSeps.getInstance_0().COLON_SEP).append_1(self.stringUtil.toString_1(usedRunnable))), self, self.SET_USED_RUNNABLE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.usedRunnable = usedRunnable
 

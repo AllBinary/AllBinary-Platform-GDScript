@@ -43,7 +43,7 @@ func getCurrentGameState_0():
     return self.currentGameState
 
 func setCurrentGameState_1(currentGameState):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().CURRENT).append_1(" GameState: ").append_1(StringUtil.getInstance_0().toString_1(currentGameState)).toString_0(), self, "setCurrentGameState")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().CURRENT).append_1(" GameState: ").append_1(StringUtil.getInstance_0().toString_1(currentGameState))), self, "setCurrentGameState")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.currentGameState = currentGameState
 

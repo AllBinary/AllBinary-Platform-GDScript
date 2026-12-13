@@ -18,9 +18,9 @@ func jinit_AnimationCompositePaintable_1(animationInterface):
 
 func paint_1(graphics):
     self.animationInterface.paintXY_3(graphics, 0, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     self.animationInterface.paintThreedXYZ_4(graphics, 0, 0, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

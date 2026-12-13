@@ -19,14 +19,14 @@ func jinit_AllBinaryRendererBase3_0():
 func update_1(gl):
     while (self.list.size_0() > 0):
         var openGLESImage = self.list.removeAt_1(0)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (openGLESImage != null):
             openGLESImage.set_1(gl)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(image):
     self.list.add_1(image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

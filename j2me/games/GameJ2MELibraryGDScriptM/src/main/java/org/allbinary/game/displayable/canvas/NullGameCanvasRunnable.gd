@@ -72,7 +72,7 @@ func setLoadStateHashtable_1(hashtable):
     pass
 
 func getType_0():
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func setGameState_1(gameState):
     pass

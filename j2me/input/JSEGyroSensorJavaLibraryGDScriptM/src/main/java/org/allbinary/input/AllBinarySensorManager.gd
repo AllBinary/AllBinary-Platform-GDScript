@@ -32,8 +32,8 @@ static func getInstance_0():
     jclinit_AllBinarySensorManager()
     if J.jsame(AllBinarySensorManager.instance, NullUtil.getInstance_0().NULL_OBJECT):
         AllBinarySensorManager.instance = AllBinarySensorManager.new().jinit_AllBinarySensorManager_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AllBinarySensorManager.instance
 
 func jinit_AllBinarySensorManager_0():

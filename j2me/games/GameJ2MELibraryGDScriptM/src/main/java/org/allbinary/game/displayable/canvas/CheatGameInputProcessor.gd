@@ -30,68 +30,68 @@ func jfields_CheatGameInputProcessor():
 
 func jinit_CheatGameInputProcessor_1(gameCanvas):
     jclinit_CheatGameInputProcessor()
-    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), J.jint(-1))
+    super.jinit_PlayerGameInput_3(BasicArrayListD.new().jinit_BasicArrayListD_0(), BasicArrayListD.new().jinit_BasicArrayListD_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.jfields_CheatGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.gameCanvas = gameCanvas
     return self
 
 func update_0():
     while true:
         var gameLayerManager = self.gameCanvas.getLayerManager_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var list = getGameKeyEventList_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var size = list.size_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if true:
             var index = 0
             while (index < size):
                 var anyType = list.objectArray[index]
                 var key = GameKeyEventUtil.getKey_1(anyType)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 if (key == self.gameKeyFactory.LEVEL_DOWN.getId_0()):
                     CheatGameInputProcessor.inputProcessor.strafeLeft_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.LEVEL_UP.getId_0()):
                     CheatGameInputProcessor.inputProcessor.strafeRight_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 if (key == self.gameKeyFactory.LEFT.getId_0()):
                     CheatGameInputProcessor.inputProcessor.left_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.RIGHT.getId_0()):
                     CheatGameInputProcessor.inputProcessor.right_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.UP.getId_0()):
                     CheatGameInputProcessor.inputProcessor.up_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.DOWN.getId_0()):
                     CheatGameInputProcessor.inputProcessor.down_0()
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.KEY_NUM1.getId_0()):
                     CheatGameInputProcessor.inputProcessor.special1_2(gameLayerManager, GameKeyEvent.jget_NONE())
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
                 elif (key == self.gameKeyFactory.KEY_NUM3.getId_0()):
                     CheatGameInputProcessor.inputProcessor.special2_2(gameLayerManager, GameKeyEvent.jget_NONE())
-                    if JThrowable.pending != null: break
+                    if JThrowable.any_pending and JThrowable.pending != null: break
                     break
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index + 1)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         list.clear_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

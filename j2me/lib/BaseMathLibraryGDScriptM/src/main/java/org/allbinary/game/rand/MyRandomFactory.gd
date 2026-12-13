@@ -36,15 +36,15 @@ func jinit_MyRandomFactory_0():
     super.jinit_JObject_0()
     self.jfields_MyRandomFactory()
     self.rand = Random.new().jinit_Random_1(System.currentTimeMillis_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setSeed_1(seed):
     self.rand = Random.new().jinit_Random_1(seed)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNextInt_1(range):
-    var div = J.jint((J.jdiv(Integer.MAX_VALUE, range)) + 1)
+    var div = (((int((J.jdiv(Integer.MAX_VALUE, range)) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     return (J.jdiv(self.rand.nextInt_0(), div))
 
 func getAbsoluteNextInt_1(range):
@@ -55,11 +55,11 @@ func getAbsoluteNextIntAllowZero_1(range):
         return 0
     else:
         return self.mathUtil.abs_1(getNextInt_1(range))
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func shuffle_1(intArray):
-    shuffleTotal_2(intArray, J.jint(J.jlen(intArray) * 7))
-    if JThrowable.pending != null: return
+    shuffleTotal_2(intArray, (((int(J.jlen(intArray) * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func shuffleTotal_2(intArray, shuffleTotal):
     var size = J.jlen(intArray)
@@ -70,18 +70,18 @@ func shuffleTotal_2(intArray, shuffleTotal):
         var index = 0
         while (index < shuffleTotal):
             randomIndex = getAbsoluteNextIntAllowZero_1(size)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             randomIndex2 = getAbsoluteNextIntAllowZero_1(size)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             value = intArray[randomIndex]
             intArray[randomIndex] = intArray[randomIndex2]
             intArray[randomIndex2] = value
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func shuffle2_2(intArray, intArray2):
-    shuffle2Total_3(intArray, intArray2, J.jint(J.jlen(intArray) * 7))
-    if JThrowable.pending != null: return
+    shuffle2Total_3(intArray, intArray2, (((int(J.jlen(intArray) * 7) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func shuffle2Total_3(intArray, intArray2, shuffleTotal):
     var size = J.jlen(intArray)
@@ -93,9 +93,9 @@ func shuffle2Total_3(intArray, intArray2, shuffleTotal):
         var index = 0
         while (index < shuffleTotal):
             randomIndex = getAbsoluteNextIntAllowZero_1(size)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             randomIndex2 = getAbsoluteNextIntAllowZero_1(size)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             value = intArray[randomIndex]
             value2 = intArray2[randomIndex]
             intArray[randomIndex] = intArray[randomIndex2]
@@ -103,28 +103,28 @@ func shuffle2Total_3(intArray, intArray2, shuffleTotal):
             intArray2[randomIndex] = intArray2[randomIndex2]
             intArray2[randomIndex2] = value2
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func main_1(args):
     jclinit_MyRandomFactory()
     var randomFactory = MyRandomFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringBuilder = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size2 = 100
     if true:
         var index = 0
         while (index < size2):
             stringBuilder.appendint_1(randomFactory.getAbsoluteNextInt_1(3)).append_1(commonSeps.COMMA)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
-    System.out.println_1(stringBuilder.toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    System.out.println_1(J.d_toString_0(stringBuilder))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuilder.delete_2(0, stringBuilder.length_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var intArray = J.jnewarray(52, 0)
     var intArray2 = J.jnewarray(52, 0)
     var size = J.jlen(intArray)
@@ -135,27 +135,27 @@ static func main_1(args):
             intArray2[index] = index
             index = J.jint(index + 1)
     randomFactory.shuffle2_2(intArray, intArray2)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             stringBuilder.appendint_1(intArray[index]).append_1(commonSeps.COMMA)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
-    System.out.println_1(stringBuilder.toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    System.out.println_1(J.d_toString_0(stringBuilder))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuilder.delete_2(0, stringBuilder.length_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             stringBuilder.appendint_1(intArray2[index]).append_1(commonSeps.COMMA)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
-    System.out.println_1(stringBuilder.toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    System.out.println_1(J.d_toString_0(stringBuilder))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var found = false
     if true:
         var index = 0
@@ -170,7 +170,7 @@ static func main_1(args):
             if (not found):
                 JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
                 return
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

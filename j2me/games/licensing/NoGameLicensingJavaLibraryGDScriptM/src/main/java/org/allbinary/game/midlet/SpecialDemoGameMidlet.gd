@@ -12,7 +12,7 @@ func jfields_SpecialDemoGameMidlet():
 func jinit_SpecialDemoGameMidlet_4(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory):
     super.jinit_DemoGameMidlet_1(clientInformationFactory)
     self.jfields_SpecialDemoGameMidlet()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initView_0():
@@ -20,5 +20,5 @@ func initView_0():
 
 func preInit_0():
     LicenseServerInitFileUtil.new().jinit_LicenseServerInitFileUtil_0().init_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

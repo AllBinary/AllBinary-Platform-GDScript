@@ -46,26 +46,26 @@ func jinit_InGameOptionsForm_4(commandListener, title, backgrounBasicColor, fore
     jclinit_InGameOptionsForm()
     super.jinit_CommandForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor)
     self.jfields_InGameOptionsForm()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.logUtil.putF_3(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var gameFeatureFormUtil = GameFeatureFormUtil.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     gameFeatureFormUtil.addChoiceGroup_3(self, InGameFeatureChoiceGroups.getExclusiveInstance_0().get_0(), Choice.jget_EXCLUSIVE())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     gameFeatureFormUtil.addChoiceGroup_3(self, InGameFeatureChoiceGroups.getMultipleInstance_0().get_0(), Choice.jget_MULTIPLE())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     initCommands_1(commandListener)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initCommands_1(cmdListener):
     removeAllCommands_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addCommand_1(GameCommandsFactory.getInstance_0().CLOSE_AND_SHOW_GAME_CANVAS)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addCommand_1(InGameOptionsForm.DEFAULT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setCommandListener_1(cmdListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

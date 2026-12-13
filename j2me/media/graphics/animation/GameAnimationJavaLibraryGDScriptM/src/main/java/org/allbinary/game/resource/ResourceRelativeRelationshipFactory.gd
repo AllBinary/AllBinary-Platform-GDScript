@@ -21,27 +21,27 @@ func jinit_ResourceRelativeRelationshipFactory_0():
 
 func init_1(level):
     setInitialized_1(true)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getResourceRelativeRelationshipList_1(resource):
     var listCanBeNull = self.hashtable.get_1(resource)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (listCanBeNull == null):
         return self.basicArrayListUtil.getImmutableInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return listCanBeNull
 
 func addResourceRelativeRelationship_2(resource, hardPoint):
     var list = getResourceRelativeRelationshipList_1(resource)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if J.jsame(list, self.basicArrayListUtil.getImmutableInstance_0()):
         list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     list.add_1(hardPoint)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.hashtable.put_2(resource, list)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isLoadingLevel_1(level):
     return false

@@ -22,34 +22,34 @@ func jinit_CompositeGroup_1(groupInterface):
 
 func clear_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(groupInterface):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var groupCommonFactory = GroupCommonFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(groupCommonFactory.ADDING_LABEL)
-    if JThrowable.pending != null: return
-    stringBuffer.append_1(groupInterface.toString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    stringBuffer.append_1(J.d_toString_0(groupInterface))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(groupCommonFactory.TO_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(self.groupInterface))
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringBuffer.toString_0(), self, commonStrings.ADD)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, commonStrings.ADD)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.list.add_1(groupInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isInGroup_1(groupInterface):
     if self.list.contains_1(groupInterface):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func getGroup_0():
     return self.groupInterface

@@ -17,11 +17,11 @@ func jinit_CommandCurrentSelectionFormFactory_0():
 static func getInstance_8(title, items, rectangle, formType, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor):
     if Features.getInstance_0().isFeature_1(TouchFeatureFactory.getInstance_0().TOUCH_ENABLED):
         var scrollSelectionForm = CommandCurrentSelectionForm.new().jinit_CommandCurrentSelectionForm_6(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         scrollSelectionForm.init_2(rectangle, formType)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return scrollSelectionForm
     else:
         return ScrollSelectionFormNoneFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

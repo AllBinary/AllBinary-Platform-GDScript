@@ -31,16 +31,16 @@ func jinit_TimedFireAI_3(delay, ownerLayerInterface, gameInput):
     jclinit_TimedFireAI()
     super.jinit_BasicAI_2(ownerLayerInterface, gameInput)
     self.jfields_TimedFireAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.delay = delay
     return self
 
 func processAI_1(allBinaryLayerManager):
     var timeFiredInterface = getOwnerLayerInterface_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.maxFireDelayTimeHelper.isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime) and ((timeFiredInterface.getLastFireTime_0() + self.maxFireDelayTimeHelper.delay) < self.maxFireDelayTimeHelper.getStartTime_0())):
         super.processKeyAI_1(Canvas.jget_KEY_NUM1())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.maxFireDelayTimeHelper.delay = self.delay
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

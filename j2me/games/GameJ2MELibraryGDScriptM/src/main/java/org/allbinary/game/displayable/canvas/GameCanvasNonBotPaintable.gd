@@ -18,5 +18,5 @@ func jinit_GameCanvasNonBotPaintable_1(gameCanvas):
 
 func paint_1(graphics):
     self.gameCanvas.nonBotPaint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

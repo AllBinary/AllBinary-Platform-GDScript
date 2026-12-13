@@ -28,7 +28,7 @@ func jinit_NoTimeDelayHelper_0():
     jclinit_NoTimeDelayHelper()
     super.jinit_TimeDelayHelper_1(0)
     self.jfields_NoTimeDelayHelper()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isTimeTNT_0():

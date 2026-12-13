@@ -41,46 +41,48 @@ func get_3(inputStream, outputStream, buffer):
     var len = 0
     while true:
         len = inputStream.read_3(buffer, 0, J.jlen(buffer))
-        if JThrowable.pending != null: return J.jnil()
-        if (len != J.jint(-1)):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if (len != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
             pass
         else:
             break
         outputStream.write_3(buffer, 0, len)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return outputStream
 
 func getByteArray_3(inputStream, outputStream2, byteArray):
     var outputStream = outputStream2
     while true:
         get_3(inputStream, outputStream, byteArray)
-        if JThrowable.pending != null: break
-        return outputStream.toByteArray_0()
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var jreturnN67695 = outputStream.toByteArray_0()
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN67695
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         JThrowable.jraise(e)
         return J.jnil()
     if true:
         close_1(outputStream)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func close_1(closeable):
     while true:
         if (closeable != null):
             closeable.close_0()
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         return true
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return false
+        if JThrowable.any_pending and JThrowable.pending != null: return false
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.CLOSE, e)
-        if JThrowable.pending != null: return false
+        if JThrowable.any_pending and JThrowable.pending != null: return false
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

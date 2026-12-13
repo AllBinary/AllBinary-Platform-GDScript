@@ -32,6 +32,6 @@ func jinit_TouchButtonStrafeRightResource_0():
     jclinit_TouchButtonStrafeRightResource()
     super.jinit_TouchButtonResource_2("/touch_button_strafe_right_arrow_64_by_64.png", "/touch_button_strafe_right_arrow_hint_64_by_64.png")
     self.jfields_TouchButtonStrafeRightResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

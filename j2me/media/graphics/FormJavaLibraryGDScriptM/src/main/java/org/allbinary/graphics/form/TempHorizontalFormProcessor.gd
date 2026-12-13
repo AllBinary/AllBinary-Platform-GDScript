@@ -18,7 +18,7 @@ func jinit_TempHorizontalFormProcessor_1(scrollCurrentSelectionForm):
 
 func process_0():
     self.scrollCurrentSelectionForm.processTempHorizontalForm_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.scrollCurrentSelectionForm.processor = Processor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

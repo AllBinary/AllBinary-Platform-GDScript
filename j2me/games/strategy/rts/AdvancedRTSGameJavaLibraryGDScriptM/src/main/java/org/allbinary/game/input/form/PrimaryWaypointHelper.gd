@@ -23,7 +23,7 @@ static func jclinit_PrimaryWaypointHelper():
     instance = PrimaryWaypointHelper.new().jinit_PrimaryWaypointHelper_0()
 
 func jfields_PrimaryWaypointHelper():
-    self.waypointLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
+    self.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
     return self
 
 static func getInstance_0():

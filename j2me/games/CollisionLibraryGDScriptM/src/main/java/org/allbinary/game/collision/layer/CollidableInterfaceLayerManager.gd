@@ -12,6 +12,6 @@ func jfields_CollidableInterfaceLayerManager():
 func jinit_CollidableInterfaceLayerManager_0():
     super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance_0())
     self.jfields_CollidableInterfaceLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

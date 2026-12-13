@@ -18,5 +18,5 @@ func jinit_EndGamePaintable_1(gameCanvas):
 
 func paint_1(graphics):
     self.gameCanvas.paintGameOver_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -17,15 +17,15 @@ func jinit_FilePathUtil_0():
 
 static func adjust_1(path):
     var abPathData = AbPathData.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var stringValidationUtil = StringValidationUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var filePathData = FilePathData.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if stringValidationUtil.isEmpty_1(path):
         return filePathData.PATH_START
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     path = J.s_replace_2(path, abPathData.SEPARATORCHAR, filePathData.SEPARATORCHAR)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return path
 

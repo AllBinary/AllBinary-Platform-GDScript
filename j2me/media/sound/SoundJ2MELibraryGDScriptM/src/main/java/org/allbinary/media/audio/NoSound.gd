@@ -32,8 +32,8 @@ func jinit_NoSound_0():
     jclinit_NoSound()
     super.jinit_Sound_1(StringUtil.getInstance_0().EMPTY_STRING)
     self.jfields_NoSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setPlayerP_1(NoPlayer.jget_NO_PLAYER())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

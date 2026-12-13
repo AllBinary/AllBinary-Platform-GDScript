@@ -32,12 +32,12 @@ func setMotionGestureAction_1(commandAction):
 
 func isMotionGestureArrayEquals_1(aList):
     var size = aList.size_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if (self.list.size_0() != size):
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if true:
-        var i = J.jint(size - 1)
+        var i = (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (i >= 0):
             if not J.jsame(aList.objectArray[i], self.list.objectArray[i]):
                 return false

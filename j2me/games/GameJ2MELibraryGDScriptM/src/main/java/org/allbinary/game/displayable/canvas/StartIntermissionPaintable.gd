@@ -41,57 +41,57 @@ func jinit_StartIntermissionPaintable_4(gameCanvas, stringArray, basicColor, fon
     self.stringArray = stringArray
     self.lastWidth = J.jnewarray(J.jlen(self.stringArray), 0)
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.color = basicColor.intValue_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.fontSize = font.getSize_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.font = font
     return self
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontHeightP = font.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var existingFont = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontDebugFactory.setFont_2(self.font, graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.basicSetColorUtil.setBasicColorP3_3(graphics, self.basicColor, self.color)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var beginWidth = 0
     if true:
-        var index = J.jint(J.jlen(self.lineYOffsetArray) - 1)
+        var index = (((int(J.jlen(self.lineYOffsetArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             if self.hasChanged:
                 self.lastWidth[index] = ((graphics.getFont_0().stringWidth_1(self.stringArray[index]) >> (1 & 31)))
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             beginWidth = self.lastWidth[index]
-            graphics.drawString_4(self.stringArray[index], J.jint(displayInfo.getLastHalfWidth_0() - beginWidth), J.jint(displayInfo.getLastHalfHeight_0() - self.lineYOffsetArray[index]), self.anchor)
-            if JThrowable.pending != null: return
+            graphics.drawString_4(self.stringArray[index], (((int(displayInfo.getLastHalfWidth_0() - beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(displayInfo.getLastHalfHeight_0() - self.lineYOffsetArray[index]) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.hasChanged = false
     self.fontDebugFactory.setFont_2(existingFont, graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
     var level = self.gameCanvas.getLayerManager_0().getGameInfo_0().getCurrentLevel_0()
-    if JThrowable.pending != null: return
-    self.stringArray[0] = StringMaker.new().jinit_StringMaker_0().append_1(self.BEGIN_LEVEL).appendint_1(level).toString_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.stringArray[0] = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.BEGIN_LEVEL).appendint_1(level))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(J.jlen(self.stringArray) - 1)
+        var index = (((int(J.jlen(self.stringArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 1):
             self.stringArray[index] = self.EMPTY_STRING
             index = J.jint(index - 1)

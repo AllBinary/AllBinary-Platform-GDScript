@@ -19,7 +19,7 @@ static func jclinit_LoadedShaderManager():
     if jclinitstate_LoadedShaderManager:
         return
     jclinitstate_LoadedShaderManager = true
-    instance = ShaderManager.new().jinit_ShaderManager_2(J.jint(-1), J.jint(-1))
+    instance = ShaderManager.new().jinit_ShaderManager_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func jfields_LoadedShaderManager():
     return self

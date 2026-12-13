@@ -51,11 +51,11 @@ func getRGB_3(red, green, blue):
     return value
 
 func getARGB_4(alphaValue, r, g, b):
-    return J.jint(J.jint(J.jint((((J.jint(alphaValue << (24 & 31))) & self.ALPHA)) + (((J.jint(r << (16 & 31))) & 0x00FF0000))) + (((J.jint(g << (8 & 31))) & 0x0000FF00))) + ((b & 0x000000FF)))
+    return (((int((((int((((int((((J.jint(alphaValue << (24 & 31))) & self.ALPHA)) + (((J.jint(r << (16 & 31))) & 0x00FF0000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (((J.jint(g << (8 & 31))) & 0x0000FF00))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + ((b & 0x000000FF))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func get_2(alphaValue, color):
-    return J.jint((((J.jint(alphaValue << (24 & 31))) & self.ALPHA)) + color)
+    return (((int((((J.jint(alphaValue << (24 & 31))) & self.ALPHA)) + color) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func invert_1(color):
-    return ((J.jint(0xFFFFFF - color)) | self.ALPHA)
+    return (((((int(0xFFFFFF - color) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) | self.ALPHA)
 

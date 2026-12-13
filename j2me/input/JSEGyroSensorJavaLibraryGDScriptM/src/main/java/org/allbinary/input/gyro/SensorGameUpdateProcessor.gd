@@ -32,13 +32,13 @@ func isAnySensor_0():
         return false
     else:
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func setNoSensors_0():
     GyroSensorFactory.getInstance_0().setCompleteMotionGestureInputEventListener_1(NoCompleteMotionGestureInputEventListener.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     AccelerometerSensorFactory.getInstance_0().setCompleteMotionGestureInputEventListener_1(NoCompleteMotionGestureInputEventListener.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setInputSensor_1(NoAllBinarySensor.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

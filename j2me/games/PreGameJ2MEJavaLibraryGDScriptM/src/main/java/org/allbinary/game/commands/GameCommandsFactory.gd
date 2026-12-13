@@ -82,8 +82,8 @@ static func getInstance_0():
     jclinit_GameCommandsFactory()
     if J.jsame(GameCommandsFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         GameCommandsFactory.instance = GameCommandsFactory.new().jinit_GameCommandsFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GameCommandsFactory.instance
 
 func jinit_GameCommandsFactory_0():

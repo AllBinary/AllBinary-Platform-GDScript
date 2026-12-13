@@ -14,16 +14,16 @@ func jfields_TrackingEvent():
 func jinit_TrackingEvent_1(allBinaryLayerInterface):
     super.jinit_AllBinaryEventObject_1(allBinaryLayerInterface)
     self.jfields_TrackingEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if not J.jsame(allBinaryLayerInterface, TrackingEventHandler.getInstance_0()):
         setLayerInterface_1(allBinaryLayerInterface)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_1(anyType):
     setSource_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getLayerInterface_0():
     return self.layerInterface
@@ -36,12 +36,12 @@ func setLayerInterfaceForCircularStaticPool_1(layerInterface):
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("TrackingEvent: \n")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("LayerInterface: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.layerInterface.toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.layerInterface))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

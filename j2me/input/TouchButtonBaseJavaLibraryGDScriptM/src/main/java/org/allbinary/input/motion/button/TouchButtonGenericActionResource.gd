@@ -32,6 +32,6 @@ func jinit_TouchButtonGenericActionResource_0():
     jclinit_TouchButtonGenericActionResource()
     super.jinit_TouchButtonResource_2("/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png")
     self.jfields_TouchButtonGenericActionResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -38,5 +38,5 @@ func jinit_TrackingEventHandler_0():
 func process_2(eventObject, eventListenerInterface):
     var trackingEventListenerInterface = eventListenerInterface
     trackingEventListenerInterface.onMovement_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

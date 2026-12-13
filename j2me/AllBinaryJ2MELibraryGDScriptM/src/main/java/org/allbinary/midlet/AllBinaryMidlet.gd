@@ -39,8 +39,8 @@ static func getNullInstance_0():
     jclinit_AllBinaryMidlet()
     if J.jsame(AllBinaryMidlet.NULL_ALLBINARY_MIDLET, NullUtil.getInstance_0().NULL_OBJECT):
         AllBinaryMidlet.NULL_ALLBINARY_MIDLET = AllBinaryMidlet.new().jinit_AllBinaryMidlet_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AllBinaryMidlet.NULL_ALLBINARY_MIDLET
 
 func jinit_AllBinaryMidlet_0():
@@ -48,22 +48,22 @@ func jinit_AllBinaryMidlet_0():
     super.jinit_MIDlet_0()
     self.jfields_AllBinaryMidlet()
     self.logUtil.putF_3(self.commonStrings.CONSTRUCTOR, self, "AllBinaryMidlet::AllBinaryMidlet")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setDisplay_1(newDisplay):
     var title = StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if not J.jsame(newDisplay, NullCanvas.jget_NULL_CANVAS()):
         title = J.jtitle(newDisplay.getTitle_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.SETTING_).append_1(title).append_1(self._DISPLAY_).append_1(StringUtil.getInstance_0().toString_1(newDisplay))), self, self.SET_DISPLAY)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var display = getDisplay_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     display.setCurrent_1(newDisplay)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDisplay_0():
     return Display.getDisplay_1(self)
@@ -79,11 +79,11 @@ func isDestroyed_0():
 
 func startApp_0():
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func pauseApp_0():
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func destroyAppInRunnable_2(unconditional, isProgress):
     pass
@@ -92,31 +92,31 @@ func destroyApp_1(unconditional):
     var METHOD_NAME = "AllBinaryMidlet::destroyApp"
     while true:
         self.logUtil.putF_3(self.commonStrings.START, self, METHOD_NAME)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         PreLogUtil.put_3(Memory.getInfo_0(), self, METHOD_NAME)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         setDestroyed_1(true)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, METHOD_NAME, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setStartStateHashtable_1(hashtable):
     self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(hashtable))), self, "setStartStateHashtable")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.hashtable = hashtable
 
 func getStartStateHashtable_0():
     self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).append_1(StringUtil.getInstance_0().toString_1(self.hashtable))), self, "getStartStateHashtable")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.hashtable
 
 func getCurrentStateHashtable_0():
     self.logUtil.putF_3(self.commonStrings.START, self, "getStateHashtable")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return StdUtil.getInstance_0().NULL_TABLE
 
 func commandAction_2(command, displayable):

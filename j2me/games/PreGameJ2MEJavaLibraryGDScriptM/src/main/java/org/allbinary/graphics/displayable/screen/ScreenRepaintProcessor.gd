@@ -18,5 +18,5 @@ func jinit_ScreenRepaintProcessor_1(displayable):
 
 func process_0():
     ScreenRepaintUtil.repaint_1(self.displayable)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

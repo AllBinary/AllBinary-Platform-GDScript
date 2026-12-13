@@ -28,7 +28,7 @@ func jinit_UpgradeSound_0():
     jclinit_UpgradeSound()
     super.jinit_CompositeSound_1("resource:/wav/upgrade.wav")
     self.jfields_UpgradeSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

@@ -32,7 +32,7 @@ func jinit_SpecialAnimation_1(animationBehavior):
     jclinit_SpecialAnimation()
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_SpecialAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():

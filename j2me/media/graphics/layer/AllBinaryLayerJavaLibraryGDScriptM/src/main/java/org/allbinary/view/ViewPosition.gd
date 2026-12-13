@@ -17,7 +17,7 @@ static func getInstanceD_0():
 func jinit_ViewPosition_3(x, y, z):
     super.jinit_ViewPositionBase_3(x, y, z)
     self.jfields_ViewPosition()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX_0():
@@ -30,13 +30,13 @@ func getZ_0():
     return self.allbinaryLayer.getZP_0()
 
 func getX2_0():
-    return J.jint(getX_0() + self.allbinaryLayer.getWidth_0())
+    return (((int(getX_0() + self.allbinaryLayer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getY2_0():
-    return J.jint(getY_0() + self.allbinaryLayer.getHeight_0())
+    return (((int(getY_0() + self.allbinaryLayer.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getZ2_0():
-    return J.jint(((getZ_0() + self.allbinaryLayer.getDepth_0())))
+    return J.jd2i(((getZ_0() + self.allbinaryLayer.getDepth_0())))
 
 func setAllbinaryLayer_1(allbinaryLayer):
     self.allbinaryLayer = allbinaryLayer

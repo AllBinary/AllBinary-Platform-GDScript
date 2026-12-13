@@ -28,7 +28,7 @@ func jinit_AttackSound_0():
     jclinit_AttackSound()
     super.jinit_CompositeSound_1("resource:/wav/attack.wav")
     self.jfields_AttackSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

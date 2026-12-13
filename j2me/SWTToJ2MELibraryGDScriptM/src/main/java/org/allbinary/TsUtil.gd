@@ -46,19 +46,19 @@ func hashCode_1(anyType):
 func waitFor_2(any, timeoutMillis):
     var anyType = any
     anyType.wait_1(timeoutMillis)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getRecord_2(anyType, recordId):
     var recordStore = anyType
     var data = null
     if true:
-        var jguardN68787 = JMonitor.acquire(self)
+        var jguardN81318 = JMonitor.acquire(self)
         data = J.jnewarray(recordStore.getRecordSize_1(recordId), 0)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         recordStore.getRecord_3(recordId, data, 0)
-        if JThrowable.pending != null: return J.jnil()
-        jguardN68787.release()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        jguardN81318.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return (NullUtil.getInstance_0().NULL_BYTE_ARRAY if (J.jlen(data) < 1) else data)
 
 func compareTo_2(a, b):
@@ -74,7 +74,7 @@ func getClassClassLoader_1(anyType):
     return J.d_getClass_0(anyType).getClassLoader_0()
 
 func toNumberFromChar_1(value):
-    return value
+    return J.jd2i(value)
 
 func toNumber_1(value):
     return value
@@ -90,5 +90,5 @@ func isItemListener_1(owner):
 
 func gc_0():
     System.gc_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -44,7 +44,7 @@ func write_0():
     pass
 
 func toString_0():
-    return StringMaker.new().jinit_StringMaker_0().append_1("Registration Code: ").append_1(getRegistrationCode_0()).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Registration Code: ").append_1(getRegistrationCode_0()))
 
 func setRegistrationCode_1(registrationCode):
     self.registrationCode = registrationCode

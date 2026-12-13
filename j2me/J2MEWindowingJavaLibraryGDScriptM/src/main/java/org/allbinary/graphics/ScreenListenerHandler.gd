@@ -41,9 +41,9 @@ func setListener_1(screenListenerInterface):
 
 func fireWithState_1(isFullScreen):
     self.screenListenerInterface.onFullScreen_1(isFullScreen)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fire_0():
     self.screenListenerInterface.onFullScreenDisplay_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

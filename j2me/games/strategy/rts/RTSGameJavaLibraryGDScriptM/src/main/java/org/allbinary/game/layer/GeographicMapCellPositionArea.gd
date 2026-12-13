@@ -34,11 +34,11 @@ func jinit_GeographicMapCellPositionArea_1(layerInterface):
 
 func update_1(geographicMapInterface):
     self.occupyingGeographicMapCellPositionList = self.layerCoveringCellPositionsUtil.getAllXY_5(geographicMapInterface, self.layerInterface, self.layerInterface.getXP_0(), self.layerInterface.getYP_0(), self.reusableOccupyingGeographicMapCellPositionList)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.surroundingGeographicMapCellPositionList = self.cellPositionsUtil.getAllSurrounding_3(geographicMapInterface, self.occupyingGeographicMapCellPositionList, self.reusableSurroundingGeographicMapCellPositionList)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.surroundingCircularIndexUtil.setSize_1(self.surroundingGeographicMapCellPositionList.size_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getOccupyingGeographicMapCellPositionList_0():
     return self.occupyingGeographicMapCellPositionList
@@ -48,8 +48,8 @@ func getSurroundingGeographicMapCellPositionList_0():
 
 func getNextSurroundingGeographicMapCellPosition_0():
     var geographicMapCellPosition = self.surroundingGeographicMapCellPositionList.get_1(self.surroundingCircularIndexUtil.getIndex_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.surroundingCircularIndexUtil.next_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapCellPosition
 

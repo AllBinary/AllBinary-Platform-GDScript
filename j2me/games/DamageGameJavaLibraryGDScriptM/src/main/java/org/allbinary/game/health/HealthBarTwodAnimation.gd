@@ -12,14 +12,14 @@ func jfields_HealthBarTwodAnimation():
 func jinit_HealthBarTwodAnimation_2(layerInterface, location):
     super.jinit_HealthBarAnimation_2(layerInterface, location)
     self.jfields_HealthBarTwodAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paintXY_3(graphics, x, y):
     var ax = self.allbinaryLayer.getViewPosition_0().getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.basicSetColorUtil.setBasicColorP3_3(graphics, self.basicColor, self.colorP)
-    if JThrowable.pending != null: return
-    graphics.fillRect_4(ax, J.jint(getY_0() - 1), self.x2, self.thickness)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.fillRect_4(ax, (((int(getY_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.x2, self.thickness)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

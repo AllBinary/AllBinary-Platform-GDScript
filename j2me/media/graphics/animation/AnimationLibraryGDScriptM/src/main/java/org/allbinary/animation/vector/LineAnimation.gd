@@ -19,7 +19,7 @@ func jinit_LineAnimation_1(basicColor):
     super.jinit_JAnimation_0()
     self.jfields_LineAnimation()
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_2(x, y):
@@ -43,9 +43,9 @@ func setPosition_3(x, y, z):
 func paintXY_3(graphics, x, y):
     var currentLine = self.line
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawLine_4(currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1])
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextFrame_0():
     pass
@@ -55,5 +55,5 @@ func getBasicColorP_0():
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

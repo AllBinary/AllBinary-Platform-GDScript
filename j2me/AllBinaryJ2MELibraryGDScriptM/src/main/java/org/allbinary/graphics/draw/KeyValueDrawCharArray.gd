@@ -25,19 +25,19 @@ func jinit_KeyValueDrawCharArray_2(label, x):
     return self
 
 func updateMeasurement_1(graphics):
-    var labelWidth = J.jint(graphics.getFont_0().stringWidth_1(self.LABEL) - J.s_length_0(self.LABEL))
-    if JThrowable.pending != null: return
-    self.valueX = J.jint(labelWidth + self.labelX)
+    var labelWidth = (((int(graphics.getFont_0().stringWidth_1(self.LABEL) - J.s_length_0(self.LABEL)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.valueX = (((int(labelWidth + self.labelX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_2(graphics, y):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawString_4(self.LABEL, self.labelX, y, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawChars_6(self.value, 0, self.len, self.valueX, y, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_2(value, len):
     self.value = value

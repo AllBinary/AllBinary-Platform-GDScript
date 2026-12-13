@@ -42,9 +42,9 @@ func getScaleWH_2(aWidth, aHeight):
 
 func getScaleWHA_3(aWidth, aHeight, add):
     var displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return 0.0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
     var last = displayInfoSingleton.getLast_0()
-    if JThrowable.pending != null: return 0.0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
     var width = J.jtofloat(last[displayInfoSingleton.WIDTH])
     var height = J.jtofloat(last[displayInfoSingleton.HEIGHT])
     var largestSize = width

@@ -39,42 +39,42 @@ func jinit_TouchButton_7(touchButtonInput, animationInterface, hintAnimationInte
     self.xBorder = xBorder
     self.yBorder = yBorder
     updateRectangle_0()
-    if JThrowable.pending != null: return self
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Created: ").append_1(toString_0()).toString_0(), self, self.commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Created: ").append_1(toString_0())), self, self.commonStrings.CONSTRUCTOR)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paintHint_1(graphics):
     self.hintAnimationInterface.paintXY_3(graphics, self.animationX, self.hintAnimationY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.animationInterface.paintXY_3(graphics, self.animationX, self.animationY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateRectangle_0():
     while true:
         var pointFactory = PointFactory.getInstance_0()
-        if JThrowable.pending != null: break
-        var x = J.jint(self.rawRectangle.getWidth_0() * self.cellPositionP.getColumn_0())
-        if JThrowable.pending != null: break
-        var y = J.jint(self.rawRectangle.getHeight_0() * self.cellPositionP.getRow_0())
-        if JThrowable.pending != null: break
-        self.rectangleP = Rectangle.new().jinit_Rectangle_3(pointFactory.createXY_2(J.jint(x + self.xBorder), J.jint(y + self.yBorder)), self.rawRectangle.getWidth_0(), self.rawRectangle.getHeight_0())
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var x = (((int(self.rawRectangle.getWidth_0() * self.cellPositionP.getColumn_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        var y = (((int(self.rawRectangle.getHeight_0() * self.cellPositionP.getRow_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        self.rectangleP = Rectangle.new().jinit_Rectangle_3(pointFactory.createXY_2((((int(x + self.xBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.yBorder) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), self.rawRectangle.getWidth_0(), self.rawRectangle.getHeight_0())
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var point = self.rectangleP.getPoint_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.animationX = point.getX_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.animationY = point.getY_0()
-        if JThrowable.pending != null: break
-        self.hintAnimationY = J.jint(self.animationY - 32)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        self.hintAnimationY = (((int(self.animationY - 32) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, "updateRectangle", e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getCellPosition_0():
     return self.cellPositionP
@@ -87,24 +87,24 @@ func getTouchButtonInput_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var stringUtil = StringUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("TouchButton: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(stringUtil.toString_1(getRectangle_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" CellPosition: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(stringUtil.toString_1(self.cellPositionP))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" xBorder: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.xBorder)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" yBorder: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.yBorder)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

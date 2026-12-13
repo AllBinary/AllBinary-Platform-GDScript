@@ -12,7 +12,7 @@ func jfields_ImageArrayRotationAnimationCacheable():
 func jinit_ImageArrayRotationAnimationCacheable_2(anyType, animationBehavior):
     super.jinit_AdjustedImageArrayRotationAnimation_6((anyType).getImageArray_0(), (anyType).getAngleInfoP_0(), (anyType).getTotalAngle_0(), (anyType).getDx_0(), (anyType).getDy_0(), animationBehavior)
     self.jfields_ImageArrayRotationAnimationCacheable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getKey_0():

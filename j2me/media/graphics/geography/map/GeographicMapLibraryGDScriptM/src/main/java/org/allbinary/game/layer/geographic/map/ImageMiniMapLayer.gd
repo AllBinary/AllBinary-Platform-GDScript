@@ -16,20 +16,20 @@ func jfields_ImageMiniMapLayer():
 func jinit_ImageMiniMapLayer_2(geographicMapInterface, viewPosition):
     super.jinit_MiniMapLayer_2(geographicMapInterface, viewPosition)
     self.jfields_ImageMiniMapLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
     var aWidth = self.allBinaryTiledLayer.getWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var aHeight = self.allBinaryTiledLayer.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.image = PaintableToImageUtil.getImage_3(self.allBinaryTiledLayer, aWidth, aHeight)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     graphics.drawImage_4(self.image, self.x, self.y, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     paintDots_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

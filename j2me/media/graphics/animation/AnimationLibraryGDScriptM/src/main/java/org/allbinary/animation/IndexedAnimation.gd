@@ -25,9 +25,9 @@ func getAnimationBehavior_0():
 
 func reset_0():
     self.animationBehaviorP.reset_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setFrame_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrame_1(index):
     pass
@@ -46,11 +46,11 @@ func previousFrame_0():
     pass
 
 func isLastFrame_0():
-    if (getFrame_0() == J.jint(getSize_0() - 1)):
+    if (getFrame_0() == (((int(getSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func setSequence_1(sequence):
     pass
@@ -60,11 +60,11 @@ func getSequence_0():
 
 func setState_1(indexedAnimation):
     setFrame_1(indexedAnimation.getFrame_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setDx_1(indexedAnimation.getDx_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setDy_1(indexedAnimation.getDy_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getWidth_0():
     return 0

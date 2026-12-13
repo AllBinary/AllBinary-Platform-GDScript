@@ -92,7 +92,7 @@ func jinit_DisplayInfoSingleton_0():
         self.scaleLargestTo = 640.0
     else:
         self.scaleLargestTo = 1080.0
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getLastHalf_0():
@@ -113,75 +113,75 @@ func setScaleLargestTo_1(scaleLargestTo):
 func setLastSize_3(aLastWidth, aLastHeight, reason):
     if ((self.full[self.WIDTH] != aLastWidth) or (self.full[self.HEIGHT] != aLastHeight)):
         setLastSizeForce_3(aLastWidth, aLastHeight, reason)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setLastSizeForce_3(aLastWidth, aLastHeight, reason):
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringMaker.append_1(CommonLabels.getInstance_0().START_LABEL).append_1(reason).toString_0(), self, self.SET_LAST_SIZE_METHOD_NAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(CommonLabels.getInstance_0().START_LABEL).append_1(reason)), self, self.SET_LAST_SIZE_METHOD_NAME)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var aFullWidth = aLastWidth
     var aFullHeight = aLastHeight
     stringMaker.delete_2(0, stringMaker.length_0())
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringMaker.append_1(self.FULL_WIDTH).appendint_1(aFullWidth).append_1(self.FULL_HEIGHT).appendint_1(aFullHeight).append_1(toString_0()).toString_0(), self, self.SET_LAST_SIZE_METHOD_NAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.FULL_WIDTH).appendint_1(aFullWidth).append_1(self.FULL_HEIGHT).appendint_1(aFullHeight).append_1(toString_0())), self, self.SET_LAST_SIZE_METHOD_NAME)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var operatingSystemInterface = OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if operatingSystemInterface.isOverScan_0():
-        aLastWidth = J.jdiv(J.jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()), 100)
-        if JThrowable.pending != null: return
-        aLastHeight = J.jdiv(J.jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()), 100)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        aLastWidth = J.jdiv((((int(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        aLastHeight = J.jdiv((((int(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if operatingSystemInterface.isScalable_0():
         if isPortraitWH_2(aLastWidth, aLastHeight):
             if (J.jtofloat(aLastHeight) > self.scaleLargestTo):
                 self.displayRatio = J.jtofloat(self.scaleLargestTo / J.jtofloat(aLastHeight))
                 self.ratio = J.jtofloat(J.jtofloat(aLastHeight) / self.scaleLargestTo)
                 stringMaker.delete_2(0, stringMaker.length_0())
-                if JThrowable.pending != null: return
-                self.logUtil.putF_3(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(self.displayRatio).toString_0(), self, self.SET_LAST_SIZE_METHOD_NAME)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+                self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 aLastWidth = J.jd2i((J.jtofloat(J.jtofloat(aLastWidth) * self.displayRatio)))
                 aLastHeight = J.jd2i((J.jtofloat(J.jtofloat(aLastHeight) * self.displayRatio)))
                 self.scalableListener.scale_1(self.ratio)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
             else:
                 self.ratio = 1.0
                 self.scalableListener.scale_1(self.ratio)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
         else:
             if (J.jtofloat(aLastWidth) > self.scaleLargestTo):
                 self.displayRatio = J.jtofloat(self.scaleLargestTo / J.jtofloat(aLastWidth))
                 self.ratio = J.jtofloat(J.jtofloat(aLastWidth) / self.scaleLargestTo)
                 stringMaker.delete_2(0, stringMaker.length_0())
-                if JThrowable.pending != null: return
-                self.logUtil.putF_3(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(self.displayRatio).toString_0(), self, self.SET_LAST_SIZE_METHOD_NAME)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+                self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(self.displayRatio)), self, self.SET_LAST_SIZE_METHOD_NAME)
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 aLastWidth = J.jd2i((J.jtofloat(J.jtofloat(aLastWidth) * self.displayRatio)))
                 aLastHeight = J.jd2i((J.jtofloat(J.jtofloat(aLastHeight) * self.displayRatio)))
                 self.scalableListener.scale_1(self.ratio)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
             else:
                 self.ratio = 1.0
                 self.scalableListener.scale_1(self.ratio)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringMaker.delete_2(0, stringMaker.length_0())
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringMaker.append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight).toString_0(), self, self.SET_LAST_SIZE_METHOD_NAME)
-    if JThrowable.pending != null: return
-    self.xOffset = J.jint(aFullWidth - aLastWidth)
-    self.yOffset = J.jint(aFullHeight - aLastHeight)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight)), self, self.SET_LAST_SIZE_METHOD_NAME)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.xOffset = (((int(aFullWidth - aLastWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.yOffset = (((int(aFullHeight - aLastHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     self.left = self.scalableListener.getLeft_1(self.xOffset)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.top = self.scalableListener.getTop_1(self.yOffset)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.full[self.WIDTH] = aFullWidth
     self.full[self.HEIGHT] = aFullHeight
     self.last[self.WIDTH] = aLastWidth
@@ -189,9 +189,9 @@ func setLastSizeForce_3(aLastWidth, aLastHeight, reason):
     self.last[self.HEIGHT] = aLastHeight
     self.lastHalf[self.HEIGHT] = ((self.last[self.HEIGHT] >> (1 & 31)))
     SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, self.ratio)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     add_1(self.SET_LAST_SIZE_METHOD_NAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isPortraitWH_2(lastWidth, lastHeight):
     if (lastHeight > lastWidth):
@@ -204,126 +204,126 @@ func isPortrait_0():
 
 func add_1(reason):
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringMaker.append_1(self.REASON).append_1(reason).toString_0(), self, self.FIRE_METHOD_NAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.REASON).append_1(reason)), self, self.FIRE_METHOD_NAME)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringMaker.delete_2(0, stringMaker.length_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(toStringAppend_1(stringMaker), self, self.FIRE_METHOD_NAME)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.list.add_1(reason)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_0():
     while true:
         if (self.list.size_0() > 0):
             processForced_0()
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.list.clear_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putOE_4(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processForced_0():
     while true:
         var swtJOGLProcessor = SWTJOGLProcessor.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         swtJOGLProcessor.clear_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         DisplayChangeEventHandler.getInstance_0().fireEvent_1(self.displayChangeEvent)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         LastDisplayChangeEventHandler.getInstance_0().fireEvent_1(self.displayChangeEvent)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         swtJOGLProcessor.onSurfaceChanged_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putOE_4(self.commonStrings.EXCEPTION, self, self.FIRE_METHOD_NAME, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_2(displayable, reason):
     var aLastWidth = displayable.getWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var aLastHeight = displayable.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var aFullWidth = aLastWidth
     var aFullHeight = aLastHeight
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(stringMaker.append_1(CommonLabels.getInstance_0().START_LABEL).append_1(reason).append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight).append_1(self.commonSeps.SPACE).append_1(toString_0()).toString_0(), self, self.commonStrings.UPDATE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(CommonLabels.getInstance_0().START_LABEL).append_1(reason).append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight).append_1(self.commonSeps.SPACE).append_1(toString_0())), self, self.commonStrings.UPDATE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if ((aLastWidth > 0) and (aLastHeight > 0)):
         var features = Features.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var openGLFeatureFactory = OpenGLFeatureFactory.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (((not features.isDefault_1(openGLFeatureFactory.OPENGL)) or (self.last[self.WIDTH] != aLastWidth)) or (self.last[self.HEIGHT] != aLastHeight)):
             stringMaker.delete_2(0, stringMaker.length_0())
-            if JThrowable.pending != null: return
-            self.logUtil.putF_3(stringMaker.append_1(self.UPDATE_FROM_ORIENTATION_CHANGE).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.UPDATE_FROM_ORIENTATION_CHANGE)), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var operatingSystemInterface = OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if operatingSystemInterface.isOverScan_0():
-                aLastWidth = J.jdiv(J.jint(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()), 100)
-                if JThrowable.pending != null: return
-                aLastHeight = J.jdiv(J.jint(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()), 100)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                aLastWidth = J.jdiv((((int(aLastWidth * operatingSystemInterface.getOverScanXPercent_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
+                if JThrowable.any_pending and JThrowable.pending != null: return
+                aLastHeight = J.jdiv((((int(aLastHeight * operatingSystemInterface.getOverScanYPercent_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 100)
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if operatingSystemInterface.isScalable_0():
                 if isPortraitWH_2(aLastWidth, aLastHeight):
                     if (J.jtofloat(aLastHeight) > self.scaleLargestTo):
                         self.displayRatio = J.jtofloat(self.scaleLargestTo / J.jtofloat(aLastHeight))
                         self.ratio = J.jtofloat(J.jtofloat(aLastHeight) / self.scaleLargestTo)
                         stringMaker.delete_2(0, stringMaker.length_0())
-                        if JThrowable.pending != null: return
-                        self.logUtil.putF_3(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(self.displayRatio).toString_0(), self, self.commonStrings.UPDATE)
-                        if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                        self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT).appendfloat_1(self.displayRatio)), self, self.commonStrings.UPDATE)
+                        if JThrowable.any_pending and JThrowable.pending != null: return
                         aLastWidth = J.jd2i((J.jtofloat(J.jtofloat(aLastWidth) * self.displayRatio)))
                         aLastHeight = J.jd2i((J.jtofloat(J.jtofloat(aLastHeight) * self.displayRatio)))
                         self.scalableListener.scale_1(self.ratio)
-                        if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
                     else:
                         self.ratio = 1.0
                         self.scalableListener.scale_1(self.ratio)
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                 else:
                     if (J.jtofloat(aLastWidth) > self.scaleLargestTo):
                         self.displayRatio = J.jtofloat(self.scaleLargestTo / J.jtofloat(aLastWidth))
                         self.ratio = J.jtofloat(J.jtofloat(aLastWidth) / self.scaleLargestTo)
                         stringMaker.delete_2(0, stringMaker.length_0())
-                        if JThrowable.pending != null: return
-                        self.logUtil.putF_3(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(self.displayRatio).toString_0(), self, self.commonStrings.UPDATE)
-                        if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                        self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE).appendfloat_1(self.displayRatio)), self, self.commonStrings.UPDATE)
+                        if JThrowable.any_pending and JThrowable.pending != null: return
                         aLastWidth = J.jd2i((J.jtofloat(J.jtofloat(aLastWidth) * self.displayRatio)))
                         aLastHeight = J.jd2i((J.jtofloat(J.jtofloat(aLastHeight) * self.displayRatio)))
                         self.scalableListener.scale_1(self.ratio)
-                        if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
                     else:
                         self.ratio = 1.0
                         self.scalableListener.scale_1(self.ratio)
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             stringMaker.delete_2(0, stringMaker.length_0())
-            if JThrowable.pending != null: return
-            self.logUtil.putF_3(stringMaker.append_1(self.UPDATE_FROM_ORIENTATION_CHANGE).append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight).toString_0(), self, self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
-            self.xOffset = J.jint(aFullWidth - aLastWidth)
-            self.yOffset = J.jint(aFullHeight - aLastHeight)
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            self.logUtil.putF_3(J.d_toString_0(stringMaker.append_1(self.UPDATE_FROM_ORIENTATION_CHANGE).append_1(self.LAST_WIDTH).appendint_1(aLastWidth).append_1(self.LAST_HEIGHT).appendint_1(aLastHeight)), self, self.commonStrings.UPDATE)
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            self.xOffset = (((int(aFullWidth - aLastWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            self.yOffset = (((int(aFullHeight - aLastHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.left = self.scalableListener.getLeft_1(self.xOffset)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.top = self.scalableListener.getTop_1(self.yOffset)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.full[self.WIDTH] = aFullWidth
             self.full[self.HEIGHT] = aFullHeight
             self.last[self.WIDTH] = aLastWidth
@@ -331,71 +331,71 @@ func update_2(displayable, reason):
             self.last[self.HEIGHT] = aLastHeight
             self.lastHalf[self.HEIGHT] = ((self.last[self.HEIGHT] >> (1 & 31)))
             SWTJOGLProcessor.getInstance_0().setCustom_3(aLastWidth, aLastHeight, self.ratio)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             add_1(self.commonStrings.UPDATE)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return toStringAppend_1(stringBuffer)
 
 func toStringAppend_1(stringBuffer):
     stringBuffer.append_1(self.DISPLAY_INFO)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.FULL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.WIDTH_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.full[self.WIDTH])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.FULL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.HEIGHT_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.full[self.HEIGHT])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.LAST)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.WIDTH_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.last[self.WIDTH])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.LAST)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.HEIGHT_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.last[self.HEIGHT])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.LAST_HALF)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.WIDTH_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.lastHalf[self.WIDTH])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.LAST_HALF)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonLabels.HEIGHT_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.lastHalf[self.HEIGHT])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1((self.PORTRAIT if isPortrait_0() else self.LANDSCAPE))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func getTop_0():
     return self.top

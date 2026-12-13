@@ -12,17 +12,17 @@ func jfields_GeographicMapTopViewLayerBehavior():
 func jinit_GeographicMapTopViewLayerBehavior_1(maxGravityActionIndex):
     super.jinit_TopViewGameLayerBehavior_1(maxGravityActionIndex)
     self.jfields_GeographicMapTopViewLayerBehavior()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y):
-    return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
 func getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer):
-    return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
 func getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap_5(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPositionList, velocityProperties, layer):
-    return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
 func gravity_4(velocityProperties, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition):
     pass
@@ -46,12 +46,12 @@ func hasSolidBlock_2(geographicMapInterfaceArray, geographicMapCellTypeArray):
         var index = 0
         while (index < size):
             basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory_0()
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE.isType_1(geographicMapCellTypeArray[index]):
                 return true
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 
 func isOffMap_2(geographicMapInterfaceArray, geographicMapCellTypeArray):
@@ -61,11 +61,11 @@ func isOffMap_2(geographicMapInterfaceArray, geographicMapCellTypeArray):
         var index = 0
         while (index < size):
             basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index].getGeographicMapCellTypeFactory_0()
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             if basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE.isType_1(geographicMapCellTypeArray[index]):
                 return true
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 

@@ -14,17 +14,17 @@ func jfields_GeographicMapCellPosition():
 func jinit_GeographicMapCellPosition_6(column, row, columns, rows, width, height):
     super.jinit_CellPosition_4(column, row, columns, rows)
     self.jfields_GeographicMapCellPosition()
-    if JThrowable.pending != null: return self
-    var x = J.jint(getColumn_0() * width)
-    if JThrowable.pending != null: return self
-    var y = J.jint(getRow_0() * height)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var x = (((int(getColumn_0() * width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var y = (((int(getRow_0() * height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var pointFactory = PointFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.point = pointFactory.createXY_2(x, y)
-    if JThrowable.pending != null: return self
-    self.midPoint = pointFactory.createXY_2(J.jint(x + ((width >> (1 & 31)))), J.jint(y + ((height >> (1 & 31)))))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.midPoint = pointFactory.createXY_2((((int(x + ((width >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + ((height >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getPoint_0():

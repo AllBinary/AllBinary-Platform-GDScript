@@ -30,14 +30,14 @@ func nextFrame_0():
     pass
 
 func paintXY_3(graphics, x, y):
-    self.animationInterface.paintXY_3(graphics, J.jint(x + self.captionDx), J.jint(y + self.captionDy))
-    if JThrowable.pending != null: return
-    self.overlayAnimationInterface.paintXY_3(graphics, J.jint(J.jint(x + self.captionDx) + self.dx), J.jint(J.jint(y + self.captionDy) + self.dy))
-    if JThrowable.pending != null: return
+    self.animationInterface.paintXY_3(graphics, (((int(x + self.captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.overlayAnimationInterface.paintXY_3(graphics, (((int((((int(x + self.captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int((((int(y + self.captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreedXYZ_4(graphics, x, y, z):
-    self.animationInterface.paintThreedXYZ_4(graphics, J.jint(x + self.captionDx), J.jint(y + self.captionDy), z)
-    if JThrowable.pending != null: return
-    self.overlayAnimationInterface.paintThreedXYZ_4(graphics, J.jint(J.jint(x + self.captionDx) + self.dx), J.jint(J.jint(y + self.captionDy) + self.dy), z)
-    if JThrowable.pending != null: return
+    self.animationInterface.paintThreedXYZ_4(graphics, (((int(x + self.captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.overlayAnimationInterface.paintThreedXYZ_4(graphics, (((int((((int(x + self.captionDx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int((((int(y + self.captionDy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), z)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

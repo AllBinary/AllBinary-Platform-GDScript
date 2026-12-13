@@ -12,18 +12,18 @@ func jfields_ArtificialIntelligenceLayerProcessor():
 func jinit_ArtificialIntelligenceLayerProcessor_0():
     super.jinit_LayerProcessor_1(ArtificialIntelligenceLayerManager.new().jinit_ArtificialIntelligenceLayerManager_0())
     self.jfields_ArtificialIntelligenceLayerProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAt_3(allBinaryLayerManager, layerInterface, index):
     var artificialIntelligenceCompositeInterface = layerInterface
     artificialIntelligenceCompositeInterface.getArtificialIntelligenceInterface_0().processAI_1(allBinaryLayerManager)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isProcessorLayer_1(layerInterface):
     if layerInterface.implmentsArtificialIntelligenceCompositeInterface_0():
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

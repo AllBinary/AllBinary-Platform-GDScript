@@ -17,13 +17,13 @@ func jinit_AllBinaryLayerCircularPool_0():
 
 func initAllBinaryLayerCircularPool_2(allbinaryLayerFactoryInterface, total):
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(total)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.OBJECT_ARRAY = J.jnewarray(total, null)
     if true:
         var localIndex = 0
         while (localIndex < total):
             self.OBJECT_ARRAY[localIndex] = allbinaryLayerFactoryInterface.getInstance_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             localIndex = J.jint(localIndex + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

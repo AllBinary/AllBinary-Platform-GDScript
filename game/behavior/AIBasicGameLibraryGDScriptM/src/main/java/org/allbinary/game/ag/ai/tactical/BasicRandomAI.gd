@@ -19,7 +19,7 @@ func jfields_BasicRandomAI():
 func jinit_BasicRandomAI_4(ownerLayerInterface, gameInput, inputProbability, visitor):
     super.jinit_BasicAI_2(ownerLayerInterface, gameInput)
     self.jfields_BasicRandomAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.inputProbability = inputProbability
     self.visitor = visitor
     return self
@@ -27,18 +27,18 @@ func jinit_BasicRandomAI_4(ownerLayerInterface, gameInput, inputProbability, vis
 func processAI_1(allBinaryLayerManager):
     if self.inputProbability.getTimeDelayHelper_0().isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime):
         self.i_random = self.myRandomFactory.getAbsoluteNextInt_1(self.inputProbability.getMax_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var repeat = false
         var repeatLikelyhoodIntegerArray = self.inputProbability.getRepeatLikelyhoodIntegerArray_0()
-        if JThrowable.pending != null: return
-        if ((getLastKey_0() != J.jint(-1)) and (J.d_intValue_0(repeatLikelyhoodIntegerArray[getLastKey_0()]) >= self.i_random)):
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        if ((getLastKey_0() != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) and (J.d_intValue_0(repeatLikelyhoodIntegerArray[getLastKey_0()]) >= self.i_random)):
             repeat = true
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (not repeat):
             var likelyhoodIntegerArray = self.inputProbability.getLikelyhoodIntegerArray_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.i_random = self.myRandomFactory.getAbsoluteNextInt_1(self.inputProbability.getMax_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var size = J.jlen(self.keyArray)
             var likelyhoodIntegerKeyArray = null
             if true:
@@ -49,14 +49,14 @@ func processAI_1(allBinaryLayerManager):
                     if ((J.jlen(likelyhoodIntegerArray) >= key) and (likelyhoodIntegerKeyArray[0] != null)):
                         if ((self.i_random >= J.d_intValue_0(likelyhoodIntegerKeyArray[0])) and (self.i_random < J.d_intValue_0(likelyhoodIntegerKeyArray[1]))):
                             setLastKey_1(key)
-                            if JThrowable.pending != null: return
+                            if JThrowable.any_pending and JThrowable.pending != null: return
                             break
-                        if JThrowable.pending != null: return
-                    if JThrowable.pending != null: return
+                        if JThrowable.any_pending and JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index = J.jint(index + 1)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.visitor.visit_1(self)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

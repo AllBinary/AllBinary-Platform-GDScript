@@ -117,7 +117,7 @@ func delete_0():
 
 func deleteOnExit_0():
     self.file.deleteOnExit_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func list_0():
     return self.file.list_0()
@@ -186,8 +186,8 @@ func equals_1(obj):
     return TsUtil.getInstance_0().equalsNotstring_2(self.file, obj)
 
 func hashCode_0():
-    return self.file.hashCode_0()
+    return J.d_hashCode_0(self.file)
 
 func toString_0():
-    return self.file.toString_0()
+    return J.d_toString_0(self.file)
 

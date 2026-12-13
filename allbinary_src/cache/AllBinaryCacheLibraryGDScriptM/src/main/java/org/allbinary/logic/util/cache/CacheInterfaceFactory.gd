@@ -16,6 +16,6 @@ func jinit_CacheInterfaceFactory_0():
     return self
 
 static func getInstance_2(cacheType, cachePolicy):
-    JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("No such ") + J.jstrs(cacheType.toString_0()))))
+    JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("No such ") + J.jstrs(J.d_toString_0(cacheType)))))
     return J.jnil()
 

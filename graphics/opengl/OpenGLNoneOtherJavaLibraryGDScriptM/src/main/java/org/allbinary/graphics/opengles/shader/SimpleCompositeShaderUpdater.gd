@@ -12,6 +12,6 @@ func jfields_SimpleCompositeShaderUpdater():
 func jinit_SimpleCompositeShaderUpdater_4(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray):
     super.jinit_CompositeShaderUpdater_4(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
     self.jfields_SimpleCompositeShaderUpdater()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

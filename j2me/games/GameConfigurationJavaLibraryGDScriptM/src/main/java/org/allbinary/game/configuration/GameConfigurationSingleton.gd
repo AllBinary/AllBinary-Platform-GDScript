@@ -35,9 +35,9 @@ func jinit_GameConfigurationSingleton_0():
     super.jinit_JObject_0()
     self.jfields_GameConfigurationSingleton()
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.hashtable = StdUtil.getInstance_0().createHashtable_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getInstanceByName_1(name):
@@ -48,7 +48,7 @@ func getOptionsBasicArrayList_0():
 
 func add_1(gameConfiguration):
     self.list.add_1(gameConfiguration)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getHashtable_0():
     return self.hashtable

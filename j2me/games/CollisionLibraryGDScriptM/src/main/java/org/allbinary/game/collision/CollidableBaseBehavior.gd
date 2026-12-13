@@ -35,7 +35,7 @@ func isCollidable_1(ownerLayer):
     return self.collidable
 
 func collide_2(ownerLayer, allbinaryCollidableLayer):
-    JThrowable.jraise(Exception.new().jinit_Exception_1(StringMaker.new().jinit_StringMaker_0().append_1(self.commonStrings.NOT_IMPLEMENTED).append_1(CommonLabels.getInstance_0().COLON_SEP).append_1(getClass_0().getName_0()).toString_0()))
+    JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.commonStrings.NOT_IMPLEMENTED).append_1(CommonLabels.getInstance_0().COLON_SEP).append_1(getClass_0().getName_0()))))
     return
 
 func isCollision_2(ownerLayer, collisionLayer):

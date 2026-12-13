@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_UpTouchInputToGameKeyEventAction()
     if J.jsame(UpTouchInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         UpTouchInputToGameKeyEventAction.instance = UpTouchInputToGameKeyEventAction.new().jinit_UpTouchInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return UpTouchInputToGameKeyEventAction.instance
 
 func jinit_UpTouchInputToGameKeyEventAction_0():
     jclinit_UpTouchInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", TouchMotionGestureFactory.getInstance_0().UP, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_UpTouchInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -15,9 +15,9 @@ func jfields_IndexedBasicArrayListCache():
 
 static func createCache_1(size):
     var indexedBasicArrayListCache = IndexedBasicArrayListCache.new().jinit_IndexedBasicArrayListCache_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     indexedBasicArrayListCache.init_1(size)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return indexedBasicArrayListCache
 
 func jinit_IndexedBasicArrayListCache_0():
@@ -29,16 +29,16 @@ func jinit_IndexedBasicArrayListCache_0():
 func init_1(size):
     if (self.size < size):
         self.list.ensureCapacity_1(size)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if true:
-            var index = J.jint(size - 1)
+            var index = (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= self.size):
                 addDefault_0()
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 index = J.jint(index - 1)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.size = size
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAt_1(index):
     return self.list.objectArray[index]
@@ -48,11 +48,11 @@ func addDefault_0():
 
 func addObject_1(anyType):
     self.list.add_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(cacheableInterface):
     self.list.add_1(cacheableInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addArray_1(cacheableInterfaces):
     JThrowable.jraise(Exception.new().jinit_Exception_1("No Imple"))

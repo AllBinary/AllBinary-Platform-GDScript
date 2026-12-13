@@ -43,18 +43,18 @@ func jinit_GeographicMapCellType_2(type, reset):
     self.type = type
     if (type != Integer.MIN_VALUE):
         var geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         var geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray_0()
-        if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
         if ((geographicMapCellTypeArray[type] == null) or (reset == 1)):
             geographicMapCellTypeArray[type] = self
         else:
-            if (reset != J.jint(-1)):
+            if (reset != (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                 JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
                 return self
-            if JThrowable.pending != null: return self
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getType_0():

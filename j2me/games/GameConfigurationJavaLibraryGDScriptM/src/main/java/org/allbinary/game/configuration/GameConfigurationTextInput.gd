@@ -51,21 +51,21 @@ func jinit_GameConfigurationTextInput_2(label, text):
     super.jinit_JObject_0()
     self.jfields_GameConfigurationTextInput()
     setText_1(text)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setLabel_1(label)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     GameConfigurationTextInput.hashtable.put_2(getLabel_0(), self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func update_1(textField):
     jclinit_GameConfigurationTextInput()
     var anyType = textField.getLabel_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var gameConfigurationTextInput = GameConfigurationTextInput.hashtable.get_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     gameConfigurationTextInput.setText_1(textField.getString_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setText_1(text):
     self.text = text

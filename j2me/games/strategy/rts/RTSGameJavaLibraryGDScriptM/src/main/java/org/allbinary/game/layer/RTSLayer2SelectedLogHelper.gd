@@ -39,42 +39,42 @@ static func getInstance_0():
     return RTSLayer2SelectedLogHelper.instanceC
 
 func steeringUp_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Up").toString_0(), self, self.TRACK_TO_FIRE_OR_MOVE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Up")), self, self.TRACK_TO_FIRE_OR_MOVE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func steeringFireOrStop_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Fire/All Stop").toString_0(), self, self.TRACK_TO_FIRE_OR_MOVE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Fire/All Stop")), self, self.TRACK_TO_FIRE_OR_MOVE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingAbove_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Above").toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Above")), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingChaseLeft_2(pathFindingLayerInterface, angle):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Left: ").appendint_1(angle).toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Left: ").appendint_1(angle)), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingChaseRight_2(pathFindingLayerInterface, angle):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Right: ").appendint_1(angle).toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Right: ").appendint_1(angle)), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingDown_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Below").toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Below")), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingChaseDown_2(pathFindingLayerInterface, angle):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Down: ").appendint_1(angle).toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Down: ").appendint_1(angle)), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingChaseUp_2(pathFindingLayerInterface, angle):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Up: ").appendint_1(angle).toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" steering - Going Up: ").appendint_1(angle)), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingLeft_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Left").toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Left")), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildingRight_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Right").toString_0(), self, self.BUILDING_CHASE)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(" Building Right")), self, self.BUILDING_CHASE)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

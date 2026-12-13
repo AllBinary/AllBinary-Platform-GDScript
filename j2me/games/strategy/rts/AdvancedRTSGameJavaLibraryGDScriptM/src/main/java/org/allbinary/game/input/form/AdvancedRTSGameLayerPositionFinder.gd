@@ -37,10 +37,10 @@ func jinit_AdvancedRTSGameLayerPositionFinder_0():
 
 func getLayerInterface_1(geographicMapCellPosition):
     var layerInterface = DropCellPositionHistory.getInstance_0().getLayerInterface_1(geographicMapCellPosition)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if J.jsame(layerInterface, AllBinaryLayer.jget_NULL_ALLBINARY_LAYER()):
         layerInterface = WaypointCellPositionHistory.getInstance_0().getLayerInterface_1(geographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return layerInterface
 

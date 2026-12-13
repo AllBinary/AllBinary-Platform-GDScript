@@ -20,10 +20,10 @@ func create_5(geographicMapInterface, goingToGeographicMapCellPosition, geograph
 
 func getTotalCost_3(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition):
     var geographicMapCellType = geographicMapInterface.getCellTypeAt_1(comingFromGeographicMapCellPosition)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     var geographicMapCellType2 = geographicMapInterface.getCellTypeAt_1(geographicMapCellPosition)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     var raceTrackGeographicMapCellType = geographicMapCellType
     var raceTrackGeographicMapCellType2 = geographicMapCellType2
-    return (raceTrackGeographicMapCellType.getTravelCost_0() + raceTrackGeographicMapCellType2.getTravelCost_0())
+    return (J.jd2l(raceTrackGeographicMapCellType.getTravelCost_0()) + raceTrackGeographicMapCellType2.getTravelCost_0())
 

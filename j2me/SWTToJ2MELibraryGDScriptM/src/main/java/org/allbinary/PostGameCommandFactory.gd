@@ -36,5 +36,5 @@ static func getInstance_0():
 
 func addCommands_1(canvas):
     MultiPlayerGameFeatureFactory.getInstance_0().addCommands_1(canvas)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

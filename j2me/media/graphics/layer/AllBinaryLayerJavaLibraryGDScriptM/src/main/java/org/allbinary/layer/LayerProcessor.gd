@@ -31,14 +31,14 @@ func getLayerManager_0():
 
 func process_1(allBinaryLayerManager):
     var layerManager = getLayerManager_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = layerManager.getSize_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             processAt_3(allBinaryLayerManager, layerManager.getLayerAt_1(index), index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

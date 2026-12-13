@@ -20,9 +20,9 @@ func jinit_OpenGLESDeviceImageTranslate_0():
 
 func translate_4(gl, openGLESImage, x, y):
     openGLESImage.imageProcessor.translate_3(gl, J.jtofloat(self.translateX + (J.jtofloat(openGLESImage.openGLESImageProperties.scaleX * x))), J.jtofloat(self.translateY + (J.jtofloat(openGLESImage.openGLESImageProperties.scaleY * y))))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func translate2_2(gl, openGLESImage):
     openGLESImage.imageProcessor.translate_3(gl, self.translateX2, self.translateY2)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

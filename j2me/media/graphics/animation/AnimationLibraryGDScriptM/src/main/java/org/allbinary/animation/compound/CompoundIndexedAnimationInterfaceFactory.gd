@@ -12,7 +12,7 @@ func jfields_CompoundIndexedAnimationInterfaceFactory():
 func jinit_CompoundIndexedAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory):
     super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     self.jfields_CompoundIndexedAnimationInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func createArray_1(size):

@@ -46,12 +46,12 @@ func sqrt_1(value):
     if (value <= 1):
         return value
     var accumulated = (value >> (1 & 31))
-    var result = ((J.jint(accumulated + (J.jdiv(value, accumulated)))) >> (1 & 31))
+    var result = (((((int(accumulated + (J.jdiv(value, accumulated))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31))
     var jdo0 = true
     while jdo0 or (accumulated > result):
         jdo0 = false
         accumulated = result
-        result = ((J.jint(accumulated + (J.jdiv(value, accumulated)))) >> (1 & 31))
+        result = (((((int(accumulated + (J.jdiv(value, accumulated))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31))
     return accumulated
 
 func sqrtd_1(x):
@@ -68,7 +68,7 @@ func sqrtd_1(x):
     return result
 
 func abs_1(value):
-    return (J.jint(-value) if ((value < 0)) else value)
+    return ((((int(-value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) if ((value < 0)) else value)
 
 func abslong_1(value):
     return ((-value) if ((value < 0)) else value)

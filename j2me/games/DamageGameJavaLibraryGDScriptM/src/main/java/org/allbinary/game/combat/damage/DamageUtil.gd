@@ -40,28 +40,28 @@ func jinit_DamageUtil_0():
 
 func process_2(damageableInterface, damageableInterface2):
     damageableInterface.damage_2(damageableInterface2.getDamage_1(0), 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func debugDamage_2(collidableInterfaceCompositeInterface1, collidableInterfaceCompositeInterface):
     var collidableDestroyableDamageableLayer = collidableInterfaceCompositeInterface
     var damage = collidableDestroyableDamageableLayer.getDamage_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (damage > 20000):
         var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1("Collision ")
-        if JThrowable.pending != null: return
-        stringBuffer.append_1(collidableInterfaceCompositeInterface1.toString_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        stringBuffer.append_1(J.d_toString_0(collidableInterfaceCompositeInterface1))
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(" with: ")
-        if JThrowable.pending != null: return
-        stringBuffer.append_1(collidableInterfaceCompositeInterface.toString_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        stringBuffer.append_1(J.d_toString_0(collidableInterfaceCompositeInterface))
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(" damage: ")
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendint_1(damage)
-        if JThrowable.pending != null: return
-        self.logUtil.putF_3(stringBuffer.toString_0(), collidableInterfaceCompositeInterface1, self.COLLIDE)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        self.logUtil.putF_3(J.d_toString_0(stringBuffer), collidableInterfaceCompositeInterface1, self.COLLIDE)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

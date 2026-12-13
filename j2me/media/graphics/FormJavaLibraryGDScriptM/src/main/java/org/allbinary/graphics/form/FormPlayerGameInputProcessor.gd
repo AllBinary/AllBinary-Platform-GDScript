@@ -18,5 +18,5 @@ func jinit_FormPlayerGameInputProcessor_1(playerGameInputCompositeInterface):
 
 func process_0():
     self.playerGameInputCompositeInterface.getPlayerGameInput_0().update_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -40,7 +40,7 @@ static func getInstance_0():
 
 func isDirectoryOrFile_1(path):
     var file = File.new().jinit_File_1(path)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return (file.isDirectory_0() or file.isFile_0())
 
 func isDirectory_1(path):
@@ -48,12 +48,12 @@ func isDirectory_1(path):
 
 func getFilesAsStringArrayForPath_1(currentDirPath):
     var file = File.new().jinit_File_1(currentDirPath)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if file.exists_0():
         return file.list_0()
     else:
         return StringUtil.getInstance_0().getArrayInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func readAsString_1(fileName):
     var bytes = J.jnewarray(1000000, 0)
@@ -61,25 +61,27 @@ func readAsString_1(fileName):
 
 func readAsString_2(fileName, bytes):
     var closeable = NullUtil.getInstance_0().NULL_OBJECT
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     while true:
         var idFile = FileInputStream.new().jinit_FileInputStream_1(fileName)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         closeable = idFile
         var size = idFile.read_1(bytes)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (size > 0):
-            return J.jnewstring(bytes, 0, size)
-        if JThrowable.pending != null: break
+            var jreturnN68205 = J.jnewstring(bytes, 0, size)
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN68205
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, "readAsString", e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         close_1(closeable)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return StringUtil.getInstance_0().EMPTY_STRING
 
 func close_1(closeable):
@@ -87,14 +89,14 @@ func close_1(closeable):
         if (closeable != null):
             var inputStream = (closeable)
             inputStream.close_0()
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         return true
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.CLOSE, e)
-        if JThrowable.pending != null: return false
+        if JThrowable.any_pending and JThrowable.pending != null: return false
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

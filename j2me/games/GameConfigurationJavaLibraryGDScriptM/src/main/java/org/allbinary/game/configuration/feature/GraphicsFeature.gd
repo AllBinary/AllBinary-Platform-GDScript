@@ -12,6 +12,6 @@ func jfields_GraphicsFeature():
 func jinit_GraphicsFeature_1(name):
     super.jinit_Feature_1(name)
     self.jfields_GraphicsFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

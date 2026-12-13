@@ -37,7 +37,7 @@ func jinit_RaceTrackAdjacentDropLayerFactory_0():
 
 func clear_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_RaceTrackAdjacentDropLayerFactory()
@@ -51,5 +51,5 @@ func getRandomInstance_0():
 
 func add_1(layerInterfaceFactoryInterface):
     self.list.add_1(layerInterfaceFactoryInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

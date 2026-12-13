@@ -36,22 +36,22 @@ func jinit_FrameUtil_0():
     return self
 
 func getFrameForAngle_2(angle, angleIncrement):
-    return J.jdiv(adjustAngleToFrameAngle_1(angle), angleIncrement)
+    return J.jdiv(adjustAngleToFrameAngle_1(J.jd2i(angle)), angleIncrement)
 
 func getFrameAngle_2(frame, angleIncrement):
-    var frameAngle = J.jint(J.jint(angleIncrement * frame) - 90)
+    var frameAngle = (((int((((int(angleIncrement * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - 90) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     return adjustAngleToFrameAngle_1(frameAngle)
 
 func adjustAngleToFrameAngle_1(currentAngle):
     var angleFactory = AngleFactory.getInstance_0()
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (currentAngle > 359):
-        currentAngle = (J.jint(currentAngle - angleFactory.TOTAL_ANGLE))
+        currentAngle = ((((int(currentAngle - angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         while (currentAngle > 359):
-            currentAngle = (J.jint(currentAngle - angleFactory.TOTAL_ANGLE))
+            currentAngle = ((((int(currentAngle - angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if (currentAngle < 0):
-        currentAngle = (J.jint(currentAngle + angleFactory.TOTAL_ANGLE))
+        currentAngle = ((((int(currentAngle + angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         while (currentAngle < 0):
-            currentAngle = (J.jint(currentAngle + angleFactory.TOTAL_ANGLE))
+            currentAngle = ((((int(currentAngle + angleFactory.TOTAL_ANGLE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     return currentAngle
 

@@ -49,7 +49,7 @@ func jinit_GameMode_1(name):
     super.jinit_JObject_0()
     self.jfields_GameMode()
     setName_1(name)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setName_1(name):

@@ -13,7 +13,7 @@ func jinit_NoGyroSensor_0():
     super.jinit_AllBinaryOrientationSensor_0()
     self.jfields_NoGyroSensor()
     self.logUtil.putF_3(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getOrientation_0():

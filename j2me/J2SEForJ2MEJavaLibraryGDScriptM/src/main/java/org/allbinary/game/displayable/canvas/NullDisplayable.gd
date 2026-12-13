@@ -39,5 +39,5 @@ func jinit_NullDisplayable_0():
 
 func paint_1(graphics):
     self.baseGameStatistics.nextRefresh_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

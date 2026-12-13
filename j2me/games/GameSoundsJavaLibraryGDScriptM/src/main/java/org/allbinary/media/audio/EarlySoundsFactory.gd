@@ -36,11 +36,11 @@ func getSoundInterfaceArray_0():
     var jtemp1 = index
     index = J.jint(index + 1)
     soundInterfaceArray[jtemp1] = SelectSound.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var jtemp2 = index
     index = J.jint(index + 1)
     soundInterfaceArray[jtemp2] = ErrorSound.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return soundInterfaceArray
 
 static func getInstance_0():

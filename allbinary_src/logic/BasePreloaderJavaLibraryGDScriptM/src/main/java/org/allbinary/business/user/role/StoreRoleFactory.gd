@@ -39,17 +39,17 @@ func jinit_StoreRoleFactory_0():
     super.jinit_JObject_0()
     self.jfields_StoreRoleFactory()
     var basicUserRoleFactory = BasicUserRoleFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.roles.add_1(basicUserRoleFactory.CUSTOMER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.roles.add_1(basicUserRoleFactory.SUBSCRIBERCUSTOMER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.roles.add_1(basicUserRoleFactory.WHOLESALECUSTOMER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.subscriberRoles.add_1(basicUserRoleFactory.SUBSCRIBERCUSTOMER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.wholesaleRoles.add_1(basicUserRoleFactory.WHOLESALECUSTOMER)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getRoles_0():

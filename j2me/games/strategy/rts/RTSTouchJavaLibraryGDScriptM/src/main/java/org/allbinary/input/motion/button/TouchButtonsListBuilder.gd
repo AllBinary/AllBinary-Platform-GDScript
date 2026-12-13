@@ -18,19 +18,19 @@ func jinit_TouchButtonsListBuilder_0():
 
 func addList_1(list):
     var size = self.baseTouchInputList.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var baseTouchInput = null
     if true:
         var index = 0
         while (index < size):
             baseTouchInput = self.baseTouchInputList.get_1(index)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             list.addAllList_1(baseTouchInput.getList_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(baseTouchInput):
     self.baseTouchInputList.add_1(baseTouchInput)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

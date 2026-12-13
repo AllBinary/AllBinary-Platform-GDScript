@@ -21,14 +21,14 @@ func jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInt
 func getInstance_1(instanceId):
     var size = J.jlen(self.basicAnimationInterfaceFactoryInterfaceArrayP)
     var animationInterfaceArray = createArray_1(size)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             animationInterfaceArray[index] = self.basicAnimationInterfaceFactoryInterfaceArrayP[index].getInstance_1(instanceId)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return createAnimation_1(animationInterfaceArray)
 
 func createArray_1(size):
@@ -46,7 +46,7 @@ func setInitialScale_1(scaleProperties):
         var index = 0
         while (index < size):
             self.basicAnimationInterfaceFactoryInterfaceArrayP[index].setInitialScale_1(scaleProperties)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

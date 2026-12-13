@@ -31,9 +31,9 @@ func jinit_Feature_1(name):
     self.jfields_Feature()
     self.name = name
     Feature.add_2(name, self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     ChangedGameFeatureListener.getInstance_0().add_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_1(name):
@@ -43,7 +43,7 @@ static func getInstance_1(name):
 static func add_2(name, gameFeature):
     jclinit_Feature()
     Feature.hashtable.put_2(name, gameFeature)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toString_0():
     return getName_0()

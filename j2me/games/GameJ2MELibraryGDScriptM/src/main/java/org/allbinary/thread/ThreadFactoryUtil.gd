@@ -44,33 +44,33 @@ func getInstanceForRunnable_1(runnable):
 
 func getInstanceType_2(runnable, type):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if J2MEUtil.isHTML_0():
         if ((type == DemoCanvas.jget_TYPE()) or (type == AllBinaryGameCanvas.jget_TYPE())):
             var demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable.new().jinit_RunnableCanvasSingleThreadStartRunnable_1(runnable)
-            if JThrowable.pending != null: return J.jnil()
-            PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append_1(StringUtil.getInstance_0().toString_1(runnable)).toString_0(), self, commonStrings.CONSTRUCTOR)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append_1(StringUtil.getInstance_0().toString_1(runnable))), self, commonStrings.CONSTRUCTOR)
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             var primaryThreadPool = PrimaryThreadPool.getInstance_0()
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             primaryThreadPool.runTask_1(demoGameSingleThreadStartRunnable)
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         else:
-            PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append_1(StringUtil.getInstance_0().toString_1(runnable)).toString_0(), self, commonStrings.CONSTRUCTOR)
-            if JThrowable.pending != null: return J.jnil()
+            PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append_1(StringUtil.getInstance_0().toString_1(runnable))), self, commonStrings.CONSTRUCTOR)
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             var primaryThreadPool = PrimaryThreadPool.getInstance_0()
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             primaryThreadPool.runTask_1(runnable)
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    var thread = JThread.new().jinit_JThread_2(runnable, runnable.toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    self.logUtil.putF_3(thread.toString_0(), self, commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var thread = JThread.new().jinit_JThread_2(runnable, J.d_toString_0(runnable))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    self.logUtil.putF_3(J.d_toString_0(thread), self, commonStrings.CONSTRUCTOR)
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return thread
 
 func start_1(thread):
     thread.start_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

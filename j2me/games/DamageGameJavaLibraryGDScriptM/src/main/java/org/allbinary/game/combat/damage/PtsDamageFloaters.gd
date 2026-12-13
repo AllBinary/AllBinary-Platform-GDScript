@@ -43,12 +43,12 @@ func jinit_PtsDamageFloaters_1(layerInterface):
     super.jinit_DamageFloaters_0()
     self.jfields_PtsDamageFloaters()
     self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(100000)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.layerInterface = layerInterface
     var CHAR_ARRAY = CharArrayFactory.getInstance_0().getZeroCharArray_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if true:
-        var index = J.jint(J.jlen(self.lastDamageString) - 1)
+        var index = (((int(J.jlen(self.lastDamageString) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             self.lastDamageString[index] = CHAR_ARRAY
             index = J.jint(index - 1)
@@ -56,35 +56,35 @@ func jinit_PtsDamageFloaters_1(layerInterface):
 
 func add_1(damage):
     var index = self.circularIndexUtil.getIndex_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.lastDamage[index] = damage
     self.lastDamageString[index] = self.primitiveLongUtil.getCharArray_1(self.lastDamage[index])
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.lastDamageStringSizeArray[index] = self.primitiveLongUtil.getCurrentTotalDigits_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     var viewPosition = self.layerInterface.getViewPosition_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var x = viewPosition.getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var y = viewPosition.getY_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(J.jlen(self.lastDamage) - 1)
+        var index = (((int(J.jlen(self.lastDamage) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             if (self.lastDamage[index] != 0):
-                var delta = J.jint(10 * (J.jint(index + 2)))
+                var delta = (((int(10 * ((((int(index + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 self.basicSetColorUtil.setBasicColorP_2(graphics, PtsDamageFloaters.basicColorArrayIndexer.get_0())
-                if JThrowable.pending != null: return
-                graphics.drawChars_6(self.lastDamageString[index], 0, self.lastDamageStringSizeArray[index], J.jint(x - self.myRandomFactory.getNextInt_1(delta)), J.jint(y - delta), 0)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+                graphics.drawChars_6(self.lastDamageString[index], 0, self.lastDamageStringSizeArray[index], (((int(x - self.myRandomFactory.getNextInt_1(delta)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y - delta) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 PtsDamageFloaters.basicColorArrayIndexer.next_0()
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.lastDamage[index] = 0
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -28,7 +28,7 @@ func jinit_ExplosionBasicSound_0():
     jclinit_ExplosionBasicSound()
     super.jinit_CompositeSound_1("resource:/wav/explosion.wav")
     self.jfields_ExplosionBasicSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

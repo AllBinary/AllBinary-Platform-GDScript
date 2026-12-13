@@ -48,8 +48,8 @@ static func jclinit_CommonSeps():
     instance = CommonSeps.new().jinit_CommonSeps_0()
 
 func jfields_CommonSeps():
-    self.COLON_SEP = StringMaker.new().jinit_StringMaker_0().append_1(self.COLON).append_1(self.SPACE).toString_0()
-    self.COMMA_SEP = StringMaker.new().jinit_StringMaker_0().append_1(self.COMMA).append_1(self.SPACE).toString_0()
+    self.COLON_SEP = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.COLON).append_1(self.SPACE))
+    self.COMMA_SEP = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.COMMA).append_1(self.SPACE))
     return self
 
 func jinit_CommonSeps_0():

@@ -10,7 +10,7 @@ var geographicMapCellHistoryArray = null
 
 func jfields_GeographicMapCellHistoryProgress():
     self.totalVisitedArray = NullUtil.getInstance_0().NULL_INT_ARRAY
-    self.geographicMapCellHistoryArray = GeographicMapCellHistory.jget_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY()
+    self.geographicMapCellHistoryArray = GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
     return self
 
 func jinit_GeographicMapCellHistoryProgress_1(geographicMapCellHistoryArray):
@@ -18,7 +18,7 @@ func jinit_GeographicMapCellHistoryProgress_1(geographicMapCellHistoryArray):
     self.jfields_GeographicMapCellHistoryProgress()
     self.geographicMapCellHistoryArray = geographicMapCellHistoryArray
     init_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
@@ -33,12 +33,12 @@ func isAnyProgress_0():
         var index = 0
         while (index < size):
             totalVisited = self.geographicMapCellHistoryArray[index].getTotalVisited_0()
-            if JThrowable.pending != null: return false
+            if JThrowable.any_pending and JThrowable.pending != null: return false
             currentTotalVisited = self.totalVisitedArray[index]
             if (currentTotalVisited < totalVisited):
                 isProgressing = true
                 self.totalVisitedArray[index] = totalVisited
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return isProgressing
 

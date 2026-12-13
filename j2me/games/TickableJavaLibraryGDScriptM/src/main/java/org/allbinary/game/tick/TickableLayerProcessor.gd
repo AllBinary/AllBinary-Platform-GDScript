@@ -12,18 +12,18 @@ func jfields_TickableLayerProcessor():
 func jinit_TickableLayerProcessor_0():
     super.jinit_LayerProcessor_1(TickableLayerManager.new().jinit_TickableLayerManager_0())
     self.jfields_TickableLayerProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAt_3(allBinaryLayerManager, layerInterface, index):
     var tickableInterface = layerInterface
     tickableInterface.processTick_1(allBinaryLayerManager)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isProcessorLayer_1(layerInterface):
     if layerInterface.implmentsTickableInterface_0():
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

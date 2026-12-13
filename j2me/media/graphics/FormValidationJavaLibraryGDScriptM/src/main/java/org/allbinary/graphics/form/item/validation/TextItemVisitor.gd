@@ -21,5 +21,5 @@ func visit_1(anyType):
         return BooleanFactory.getInstance_0().TRUE
     else:
         return BooleanFactory.getInstance_0().FALSE
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

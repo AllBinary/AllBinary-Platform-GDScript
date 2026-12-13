@@ -34,13 +34,13 @@ func jinit_OpenGLFeatureUtil_0():
     super.jinit_JObject_0()
     self.jfields_OpenGLFeatureUtil()
     var openGLConfiguration = OpenGLConfiguration.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var openGLFeatureFactory = OpenGLFeatureFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.anyThreed = (openGLConfiguration.isOpenGL_0() and ((features.isFeature_1(openGLFeatureFactory.OPENGL_2D_AND_3D) or features.isFeature_1(openGLFeatureFactory.OPENGL_3D))))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isAnyThreed_0():

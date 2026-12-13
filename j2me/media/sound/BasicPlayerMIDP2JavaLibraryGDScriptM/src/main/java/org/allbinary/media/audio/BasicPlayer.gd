@@ -24,9 +24,9 @@ func jinit_BasicPlayer_0():
     super.jinit_JObject_0()
     self.jfields_BasicPlayer()
     setLoopCount_1(0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setState_1(Player.jget_UNREALIZED())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getContentType_0():
@@ -44,12 +44,12 @@ func close_0():
 func addPlayerListener_1(playerListener):
     if (not self.listenersList.contains_1(playerListener)):
         self.listenersList.add_1(playerListener)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removePlayerListener_1(playerListener):
     self.listenersList.remove_1(playerListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getState_0():
     return self.stateP
@@ -89,11 +89,11 @@ func setMediaTime_1(now):
 
 func start_0():
     setState_1(Player.jget_STARTED())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func stop_0():
     setState_1(Player.jget_PREFETCHED())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setVolume_2(leftVolume, rightVolume):
     pass

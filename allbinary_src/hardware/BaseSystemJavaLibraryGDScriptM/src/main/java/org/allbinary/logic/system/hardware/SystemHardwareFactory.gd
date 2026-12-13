@@ -45,32 +45,32 @@ func getInstance_1(operatingSystemInterface):
     while true:
         if J.jsame(self.hardwareInterface, NoHardware.getInstance_0()):
             self.hardwareInterface = HardwareFactory.getInstance_0().getInstance_1_GenericOperatingSystem(operatingSystemInterface)
-            if JThrowable.pending != null: break
-        if JThrowable.pending != null: break
+            if JThrowable.any_pending and JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.logUtil.putF_3("Found Hardware", self, self.commonStrings.CONSTRUCTOR)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.hardwareInterface
 
 static func static_toString_0():
     jclinit_SystemHardwareFactory()
     var systemHardwareFactory = SystemHardwareFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var osBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     osBuffer.append_1("Hardware Info: \n")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (systemHardwareFactory.hardwareInterface != null):
         osBuffer.append_1(J.d_toString_0(systemHardwareFactory.hardwareInterface))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         osBuffer.append_1(StringUtil.getInstance_0().NULL_STRING)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    return osBuffer.toString_0()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(osBuffer)
 

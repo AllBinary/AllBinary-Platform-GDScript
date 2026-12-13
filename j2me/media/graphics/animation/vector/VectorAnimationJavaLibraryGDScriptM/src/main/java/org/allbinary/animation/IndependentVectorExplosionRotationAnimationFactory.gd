@@ -23,21 +23,21 @@ func jinit_IndependentVectorExplosionRotationAnimationFactory_3(vectorInfo, basi
     self.basicColor = basicColor
     self.vectorAnimationFactoryInterface = vectorAnimationFactoryInterface
     init_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
     self.framePoints = VectorRotationGenerator.getInstance_0().getInstance_1(self.vectorInfo)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstanceAnimation_1(animationInterface):
     var frame = 0
     if (animationInterface != null):
         var rotationAnimationInterface = animationInterface
         frame = rotationAnimationInterface.getFrame_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var points = self.vectorExplosionGenerator.getInstance_3(self.framePoints[frame], 6, self.vectorExplosionGenerator.ROTATION)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.vectorAnimationFactoryInterface.getInstance_2(points, self.basicColor)
 

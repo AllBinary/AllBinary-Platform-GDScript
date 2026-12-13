@@ -19,9 +19,9 @@ func jfields_ImageArrayAnimation():
 func jinit_ImageArrayAnimation_2(imageArray, animationBehavior):
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_ImageArrayAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setImageArray_1(imageArray)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAnimationSize_0():
@@ -29,15 +29,15 @@ func getAnimationSize_0():
 
 func nextFrame_0():
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousFrame_0():
     self.circularIndexUtil.previous_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrame_1(index):
     self.circularIndexUtil.setIndex_1(index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getFrame_0():
     return self.circularIndexUtil.getIndex_0()
@@ -61,9 +61,9 @@ func setImageArray_1(imageArray):
     self.imageArray = imageArray
     self.totalFrames = J.jlen(imageArray)
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(self.totalFrames)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, x, y):
     graphics.drawImage_4(self.imageArray[self.circularIndexUtil.getIndex_0()], x, y, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

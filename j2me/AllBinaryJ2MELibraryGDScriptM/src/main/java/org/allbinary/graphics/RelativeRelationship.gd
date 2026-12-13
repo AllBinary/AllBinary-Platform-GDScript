@@ -33,11 +33,11 @@ func jinit_RelativeRelationship_2(point, typesAllowedList):
     super.jinit_JObject_0()
     self.jfields_RelativeRelationship()
     self.x = point.getX_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.y = point.getY_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.z = point.getZ_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.typesAllowedList = typesAllowedList
     return self
 

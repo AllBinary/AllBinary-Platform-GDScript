@@ -40,20 +40,20 @@ func jinit_GeographicMapCellPositionEventHandler_0():
 func addListener_1(miniMapLayer):
     if (not self.list.contains_1(miniMapLayer)):
         self.list.add_1(miniMapLayer)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     self.list.remove_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_1(eventObject):
     if true:
@@ -69,18 +69,18 @@ func fireEvent_1(eventObject):
             if not ((jtemp2 >= 0)): break
             while true:
                 var miniMapLayer = self.list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 miniMapLayer.onGeographicMapCellPositionEvent_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.fireEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireRemoveEvent_1(eventObject):
     var list = self.eventListenerInterfaceList
@@ -97,40 +97,40 @@ func fireRemoveEvent_1(eventObject):
             if not ((jtemp4 >= 0)): break
             while true:
                 var miniMapLayer = self.list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var eventListenerInterface = null
     var geographicMapCellPositionEventListenerInterface = null
     var size = list.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = 0
         while (index < size):
             while true:
                 eventListenerInterface = list.get_1(index)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
                 geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent_1(eventObject)
-                if JThrowable.pending != null: break
+                if JThrowable.any_pending and JThrowable.pending != null: break
                 break
-            if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 self.logUtil.put_4(self.commonStrings.EXCEPTION, self, EventStrings.getInstance_0().FIRE_EVENT, e)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_2(eventObject, eventListenerInterface):
     var geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
     geographicMapCellPositionEventListenerInterface.onGeographicMapCellPositionEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

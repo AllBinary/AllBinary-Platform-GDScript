@@ -38,5 +38,5 @@ static func getInstance_0():
 func process_2(eventObject, eventListenerInterface):
     var gameInitializedListenerInterface = (eventListenerInterface)
     gameInitializedListenerInterface.onGameInitialized_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -12,6 +12,6 @@ func jfields_ImageAnimationSingletonInterfaceFactory():
 func jinit_ImageAnimationSingletonInterfaceFactory_3(animationInterface, width, height):
     super.jinit_SingletonAnimationInterfaceFactory_1(ImageAnimation.new().jinit_ImageAnimation_2(AnimationFrameToImageUtil.getInstance_0().getInstanceWH_3(width, height, animationInterface), AnimationBehavior.getInstance_0()))
     self.jfields_ImageAnimationSingletonInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -41,14 +41,14 @@ func addPlayer_1(playerInputId):
     var analogLocationInput = AnalogLocationInput.jget_NULL_ANALOG_LOCATION_INPUT()
     if (playerInputId < self.list.size_0()):
         analogLocationInput = self.list.get_1(playerInputId)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if J.jsame(analogLocationInput, AnalogLocationInput.jget_NULL_ANALOG_LOCATION_INPUT()):
         analogLocationInput = AnalogLocationInput.new().jinit_AnalogLocationInput_1(playerInputId)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(analogLocationInput)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstanceForPlayer_1(playerInputId):
     return self.list.get_1(playerInputId)

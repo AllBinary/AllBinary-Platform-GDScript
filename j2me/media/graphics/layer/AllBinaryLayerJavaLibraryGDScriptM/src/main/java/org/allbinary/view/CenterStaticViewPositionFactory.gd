@@ -17,6 +17,6 @@ func jinit_CenterStaticViewPositionFactory_0():
 
 func getInstance_1(z):
     var displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return StaticViewPosition.new().jinit_StaticViewPosition_3(((displayInfoSingleton.getLastWidth_0() >> (1 & 31))), ((displayInfoSingleton.getLastHeight_0() >> (1 & 31))), z)
 

@@ -28,7 +28,7 @@ func jinit_ImageArrayRotationAnimationPool_1(cacheableInterfaceFactoryInterface)
     jclinit_ImageArrayRotationAnimationPool()
     super.jinit_BasicArrayListResetablePool_1(cacheableInterfaceFactoryInterface)
     self.jfields_ImageArrayRotationAnimationPool()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():
@@ -37,10 +37,10 @@ static func getInstance_0():
 
 func remove_1(key):
     var cacheableInterface = super.remove_1(key)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var allBinaryImageRotationAnimationInfo = key
     var imageArrayRotationAnimationCacheable = (cacheableInterface)
     imageArrayRotationAnimationCacheable.setImageArray_1(allBinaryImageRotationAnimationInfo.getImageArray_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return cacheableInterface
 

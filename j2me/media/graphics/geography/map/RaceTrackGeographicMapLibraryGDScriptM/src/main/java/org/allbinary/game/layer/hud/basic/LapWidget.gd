@@ -16,28 +16,28 @@ func jfields_LapWidget():
 func jinit_LapWidget_3(location, direction, basicColor):
     super.jinit_BasicHud_4(location, direction, 2, basicColor)
     self.jfields_LapWidget()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.updateMaxHeight = 15
     self.updateMaxWidth = 40
     return self
 
 func update_1(lapInfo):
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(self.LAP_STR)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(lapInfo.getCurrentLap_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(self.OF_STR)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(lapInfo.getTotalLaps_0())
-    if JThrowable.pending != null: return
-    self.string = stringBuffer.toString_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.string = J.d_toString_0(stringBuffer)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     super.paintString_2(graphics, self.string)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -12,6 +12,6 @@ func jfields_PasswordValidator():
 func jinit_PasswordValidator_4(textFieldItem, min, max, allowOnEmpty):
     super.jinit_TextFieldItemValidator_4(textFieldItem, min, max, allowOnEmpty)
     self.jfields_PasswordValidator()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -13,19 +13,19 @@ func jfields_CustomGravityConstantVelocityMovement():
     return self
 
 func jinit_CustomGravityConstantVelocityMovement_2(speedBasicDecimal, customGravity):
-    super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, VelocityProperties.new().jinit_VelocityProperties_2(J.jint(speedBasicDecimal.getUnscaled_0()), J.jint(speedBasicDecimal.getUnscaled_0())))
+    super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, VelocityProperties.new().jinit_VelocityProperties_2(J.jd2i(speedBasicDecimal.getUnscaled_0()), J.jd2i(speedBasicDecimal.getUnscaled_0())))
     self.jfields_CustomGravityConstantVelocityMovement()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.customGravity = customGravity
     return self
 
 func process_1(layer):
     super.process_1(layer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.gravityUtil.process_2(getVelocityProperties_0(), self.customGravity)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var velocityProperties = getVelocityProperties_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     velocityProperties.limitMaxYForwardVelocity_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

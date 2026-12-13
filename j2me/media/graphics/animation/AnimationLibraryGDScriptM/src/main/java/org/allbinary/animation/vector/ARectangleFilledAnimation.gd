@@ -14,7 +14,7 @@ func jfields_ARectangleFilledAnimation():
 func jinit_ARectangleFilledAnimation_0():
     super.jinit_RectangleFilledAnimation_3(0, 0, BasicColorFactory.getInstance_0().BLACK)
     self.jfields_ARectangleFilledAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -22,5 +22,5 @@ func nextFrame_0():
 
 func paintXY_3(graphics, unusedX, unusedY):
     super.paintXY_3(graphics, self.x, self.y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

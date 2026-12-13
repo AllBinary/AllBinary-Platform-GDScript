@@ -28,7 +28,7 @@ func jinit_DropWeaponSound_0():
     jclinit_DropWeaponSound()
     super.jinit_CompositeSound_1("resource:/wav/mine.wav")
     self.jfields_DropWeaponSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

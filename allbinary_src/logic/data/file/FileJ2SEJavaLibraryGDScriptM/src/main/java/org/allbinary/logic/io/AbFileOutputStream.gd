@@ -24,6 +24,6 @@ static func createFromFilePathAppend_2(name, append):
 func jinit_AbFileOutputStream_2(name, append):
     super.jinit_FileOutputStream_2(name, append)
     self.jfields_AbFileOutputStream()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

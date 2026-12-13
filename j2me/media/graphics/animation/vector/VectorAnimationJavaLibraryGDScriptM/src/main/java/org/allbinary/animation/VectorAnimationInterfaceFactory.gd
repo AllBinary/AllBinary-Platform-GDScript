@@ -18,7 +18,7 @@ func jinit_VectorAnimationInterfaceFactory_3(currentPoints, basicColor, animatio
     self.jfields_VectorAnimationInterfaceFactory()
     self.currentPoints = currentPoints
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.animationBehaviorFactory = animationBehaviorFactory
     return self
 

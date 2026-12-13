@@ -17,7 +17,7 @@ static func createPropertiesSimulated_0():
     return AdvancedRTSProperties.new().jinit_AdvancedRTSProperties_4(NoShakeAnimationListener.jget_NO_SHAKE_ANIMATION_LISTENER(), AllBinaryNoVibration.jget_NO_VIBRATION(), 0, WaypointBehaviorBase.new().jinit_WaypointBehaviorBase_0())
 
 static func createProperties_0():
-    return AdvancedRTSProperties.new().jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory.getInstance_0(), AllBinaryVibration.getInstance_0(), J.jint(J.d_intValue_0(GameConfigurationCentral.getInstance_0().VIBRATION.getValue_0()) * 100), WaypointBehaviorBase.new().jinit_WaypointBehaviorBase_0())
+    return AdvancedRTSProperties.new().jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory.getInstance_0(), AllBinaryVibration.getInstance_0(), (J.d_intValue_0(GameConfigurationCentral.getInstance_0().VIBRATION.getValue_0()) * 100), WaypointBehaviorBase.new().jinit_WaypointBehaviorBase_0())
 
 func jinit_AdvancedRTSProperties_4(shakeListener, vibration, duration, waypointBehaviorBase):
     super.jinit_JObject_0()

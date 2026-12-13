@@ -16,6 +16,6 @@ func jinit_PacePatrolAIFactory_0():
 
 func getInstance_3(hashtable, ownerLayerInterface, gameInput):
     hashtable.put_2(BasePatrolAI.jget_MAX_DISTANCE(), SmallIntegerSingletonFactory.getInstance_0().getAt_1(220))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return PacePatrolAI.new().jinit_PacePatrolAI_3(hashtable, ownerLayerInterface, gameInput)
 

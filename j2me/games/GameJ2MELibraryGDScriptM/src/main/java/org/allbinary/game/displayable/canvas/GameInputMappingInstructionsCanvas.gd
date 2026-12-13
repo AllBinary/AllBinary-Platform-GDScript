@@ -53,36 +53,36 @@ func jinit_GameInputMappingInstructionsCanvas_2(commandListener, allBinaryGameLa
     jclinit_GameInputMappingInstructionsCanvas()
     super.jinit_GameCommandCanvas_4(commandListener, GameInputMappingInstructionsCanvas.NAME, allBinaryGameLayerManager.getBackgroundBasicColor_0(), allBinaryGameLayerManager.getForegroundBasicColor_0())
     self.jfields_GameInputMappingInstructionsCanvas()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.logUtil.putF_3(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.colorFillPaintable = ColorFillPaintableFactory.getInstance_0().getInstance_2(allBinaryGameLayerManager.getBackgroundBasicColor_0(), false)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initCommands_1(cmdListener):
     removeAllCommands_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     addCommand_1(GameInputMappingInstructionsCanvas.CLOSE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setCommandListener_1(cmdListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.colorFillPaintable.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var halfWidth = self.displayInfo.getLastHalfWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var beginWidth = ((graphics.getFont_0().stringWidth_1(self.TITLE) >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(self.foregroundColor)
-    if JThrowable.pending != null: return
-    graphics.drawString_4(self.TITLE, J.jint(halfWidth - beginWidth), self.fontHeight, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(self.TITLE, (((int(halfWidth - beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.fontHeight, self.anchor)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.drawStringUtil.drawCenterStrings_6(graphics, self.instructions, self.displayInfo.getLastWidth_0(), self.fontHeight, halfWidth, (3 * self.fontHeight))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

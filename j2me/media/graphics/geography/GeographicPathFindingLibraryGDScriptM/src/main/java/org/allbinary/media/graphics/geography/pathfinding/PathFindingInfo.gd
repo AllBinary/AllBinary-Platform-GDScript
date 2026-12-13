@@ -23,10 +23,10 @@ static func jclinit_PathFindingInfo():
     if jclinitstate_PathFindingInfo:
         return
     jclinitstate_PathFindingInfo = true
-    NULL_PATH_FINDING_INFO = PathFindingInfo.new().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.jget_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), BasicArrayListUtil.getInstance_0().getImmutableInstance_0())
+    NULL_PATH_FINDING_INFO = PathFindingInfo.new().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), BasicArrayListUtil.getInstance_0().getImmutableInstance_0())
 
 func jfields_PathFindingInfo():
-    self.pathFinder = GeographicPathFinderBase.jget_NULL_GEOGRAPHIC_PATH_FINDER_BASE()
+    self.pathFinder = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
     return self
 
 func jinit_PathFindingInfo_3(pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList):
@@ -49,11 +49,11 @@ func getPathFinder_0():
 
 func addStartPathFindingNode_1(startPathFindingNode):
     self.startPathFindingNodeList.add_1(startPathFindingNode)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addEndPathFindingNode_1(endPathFindingNode):
     self.endPathFindingNodeList.add_1(endPathFindingNode)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPathFinder_1(pathFinder):
     self.pathFinder = pathFinder

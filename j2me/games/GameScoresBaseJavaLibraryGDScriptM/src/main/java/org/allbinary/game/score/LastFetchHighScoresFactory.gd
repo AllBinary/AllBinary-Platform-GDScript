@@ -36,7 +36,7 @@ static func getInstance_0():
     jclinit_LastFetchHighScoresFactory()
     if J.jsame(LastFetchHighScoresFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         LastFetchHighScoresFactory.instance = LastFetchHighScoresFactory.new().jinit_LastFetchHighScoresFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return LastFetchHighScoresFactory.instance
 

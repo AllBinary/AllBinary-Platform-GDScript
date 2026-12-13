@@ -21,7 +21,7 @@ static func jclinit_LapInfo():
     if jclinitstate_LapInfo:
         return
     jclinitstate_LapInfo = true
-    NULL_LAP_INFO = LapInfo.new().jinit_LapInfo_1(J.jint(-1))
+    NULL_LAP_INFO = LapInfo.new().jinit_LapInfo_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func jfields_LapInfo():
     return self
@@ -50,18 +50,18 @@ func isDone_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("isDone: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendboolean_1(isDone_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" CurrentLap: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(getCurrentLap_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" Total Laps: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(getTotalLaps_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

@@ -35,31 +35,31 @@ func jinit_OwnershipPaintable_0():
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
-    self.COPYRIGHT_Y = J.jint(2 * font.getHeight_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.COPYRIGHT_Y = (((int(2 * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.beginWidth = ((font.stringWidth_1(self.COPYRIGHT) >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setBasicColorP_1(basicColor):
     self.basicColor = basicColor
     self.color = basicColor.intValue_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBasicColorP_0():
     return self.basicColor
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(self.color)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var halfWidth = self.displayInfo.getLastHalfWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var height = self.displayInfo.getLastHeight_0()
-    if JThrowable.pending != null: return
-    graphics.drawString_4(self.COPYRIGHT, J.jint(halfWidth - self.beginWidth), J.jint(height - self.COPYRIGHT_Y), self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(self.COPYRIGHT, (((int(halfWidth - self.beginWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(height - self.COPYRIGHT_Y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

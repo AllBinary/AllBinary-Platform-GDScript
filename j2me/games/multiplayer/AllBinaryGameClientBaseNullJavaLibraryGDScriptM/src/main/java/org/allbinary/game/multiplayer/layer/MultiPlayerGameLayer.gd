@@ -12,7 +12,7 @@ func jfields_MultiPlayerGameLayer():
 func jinit_MultiPlayerGameLayer_5(remoteInfo, groupInterface, name, layerInfo, viewPosition):
     super.jinit_CollidableDestroyableDamageableLayer_4(groupInterface, name, layerInfo, viewPosition)
     self.jfields_MultiPlayerGameLayer()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getMultiplayerBehavior_0():

@@ -33,9 +33,9 @@ func jinit_MineLayerCircularStaticPool_0():
 static func init_1(viewPositionFactoryInterface):
     jclinit_MineLayerCircularStaticPool()
     MineCountedPickedUpLayerInterfaceFactory.init_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL.initAllBinaryLayerCircularPool_2(MineLayerFactory.new().jinit_MineLayerFactory_1(viewPositionFactoryInterface), 20)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_MineLayerCircularStaticPool()

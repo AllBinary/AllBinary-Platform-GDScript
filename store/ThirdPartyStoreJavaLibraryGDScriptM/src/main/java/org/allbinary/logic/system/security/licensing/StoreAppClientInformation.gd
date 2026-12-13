@@ -13,7 +13,7 @@ func jfields_StoreAppClientInformation():
 func jinit_StoreAppClientInformation_5(name, version, specialName, shortName, longArrayIdentifier):
     super.jinit_AbeClientInformation_4(name, version, specialName, shortName)
     self.jfields_StoreAppClientInformation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.longArrayIdentifier = longArrayIdentifier
     return self
 

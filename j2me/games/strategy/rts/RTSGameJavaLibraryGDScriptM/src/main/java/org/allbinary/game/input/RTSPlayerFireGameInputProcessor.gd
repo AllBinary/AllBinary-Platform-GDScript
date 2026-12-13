@@ -12,10 +12,10 @@ func jfields_RTSPlayerFireGameInputProcessor():
 func jinit_RTSPlayerFireGameInputProcessor_1(rtsPlayerGameInput):
     super.jinit_RTSPlayerGameInputProcessor_1(rtsPlayerGameInput)
     self.jfields_RTSPlayerFireGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.rtsPlayerGameInput.addForRemoval_1(gameKeyEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -62,9 +62,9 @@ func getId_0():
 
 func shutdown_0():
     self.logUtil.putF_3(self.commonStrings.START, self, "shutdown")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onSensorChange_0():
     ForcedLogUtil.log_2(self.commonStrings.NOT_IMPLEMENTED, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

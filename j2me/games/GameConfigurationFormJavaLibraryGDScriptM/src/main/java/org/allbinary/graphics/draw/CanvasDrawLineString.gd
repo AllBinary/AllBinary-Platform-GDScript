@@ -41,15 +41,15 @@ func jinit_CanvasDrawLineString_2(x, y):
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontHeight = font.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_3(graphics, string, line):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
-    self.drawStringUtil.drawCenterString_6(graphics, string, 0, J.s_length_0(string), self.x, J.jint(self.y + (J.jint(line * self.fontHeight))))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.drawStringUtil.drawCenterString_6(graphics, string, 0, J.s_length_0(string), self.x, (((int(self.y + ((((int(line * self.fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

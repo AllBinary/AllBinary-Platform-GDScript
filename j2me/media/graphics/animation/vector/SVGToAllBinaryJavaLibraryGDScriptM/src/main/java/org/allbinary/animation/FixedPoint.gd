@@ -43,10 +43,10 @@ func toFixed_1_float(val):
     return J.jd2i((J.jtofloat(val * 65536.0)))
 
 func mul_2(a, b):
-    return J.jint(((((a * b)) >> (16 & 63))))
+    return J.jd2i(((((J.jd2l(a) * b)) >> (16 & 63))))
 
 func div_2(a, b):
-    return J.jint((J.jdiv((((a) << (16 & 63))), b)))
+    return J.jd2i((J.jdiv((((J.jd2l(a)) << (16 & 63))), b)))
 
 func toInt_1(fixed):
     return (fixed >> (16 & 31))

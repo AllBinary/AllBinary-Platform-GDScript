@@ -14,13 +14,13 @@ func jfields_GeographicMapCellPositionEvent():
 func jinit_GeographicMapCellPositionEvent_2(anyType, geographicMapCellPosition):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_GeographicMapCellPositionEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.geographicMapCellPosition = geographicMapCellPosition
     return self
 
 func init_1(anyType):
     setSource_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setGeographicMapCellPosition_1(geographicMapCellPosition):
     self.geographicMapCellPosition = geographicMapCellPosition
@@ -30,12 +30,12 @@ func getGeographicMapCellPosition_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("CellPositionEvent: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("\nGeographicMapCellPosition: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(getGeographicMapCellPosition_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

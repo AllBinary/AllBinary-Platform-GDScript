@@ -16,13 +16,13 @@ static func createBasicProjectileWeaponPart_2(animationInterface, weaponLayerCir
 func jinit_BasicProjectileWeaponPart_6(animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship):
     super.jinit_BasicWeaponPart_5(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
     self.jfields_BasicProjectileWeaponPart()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
     return self
 
 func processScore_5(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface):
-    var weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(getOwnerLayerInterface_0(), self.relativeRelationship.getX_0(), self.relativeRelationship.getY_0(), self.relativeRelationship.getZ_0(), angle, otherAngle, weaponProperties, scoreableInterface)
-    if JThrowable.pending != null: return
+    var weaponLayer = self.weaponLayerCircularStaticPool.getInstanceWeaponLayer_8(getOwnerLayerInterface_0(), self.relativeRelationship.getX_0(), self.relativeRelationship.getY_0(), self.relativeRelationship.getZ_0(), J.jd2i(angle), J.jd2i(otherAngle), weaponProperties, scoreableInterface)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     allbinaryLayerManager.append_1(weaponLayer)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

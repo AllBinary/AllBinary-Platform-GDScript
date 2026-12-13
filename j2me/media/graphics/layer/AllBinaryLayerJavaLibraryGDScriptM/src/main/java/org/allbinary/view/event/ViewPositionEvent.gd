@@ -12,6 +12,6 @@ func jfields_ViewPositionEvent():
 func jinit_ViewPositionEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_ViewPositionEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

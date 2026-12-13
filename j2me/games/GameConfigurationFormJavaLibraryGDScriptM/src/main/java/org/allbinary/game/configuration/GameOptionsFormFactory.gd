@@ -39,14 +39,16 @@ static func getInstance_0():
 
 func init_4(commandListener, title, backgrounBasicColor, foregroundBasicColor):
     while true:
-        return GameOptionsForm.new().jinit_GameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        var jreturnN85211 = GameOptionsForm.new().jinit_GameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor)
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN85211
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.INIT, e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return CommandForm.getNullCommandForm_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

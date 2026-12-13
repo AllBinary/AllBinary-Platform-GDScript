@@ -41,19 +41,19 @@ func jinit_OperatingSystemFactory_0():
 
 func getOperatingSystemInstance_0():
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     while true:
-        var osString = StringMaker.new().jinit_StringMaker_0().append_1("OperatingSystem Info: ").append_1(self.genericOperatingSystem.toString_0()).toString_0()
-        if JThrowable.pending != null: break
+        var osString = J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("OperatingSystem Info: ").append_1(J.d_toString_0(self.genericOperatingSystem)))
+        if JThrowable.any_pending and JThrowable.pending != null: break
         System.out.println_1(osString)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.logUtil.putF_3(osString, self, commonStrings.GET_INSTANCE)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.genericOperatingSystem
 

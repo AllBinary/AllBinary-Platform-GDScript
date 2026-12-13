@@ -40,6 +40,6 @@ func disposeImage_1(image):
 func disposeResource_1(resource):
     if (not resource.isDisposed_0()):
         resource.dispose_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

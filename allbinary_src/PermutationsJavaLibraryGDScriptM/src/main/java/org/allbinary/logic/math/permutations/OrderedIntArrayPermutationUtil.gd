@@ -39,22 +39,22 @@ func jinit_OrderedIntArrayPermutationUtil_0():
 
 func getNext_1(data):
     var length = J.jlen(data)
-    var i = J.jint(length - 1)
-    while (data[J.jint(i - 1)] >= data[i]):
-        i = J.jint(i - 1)
+    var i = (((int(length - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    while (data[(((int(i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] >= data[i]):
+        i = (((int(i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     var j = length
-    while (data[J.jint(j - 1)] <= data[J.jint(i - 1)]):
-        j = J.jint(j - 1)
-    swap_3(data, J.jint(i - 1), J.jint(j - 1))
-    if JThrowable.pending != null: return
+    while (data[(((int(j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] <= data[(((int(i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]):
+        j = (((int(j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    swap_3(data, (((int(i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     i = J.jint(i + 1)
     j = length
     while (i < j):
-        swap_3(data, J.jint(i - 1), J.jint(j - 1))
-        if JThrowable.pending != null: return
+        swap_3(data, (((int(i - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(j - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
         i = J.jint(i + 1)
         j = J.jint(j - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func swap_3(data, a, b):
     var temp = data[a]
@@ -73,22 +73,22 @@ func factorial_1(dataLength):
 
 func generate_2(data, visitor):
     var iterations = factorial_1(J.jlen(data))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     System.out.print_1(self.TOTAL_ITERATIONS_TABLE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     System.out.println_1(iterations)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var count = 0
         while (count < (iterations - 1)):
             getNext_1(data)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             visitor.visit_1(self)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             count = count + 1
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     System.out.println_1(self.FINISHED)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func main_1(args):
     jclinit_OrderedIntArrayPermutationUtil()
@@ -100,12 +100,12 @@ static func main_1(args):
             data[i] = i
             i = J.jint(i + 1)
     var permutationVisitor = IntPermutationVisitor.new().jinit_IntPermutationVisitor_1(data)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var ORIGINAL_DATA_LABEL = "Original Data: "
     System.out.print_1(ORIGINAL_DATA_LABEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     permutationVisitor.print_2(data, StringMaker.new().jinit_StringMaker_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     OrderedIntArrayPermutationUtil.getInstance_0().generate_2(data, permutationVisitor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

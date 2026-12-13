@@ -28,18 +28,18 @@ func jinit_WorkWaypoint_1(ownerLayer):
     jclinit_WorkWaypoint()
     super.jinit_Waypoint_2(ownerLayer, WorkSound.getInstance_0())
     self.jfields_WorkWaypoint()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func visit_1(unitLayer):
     if not J.jsame(unitLayer.getGroupInterface_0()[0], self.ownerLayer.getGroupInterface_0()[0]):
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = getConnectedWaypointList_0().size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (size > 0):
         var occupyList = self.ownerLayer.getGeographicMapCellPositionArea_0().getOccupyingGeographicMapCellPositionList_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var outOfResources = true
         var geologicalGeographicMapCellPosition = null
         var geologicalResource = null
@@ -55,43 +55,43 @@ func visit_1(unitLayer):
                 var jtemp4 = index
                 if not ((jtemp4 >= 0)): break
                 geologicalGeographicMapCellPosition = occupyList.get_1(index)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 geologicalResource = geologicalGeographicMapCellPosition.getGeologicalResource_0()
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 if (geologicalResource.getTotal_0() >= 1):
                     outOfResources = false
-                    var maxResourceLoad = unitLayer.getMaxResourceLoad_0()
-                    if JThrowable.pending != null: return
+                    var maxResourceLoad = J.jd2i(unitLayer.getMaxResourceLoad_0())
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     geologicalResource.remove_1(maxResourceLoad)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     unitLayer.setLoad_1(maxResourceLoad)
-                    if JThrowable.pending != null: return
-                if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var waypointInfoHudPaintable = self.ownerLayer.getHudPaintable_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if J.jsame(self.ownerLayer, waypointInfoHudPaintable.getRtsLayer_0()):
             waypointInfoHudPaintable.updateSelectionInfo_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (not outOfResources):
             var unitWaypointBehavior = unitLayer.getWaypointBehavior_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var rtsLayer = null
             while (getConnectedWaypointList_0().size_0() > 0):
                 rtsLayer = getConnectedWaypointList_0().get_1(0)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 if rtsLayer.isDestroyed_0():
                     getConnectedWaypointList_0().remove_1(rtsLayer)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                 else:
                     unitWaypointBehavior.insertWaypoint_2(0, rtsLayer)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     break
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getType_0():
     return 2

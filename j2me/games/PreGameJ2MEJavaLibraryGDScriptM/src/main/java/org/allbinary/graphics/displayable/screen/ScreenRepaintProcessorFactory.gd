@@ -40,5 +40,5 @@ func create_1(displayable):
         return ScreenRepaintProcessor.new().jinit_ScreenRepaintProcessor_1(displayable)
     else:
         return Processor.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

@@ -29,8 +29,8 @@ func paint_1(graphics):
             var jtemp1 = index
             if not ((jtemp1 >= 0)): break
             self.paintableArray[index].paint_1(graphics)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     var paintableInterface = null
@@ -47,6 +47,6 @@ func paintThreed_1(graphics):
             if not ((jtemp2 >= 0)): break
             paintableInterface = self.paintableArray[index]
             paintableInterface.paintThreed_1(graphics)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

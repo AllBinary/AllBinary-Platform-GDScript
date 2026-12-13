@@ -17,7 +17,7 @@ func jinit_RectangleFilledAnimation_3(width, height, basicColor):
     self.widthP = width
     self.heightP = height
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -25,9 +25,9 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.fillRect_4(x, y, self.widthP, self.heightP)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setWidth_1(width):
     self.widthP = width
@@ -40,5 +40,5 @@ func getBasicColorP_0():
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -42,10 +42,10 @@ func getInstance_2(file, childFilePath):
 
 func isFile_1(path):
     var file = AbFile.createAbFile_1(path)
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if file.exists_0():
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

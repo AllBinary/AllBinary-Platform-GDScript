@@ -35,22 +35,24 @@ static func getInstance_0():
     return TsUtil.instance
 
 func hashCode_1(anyType):
-    return anyType.hashCode_0()
+    return J.d_hashCode_0(anyType)
 
 func waitFor_2(any, timeoutMillis):
     var anyType = any
     anyType.wait_1(timeoutMillis)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getRecord_2(anyType, recordId):
     var recordStore = anyType
     var data = null
     if true:
+        var jguardN81158 = JMonitor.acquire(self)
         data = J.jnewarray(recordStore.getRecordSize_1(recordId), 0)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         recordStore.getRecord_3(recordId, data, 0)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        jguardN81158.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return (NullUtil.getInstance_0().NULL_BYTE_ARRAY if (J.jlen(data) < 1) else data)
 
 func compareTo_2(a, b):
@@ -63,7 +65,7 @@ func equalsNotstring_2(anyType, object2):
     return anyType.equals_1(object2)
 
 func toNumberFromChar_1(value):
-    return value
+    return J.jd2i(value)
 
 func toNumber_1(value):
     return value
@@ -82,5 +84,5 @@ func printAvailableMethods_1(anyType):
 
 func gc_0():
     System.gc_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

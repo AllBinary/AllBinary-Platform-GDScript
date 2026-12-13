@@ -63,20 +63,20 @@ func init_0():
     if (not self.isAlive):
         self.isAlive = true
         self.taskQueue = BasicArrayListD.new().jinit_BasicArrayListD_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var pooledThread = null
         if true:
             var i = 0
             while (i < self.numThreads):
                 pooledThread = PooledThread.new().jinit_PooledThread_1(self)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 pooledThread.setPriority_1(self.priority)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 pooledThread.start_0()
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 i = J.jint(i + 1)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func runAPriorityTask_0():
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
@@ -84,111 +84,111 @@ func runAPriorityTask_0():
 
 func runTaskWithPriority_1(task):
     if true:
-        var jguardN67172 = JMonitor.acquire(self)
+        var jguardN68887 = JMonitor.acquire(self)
         if (not self.isAlive):
             init_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (task != null):
             var size = self.taskQueue.size_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var runnable = null
             var lowerPriorityRunnable = self.threadObjectUtil.NULL_PRIORITY_RUNNABLE
             if true:
                 var index = 0
                 while (index < size):
                     runnable = self.taskQueue.get_1(index)
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     if (runnable.getPriority_0() > task.getPriority_0()):
                         lowerPriorityRunnable = runnable
                         break
-                    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index = J.jint(index + 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if J.jsame(lowerPriorityRunnable, self.threadObjectUtil.NULL_PRIORITY_RUNNABLE):
                 self.taskQueue.add_1(task)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
             else:
                 var index = self.taskQueue.indexOf_1(lowerPriorityRunnable)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 self.taskQueue.addAt_2(index, task)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             notify_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        jguardN67172.release()
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN68887.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func runTask_1(task):
     if true:
-        var jguardN67859 = JMonitor.acquire(self)
+        var jguardN69574 = JMonitor.acquire(self)
         if (not self.isAlive):
             init_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (task != null):
             self.taskQueue.add_1(task)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             notify_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        jguardN67859.release()
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN69574.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTask_0():
     if true:
-        var jguardN68047 = JMonitor.acquire(self)
+        var jguardN69762 = JMonitor.acquire(self)
         while (self.taskQueue.size_0() == 0):
             if (not self.isAlive):
                 return self.NULL_RUNNABLE
             wait_0()
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var runnable = self.taskQueue.removeAt_1(0)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return runnable
-        jguardN68047.release()
-    if JThrowable.pending != null: return J.jnil()
+        jguardN69762.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func clear_0():
     if true:
-        var jguardN68282 = JMonitor.acquire(self)
+        var jguardN69997 = JMonitor.acquire(self)
         if self.isAlive:
             self.taskQueue.clear_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        jguardN68282.release()
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN69997.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func close_0():
     if true:
-        var jguardN68370 = JMonitor.acquire(self)
+        var jguardN70085 = JMonitor.acquire(self)
         if self.isAlive:
             self.isAlive = false
             self.taskQueue.clear_0()
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        jguardN68370.release()
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN70085.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func join_0():
     if true:
-        var jguardN68482 = JMonitor.acquire(self)
+        var jguardN70197 = JMonitor.acquire(self)
         self.isAlive = false
         self.taskQueue.clear_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         notifyAll_0()
-        if JThrowable.pending != null: return
-        jguardN68482.release()
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        jguardN70197.release()
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isBusy_0():
     if (not self.isAlive):
         return false
     if (self.taskQueue.size_0() > 0):
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if self.runningTask:
         return true
     return false
@@ -200,8 +200,8 @@ func threadStopped_0():
     if (self.numThreads == 1):
         self.isAlive = false
         self.taskQueue.clear_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func startTask_1(task):
     pass

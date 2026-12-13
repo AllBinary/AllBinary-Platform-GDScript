@@ -33,10 +33,10 @@ func jinit_PaintableToImageUtil_0():
 static func getImage_3(paintableInterface, width, height):
     jclinit_PaintableToImageUtil()
     var image = GameFeatureImageCacheFactory.getInstance_0().get_3(J.d_getClass_0(PaintableToImageUtil.instance).getName_0(), width, height)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var graphics = image.getGraphics_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     paintableInterface.paint_1(graphics)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 

@@ -12,11 +12,11 @@ func jfields_SimultaneousCompoundRotationAnimationInterfaceFactory():
 func jinit_SimultaneousCompoundRotationAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory):
     super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     self.jfields_SimultaneousCompoundRotationAnimationInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if J.jsame(animationBehaviorFactory, AnimationBehaviorFactory.getInstance_0()):
         ForcedLogUtil.log_2("Using default AnimationBehaviorFactory with IndexedAnimationFactory", self)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func createArray_1(size):

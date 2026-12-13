@@ -24,14 +24,14 @@ func jinit_SecretComposite_3(secretKey, cipher, key):
 
 func encrypt_1(array):
     array = mutilate_1(array)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     self.cipher.init_2(Cipher.ENCRYPT_MODE, self.secretKey)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.cipher.doFinal_1(array)
 
 func decrypt_1(array):
     self.cipher.init_2(Cipher.DECRYPT_MODE, self.secretKey)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return mutilate_1(self.cipher.doFinal_1(array))
 
 func mutilate_1(array):
@@ -40,10 +40,10 @@ func mutilate_1(array):
         while (index < J.jlen(self.key)):
             var value = self.key[index]
             if ((value < 8) and (value > 0)):
-                array = self.byteUtil.xorByte_2(array, value)
-                if JThrowable.pending != null: return J.jnil()
-            if JThrowable.pending != null: return J.jnil()
+                array = self.byteUtil.xorByte_2(array, J.jd2i(value))
+                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return array
 

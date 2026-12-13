@@ -12,6 +12,6 @@ func jfields_GameInputLayerManager():
 func jinit_GameInputLayerManager_0():
     super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance_0())
     self.jfields_GameInputLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

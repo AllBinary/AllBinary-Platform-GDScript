@@ -12,18 +12,18 @@ func jfields_BasicPlatormGeographicMapCellType():
 
 static func createType_1(type):
     var types = BasicArrayListS.new().jinit_BasicArrayListS_1(1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     types.add_1(SmallIntegerSingletonFactory.getInstance_0().getAt_1(type))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.new().jinit_BasicPlatormGeographicMapCellType_1(types)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return basicPlatormGeographicMapCellType
 
 func jinit_BasicPlatormGeographicMapCellType_1(types):
     super.jinit_JObject_0()
     self.jfields_BasicPlatormGeographicMapCellType()
     var size = types.size_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var typeArray = J.jnewarray(size, 0)
     var typeAsInteger = null
     var type = 0
@@ -31,14 +31,14 @@ func jinit_BasicPlatormGeographicMapCellType_1(types):
         var index = 0
         while (index < size):
             typeAsInteger = (types.get_1(index))
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             type = J.d_intValue_0(typeAsInteger)
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             GeographicMapCellType.new().jinit_GeographicMapCellType_2(type, 0)
-            if JThrowable.pending != null: return self
+            if JThrowable.any_pending and JThrowable.pending != null: return self
             typeArray[index] = type
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.types = typeArray
     return self
 

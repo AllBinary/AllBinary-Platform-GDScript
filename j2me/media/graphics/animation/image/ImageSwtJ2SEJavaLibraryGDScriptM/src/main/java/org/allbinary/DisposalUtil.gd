@@ -42,16 +42,16 @@ func disposeImage_1(image):
     if image.isMutable_0():
         var mutableImage = image
         disposeResource_1(mutableImage.getImage_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         pass
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func disposeResource_1(resource):
     if (not resource.isDisposed_0()):
         System.out.println_1(self.commonStrings.CLOSE)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         resource.dispose_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

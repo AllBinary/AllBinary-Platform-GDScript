@@ -16,6 +16,6 @@ func jinit_PoolInterfaceFactory_0():
     return self
 
 static func getInstance_3(cacheableInterfaceFactoryInterface, poolType, cachePolicy):
-    JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("No Such PoolType: ") + J.jstrs(poolType.toString_0()))))
+    JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("No Such PoolType: ") + J.jstrs(J.d_toString_0(poolType)))))
     return J.jnil()
 

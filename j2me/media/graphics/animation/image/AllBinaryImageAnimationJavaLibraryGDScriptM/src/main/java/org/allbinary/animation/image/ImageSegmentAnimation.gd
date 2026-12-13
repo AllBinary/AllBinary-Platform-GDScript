@@ -18,29 +18,29 @@ func jfields_ImageSegmentAnimation():
 func jinit_ImageSegmentAnimation_3(image, sequenceArray, animationBehavior):
     super.jinit_ImageAnimation_2(image, animationBehavior)
     self.jfields_ImageSegmentAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.startX = 0
     self.startY = 0
     self.drawWidth = getImage_0().getWidth_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.drawHeight = getImage_0().getHeight_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(self.drawHeight)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.sequenceArray = sequenceArray
     return self
 
 func nextFrame_0():
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousFrame_0():
     self.circularIndexUtil.previous_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrame_1(index):
     self.circularIndexUtil.setIndex_1(index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getFrame_0():
     return self.circularIndexUtil.getIndex_0()

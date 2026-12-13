@@ -39,7 +39,7 @@ func jinit_BaseGameStatistics_0():
 
 func init_0():
     self.timeDelayHelper.setStartTimeTNT_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.totalRefreshes = 0
     self.totalFrames = 0
 
@@ -57,7 +57,7 @@ func nextRefresh_0():
 
 func getRefreshRate_0():
     var elapsed = self.timeDelayHelper.getElapsed_1(self.gameTickTimeDelayHelper.startTime)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (elapsed > 1):
         var time = J.jshort((J.jdiv(self.totalRefreshes, ((elapsed >> (self.DEFAULT_SCALE_FACTOR & 63))))))
         return time
@@ -69,51 +69,51 @@ func getTimeDelayHelper_0():
 
 func to2DCharArray_0():
     var totalTime = self.timeDelayHelper.getElapsed_1(self.gameTickTimeDelayHelper.startTime)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     totalTime = ((totalTime >> (self.DEFAULT_SCALE_FACTOR & 63)))
     if ((totalTime > 0) and self.updateDelayHelper.isTime_1(self.gameTickTimeDelayHelper.startTime)):
-        var framesPerSec = J.jint((J.jdiv(self.totalFrames, totalTime)))
+        var framesPerSec = J.jd2i((J.jdiv(self.totalFrames, totalTime)))
         if (framesPerSec < 10):
             self.CHAR_ARRAY[1][0] = self.SPACE_CHAR
             self.CHAR_ARRAY[1][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[framesPerSec]
         elif (framesPerSec < 100):
             var tens = J.jdiv(framesPerSec, 10)
-            var removeTens = J.jint(tens * 10)
+            var removeTens = (((int(tens * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.CHAR_ARRAY[1][0] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[tens]
-            self.CHAR_ARRAY[1][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[J.jint(framesPerSec - removeTens)]
+            self.CHAR_ARRAY[1][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[(((int(framesPerSec - removeTens) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else:
             self.CHAR_ARRAY[1][0] = self.PLUS_CHAR
             self.CHAR_ARRAY[1][1] = self.PLUS_CHAR
-        var refreshesPerSec = J.jint((J.jdiv(self.totalRefreshes, totalTime)))
+        var refreshesPerSec = J.jd2i((J.jdiv(self.totalRefreshes, totalTime)))
         if (refreshesPerSec < 10):
             self.CHAR_ARRAY[3][0] = self.X_CHAR
             self.CHAR_ARRAY[3][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[refreshesPerSec]
         elif (refreshesPerSec < 100):
             var tens = J.jdiv(refreshesPerSec, 10)
-            var removeTens = J.jint(tens * 10)
+            var removeTens = (((int(tens * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             self.CHAR_ARRAY[3][0] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[J.jdiv(refreshesPerSec, 10)]
-            self.CHAR_ARRAY[3][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[J.jint(refreshesPerSec - removeTens)]
+            self.CHAR_ARRAY[3][1] = self.primitiveLongSingleton.NUMBER_CHAR_ARRAY[(((int(refreshesPerSec - removeTens) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
         else:
             self.CHAR_ARRAY[3][0] = self.PLUS_CHAR
             self.CHAR_ARRAY[3][1] = self.PLUS_CHAR
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.CHAR_ARRAY
 
 func toStringArray_0():
     var totalTime = self.timeDelayHelper.getElapsed_1(self.gameTickTimeDelayHelper.startTime)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     totalTime = (J.jdiv(totalTime, 10000))
     if (totalTime > 0):
         self.STRING_ARRAY[1] = Long.toString_1(totalTime)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.STRING_ARRAY[3] = Long.toString_1(self.totalFrames)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.STRING_ARRAY[5] = Long.toString_1(J.jdiv(self.totalFrames, totalTime))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.STRING_ARRAY[7] = Long.toString_1(self.totalRefreshes)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.STRING_ARRAY[9] = Long.toString_1(J.jdiv(self.totalRefreshes, totalTime))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         var string = self.EMPTY_STRING
         self.STRING_ARRAY[1] = string
@@ -121,45 +121,45 @@ func toStringArray_0():
         self.STRING_ARRAY[5] = string
         self.STRING_ARRAY[7] = string
         self.STRING_ARRAY[9] = string
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.STRING_ARRAY
 
 func toStringAt_1(totalTime):
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.STRING_ARRAY[0])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(totalTime)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.STRING_ARRAY[2])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(self.totalFrames)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.STRING_ARRAY[4])
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendlong_1(J.jdiv(self.totalFrames, totalTime))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (self.totalRefreshes > 0):
         stringBuffer.append_1(self.STRING_ARRAY[6])
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.appendlong_1(self.totalRefreshes)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.append_1(self.STRING_ARRAY[8])
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.appendlong_1(J.jdiv(self.totalRefreshes, totalTime))
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.append_1(CommonSeps.getInstance_0().NEW_LINE)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func toString_0():
     var totalTime = self.timeDelayHelper.getElapsed_1(self.gameTickTimeDelayHelper.startTime)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     totalTime = (J.jdiv(totalTime, 1000))
     if (totalTime > 0):
         return toStringAt_1(totalTime)
     else:
         return self.NOT
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

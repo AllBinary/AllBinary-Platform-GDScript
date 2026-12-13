@@ -42,33 +42,33 @@ func jinit_CountedLayerInterfaceFactoryPart_2(total, countedPickedUpLayerInterfa
     super.jinit_JObject_0()
     self.jfields_CountedLayerInterfaceFactoryPart()
     self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(1000)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     init_2(total, countedPickedUpLayerInterfaceFactory)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
-    setXOffset_1(J.jint(font.charsWidth_3(self.totalString, 0, self.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> (1 & 31)))))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    setXOffset_1((((int(font.charsWidth_3(self.totalString, 0, self.primitiveLongUtil.getCurrentTotalDigits_0()) + ((font.getSize_0() >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func init_2(total, countedPickedUpLayerInterfaceFactory):
     setCountedPickedUpLayerInterfaceFactory_1(countedPickedUpLayerInterfaceFactory)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.total = total
 
 func getInstance_4(hashtable, x, y, z):
     if (self.total > 0):
-        setTotal_1(J.jint(self.total - 1))
-        if JThrowable.pending != null: return J.jnil()
+        setTotal_1((((int(self.total - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return getCountedPickedUpLayerInterfaceFactory_0().getNextInstance_4(hashtable, x, y, z)
     else:
         JThrowable.jraise(Exception.new().jinit_Exception_1("No more left. Could use a listener to automatically remove"))
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func getTotal_0():
     return self.total
@@ -76,12 +76,12 @@ func getTotal_0():
 func setTotal_1(total):
     self.total = total
     self.totalString = self.primitiveLongUtil.getCharArray_1(total)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     pass

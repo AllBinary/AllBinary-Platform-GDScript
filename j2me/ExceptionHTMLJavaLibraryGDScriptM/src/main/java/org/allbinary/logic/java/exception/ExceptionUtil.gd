@@ -47,6 +47,6 @@ func jinit_ExceptionUtil_0():
 
 func getStackTrace_1(e):
     e.printStackTrace_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.NONE
 

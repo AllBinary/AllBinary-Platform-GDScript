@@ -40,80 +40,80 @@ func jinit_GeographicMapDirectionUtil_0():
 
 func getDirectionFromCellPositionToAdjacentCellPosition_2(fromGeographicMapCellPosition, toGeographicMapCellPosition):
     var fromColumn = fromGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var fromRow = fromGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goColumn = toGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goRow = toGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var directionFactory = DirectionFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    if (J.jint(fromColumn - 1) == goColumn):
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if ((((int(fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
         return directionFactory.LEFT
-    elif (J.jint(fromColumn + 1) == goColumn):
+    elif ((((int(fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
         return directionFactory.RIGHT
-    elif (J.jint(fromRow - 1) == goRow):
+    elif ((((int(fromRow - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow):
         return directionFactory.UP
-    elif (J.jint(fromRow + 1) == goRow):
+    elif ((((int(fromRow + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow):
         return directionFactory.DOWN
     elif J.jsame(fromGeographicMapCellPosition, toGeographicMapCellPosition):
         return directionFactory.NO_DIRECTION
     elif ((fromRow == goRow) and (fromColumn == goColumn)):
         JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE))
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return directionFactory.NOT_BORDERED_WITH
 
 func getEightDirectionFromCellPositionToAdjacentCellPosition_2(fromGeographicMapCellPosition, toGeographicMapCellPosition):
     var fromColumn = fromGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var fromRow = fromGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goColumn = toGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goRow = toGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var directionFactory = DirectionFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (fromRow == goRow):
-        if (J.jint(fromColumn - 1) == goColumn):
+        if ((((int(fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.LEFT
-        elif (J.jint(fromColumn + 1) == goColumn):
+        elif ((((int(fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.RIGHT
-    elif (J.jint(fromRow - 1) == goRow):
+    elif ((((int(fromRow - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow):
         if (fromColumn == goColumn):
             return directionFactory.UP
-        if (J.jint(fromColumn - 1) == goColumn):
+        if ((((int(fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.UP_LEFT
-        elif (J.jint(fromColumn + 1) == goColumn):
+        elif ((((int(fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.UP_RIGHT
-    elif (J.jint(fromRow + 1) == goRow):
+    elif ((((int(fromRow + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goRow):
         if (fromColumn == goColumn):
             return directionFactory.DOWN
-        if (J.jint(fromColumn - 1) == goColumn):
+        if ((((int(fromColumn - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.DOWN_LEFT
-        elif (J.jint(fromColumn + 1) == goColumn):
+        elif ((((int(fromColumn + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) == goColumn):
             return directionFactory.DOWN_RIGHT
     elif J.jsame(fromGeographicMapCellPosition, toGeographicMapCellPosition):
         return directionFactory.NO_DIRECTION
     elif ((fromRow == goRow) and (fromColumn == goColumn)):
         JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE))
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return directionFactory.NOT_BORDERED_WITH
 
 func getDirectionFromCellPositionToCellPosition_2(fromGeographicMapCellPosition, toGeographicMapCellPosition):
     var fromColumn = fromGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var fromRow = fromGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goColumn = toGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goRow = toGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var directionFactory = DirectionFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (fromColumn > goColumn):
         return directionFactory.LEFT
     elif (fromColumn < goColumn):
@@ -123,25 +123,25 @@ func getDirectionFromCellPositionToCellPosition_2(fromGeographicMapCellPosition,
     elif (fromRow < goRow):
         return directionFactory.DOWN
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
-    var string = stringMaker.append_1(CellPosition.toStringCellPosition_1(fromGeographicMapCellPosition)).append_1(" == ").append_1(CellPosition.toStringCellPosition_1(toGeographicMapCellPosition)).toString_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var string = J.d_toString_0(stringMaker.append_1(CellPosition.toStringCellPosition_1(fromGeographicMapCellPosition)).append_1(" == ").append_1(CellPosition.toStringCellPosition_1(toGeographicMapCellPosition)))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringMaker.delete_2(0, stringMaker.length_0())
-    if JThrowable.pending != null: return J.jnil()
-    JThrowable.jraise(Exception.new().jinit_Exception_1(stringMaker.append_1("Error: ").append_1(string).toString_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(stringMaker.append_1("Error: ").append_1(string))))
     return J.jnil()
 
 func getEightDirectionFromCellPositionToCellPosition_2(fromGeographicMapCellPosition, toGeographicMapCellPosition):
     var fromColumn = fromGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var fromRow = fromGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goColumn = toGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var goRow = toGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var directionFactory = DirectionFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if J.jsame(fromGeographicMapCellPosition, toGeographicMapCellPosition):
         return directionFactory.NO_DIRECTION
     elif (fromRow == goRow):
@@ -164,15 +164,15 @@ func getEightDirectionFromCellPositionToCellPosition_2(fromGeographicMapCellPosi
         elif (fromColumn == goColumn):
             return directionFactory.DOWN
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.ERROR)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CellPosition.toStringCellPosition_1(fromGeographicMapCellPosition))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.EQUAL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CellPosition.toStringCellPosition_1(toGeographicMapCellPosition))
-    if JThrowable.pending != null: return J.jnil()
-    JThrowable.jraise(Exception.new().jinit_Exception_1(stringBuffer.toString_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    JThrowable.jraise(Exception.new().jinit_Exception_1(J.d_toString_0(stringBuffer)))
     return J.jnil()
 

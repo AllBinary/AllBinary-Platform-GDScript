@@ -37,28 +37,28 @@ static func getInstance_0():
     return BuildingPropertiesFactory.instance
 
 func getEfficiencyPerLevel_1(buildingLayer):
-    return J.jint(J.jdiv(10000, buildingLayer.getMaxLevel_0()) + J.jrem(10000, buildingLayer.getMaxLevel_0()))
+    return ((10000 / buildingLayer.getMaxLevel_0()) + J.jfrem(10000, buildingLayer.getMaxLevel_0()))
 
 func getDamageFloaters_1(buildingLayer):
     var damageFloaters = DamageFloaters.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().DAMAGE_FLOATERS):
         damageFloaters = PtsDamageFloaters.new().jinit_PtsDamageFloaters_1(buildingLayer)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.damageFloatersPaintableInterface = damageFloaters
     else:
         damageFloaters = DamageFloaters.new().jinit_DamageFloaters_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return damageFloaters
 
 func getHealthBar_1(buildingLayer):
     var healthBar = NullPaintable.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().HEALTH_BARS):
-        healthBar = HealthBar.new().jinit_HealthBar_4(buildingLayer, buildingLayer.getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(buildingLayer, BasicHudFactory.getInstance_0().BOTTOMLEFT), J.jint(-1))
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        healthBar = HealthBar.new().jinit_HealthBar_4(buildingLayer, buildingLayer.getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(buildingLayer, BasicHudFactory.getInstance_0().BOTTOMLEFT), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return healthBar
 
 func getHashtable_0():

@@ -37,11 +37,11 @@ func jinit_ImageCreationUtil_0():
 
 func createImageWH_2(width, height):
     var image = GameFeatureImageCacheFactory.getInstance_0().get_3(getClass_0().getName_0(), width, height)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 
 func createImage_4(width, height, maxScaleX, maxScaleY):
-    var image = GameFeatureImageCacheFactory.getInstance_0().get_3(getClass_0().getName_0(), J.jint(J.jd2i((J.jtofloat(J.jtofloat(width) * maxScaleX))) + 1), J.jint(J.jd2i((J.jtofloat(J.jtofloat(height) * maxScaleY))) + 1))
-    if JThrowable.pending != null: return J.jnil()
+    var image = GameFeatureImageCacheFactory.getInstance_0().get_3(getClass_0().getName_0(), (((int(J.jd2i((J.jtofloat(J.jtofloat(width) * maxScaleX))) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(J.jd2i((J.jtofloat(J.jtofloat(height) * maxScaleY))) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 

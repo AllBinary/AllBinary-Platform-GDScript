@@ -13,7 +13,7 @@ func jfields_RotationAnimationFactory():
 
 static func createFactory_0():
     var totalAngle = AngleFactory.getInstance_0().TOTAL_ANGLE
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return RotationAnimationFactory.new().jinit_RotationAnimationFactory_2(totalAngle, J.jshort((J.jdiv(totalAngle, GameConfigurationCentral.getInstance_0().getGameControlFidelity_0()))))
 
 func jinit_RotationAnimationFactory_2(totalAngle, angleIncrement):

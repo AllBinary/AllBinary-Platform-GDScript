@@ -12,6 +12,6 @@ func jfields_TouchFeature():
 func jinit_TouchFeature_1(name):
     super.jinit_Feature_1(name)
     self.jfields_TouchFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

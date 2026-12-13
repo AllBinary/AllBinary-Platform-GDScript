@@ -12,7 +12,7 @@ func jfields_AbFileInputStream():
 func jinit_AbFileInputStream_1(name):
     super.jinit_FileInputStream_1(name)
     self.jfields_AbFileInputStream()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func createFromAbFile_1(file):

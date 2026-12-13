@@ -14,20 +14,20 @@ func jfields_AdjustedImageAnimation():
 func jinit_AdjustedImageAnimation_4(image, dx, dy, animationBehavior):
     super.jinit_ImageAnimation_2(image, animationBehavior)
     self.jfields_AdjustedImageAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     init_2(dx, dy)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_2(dx, dy):
     setDx_1(dx)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setDy_1(dy)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, x, y):
-    super.paintXY_3(graphics, J.jint(x + self.dx), J.jint(y + self.dy))
-    if JThrowable.pending != null: return
+    super.paintXY_3(graphics, (((int(x + self.dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + self.dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setDx_1(dx):
     self.dx = dx

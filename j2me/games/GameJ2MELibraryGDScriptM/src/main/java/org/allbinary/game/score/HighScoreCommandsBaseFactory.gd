@@ -20,7 +20,7 @@ func jinit_HighScoreCommandsBaseFactory_1(HIGH_SCORE_COMMANDS):
 
 func isHighScoreCommand_1(command):
     if true:
-        var index = J.jint(J.jlen(self.HIGH_SCORE_COMMANDS) - 1)
+        var index = (((int(J.jlen(self.HIGH_SCORE_COMMANDS) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             if J.jsame(command, self.HIGH_SCORE_COMMANDS[index]):
                 return true
@@ -29,7 +29,7 @@ func isHighScoreCommand_1(command):
 
 func getIndex_1(command):
     if true:
-        var index = J.jint(J.jlen(self.HIGH_SCORE_COMMANDS) - 1)
+        var index = (((int(J.jlen(self.HIGH_SCORE_COMMANDS) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             if J.jsame(command, self.HIGH_SCORE_COMMANDS[index]):
                 return index

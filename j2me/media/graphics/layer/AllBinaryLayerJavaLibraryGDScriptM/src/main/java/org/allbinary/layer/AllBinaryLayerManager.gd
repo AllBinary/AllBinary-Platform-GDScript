@@ -20,7 +20,7 @@ func jfields_AllBinaryLayerManager():
 func jinit_AllBinaryLayerManager_0():
     super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance_0())
     self.jfields_AllBinaryLayerManager()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getLayerProcessorArray_0():
@@ -40,24 +40,24 @@ func log_0():
 func append_1(layerInterface):
     if (not contains_1(layerInterface)):
         appendProcessors_1(layerInterface)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         super.append_1(layerInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func appendAt_2(layerInterface, index):
     if (not contains_1(layerInterface)):
         appendProcessors_1(layerInterface)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         super.appendAt_2(layerInterface, index)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func appendProcessors_1(layerInterface):
     self.createLayerManagerEvent.setLayerInterface_1(layerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.layerManagerEventHandler.fireEvent_1(self.createLayerManagerEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var layerProcessorInterface = null
     if true:
         var index = J.jlen(self.basicLayerProcessorArray)
@@ -73,15 +73,15 @@ func appendProcessors_1(layerInterface):
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             if layerProcessorInterface.isProcessorLayer_1(layerInterface):
                 layerProcessorInterface.getLayerManager_0().append_1(layerInterface)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(layerInterface):
     self.deleteLayerManagerEvent.setLayerInterface_1(layerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.layerManagerEventHandler.fireDeleteEvent_1(self.deleteLayerManagerEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var layerProcessorInterface = null
     if true:
         var index = J.jlen(self.basicLayerProcessorArray)
@@ -96,10 +96,10 @@ func remove_1(layerInterface):
             if not ((jtemp4 >= 0)): break
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             layerProcessorInterface.getLayerManager_0().remove_1(layerInterface)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.remove_1(layerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_0():
     var layerProcessorInterface = null
@@ -109,9 +109,9 @@ func process_0():
         while (index < size):
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             layerProcessorInterface.process_1(self)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func cleanup_0():
     var layerProcessorInterface = null
@@ -121,9 +121,9 @@ func cleanup_0():
         while (index < size):
             layerProcessorInterface = self.basicLayerProcessorArray[index]
             layerProcessorInterface.getLayerManager_0().cleanup_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.cleanup_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

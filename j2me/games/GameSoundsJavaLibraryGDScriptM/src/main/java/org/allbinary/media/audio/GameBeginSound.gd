@@ -28,7 +28,7 @@ func jinit_GameBeginSound_0():
     jclinit_GameBeginSound()
     super.jinit_CompositeSound_1("resource:/wav/begin.wav")
     self.jfields_GameBeginSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

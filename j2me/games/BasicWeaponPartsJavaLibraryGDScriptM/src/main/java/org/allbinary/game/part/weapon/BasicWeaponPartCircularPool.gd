@@ -34,10 +34,10 @@ func jinit_BasicWeaponPartCircularPool_0():
 
 func init_1(basicWeaponPartFactoryInterface):
     self.basicWeaponPart = basicWeaponPartFactoryInterface.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstance_4(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
     self.basicWeaponPart.init_4(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.basicWeaponPart
 

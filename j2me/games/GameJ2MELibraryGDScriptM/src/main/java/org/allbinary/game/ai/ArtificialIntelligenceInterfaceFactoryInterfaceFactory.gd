@@ -34,7 +34,7 @@ func jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0():
 
 func clear_0():
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
     jclinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory()
@@ -42,13 +42,13 @@ static func getInstance_0():
 
 func getInstanceFromCollection_1(hashtable):
     var typeInteger = hashtable.get_1(BasicAI.jget_ID())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var type = J.d_intValue_0(typeInteger)
-    if JThrowable.pending != null: return J.jnil()
-    var artificialIntelligenceInterfaceFactoryInterface = self.list.objectArray[J.jint(type - 1)]
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var artificialIntelligenceInterfaceFactoryInterface = self.list.objectArray[(((int(type - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
     return artificialIntelligenceInterfaceFactoryInterface
 
 func add_1(artificialIntelligenceInterfaceFactoryInterface):
     self.list.add_1(artificialIntelligenceInterfaceFactoryInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

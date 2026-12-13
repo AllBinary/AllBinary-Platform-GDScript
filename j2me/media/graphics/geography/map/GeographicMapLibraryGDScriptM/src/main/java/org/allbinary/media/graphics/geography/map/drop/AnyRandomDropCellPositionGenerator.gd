@@ -21,13 +21,13 @@ func jinit_AnyRandomDropCellPositionGenerator_0():
 func update_2(allBinaryGameLayerManager, geographicMapInterface):
     self.geographicMapInterface = geographicMapInterface
     var basicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var randomFactory = MyRandomFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-    if JThrowable.pending != null: return
-    var total = J.jint(tiledLayer.getColumns_0() * tiledLayer.getRows_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    var total = (tiledLayer.getColumns_0() * tiledLayer.getRows_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var randomColumn = 0
     var randomRow = 0
     var geographicMapCellPosition = null
@@ -43,16 +43,16 @@ func update_2(allBinaryGameLayerManager, geographicMapInterface):
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             randomColumn = randomFactory.getAbsoluteNextInt_1(tiledLayer.getColumns_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             randomRow = randomFactory.getAbsoluteNextInt_1(tiledLayer.getRows_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             geographicMapCellPosition = basicGeographicMapCellPositionFactory.getAt_2(randomColumn, randomRow)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if isDropAllowedAt_1(geographicMapCellPosition):
                 self.list.add_1(geographicMapCellPosition)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processTick_1(allBinaryLayerManager):
     pass

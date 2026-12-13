@@ -36,10 +36,10 @@ static func getInstance_0():
 
 func createFormRectangle_0():
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var pointFactory = PointFactory.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
-    var rectangle = Rectangle.new().jinit_Rectangle_3(pointFactory.createXY_2(30, 10), J.jint(displayInfo.getLastWidth_0() - 30), J.jint(displayInfo.getLastHeight_0() - 35))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var rectangle = Rectangle.new().jinit_Rectangle_3(pointFactory.createXY_2(30, 10), (((int(displayInfo.getLastWidth_0() - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(displayInfo.getLastHeight_0() - 35) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return rectangle
 

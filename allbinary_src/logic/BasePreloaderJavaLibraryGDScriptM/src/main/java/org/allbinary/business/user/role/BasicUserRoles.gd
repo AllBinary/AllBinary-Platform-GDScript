@@ -38,19 +38,19 @@ static func getInstance_0():
 
 func getRole_1(role):
     var roleVector = getAll_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = roleVector.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var index = 0
         while (index < size):
             var userRole = roleVector.get_1(index)
-            if JThrowable.pending != null: return J.jnil()
-            if (J.s_compareTo_1(role, userRole.toString_0()) == 0):
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+            if (J.s_compareTo_1(role, J.d_toString_0(userRole)) == 0):
                 return userRole
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     JThrowable.jraise(Exception.new().jinit_Exception_1("Unable to get role - Unknown Role"))
     return J.jnil()
 

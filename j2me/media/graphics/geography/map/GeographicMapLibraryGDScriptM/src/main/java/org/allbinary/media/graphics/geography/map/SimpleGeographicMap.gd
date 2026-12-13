@@ -29,9 +29,9 @@ func jinit_SimpleGeographicMap_6(id, name, cellTypeIdToGeographicMapCellType, ti
     self.cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType
     self.tiledLayer = tiledLayer
     setBackgroundBasicColor_1(backgroundBasicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setForegroundBasicColor_1(foregroundBasicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getId_0():
@@ -48,15 +48,15 @@ func getAllBinaryTiledLayer_0():
 
 func getCellTypeAt_1(cellPosition):
     var i_column = cellPosition.getColumn_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var i_row = cellPosition.getRow_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var cellTypeId = self.tiledLayer.getCell_2(i_column, i_row)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (cellTypeId < 0):
         cellTypeId = self.tiledLayer.getAnimatedTile_1(cellTypeId)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.geographicMapCellTypeFactory.get_1(self.cellTypeIdToGeographicMapCellType[cellTypeId])
 
 func getCellTypeFromMapCellTypeInt_1(cellTypeId):

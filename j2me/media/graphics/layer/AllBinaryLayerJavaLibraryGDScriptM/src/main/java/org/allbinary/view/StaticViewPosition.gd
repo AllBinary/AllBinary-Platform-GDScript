@@ -12,7 +12,7 @@ func jfields_StaticViewPosition():
 func jinit_StaticViewPosition_3(x, y, z):
     super.jinit_ViewPosition_3(x, y, z)
     self.jfields_StaticViewPosition()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX_0():

@@ -12,21 +12,21 @@ func jfields_BasicArrayListPool():
 func jinit_BasicArrayListPool_1(cacheableInterfaceFactoryInterface):
     super.jinit_AbstractArrayListPool_1(cacheableInterfaceFactoryInterface)
     self.jfields_BasicArrayListPool()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func clear_0():
     self.buffers.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(key):
     var size = self.buffers.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (size > 0):
-        return self.buffers.removeAt_1(J.jint(size - 1))
+        return self.buffers.removeAt_1((((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     else:
         return self.cacheableInterfaceFactoryInterface.getInstance_1(key)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func addAll_1(usedList):
     if true:
@@ -42,10 +42,10 @@ func addAll_1(usedList):
             if not ((jtemp1 >= 0)): break
             var anyType = usedList.objectArray[index]
             add_1(anyType)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     usedList.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func releaseUsedBackToPool_1(usedList):
     if true:
@@ -62,9 +62,9 @@ func releaseUsedBackToPool_1(usedList):
             var list = usedList.objectArray[index]
             if (list.size_0() == 0):
                 usedList.removeAt_1(index)
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 add_1(list)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

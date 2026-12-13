@@ -17,7 +17,7 @@ func jinit_PreLogUtil_0():
 
 static func put_3(specialMessage, anyType, functionName):
     PreLogUtil.putOE_4(specialMessage, anyType, functionName, NullUtil.getInstance_0().NULL_OBJECT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func putOE_4(specialMessage, anyType, functionName, exception):
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

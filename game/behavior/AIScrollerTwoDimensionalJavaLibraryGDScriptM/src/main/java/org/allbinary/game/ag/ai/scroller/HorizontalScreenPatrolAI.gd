@@ -41,48 +41,48 @@ func jinit_HorizontalScreenPatrolAI_3(hashtable, ownerLayerInterface, gameInput)
     jclinit_HorizontalScreenPatrolAI()
     super.jinit_BasicAI_2(ownerLayerInterface, gameInput)
     self.jfields_HorizontalScreenPatrolAI()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.sound = hashtable.get_1(HorizontalScreenPatrolAI.SOUND)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     if (self.sound == null):
         JThrowable.jraise(Exception.new().jinit_Exception_1("No Sound Provided!!"))
         return self
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAI_1(allBinaryLayerManager):
     super.processKeyAI_1(self.keyDirection)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if self.timeDelayHelper.isTimeTNT_0():
         var layerInterface = getOwnerLayerInterface_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var currentOwnerLayerX = layerInterface.getXP_0()
-        if JThrowable.pending != null: return
-        if (currentOwnerLayerX < J.jint(-layerInterface.getWidth_0())):
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        if (currentOwnerLayerX < (((int(-layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
             var y = MyRandomFactory.getInstance_0().getAbsoluteNextIntAllowZero_1(50)
-            if JThrowable.pending != null: return
-            layerInterface.setPosition_3(J.jint(J.jint(self.displayInfoSingleton.getLastWidth_0() + layerInterface.getWidth_0()) + 50), y, layerInterface.getZP_0())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            layerInterface.setPosition_3((((int((((int(self.displayInfoSingleton.getLastWidth_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + 50) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, layerInterface.getZP_0())
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.firedIndex = 0
-            self.firingX = J.jint(self.displayInfoSingleton.getLastHalfWidth_0() + MyRandomFactory.getInstance_0().getNextInt_1(self.displayInfoSingleton.getLastHalfWidth_0()))
-            if JThrowable.pending != null: return
+            self.firingX = (((int(self.displayInfoSingleton.getLastHalfWidth_0() + MyRandomFactory.getInstance_0().getNextInt_1(self.displayInfoSingleton.getLastHalfWidth_0())) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.secondaryPlayerQueue.add_1(self.sound)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-        if ((currentOwnerLayerX < self.firingX) and (currentOwnerLayerX > J.jint(-layerInterface.getWidth_0()))):
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        if ((currentOwnerLayerX < self.firingX) and (currentOwnerLayerX > (((int(-layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))):
             super.processKeyAI_1(Canvas.jget_KEY_NUM1())
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var gameLayerManager = allBinaryLayerManager
-            var FIRE = ((J.jint(gameLayerManager.getGameInfo_0().getCurrentLevel_0() + 12)) >> (2 & 31))
-            if JThrowable.pending != null: return
+            var FIRE = (((((int(gameLayerManager.getGameInfo_0().getCurrentLevel_0() + 12) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (2 & 31))
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if (FIRE > self.MAX_FIRE):
                 FIRE = self.MAX_FIRE
             if (self.firedIndex > FIRE):
                 self.firedIndex = 0
                 self.firingX = Integer.MIN_VALUE
             self.firedIndex = J.jint(self.firedIndex + 1)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextDirection_0():
     pass

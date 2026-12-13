@@ -20,31 +20,31 @@ func jinit_WaypointPathRunnable_0():
 func run_0():
     while true:
         self.pathFindingLayer.getWaypointRunnableLogHelper_0().start_1(self.pathFindingLayer)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var waypointBehavior = self.pathFindingLayer.getWaypointBehavior_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         var geographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (geographicMapCellPosition == null):
             JThrowable.jraise(Exception.new().jinit_Exception_1("Should never be running here"))
             break
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         waypointBehavior.setWaypointPathsList_1(self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsListRunnable_1(geographicMapCellPosition))
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.pathFindingLayer.getWaypointRunnableLogHelper_0().end_1(self.pathFindingLayer)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         JThread.sleep_1((15 + ((self.priorityP * 2))))
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setRunning_1(false)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isDone_0():
     return true

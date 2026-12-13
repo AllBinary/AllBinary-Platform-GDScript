@@ -36,10 +36,10 @@ static func getInstance_0():
 
 func getInstance_2(basicColor, forThreedCanvas):
     var operatingSystem = OperatingSystemFactory.getInstance_0().getOperatingSystemInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if operatingSystem.isOverScan_0():
         return OverScanColorFillPaintable.new().jinit_OverScanColorFillPaintable_1(basicColor)
     else:
         return ColorFillPaintable.new().jinit_ColorFillPaintable_1(basicColor)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

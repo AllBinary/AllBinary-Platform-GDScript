@@ -12,6 +12,6 @@ func jfields_AbFileLocalInputStream():
 func jinit_AbFileLocalInputStream_1(file):
     super.jinit_AbFileInputStream_1(AbFileNativeUtil.get_1(file).getPath_0())
     self.jfields_AbFileLocalInputStream()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

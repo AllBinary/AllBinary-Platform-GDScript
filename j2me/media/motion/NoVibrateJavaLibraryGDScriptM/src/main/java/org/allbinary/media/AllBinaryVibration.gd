@@ -41,8 +41,8 @@ static func init_0():
         AllBinaryVibration.VIBRATION = AllBinaryNoVibration.jget_NO_VIBRATION()
     else:
         AllBinaryVibration.VIBRATION = AllBinaryVibration.new().jinit_AllBinaryVibration_0()
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func vibrate_3(duration, type, volume):
     pass

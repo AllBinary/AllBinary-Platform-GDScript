@@ -16,11 +16,11 @@ func jinit_RaceTrackStartPointUtil_0():
 
 static func get_3(geographicMapInterface, pathFindingInfo, index):
     var list = pathFindingInfo.getStartPathFindingNodeList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var startPathFindingNode = list.get_1(index)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
     var point = geographicMapCellPosition.getPoint_0()
-    if JThrowable.pending != null: return J.jnil()
-    return PointFactory.getInstance_0().createXY_2(point.getX_0(), J.jint(point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return PointFactory.getInstance_0().createXY_2(point.getX_0(), (point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()))
 

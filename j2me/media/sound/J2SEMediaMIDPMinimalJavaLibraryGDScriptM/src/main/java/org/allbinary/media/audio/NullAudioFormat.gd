@@ -19,7 +19,7 @@ static func jclinit_NullAudioFormat():
     if jclinitstate_NullAudioFormat:
         return
     jclinitstate_NullAudioFormat = true
-    NULL_AUDIO_FORMAT = AudioFormat.new().jinit_AudioFormat_7(AudioFormat.Encoding.jget_PCM_UNSIGNED(), 0.0, 0, 0, 0, 0.0, false)
+    NULL_AUDIO_FORMAT = AudioFormat.new().jinit_AudioFormat_7(AudioFormat.Encoding.PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false)
 
 func jfields_NullAudioFormat():
     return self

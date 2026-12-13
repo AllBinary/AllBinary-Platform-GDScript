@@ -52,7 +52,7 @@ func jinit_OpenGLESImage_3(image, bitmapFactory, textureFactory):
     super.jinit_JObject_0()
     self.jfields_OpenGLESImage()
     self.openGLBitmap = bitmapFactory.createBitmap_1(image)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.textureFactory = textureFactory
     return self
 

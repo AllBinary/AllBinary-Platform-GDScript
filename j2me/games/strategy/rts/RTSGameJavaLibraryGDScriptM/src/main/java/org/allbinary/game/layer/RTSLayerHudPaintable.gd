@@ -44,38 +44,38 @@ func jinit_RTSLayerHudPaintable_0():
 
 func updateMeasurement_1(graphics):
     super.updateMeasurement_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontHeight = font.getHeight_0()
-    if JThrowable.pending != null: return
-    self.costY1 = ((self.y + (J.jint((J.jint(J.jlen(self.weaponProperties) + 1)) * self.fontHeight))))
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.costY1 = ((self.y + ((((int(((((int(J.jlen(self.weaponProperties) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * self.fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
     if (not AndroidUtil.isAndroid_0()):
         self.costY = self.costY1
     else:
-        self.costY = ((self.y + (J.jint((J.jint(J.jlen(self.weaponProperties) + 2)) * self.fontHeight))))
-    if JThrowable.pending != null: return
+        self.costY = ((self.y + ((((int(((((int(J.jlen(self.weaponProperties) + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * self.fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateSelectionInfo_0():
     setName_1(getRtsLayer_0().getName_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var partInterface = getRtsLayer_0().getPartInterfaceArray_0()[0]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.weaponProperties = partInterface.getWeaponProperties_0().toStringArray_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
 
 func paint_1(graphics):
     super.paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(self.weaponProperties)
     if true:
         var index = 0
         while (index < size):
-            graphics.drawString_4(self.weaponProperties[index], self.textX, (self.y + (J.jint((J.jint(index + 1)) * self.fontHeight))), 0)
-            if JThrowable.pending != null: return
+            graphics.drawString_4(self.weaponProperties[index], self.textX, (self.y + ((((int(((((int(index + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * self.fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))), 0)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setRtsLayer_1(rtsLayer):
     self.rtsLayer = rtsLayer

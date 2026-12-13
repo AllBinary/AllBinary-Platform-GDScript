@@ -46,13 +46,13 @@ static func getInstance_0():
 
 func update_0():
     self.lastWidth = self.displayInfoSingleton.getLastWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.lastHeight = self.displayInfoSingleton.getLastHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.lastHalfWidth = self.displayInfoSingleton.getLastHalfWidth_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.lastHalfHeight = self.displayInfoSingleton.getLastHalfHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getLastWidth_0():
     return self.lastWidth

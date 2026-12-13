@@ -35,8 +35,8 @@ static func getInstance_0():
     jclinit_GameKeyEventFactory()
     if J.jsame(GameKeyEventFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         GameKeyEventFactory.instance = GameKeyEventFactory.new().jinit_GameKeyEventFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return GameKeyEventFactory.instance
 
 func jinit_GameKeyEventFactory_0():
@@ -48,9 +48,9 @@ func jinit_GameKeyEventFactory_0():
 
 func init_0():
     var nullUtil = NullUtil.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = self.MAX_SOURCES
         var jfor0 = true
@@ -74,17 +74,17 @@ func init_0():
                     var jtemp5 = index2
                     if not ((jtemp5 >= 0)): break
                     self.ARRAY[index][index2] = GameKeyEvent.createEvent_3(nullUtil.NULL_OBJECT, index, index2)
-                    if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                    if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstanceForKey_2(anyType, key):
     var gameKeyEvent = self.ARRAY[anyType.getSourceId_0()][key]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return gameKeyEvent
 
 func getInstanceForInput_2(anyType, input):
     var gameKeyEvent = self.ARRAY[anyType.getSourceId_0()][input.getId_0()]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return gameKeyEvent
 

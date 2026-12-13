@@ -48,5 +48,5 @@ func isAvailable_0():
 func setAvailable_1(available):
     self.available = available
     AnalogControllerConfigurationEventHandler.getInstance_0().fireEvent_1(self.analogControllerConfigurationEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

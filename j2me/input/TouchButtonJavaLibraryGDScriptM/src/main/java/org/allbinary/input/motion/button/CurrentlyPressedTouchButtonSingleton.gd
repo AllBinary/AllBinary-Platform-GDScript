@@ -54,5 +54,5 @@ func contains_1(touchButtonInput):
 
 func add_1(touchButtonInput):
     self.list.add_1(touchButtonInput)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

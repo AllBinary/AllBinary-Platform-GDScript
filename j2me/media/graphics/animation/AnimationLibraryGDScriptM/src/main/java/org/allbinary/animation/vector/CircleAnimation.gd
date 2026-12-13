@@ -10,7 +10,7 @@ var width = 0
 var height = 0
 
 func jfields_CircleAnimation():
-    self.TOTAL_ANGLE = AngleFactory.getInstance_0().TOTAL_ANGLE
+    self.TOTAL_ANGLE = J.jd2i(AngleFactory.getInstance_0().TOTAL_ANGLE)
     return self
 
 func jinit_CircleAnimation_3(width, height, basicColor):
@@ -19,7 +19,7 @@ func jinit_CircleAnimation_3(width, height, basicColor):
     self.width = width
     self.height = height
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
@@ -27,14 +27,14 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawArc_6(x, y, self.width, self.height, 0, self.TOTAL_ANGLE)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBasicColorP_0():
     return super.getBasicColorP_0()
 
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

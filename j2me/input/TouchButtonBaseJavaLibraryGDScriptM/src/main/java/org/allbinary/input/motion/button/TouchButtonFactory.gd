@@ -45,7 +45,7 @@ func jinit_TouchButtonFactory_0():
 func defaultList_0():
     self.list = self.LIST
     toggle_2(false, self.LIST)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func toggle_2(save, list):
     if not J.jsame(list, BasicArrayListUtil.getInstance_0().getImmutableInstance_0()):
@@ -63,13 +63,13 @@ func toggle_2(save, list):
         else:
             self.list = self.savedList
             self.saved = false
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setList_1(list):
     if (list == null):
         JThrowable.jraise(Exception.new().jinit_Exception_1("Null List"))
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.list = list
 
 func getList_0():

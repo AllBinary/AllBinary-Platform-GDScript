@@ -40,7 +40,7 @@ static func getInstance_0():
     jclinit_RaceGameStateFactory()
     if J.jsame(RaceGameStateFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         RaceGameStateFactory.instance = RaceGameStateFactory.new().jinit_RaceGameStateFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return RaceGameStateFactory.instance
 

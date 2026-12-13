@@ -38,44 +38,44 @@ static func getInstance_0():
 
 func putAll_2(fromHashtable, hashtable):
     var enumeration = fromHashtable.keys_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var keyCanBeNull = null
     var valueCanBeNull = null
     while self.enumerationUtil.hasMoreElements_1(enumeration):
         keyCanBeNull = self.enumerationUtil.nextElement_1(enumeration)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         valueCanBeNull = hashtable.get_1(keyCanBeNull)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (valueCanBeNull == null):
             pass
         else:
             hashtable.put_2(keyCanBeNull, valueCanBeNull)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getKeysAsArray_1(hashtable):
     var objectArray = J.jnewarray(hashtable.size_0(), null)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var index = 0
     var enumeration = hashtable.keys_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     while self.enumerationUtil.hasMoreElements_1(enumeration):
         var jtemp1 = index
         index = J.jint(index + 1)
         objectArray[jtemp1] = self.enumerationUtil.nextElement_1(enumeration)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return objectArray
 
 func getKeysAsList_1(hashtable):
     var list = BasicArrayListS.new().jinit_BasicArrayListS_1(hashtable.size_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var enumeration = hashtable.keys_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     while self.enumerationUtil.hasMoreElements_1(enumeration):
         list.add_1(self.enumerationUtil.nextElement_1(enumeration))
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return list
 

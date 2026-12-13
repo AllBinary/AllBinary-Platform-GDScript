@@ -38,8 +38,8 @@ func jinit_BasicLayerProcessor_0():
 func add_1(layerInterface):
     if (not self.list.contains_1(layerInterface)):
         self.list.add_1(layerInterface)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func process_1(allBinaryLayerManager):
     JThrowable.jraise(Exception.new().jinit_Exception_1(CommonStrings.getInstance_0().NOT_IMPLEMENTED))

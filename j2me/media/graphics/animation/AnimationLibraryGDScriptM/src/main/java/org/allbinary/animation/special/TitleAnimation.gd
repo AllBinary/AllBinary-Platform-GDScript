@@ -32,9 +32,9 @@ static func createAnimation_6(animationInterfaceArray, basicColorArray, dxArray,
 func jinit_TitleAnimation_7(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior):
     super.jinit_SpecialAnimation_1(animationBehavior)
     self.jfields_TitleAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.lastFrameStartTime = self.systemWrapper.currentTimeMillis_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.animationInterfaceArray = animationInterfaceArray
     self.sizeP = J.jlen(self.animationInterfaceArray)
     self.basicColorArray = basicColorArray
@@ -43,32 +43,32 @@ func jinit_TitleAnimation_7(animationInterfaceArray, basicColorArray, dxArray, d
     self.y = y
     self.widthP = width
     reset_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func nextFrame_0():
     var currentTime = self.systemWrapper.currentTimeMillis_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var totalTimeElapsed = (currentTime - self.lastFrameStartTime)
     var indexedAnimationBehavior = getAnimationBehavior_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (totalTimeElapsed > indexedAnimationBehavior.frameDelayTime):
         previousFrame_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.lastFrameStartTime = currentTime
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.animationInterfaceArray[0].getFrame_0() == 0):
         indexedAnimationBehavior.loopIndex = J.jint(indexedAnimationBehavior.loopIndex + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isComplete_0():
     var indexedAnimationBehavior = getAnimationBehavior_0()
-    if JThrowable.pending != null: return false
-    if (((indexedAnimationBehavior.loopTotal == J.jint(-1)) or (indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal)) or (getFrame_0() != 0)):
+    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if (((indexedAnimationBehavior.loopTotal == (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) or (indexedAnimationBehavior.loopIndex < indexedAnimationBehavior.loopTotal)) or (getFrame_0() != 0)):
         return false
     else:
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func setSequence_1(sequence):
     pass
@@ -87,56 +87,56 @@ func setFrame_1(frame):
         var index = 0
         while (index < self.sizeP):
             self.animationInterfaceArray[index].setFrame_1(frame)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setLastFrame_0():
-    setFrame_1(J.jint(getSize_0() - 1))
-    if JThrowable.pending != null: return
+    setFrame_1((((int(getSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reset_0():
     setLastFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var indexedAnimationBehavior = (getAnimationBehavior_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     indexedAnimationBehavior.reset_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousFrame_0():
     if true:
         var index = 0
         while (index < self.sizeP):
             self.animationInterfaceArray[index].previousFrame_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintFrameXY_4(graphics, frame, x, y):
     setFrame_1(frame)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     paintXY_3(graphics, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, ax, ay):
     var x = 0
     if (self.widthP != Integer.MIN_VALUE):
-        x = (J.jdiv((J.jint(self.displayInfoSingleton.getLastWidth_0() - self.widthP)), 2))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        x = (J.jdiv(((((int(self.displayInfoSingleton.getLastWidth_0() - self.widthP) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)), 2))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var deltaX = 0
     var deltaY = 0
     if true:
         var index = 0
         while (index < self.sizeP):
-            deltaX = J.jint(self.dxArray[index] + x)
-            deltaY = J.jint(self.dyArray[index] + self.y)
+            deltaX = (((int(self.dxArray[index] + x) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            deltaY = (((int(self.dyArray[index] + self.y) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if not J.jsame(self.basicColorArray[index], self.CLEAR_COLOR):
                 self.basicSetColorUtil.setBasicColorP_2(graphics, self.basicColorArray[index])
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.animationInterfaceArray[index].paintXY_3(graphics, deltaX, deltaY)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

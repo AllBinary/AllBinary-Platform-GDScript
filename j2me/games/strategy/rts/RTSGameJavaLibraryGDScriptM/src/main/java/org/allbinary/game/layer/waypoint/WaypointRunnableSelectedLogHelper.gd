@@ -39,10 +39,10 @@ static func getInstance_0():
     return WaypointRunnableSelectedLogHelper.instanceC
 
 func start_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.START_RUNNABLE).toString_0(), self, self.commonStrings.RUN)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func end_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.END_RUNNABLE).toString_0(), self, self.commonStrings.RUN)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

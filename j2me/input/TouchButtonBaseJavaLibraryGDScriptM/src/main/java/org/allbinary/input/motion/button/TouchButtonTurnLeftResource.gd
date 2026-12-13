@@ -32,6 +32,6 @@ func jinit_TouchButtonTurnLeftResource_0():
     jclinit_TouchButtonTurnLeftResource()
     super.jinit_TouchButtonResource_2("/touch_button_turn_left_arrow_64_by_64.png", "/touch_button_turn_left_arrow_hint_64_by_64.png")
     self.jfields_TouchButtonTurnLeftResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

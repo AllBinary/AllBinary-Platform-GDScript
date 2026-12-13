@@ -38,13 +38,13 @@ static func getInstance_0():
 
 func init_1(level):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(commonStrings.START, self, commonStrings.INIT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var featuredResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     featuredResourceFactory.init_1(level)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     FeaturedResourceRelativeRelationshipFactory.getInstance_0().init_1(level)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

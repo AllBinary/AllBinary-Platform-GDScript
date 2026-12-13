@@ -29,10 +29,10 @@ func jinit_AngleInfo_1(angleIncrementInfo):
     return self
 
 func adjustAngle_1(frame):
-    var newAngle = J.jint(J.jint(self.angleIncrementInfo.getAngleIncrement_0() * frame) - 90)
-    if JThrowable.pending != null: return
+    var newAngle = (((int((((int(self.angleIncrementInfo.getAngleIncrement_0() * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - 90) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setAngle_1(J.jshort(self.frameUtil.adjustAngleToFrameAngle_1(newAngle)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAngle_0():
     return self.angle
@@ -45,14 +45,14 @@ func getAngleIncrementInfo_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(AngleInfo.ANGLE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendshort_1(self.angle)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CommonSeps.getInstance_0().SPACE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(getAngleIncrementInfo_0()))
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

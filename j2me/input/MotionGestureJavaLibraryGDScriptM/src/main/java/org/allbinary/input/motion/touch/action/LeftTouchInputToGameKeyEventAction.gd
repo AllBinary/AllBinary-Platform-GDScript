@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_LeftTouchInputToGameKeyEventAction()
     if J.jsame(LeftTouchInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         LeftTouchInputToGameKeyEventAction.instance = LeftTouchInputToGameKeyEventAction.new().jinit_LeftTouchInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return LeftTouchInputToGameKeyEventAction.instance
 
 func jinit_LeftTouchInputToGameKeyEventAction_0():
     jclinit_LeftTouchInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Left Action", TouchMotionGestureFactory.getInstance_0().LEFT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_LeftTouchInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

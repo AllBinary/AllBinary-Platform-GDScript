@@ -19,7 +19,7 @@ func jinit_BasicGameDemoPaintable_3(mainDemoStatePaintable, ownershipPaintable, 
     self.jfields_BasicGameDemoPaintable()
     self.mainDemoStatePaintable = mainDemoStatePaintable
     setCurrentStatePaintable_1(NullPaintable.getInstance_0())
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.ownershipPaintable = ownershipPaintable
     self.helpPaintableInterface = helpPaintableInterface
     return self
@@ -27,18 +27,18 @@ func jinit_BasicGameDemoPaintable_3(mainDemoStatePaintable, ownershipPaintable, 
 func setState_1(state):
     if (state == 0):
         setCurrentStatePaintable_1(getMainDemoStatePaintable_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     elif (state == 1):
         setCurrentStatePaintable_1(self.helpPaintableInterface)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setCurrentStatePaintable_1(self.ownershipPaintable)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     getCurrentStatePaintable_0().paint_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getHelpPaintableInterface_0():
     return self.helpPaintableInterface

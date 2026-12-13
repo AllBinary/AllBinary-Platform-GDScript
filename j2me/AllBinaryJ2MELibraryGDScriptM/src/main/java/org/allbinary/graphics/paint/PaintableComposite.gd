@@ -18,19 +18,19 @@ func jinit_PaintableComposite_1(paintableArray):
 
 func paint_1(graphics):
     if true:
-        var index = J.jint(J.jlen(self.paintableArray) - 1)
+        var index = (((int(J.jlen(self.paintableArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             self.paintableArray[index].paint_1(graphics)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     if true:
-        var index = J.jint(J.jlen(self.paintableArray) - 1)
+        var index = (((int(J.jlen(self.paintableArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             self.paintableArray[index].paintThreed_1(graphics)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

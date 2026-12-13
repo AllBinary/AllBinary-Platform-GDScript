@@ -22,19 +22,19 @@ func jinit_OnDemandLoader_3(onDemandResourcesFactory, gameLayerPlacementInterfac
 
 func init_3(imageCache, level, loadingString):
     var resourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if Features.getInstance_0().isFeature_1(MainFeatureFactory.getInstance_0().LOAD_ALL):
         if self.resourceAnimationInterfaceFactoryInterfaceFactory.isInitialized_0():
             return
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         initAll_2(imageCache, loadingString)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     elif (level != resourceLoadingLevelFactory.LOAD_ALL.getLevel_0()):
         var layerPlacementInterfaceBasicArrayListFactoryInterface = self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.getInstance_1(level)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         initLevel_4(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initAll_2(imageCache, loadingString):
     var index = 0
@@ -52,22 +52,22 @@ func initAll_2(imageCache, loadingString):
             var jtemp3 = onDemandIndex
             if not ((jtemp3 >= 0)): break
             onDemandResources = self.onDemandResourcesFactory.remove_1(onDemandIndex)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if not J.jsame(onDemandResources, OnDemandResources.jget_NULL_ON_DEMAND_RESOURCES()):
                 index = onDemandResources.initAt_5(imageCache, self.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initLevel_4(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var portion = 120
     var index = 0
     var onDemandArray = layerPlacementInterfaceBasicArrayListFactoryInterface.getOnDemandResources_0()
-    if JThrowable.pending != null: return
-    PreLogUtil.put_3(StringMaker.new().jinit_StringMaker_0().append_1(commonStrings.START).appendint_1(J.jlen(onDemandArray)).toString_0(), self, "initLevel")
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    PreLogUtil.put_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(commonStrings.START).appendint_1(J.jlen(onDemandArray))), self, "initLevel")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var onDemandResources = null
     if true:
         var onDemandIndex = J.jlen(onDemandArray)
@@ -81,10 +81,10 @@ func initLevel_4(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCac
             var jtemp7 = onDemandIndex
             if not ((jtemp7 >= 0)): break
             onDemandResources = self.onDemandResourcesFactory.remove_1(onDemandArray[onDemandIndex])
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if not J.jsame(onDemandResources, OnDemandResources.jget_NULL_ON_DEMAND_RESOURCES()):
                 index = onDemandResources.initAt_5(imageCache, self.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index)
-                if JThrowable.pending != null: return
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

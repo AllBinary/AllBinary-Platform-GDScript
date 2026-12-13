@@ -32,20 +32,20 @@ func jinit_MusicThreadPool_3(poolName, numThreads, priority):
     jclinit_MusicThreadPool()
     super.jinit_ThreadPool_3(poolName, numThreads, priority)
     self.jfields_MusicThreadPool()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func runTask_1(task):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0()).toString_0(), self, self.threadPoolStrings.ADD_TASK)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0())), self, self.threadPoolStrings.ADD_TASK)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.runTask_1(task)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func startTask_1(task):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.threadPoolStrings.START_TASK).append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0()).toString_0(), self, self.commonStrings.RUN)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.threadPoolStrings.START_TASK).append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0())), self, self.commonStrings.RUN)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func completedTask_1(task):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.threadPoolStrings.COMPLETE_TASK).append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0()).toString_0(), self, self.commonStrings.RUN)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.threadPoolStrings.COMPLETE_TASK).append_1(StringUtil.getInstance_0().toString_1(task)).appendlong_1(System.currentTimeMillis_0())), self, self.commonStrings.RUN)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

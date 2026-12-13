@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_RightTouchInputToGameKeyEventAction()
     if J.jsame(RightTouchInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         RightTouchInputToGameKeyEventAction.instance = RightTouchInputToGameKeyEventAction.new().jinit_RightTouchInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return RightTouchInputToGameKeyEventAction.instance
 
 func jinit_RightTouchInputToGameKeyEventAction_0():
     jclinit_RightTouchInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", TouchMotionGestureFactory.getInstance_0().RIGHT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_RightTouchInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -19,7 +19,7 @@ static func jclinit_GameKey():
     if jclinitstate_GameKey:
         return
     jclinitstate_GameKey = true
-    NULL_GAME_KEY = GameKey.new().jinit_GameKey_2(J.jint(-1), StringUtil.getInstance_0().NULL_STRING)
+    NULL_GAME_KEY = GameKey.new().jinit_GameKey_2((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), StringUtil.getInstance_0().NULL_STRING)
 
 func jfields_GameKey():
     return self
@@ -28,9 +28,9 @@ func jinit_GameKey_2(key, name):
     jclinit_GameKey()
     super.jinit_JInput_2(key, name)
     self.jfields_GameKey()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func toString_0():
-    return StringMaker.new().jinit_StringMaker_0().append_1("GameKey ").append_1(super.toString_0()).toString_0()
+    return J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("GameKey ").append_1(super.toString_0()))
 

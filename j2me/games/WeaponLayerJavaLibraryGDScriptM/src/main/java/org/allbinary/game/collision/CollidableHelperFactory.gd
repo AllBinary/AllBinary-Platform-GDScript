@@ -19,5 +19,5 @@ static func getInstance_0():
         return CollisionHelper.new().jinit_CollisionHelper_1(AllBinaryLayer.jget_NULL_ALLBINARY_LAYER())
     else:
         return SourceCollisionHelper.new().jinit_SourceCollisionHelper_1(AllBinaryLayer.jget_NULL_ALLBINARY_LAYER())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

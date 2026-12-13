@@ -30,23 +30,23 @@ func jinit_SimpleTextPaintable_2(text, basicColor):
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.topScoresWidth = ((font.stringWidth_1(self.text) >> (1 & 31)))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontHeight = font.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var width = self.displayInfoSingleton.getLast_0()[self.displayInfoSingleton.WIDTH]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(getBasicColorP_0().intValue_0())
-    if JThrowable.pending != null: return
-    graphics.drawString_4(self.text, J.jint(((width >> (1 & 31))) - self.topScoresWidth), self.fontHeight, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(self.text, (((int(((width >> (1 & 31))) - self.topScoresWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.fontHeight, self.anchor)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setBasicColorP_1(basicColor):
     self.basicColor = basicColor

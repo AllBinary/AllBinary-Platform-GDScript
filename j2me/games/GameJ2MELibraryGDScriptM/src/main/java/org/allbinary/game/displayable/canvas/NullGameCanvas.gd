@@ -44,41 +44,43 @@ func jfields_NullGameCanvas():
 static func createNull_0():
     jclinit_NullGameCanvas()
     while true:
-        return NullGameCanvas.new().jinit_NullGameCanvas_1(AllBinaryGameLayerManager.getNullInstance_0())
+        var jreturnN97313 = NullGameCanvas.new().jinit_NullGameCanvas_1(AllBinaryGameLayerManager.getNullInstance_0())
+        if JThrowable.any_pending and JThrowable.pending != null: break
+        return jreturnN97313
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         LogUtil.getInstance_0().put_4(CommonStrings.getInstance_0().EXCEPTION, "NullGameCanvas", CommonStrings.getInstance_0().GET_INSTANCE, e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 static func getInstance_0():
     jclinit_NullGameCanvas()
     if J.jsame(NullGameCanvas.instance, NullUtil.getInstance_0().NULL_OBJECT):
         NullGameCanvas.instance = NullGameCanvas.createNull_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return NullGameCanvas.instance
 
 static func createCanvas_1(gameLayerManager):
     jclinit_NullGameCanvas()
     var nullGameCanvas = NullGameCanvas.new().jinit_NullGameCanvas_1(gameLayerManager)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     nullGameCanvas.setInitialized_1(true)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     nullGameCanvas.setTitle_1(NullGameCanvas.NO_GAME)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return nullGameCanvas
 
 func jinit_NullGameCanvas_1(gameLayerManager):
     jclinit_NullGameCanvas()
     super.jinit_AllBinaryGameCanvas_5(NullCommandListener.jget_NULL_COMMAND_LISTENER(), gameLayerManager, NoHighScoresFactory.getInstance_0(), BasicBuildGameInitializerFactory.jget_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(), false)
     self.jfields_NullGameCanvas()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     super.setWait_1(1200)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isGameOver_0():
@@ -92,17 +94,17 @@ func isRunning_0():
 
 func pause_0():
     setPaused_1(true)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func unPause_0():
     setPaused_1(false)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initCommands_1(cmdListener):
     removeAllCommands_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setCommandListener_1(cmdListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func buildGameInit_1(isProgress):
     pass
@@ -113,15 +115,15 @@ func draw_1(graphics):
 func run_0():
     while true:
         self.logUtil.putF_3(self.commonStrings.START_RUNNABLE, self, self.commonStrings.RUN)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.logUtil.putF_3(self.commonStrings.END_RUNNABLE, self, self.commonStrings.RUN)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getType_0():
     return NullGameCanvas.TYPE_NullGameCanvas

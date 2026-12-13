@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_DiagonalUpLeftTouchInputToGameKeyEventAction()
     if J.jsame(DiagonalUpLeftTouchInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         DiagonalUpLeftTouchInputToGameKeyEventAction.instance = DiagonalUpLeftTouchInputToGameKeyEventAction.new().jinit_DiagonalUpLeftTouchInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return DiagonalUpLeftTouchInputToGameKeyEventAction.instance
 
 func jinit_DiagonalUpLeftTouchInputToGameKeyEventAction_0():
     jclinit_DiagonalUpLeftTouchInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Diagonal Up Left Action", TouchMotionGestureFactory.getInstance_0().DIAGONAL_UP_LEFT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_DiagonalUpLeftTouchInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

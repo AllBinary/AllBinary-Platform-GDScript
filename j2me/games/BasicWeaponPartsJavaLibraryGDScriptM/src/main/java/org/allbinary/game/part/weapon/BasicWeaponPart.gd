@@ -43,22 +43,22 @@ func jinit_BasicWeaponPart_5(animationInterface, sourceLayerInterface, weaponPro
     super.jinit_JObject_0()
     self.jfields_BasicWeaponPart()
     init_4(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setAnimationInterface_1(animationInterface)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_4(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship):
     setOwnerLayerInterface_1(sourceLayerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setWeaponProperties_1(weaponProperties)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.scoreableInterface = scoreableInterface
     self.relativeRelationship = relativeRelationship
 
 func process_3(allbinaryLayerManager, angle, otherAngle):
     processScore_5(allbinaryLayerManager, angle, otherAngle, getWeaponProperties_0(), self.scoreableInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processScore_5(allbinaryLayerManager, angle, otherAngle, weaponProperties, scoreableInterface):
     JThrowable.jraise(Exception.new().jinit_Exception_1(CommonStrings.getInstance_0().NOT_IMPLEMENTED))
@@ -78,13 +78,13 @@ func setAnimationInterface_1(animationInterface):
 
 func paint_1(graphics):
     var viewPosition = getOwnerLayerInterface_0().getViewPosition_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var viewX = viewPosition.getX_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var viewY = viewPosition.getY_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.animationInterface.paintXY_3(graphics, viewX, viewY)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     pass

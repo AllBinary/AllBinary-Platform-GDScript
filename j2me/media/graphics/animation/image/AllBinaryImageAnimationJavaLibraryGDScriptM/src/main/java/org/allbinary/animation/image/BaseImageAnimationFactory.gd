@@ -24,7 +24,7 @@ func jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, dx, 
     super.jinit_JObject_0()
     self.jfields_BaseImageAnimationFactory()
     self.animationFactoryInitializationVisitor = AnimationFactoryInitializationVisitor.new().jinit_AnimationFactoryInitializationVisitor_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.image = image
     self.animationFactoryInitializationVisitor.width = width
     self.animationFactoryInitializationVisitor.height = height
@@ -59,20 +59,20 @@ func getScalePropertiesP_0():
 
 func toString_0():
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var commonLabels = CommonLabels.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(super.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonLabels.HEIGHT_LABEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.image.getHeight_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.SPACE)
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.animationFactoryInitializationVisitor.toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.animationFactoryInitializationVisitor))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

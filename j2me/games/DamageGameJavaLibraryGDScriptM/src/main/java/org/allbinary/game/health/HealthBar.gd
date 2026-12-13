@@ -19,20 +19,20 @@ func jinit_HealthBar_4(layerInterface, healthInterface, animationInterface, dire
     self.animationInterface = animationInterface
     self.healthInterface = healthInterface
     self.healthInterface.addListener_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     onHealthChange_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func onHealthChange_0():
-    self.animationInterface.onHealthChange_1(J.jdiv(J.jint(self.healthInterface.getHealth_0() * self.allbinaryLayer.getWidth_0()), self.healthInterface.getMaxHealth_0()))
-    if JThrowable.pending != null: return
+    self.animationInterface.onHealthChange_1(J.jdiv((((int(self.healthInterface.getHealth_0() * self.allbinaryLayer.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.healthInterface.getMaxHealth_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.animationInterface.paintXY_3(graphics, 0, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreed_1(graphics):
     self.animationInterface.paintThreedXYZ_4(graphics, 0, 0, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -42,7 +42,7 @@ func jinit_HighScoreUtil_7(highScoresFactoryInterface, highScoresHelper, abeClie
     self.highScoresFactoryInterface = highScoresFactoryInterface
     self.highScoresHelper = highScoresHelper
     self.highScoresArray = self.highScoresHelper.getHighScoresArray_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.highScore = highScore
     self.abeClientInformation = abeClientInformation
     self.gameInfo = gameInfo
@@ -52,25 +52,25 @@ func setHighScoresArray_1(highScoresArray):
     self.highScoresArray = highScoresArray
     self.firstTime = false
     saveHighScore_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_1(name):
     HighScoreNamePersistanceSingleton.getInstance_0().save_3(self.abeClientInformation, self.gameInfo, name)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.highScore.setName_1(name)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func saveHighScore_0():
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.commonStrings.START).append_1(StringUtil.getInstance_0().toString_1(self.highScore)).toString_0(), self, "saveHighScore")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.commonStrings.START).append_1(StringUtil.getInstance_0().toString_1(self.highScore))), self, "saveHighScore")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = J.jlen(self.highScoresArray)
     if (self.firstTime and (size == 0)):
         self.logUtil.putF_3("Games canvas did not give us any HighScores", self, "saveHighScore")
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.highScoresFactoryInterface.fetchHighScores_2(self.gameInfo, self)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var highScores = null
     var highScoresAsString = null
     if true:
@@ -78,19 +78,19 @@ func saveHighScore_0():
         while (index < size):
             highScores = self.highScoresArray[index]
             highScores.addHighScore_1(self.highScore)
-            if JThrowable.pending != null: return
-            highScoresAsString = highScores.toString_0()
-            if JThrowable.pending != null: return
-            self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Added/Adding Score: ").append_1(highScoresAsString).toString_0(), self, "saveHighScore")
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            highScoresAsString = J.d_toString_0(highScores)
+            if JThrowable.any_pending and JThrowable.pending != null: return
+            self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Added/Adding Score: ").append_1(highScoresAsString)), self, "saveHighScore")
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.highScoresHelper.setHighScoresArray_1(self.highScoresArray)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func submit_1(myCanvas):
     var commandListener = myCanvas.getCustomCommandListener_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     commandListener.commandAction_2(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND, myCanvas)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

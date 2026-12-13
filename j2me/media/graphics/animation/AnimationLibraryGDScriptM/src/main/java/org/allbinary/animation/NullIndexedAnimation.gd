@@ -12,7 +12,7 @@ func jfields_NullIndexedAnimation():
 func jinit_NullIndexedAnimation_1(animationBehavior):
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_NullIndexedAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAnimationSize_0():

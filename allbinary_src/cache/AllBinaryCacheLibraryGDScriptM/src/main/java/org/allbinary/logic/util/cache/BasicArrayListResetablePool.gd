@@ -12,7 +12,7 @@ func jfields_BasicArrayListResetablePool():
 func jinit_BasicArrayListResetablePool_1(cacheableInterfaceFactoryInterface):
     super.jinit_AbstractArrayListPool_1(cacheableInterfaceFactoryInterface)
     self.jfields_BasicArrayListResetablePool()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func clear_0():
@@ -20,10 +20,10 @@ func clear_0():
 
 func remove_1(key):
     var size = self.buffers.size_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (size > 0):
-        return self.buffers.removeAt_1(J.jint(size - 1))
+        return self.buffers.removeAt_1((((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     else:
         return self.cacheableInterfaceFactoryInterface.getInstance_1(key)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

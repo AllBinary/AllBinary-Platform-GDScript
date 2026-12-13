@@ -41,13 +41,13 @@ static func getInstance_0():
 func getForegroundColor_1(gameCanvasInterface):
     var color = self.YELLOW
     var geographicMapCompositeInterface = gameCanvasInterface.getLayerManager_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (geographicMapInterface != null):
         var foregroundBasicColor = geographicMapInterface.getForegroundBasicColor_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         color = foregroundBasicColor
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return color
 

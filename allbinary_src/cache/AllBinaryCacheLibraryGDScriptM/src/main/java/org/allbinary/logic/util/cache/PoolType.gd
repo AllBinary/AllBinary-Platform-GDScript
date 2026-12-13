@@ -21,5 +21,5 @@ func getCacheType_0():
 
 func toString_0():
     var POOL_TYPE = "PoolType: "
-    return (J.jstrs(POOL_TYPE) + J.jstrs(getCacheType_0().toString_0()))
+    return (J.jstrs(POOL_TYPE) + J.jstrs(J.d_toString_0(getCacheType_0())))
 

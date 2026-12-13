@@ -33,15 +33,15 @@ func setLicenseId_1(value):
 
 func clearServers_0():
     self.serverVector = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setServer_2(value, index):
     self.serverVector.addAt_2(index, value)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addServer_1(value):
     self.serverVector.add_1(value)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getServerList_0():
     return self.serverVector
@@ -49,5 +49,5 @@ func getServerList_0():
 func setServerList_1(servers):
     if J.jsame(DebugFactory.getInstance_0(), NoDebug.getInstance_0()):
         self.serverVector = servers
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

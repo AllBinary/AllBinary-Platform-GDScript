@@ -14,33 +14,33 @@ func jfields_CompoundIndexedAnimation():
 func jinit_CompoundIndexedAnimation_2(animationInterfaceArray, animationBehavior):
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_CompoundIndexedAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.animationInterfaceArray = animationInterfaceArray
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(J.jlen(self.animationInterfaceArray))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setFrame_1(index):
     var indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     indexedAnimation.setFrame_1(index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getFrame_0():
     var indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return indexedAnimation.getFrame_0()
 
 func getSize_0():
     var indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return indexedAnimation.getSize_0()
 
 func previousFrame_0():
     var indexedAnimation = self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     indexedAnimation.previousFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setSequence_1(sequence):
     pass
@@ -50,42 +50,42 @@ func getSequence_0():
 
 func nextFrame_0():
     self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()].nextFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, x, y):
     self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()].paintXY_3(graphics, x, y)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreedXYZ_4(graphics, x, y, z):
     self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()].paintThreedXYZ_4(graphics, x, y, z)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getCurrentAnimation_0():
     return self.animationInterfaceArray[self.circularIndexUtil.getIndex_0()]
 
 func nextAnimation_0():
     var frame = getFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setFrame_1(frame)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousAnimation_0():
     var frame = getFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.previous_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setFrame_1(frame)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setAnimation_1(index):
     var frame = getFrame_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.setIndex_1(index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setFrame_1(frame)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAnimationInterfaceArray_0():
     return self.animationInterfaceArray
@@ -106,6 +106,6 @@ func set_1(gl):
             var jtemp1 = index
             if not ((jtemp1 >= 0)): break
             self.animationInterfaceArray[index].set_1(gl)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

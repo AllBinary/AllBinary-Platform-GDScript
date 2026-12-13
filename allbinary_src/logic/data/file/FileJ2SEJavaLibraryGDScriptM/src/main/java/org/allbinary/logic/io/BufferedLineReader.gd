@@ -14,7 +14,7 @@ func jinit_BufferedLineReader_1(file):
     super.jinit_JObject_0()
     self.jfields_BufferedLineReader()
     self.tmpIn = BufferedReader.new().jinit_BufferedReader_1(FileReader.new().jinit_FileReader_1(AbFileNativeUtil.get_1(file)))
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func readUpToLines_1(readAheadIndex):

@@ -15,7 +15,7 @@ func jfields_ImageAnimation():
 func jinit_ImageAnimation_2(image, animationBehavior):
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_ImageAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.image = image
     return self
 
@@ -45,16 +45,16 @@ func getSequence_0():
 
 func paintXY_3(graphics, x, y):
     graphics.drawImage_4(self.image, x, y, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getImage_0():
     return self.image
 
 func close_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func finalize_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

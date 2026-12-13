@@ -33,15 +33,15 @@ func setLicenseId_1(value):
 
 func clearServers_0():
     self.serverList.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setServer_2(value, index):
     self.serverList.addAt_2(index, value)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addServer_1(value):
     self.serverList.add_1(value)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getServerList_0():
     return self.serverList
@@ -49,5 +49,5 @@ func getServerList_0():
 func setServerList_1(servers):
     if J.jsame(DebugFactory.getInstance_0(), NoDebug.getInstance_0()):
         self.serverList = servers
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -17,12 +17,12 @@ func jinit_Line_2(p1, p2):
     super.jinit_JObject_0()
     self.jfields_Line()
     self.p1 = PointFactory.getInstance_0().ZERO_ZERO
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.p2 = self.p1
     setP1_1(p1)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setP2_1(p2)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getGradient_0():
@@ -30,9 +30,9 @@ func getGradient_0():
 
 func update_0():
     self.deltaX = (float(getP1_0().getX_0()) - float(getP2_0().getX_0()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.deltaY = (float(getP1_0().getY_0()) - float(getP2_0().getY_0()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDeltaX_0():
     return self.deltaX
@@ -49,10 +49,10 @@ func getP2_0():
 func setP1_1(p1):
     self.p1 = p1
     update_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setP2_1(p2):
     self.p2 = p2
     update_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

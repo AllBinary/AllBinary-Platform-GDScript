@@ -32,60 +32,60 @@ func jinit_LayerPartialCellPositionsUtil_0():
 
 func getAll_3(geographicMapInterface, layerInterface, reusableList):
     reusableList.clear_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), layerInterface.getYP_0())
-    if JThrowable.pending != null: return J.jnil()
-    var topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), layerInterface.getYP_0())
-    if JThrowable.pending != null: return J.jnil()
-    var bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), J.jint(layerInterface.getYP_0() + layerInterface.getHeight_0()))
-    if JThrowable.pending != null: return J.jnil()
-    var bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(layerInterface.getXP_0() + layerInterface.getWidth_0()), J.jint(layerInterface.getYP_0() + layerInterface.getHeight_0()))
-    if JThrowable.pending != null: return J.jnil()
-    if not J.jsame(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int(layerInterface.getXP_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), layerInterface.getYP_0())
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(layerInterface.getXP_0(), (((int(layerInterface.getYP_0() + layerInterface.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int(layerInterface.getXP_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(layerInterface.getYP_0() + layerInterface.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if not J.jsame(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
         reusableList.add_1(topLeftGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(topRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and not J.jsame(topLeftGeographicMapCellPosition, topRightGeographicMapCellPosition)):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(topRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and not J.jsame(topLeftGeographicMapCellPosition, topRightGeographicMapCellPosition)):
         reusableList.add_1(topRightGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(bottomLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and (not reusableList.contains_1(bottomLeftGeographicMapCellPosition))):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(bottomLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and (not reusableList.contains_1(bottomLeftGeographicMapCellPosition))):
         reusableList.add_1(bottomLeftGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(bottomRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and (not reusableList.contains_1(bottomRightGeographicMapCellPosition))):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(bottomRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and (not reusableList.contains_1(bottomRightGeographicMapCellPosition))):
         reusableList.add_1(bottomRightGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return reusableList
 
 func getAllDXY_5(geographicMapInterface, layerInterface, dx, dy, reusableList):
     reusableList.clear_0()
-    if JThrowable.pending != null: return J.jnil()
-    var topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(layerInterface.getXP_0() + dx), J.jint(layerInterface.getYP_0() + dy))
-    if JThrowable.pending != null: return J.jnil()
-    var topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(J.jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), J.jint(layerInterface.getYP_0() + dy))
-    if JThrowable.pending != null: return J.jnil()
-    var bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(layerInterface.getXP_0() + dx), J.jint(J.jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy))
-    if JThrowable.pending != null: return J.jnil()
-    var bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(J.jint(J.jint(layerInterface.getXP_0() + layerInterface.getWidth_0()) + dx), J.jint(J.jint(layerInterface.getYP_0() + layerInterface.getHeight_0()) + dy))
-    if JThrowable.pending != null: return J.jnil()
-    if not J.jsame(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var topLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int(layerInterface.getXP_0() + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(layerInterface.getYP_0() + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var topRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int((((int(layerInterface.getXP_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(layerInterface.getYP_0() + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var bottomLeftGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int(layerInterface.getXP_0() + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int((((int(layerInterface.getYP_0() + layerInterface.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    var bottomRightGeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2((((int((((int(layerInterface.getXP_0() + layerInterface.getWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + dx) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int((((int(layerInterface.getYP_0() + layerInterface.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + dy) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if not J.jsame(topLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
         reusableList.add_1(topLeftGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(topRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and not J.jsame(topLeftGeographicMapCellPosition, topRightGeographicMapCellPosition)):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(topRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and not J.jsame(topLeftGeographicMapCellPosition, topRightGeographicMapCellPosition)):
         reusableList.add_1(topRightGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(bottomLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and (not reusableList.contains_1(bottomLeftGeographicMapCellPosition))):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(bottomLeftGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and (not reusableList.contains_1(bottomLeftGeographicMapCellPosition))):
         reusableList.add_1(bottomLeftGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
-    if (not J.jsame(bottomRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and (not reusableList.contains_1(bottomRightGeographicMapCellPosition))):
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (not J.jsame(bottomRightGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and (not reusableList.contains_1(bottomRightGeographicMapCellPosition))):
         reusableList.add_1(bottomRightGeographicMapCellPosition)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return reusableList
 
 static func getInstance_0():

@@ -37,7 +37,7 @@ static func jclinit_GameInfo():
     if jclinitstate_GameInfo:
         return
     jclinitstate_GameInfo = true
-    NONE = GameInfo.new().jinit_GameInfo_5(GameTypeFactory.getInstance_0().NONE, GameMode.jget_NONE(), PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, J.jint(-1), J.jint(-1))
+    NONE = GameInfo.new().jinit_GameInfo_5(GameTypeFactory.getInstance_0().NONE, GameMode.jget_NONE(), PlayerTypesFactory.getInstance_0().PLAYER_TYPE_ONE, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func jfields_GameInfo():
     self.logUtil = LogUtil.getInstance_0()
@@ -51,7 +51,7 @@ func jinit_GameInfo_5(gameType, gameMode, playerType, highestLevel, currentLevel
     self.gameType = gameType
     self.gameMode = gameMode
     setHighestLevel_1(highestLevel)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.currentLevel = currentLevel
     self.playerType = playerType
     return self
@@ -76,85 +76,85 @@ func getCurrentLevel_0():
 
 func setCurrentLevel_1(currentLevel):
     self.currentLevel = currentLevel
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(self.NEW_LEVEL).appendint_1(getCurrentLevel_0()).toString_0(), self, self.SET_CURRENT_LEVEL)
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.NEW_LEVEL).appendint_1(getCurrentLevel_0())), self, self.SET_CURRENT_LEVEL)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextGameLevel_0():
     if (getCurrentLevel_0() < getHighestLevel_0()):
         self.currentLevel = J.jint(self.currentLevel + 1)
-    if JThrowable.pending != null: return
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().NEXT).append_1(CommonSeps.getInstance_0().SPACE).append_1(self.NEW_LEVEL).appendint_1(getCurrentLevel_0()).toString_0(), self, self.NEXT_GAME_LEVEL)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().NEXT).append_1(CommonSeps.getInstance_0().SPACE).append_1(self.NEW_LEVEL).appendint_1(getCurrentLevel_0())), self, self.NEXT_GAME_LEVEL)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousGameLevel_0():
     if (getCurrentLevel_0() > 1):
         self.currentLevel = J.jint(self.currentLevel - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isLastLevel_0():
     if (getCurrentLevel_0() >= getHighestLevel_0()):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func toHashtable_0():
     var hashtable = StdUtil.getInstance_0().createHashtable_0()
-    if JThrowable.pending != null: return J.jnil()
-    hashtable.put_2(self.gameInfoData.GAME_TYPE, getGameType_0().toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    hashtable.put_2(self.gameInfoData.GAME_MODE, self.gameMode.toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    hashtable.put_2(self.gameInfoData.PLAYER_TYPE, self.playerType.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    hashtable.put_2(self.gameInfoData.GAME_TYPE, J.d_toString_0(getGameType_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    hashtable.put_2(self.gameInfoData.GAME_MODE, J.d_toString_0(self.gameMode))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    hashtable.put_2(self.gameInfoData.PLAYER_TYPE, J.d_toString_0(self.playerType))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     hashtable.put_2(self.gameInfoData.HIGHEST_LEVEL, Integer.toString_1(getHighestLevel_0()))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     hashtable.put_2(self.gameInfoData.CURRENT_LEVEL, Integer.toString_1(self.currentLevel))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return hashtable
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.gameInfoData.GAME_TYPE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.EQUALS)
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(getGameType_0().toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(getGameType_0()))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.COMMA_SEP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.gameInfoData.GAME_MODE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.EQUALS)
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.gameMode.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.gameMode))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.COMMA_SEP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.gameInfoData.PLAYER_TYPE)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.EQUALS)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(StringUtil.getInstance_0().toString_1(self.playerType))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.COMMA_SEP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.gameInfoData.HIGHEST_LEVEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.EQUALS)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(getHighestLevel_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.COMMA_SEP)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(self.gameInfoData.CURRENT_LEVEL)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(commonSeps.EQUALS)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(self.currentLevel)
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

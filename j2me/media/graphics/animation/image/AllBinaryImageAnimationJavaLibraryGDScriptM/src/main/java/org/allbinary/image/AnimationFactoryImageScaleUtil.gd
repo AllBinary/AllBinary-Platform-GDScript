@@ -47,19 +47,19 @@ func createImage_5(image, width, height, scaleWidth, scaleHeight):
             var scaledWidth = J.jd2i((J.jtofloat(scaleX * J.jtofloat(width))))
             var scaledHeight = J.jd2i((J.jtofloat(scaleY * J.jtofloat(height))))
             scaledImage = self.imageScaleUtil.scale_3(image, scaledWidth, scaledHeight)
-            if JThrowable.pending != null: return J.jnil()
-        if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         scaledImage = image
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return scaledImage
 
 func processAdjust_1(baseImageAnimationFactory):
     var scaleProperties = baseImageAnimationFactory.getScalePropertiesP_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if ((scaleProperties.scaleWidth != 0) and (scaleProperties.scaleHeight != 0)):
         var animationFactoryInitializationVisitor = baseImageAnimationFactory.getAnimationFactoryInitializationVisitorP_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         var scaleX = J.jtofloat((J.jtofloat(scaleProperties.scaleWidth)) / (J.jtofloat(animationFactoryInitializationVisitor.width)))
         var scaleY = J.jtofloat((J.jtofloat(scaleProperties.scaleHeight)) / (J.jtofloat(animationFactoryInitializationVisitor.height)))
         if ((((scaleX == 1.0) and (scaleY == 1.0))) or (((scaleX == 0.0) or (scaleY == 0.0)))):
@@ -69,5 +69,5 @@ func processAdjust_1(baseImageAnimationFactory):
             animationFactoryInitializationVisitor.dy = J.jd2i((J.jtofloat(J.jtofloat(animationFactoryInitializationVisitor.originalDy) * scaleY)))
     else:
         pass
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

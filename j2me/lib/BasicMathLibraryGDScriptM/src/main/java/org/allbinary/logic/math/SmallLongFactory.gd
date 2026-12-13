@@ -29,8 +29,8 @@ static func jclinit_SmallLongFactory():
     instance = SmallLongFactory.new().jinit_SmallLongFactory_0()
 
 func jfields_SmallLongFactory():
-    self.INTEGER_ARRAY = J.jnewarray(J.jint(self.NEGATIVE_MAX + self.POSITIVE_MAX), null)
-    self.STRING_ARRAY = J.jnewarray(J.jint(self.NEGATIVE_MAX + self.POSITIVE_MAX), null)
+    self.INTEGER_ARRAY = J.jnewarray((((int(self.NEGATIVE_MAX + self.POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), null)
+    self.STRING_ARRAY = J.jnewarray((((int(self.NEGATIVE_MAX + self.POSITIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), null)
     return self
 
 static func getInstance_0():
@@ -39,19 +39,19 @@ static func getInstance_0():
 
 func initWithRange_2(value, negativeValue):
     if true:
-        var index = J.jint(value - 1)
+        var index = (((int(value - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= self.lastMin):
-            self.INTEGER_ARRAY[J.jint(index + self.NEGATIVE_MAX)] = index
-            if JThrowable.pending != null: return
+            self.INTEGER_ARRAY[(((int(index + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = index
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(negativeValue - 1)
+        var index = (((int(negativeValue - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= self.lastNegativeMin):
-            self.INTEGER_ARRAY[index] = J.jint(-index)
-            if JThrowable.pending != null: return
+            self.INTEGER_ARRAY[index] = (((int(-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (self.lastMin < value):
         self.lastMin = value
         self.MIN = value
@@ -62,23 +62,23 @@ func init_0():
     if (self.INTEGER_ARRAY[0] == null):
         if ((self.lastMin < self.POSITIVE_MAX) or (self.lastNegativeMin < self.NEGATIVE_MAX)):
             if true:
-                var index = J.jint(self.POSITIVE_MAX - 1)
+                var index = (((int(self.POSITIVE_MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 while (index >= self.lastMin):
-                    self.INTEGER_ARRAY[J.jint(index + self.NEGATIVE_MAX)] = index
-                    if JThrowable.pending != null: return
+                    self.INTEGER_ARRAY[(((int(index + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] = index
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index = J.jint(index - 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             if true:
-                var index = J.jint(self.NEGATIVE_MAX - 1)
+                var index = (((int(self.NEGATIVE_MAX - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                 while (index >= self.lastNegativeMin):
-                    self.INTEGER_ARRAY[index] = J.jint(-index)
-                    if JThrowable.pending != null: return
+                    self.INTEGER_ARRAY[index] = (((int(-index) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    if JThrowable.any_pending and JThrowable.pending != null: return
                     index = J.jint(index - 1)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.lastMin = self.POSITIVE_MAX
             self.lastNegativeMin = self.NEGATIVE_MAX
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func jinit_SmallLongFactory_0():
     jclinit_SmallLongFactory()
@@ -88,15 +88,15 @@ func jinit_SmallLongFactory_0():
     return self
 
 func getInstanceNoThrow_1(index):
-    if ((index + self.NEGATIVE_MAX) > J.jint(J.jlen(self.INTEGER_ARRAY) - 1)):
-        return self.INTEGER_ARRAY[J.jint(J.jint(-1) + self.NEGATIVE_MAX)]
-    return self.INTEGER_ARRAY[J.jint((J.jint(index)) + self.NEGATIVE_MAX)]
+    if ((index + self.NEGATIVE_MAX) > (((int(J.jlen(self.INTEGER_ARRAY) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        return self.INTEGER_ARRAY[(((int((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
+    return self.INTEGER_ARRAY[(((int((J.jd2i(index)) + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)]
 
 func getString_1(index):
-    var i = J.jint(index + self.NEGATIVE_MAX)
+    var i = (((int(index + self.NEGATIVE_MAX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if (self.STRING_ARRAY[i] == null):
         self.STRING_ARRAY[i] = J.d_toString_0(self.INTEGER_ARRAY[i])
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.STRING_ARRAY[i]
 

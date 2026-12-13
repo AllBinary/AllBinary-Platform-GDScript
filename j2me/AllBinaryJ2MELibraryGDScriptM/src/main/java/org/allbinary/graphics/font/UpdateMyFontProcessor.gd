@@ -18,5 +18,5 @@ func jinit_UpdateMyFontProcessor_1(keyValueDrawCharArray):
 
 func process_1(graphics):
     self.updateMeasurementProcessor.updateMeasurement_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -26,9 +26,9 @@ func visit_1(boundsVisitorInterface):
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onBoundsChangeEvent_1(boundsChangeEvent):
     self.rectangle = boundsChangeEvent.getRectangle_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

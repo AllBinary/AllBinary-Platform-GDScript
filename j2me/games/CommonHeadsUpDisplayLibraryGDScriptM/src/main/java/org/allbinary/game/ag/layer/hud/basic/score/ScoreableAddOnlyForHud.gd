@@ -13,10 +13,10 @@ func jfields_ScoreableAddOnlyForHud():
 func jinit_ScoreableAddOnlyForHud_1(scoreVectorGraphic):
     super.jinit_Scoreable_1(0)
     self.jfields_ScoreableAddOnlyForHud()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.scoreHudWidget = scoreVectorGraphic
     getScoreHudWidget_0().set_1(0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func removePoints_1(points):
@@ -24,9 +24,9 @@ func removePoints_1(points):
 
 func addPoints_1(points):
     super.addPoints_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     getScoreHudWidget_0().add_1(points)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getScoreHudWidget_0():
     return self.scoreHudWidget

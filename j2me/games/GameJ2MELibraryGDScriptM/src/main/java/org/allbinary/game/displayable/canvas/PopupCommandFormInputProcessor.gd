@@ -12,7 +12,7 @@ func jfields_PopupCommandFormInputProcessor():
 func jinit_PopupCommandFormInputProcessor_5(gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor):
     super.jinit_CommandFormInputProcessor_4(gameKeyEventList, playerInputId, gameCanvas, form)
     self.jfields_PopupCommandFormInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processInput_1(key):
@@ -20,5 +20,5 @@ func processInput_1(key):
 
 func processMotionInput_1(motionGestureEvent):
     super.processMotionInput_1(motionGestureEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

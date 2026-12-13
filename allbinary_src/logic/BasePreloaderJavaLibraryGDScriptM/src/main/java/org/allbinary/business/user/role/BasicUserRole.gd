@@ -16,7 +16,7 @@ func jfields_BasicUserRole():
 
 func jinit_BasicUserRole_4(aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout):
     self.jinit_BasicUserRole_5(aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func jinit_BasicUserRole_5(aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout):
@@ -28,7 +28,7 @@ func jinit_BasicUserRole_5(aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, 
     self.sessionTimeout = aSessionTimeout
     self.sessionInactivityTimeout = aSessionInactivityTimeout
     BasicUserRoles.getInstance_0().roleVector.add_1(self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getRoleId_0():
@@ -46,7 +46,7 @@ func getSessionInactivityTimeout_0():
 func equals_1(basicUserRole):
     if (getRoleId_0() == basicUserRole.getRoleId_0()):
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     return false
 
 func toString_0():

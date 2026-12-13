@@ -41,7 +41,7 @@ static func getInstance_0():
 
 func getInstanceForDevice_1(deviceId):
     var playerInputId = self.playerInputIdFactory.getPlayerForDevice_1(deviceId)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return UpKeyEventHandler.instanceArray[playerInputId]
 
 func getInstanceForPlayer_1(playerInputId):
@@ -56,34 +56,34 @@ func jinit_UpKeyEventHandler_0():
 
 func removeAllListeners_0():
     super.removeAllListeners_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(J.jlen(UpKeyEventHandler.instanceArray) - 1)
+        var index = (((int(J.jlen(UpKeyEventHandler.instanceArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             UpKeyEventHandler.instanceArray[index].removeAllListeners_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListenerSingleThreaded_1(eventListenerInterface):
     super.removeListenerSingleThreaded_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(J.jlen(UpKeyEventHandler.instanceArray) - 1)
+        var index = (((int(J.jlen(UpKeyEventHandler.instanceArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             UpKeyEventHandler.instanceArray[index].removeListenerSingleThreaded_1(eventListenerInterface)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
     super.removeListener_1(eventListenerInterface)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jint(J.jlen(UpKeyEventHandler.instanceArray) - 1)
+        var index = (((int(J.jlen(UpKeyEventHandler.instanceArray) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             UpKeyEventHandler.instanceArray[index].removeListener_1(eventListenerInterface)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -15,7 +15,7 @@ func jfields_ImageBaseRotationAnimation():
 func jinit_ImageBaseRotationAnimation_4(image, angleInfo, totalAngle, animationBehavior):
     super.jinit_RotationAnimation_3(angleInfo, CircularIndexUtil.createInstance_1(J.jdiv(totalAngle, angleInfo.getAngleIncrementInfo_0().getAngleIncrement_0())), animationBehavior)
     self.jfields_ImageBaseRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.image = image
     return self
 
@@ -30,7 +30,7 @@ func getSequence_0():
 
 func paintXY_3(graphics, x, y):
     graphics.drawImage_4(self.image, x, y, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getImage_0():
     return self.image
@@ -43,9 +43,9 @@ func getHeight_0():
 
 func close_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func finalize_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

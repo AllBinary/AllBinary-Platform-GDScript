@@ -37,6 +37,6 @@ func jinit_NullRTSGameLayerPositionFinder_0():
 
 func getLayerInterface_1(geographicMapCellPosition):
     var layerInterface = DropCellPositionHistory.getInstance_0().getLayerInterface_1(geographicMapCellPosition)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return layerInterface
 

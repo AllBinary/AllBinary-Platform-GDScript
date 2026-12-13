@@ -17,9 +17,9 @@ func jinit_GameInputMapping_2(name, gameKey):
     super.jinit_JObject_0()
     self.jfields_GameInputMapping()
     setName_1(name)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setGameKey_1(gameKey)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setGameKey_1(gameKey):

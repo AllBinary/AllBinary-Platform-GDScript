@@ -33,9 +33,9 @@ static func jclinit_RaceTrackGeographicMapCellTypeFactory():
     instanceC = RaceTrackGeographicMapCellTypeFactory.new().jinit_RaceTrackGeographicMapCellTypeFactory_0()
 
 func jfields_RaceTrackGeographicMapCellTypeFactory():
-    self.EMPTY_CELL_TYPE = GeographicMapCellType.new().jinit_GeographicMapCellType_2(0, J.jint(-1))
+    self.EMPTY_CELL_TYPE = GeographicMapCellType.new().jinit_GeographicMapCellType_2(0, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
-    self.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE()
+    self.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
     return self
 
 static func getInstance_0():
@@ -47,7 +47,7 @@ func jinit_RaceTrackGeographicMapCellTypeFactory_0():
     super.jinit_GeographicMapCellTypeFactory_0()
     self.jfields_RaceTrackGeographicMapCellTypeFactory()
     var raceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
     self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
     self.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.TOP_LEFT_TURN_ROAD_CELL_TYPE

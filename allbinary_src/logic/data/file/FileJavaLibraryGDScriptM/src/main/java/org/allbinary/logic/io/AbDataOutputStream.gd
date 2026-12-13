@@ -12,6 +12,6 @@ func jfields_AbDataOutputStream():
 func jinit_AbDataOutputStream_1(out):
     super.jinit_DataOutputStream_1(out)
     self.jfields_AbDataOutputStream()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

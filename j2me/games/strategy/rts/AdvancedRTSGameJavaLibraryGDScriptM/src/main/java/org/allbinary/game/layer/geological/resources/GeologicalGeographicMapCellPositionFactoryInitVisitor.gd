@@ -17,5 +17,5 @@ func jinit_GeologicalGeographicMapCellPositionFactoryInitVisitor_0():
 func visit_2(tiledLayer, cellPosition):
     var geologicalGeographicMapCellPosition = (cellPosition)
     geologicalGeographicMapCellPosition.getGeologicalResource_0().init_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

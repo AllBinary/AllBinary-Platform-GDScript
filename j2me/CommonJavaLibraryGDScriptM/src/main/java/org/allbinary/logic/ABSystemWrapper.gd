@@ -36,7 +36,7 @@ static func getInstance_0():
 
 func arraycopy_5(src, srcPos, dest, destPos, length):
     System.arraycopy_5(src, srcPos, dest, destPos, length)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func currentTimeMillis_0():
     return System.currentTimeMillis_0()

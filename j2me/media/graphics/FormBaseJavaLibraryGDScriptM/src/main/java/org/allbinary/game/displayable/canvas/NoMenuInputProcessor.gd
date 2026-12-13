@@ -30,9 +30,9 @@ static func getInstance_0():
 
 func jinit_NoMenuInputProcessor_0():
     jclinit_NoMenuInputProcessor()
-    super.jinit_BasicMenuInputProcessor_3(BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), J.jint(-1), NullCanvas.jget_NULL_CANVAS())
+    super.jinit_BasicMenuInputProcessor_3(BasicArrayListUtil.getInstance_0().getImmutableInstance_0(), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), NullCanvas.jget_NULL_CANVAS())
     self.jfields_NoMenuInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func onDownGameKeyEvent_1(gameKeyEvent):

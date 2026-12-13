@@ -12,10 +12,10 @@ func jfields_SpecialAnalogDownGameInputProcessor():
 func jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer):
     super.jinit_SpecialGameInputProcessor_1(collidableDestroyableDamageableLayer)
     self.jfields_SpecialAnalogDownGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processAnalog_3(allbinaryLayerManager, gameKeyEvent, yAnalogValue):
     self.collidableDestroyableDamageableLayer.downAnalog_1(yAnalogValue)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

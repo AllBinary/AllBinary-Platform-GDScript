@@ -38,10 +38,10 @@ func getAnimationFactory_2(basicGameResources, basicColor):
     var animationInterfaceFactoryInterface = null
     if J.jsame(basicColor, BasicColorFactory.getInstance_0().RED):
         animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(basicGameResources.RESOURCE)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
         animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return animationInterfaceFactoryInterface
 

@@ -12,6 +12,6 @@ func jfields_OpenGLFeature():
 func jinit_OpenGLFeature_1(name):
     super.jinit_Feature_1(name)
     self.jfields_OpenGLFeature()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

@@ -13,7 +13,7 @@ func jfields_CommandTextItem():
 func jinit_CommandTextItem_5(command, layout, altText, backgroundBasicColor, foregroundBasicColor):
     super.jinit_ABTextItem_5(command.getLabel_0(), layout, altText, backgroundBasicColor, foregroundBasicColor)
     self.jfields_CommandTextItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.command = command
     return self
 

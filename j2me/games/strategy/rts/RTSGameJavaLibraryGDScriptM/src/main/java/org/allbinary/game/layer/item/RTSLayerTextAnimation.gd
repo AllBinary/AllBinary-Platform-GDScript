@@ -23,19 +23,19 @@ func jinit_RTSLayerTextAnimation_2(text, image):
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.fontHeight = font.getHeight_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintXY_3(graphics, x, y):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     super.paintXY_3(graphics, x, y)
-    if JThrowable.pending != null: return
-    var adjustedCostY = J.jint(self.image.getHeight_0() - self.fontHeight)
-    if JThrowable.pending != null: return
-    graphics.drawString_4(self.text, x, J.jint(y + adjustedCostY), 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    var adjustedCostY = (((int(self.image.getHeight_0() - self.fontHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(self.text, x, (((int(y + adjustedCostY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

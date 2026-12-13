@@ -13,7 +13,7 @@ func jfields_GameFeatureEvent():
 func jinit_GameFeatureEvent_2(anyType, whatChanged):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_GameFeatureEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.whatChanged = whatChanged
     return self
 

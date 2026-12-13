@@ -39,56 +39,56 @@ static func getInstance_0():
 
 func logError_1(gl):
     var error = gl.glGetError_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (error != GL10.jget_GL_NO_ERROR()):
         var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(OpenGLStrings.getInstance_0().GL_ERROR_LABEL)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendint_1(error)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (error == 1281):
             stringBuffer.append_1(self.MAX_TEXTURE)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var maxTextureSize = J.jnewarray(1, 0)
             gl.glGetIntegerv_3(GL10.jget_GL_MAX_TEXTURE_SIZE(), maxTextureSize, 0)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             stringBuffer.appendint_1(maxTextureSize[0])
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (error == 1280):
-            PreLogUtil.put_3(stringBuffer.toString_0(), self, OpenGLStrings.getInstance_0().SET)
-            if JThrowable.pending != null: return
+            PreLogUtil.put_3(J.d_toString_0(stringBuffer), self, OpenGLStrings.getInstance_0().SET)
+            if JThrowable.any_pending and JThrowable.pending != null: return
         else:
-            ForcedLogUtil.log_2(stringBuffer.toString_0(), self)
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            ForcedLogUtil.log_2(J.d_toString_0(stringBuffer), self)
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func logError_2(gl, image):
     var error = gl.glGetError_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (error != GL10.jget_GL_NO_ERROR()):
         var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(OpenGLStrings.getInstance_0().GL_ERROR_LABEL)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendint_1(error)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         if (error == 1281):
             stringBuffer.append_1(self.MAX_TEXTURE)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             var maxTextureSize = J.jnewarray(1, 0)
             gl.glGetIntegerv_3(GL10.jget_GL_MAX_TEXTURE_SIZE(), maxTextureSize, 0)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             stringBuffer.appendint_1(maxTextureSize[0])
-            if JThrowable.pending != null: return
-        if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(self.IMAGE)
-        if JThrowable.pending != null: return
-        stringBuffer.append_1(image.toString_0())
-        if JThrowable.pending != null: return
-        PreLogUtil.put_3(stringBuffer.toString_0(), self, self.LOG_ERROR)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        stringBuffer.append_1(J.d_toString_0(image))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+        PreLogUtil.put_3(J.d_toString_0(stringBuffer), self, self.LOG_ERROR)
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

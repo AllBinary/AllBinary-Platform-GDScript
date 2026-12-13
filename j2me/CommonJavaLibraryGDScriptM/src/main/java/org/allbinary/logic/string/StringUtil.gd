@@ -54,21 +54,21 @@ func getArrayInstance_0():
 func count_2(string, aChar):
     var count = 0
     var size = J.s_length_0(string)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if true:
         var index = 0
         while (index < size):
             if (J.s_charAt_1(string, index) == aChar):
                 count = J.jint(count + 1)
-            if JThrowable.pending != null: return 0
+            if JThrowable.any_pending and JThrowable.pending != null: return 0
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     return count
 
 func toString_1(anyType):
     if (anyType != null):
-        return anyType.toString_0()
+        return J.d_toString_0(anyType)
     else:
         return self.NULL_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

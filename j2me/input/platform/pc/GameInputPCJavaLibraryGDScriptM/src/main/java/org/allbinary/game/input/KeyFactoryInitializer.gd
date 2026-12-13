@@ -18,7 +18,7 @@ func jinit_KeyFactoryInitializer_0():
 
 func init_0():
     self.logUtil.putF_3(self.commonStrings.START, self, self.commonStrings.INIT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     SmallIntegerSingletonFactory.getInstance_0().initWithRange_2(0x2D0, 6)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

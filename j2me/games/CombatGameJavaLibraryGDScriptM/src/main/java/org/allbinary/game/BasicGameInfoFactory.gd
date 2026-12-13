@@ -50,5 +50,5 @@ func isPeaked_0():
         return false
 
 func howManyLeft_0():
-    return J.jint(self.total - self.currentDestroyIndex)
+    return (((int(self.total - self.currentDestroyIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

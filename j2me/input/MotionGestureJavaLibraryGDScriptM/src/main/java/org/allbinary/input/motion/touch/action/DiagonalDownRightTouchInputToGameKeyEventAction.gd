@@ -28,14 +28,14 @@ static func getInstance_0():
     jclinit_DiagonalDownRightTouchInputToGameKeyEventAction()
     if J.jsame(DiagonalDownRightTouchInputToGameKeyEventAction.instance, NullUtil.getInstance_0().NULL_OBJECT):
         DiagonalDownRightTouchInputToGameKeyEventAction.instance = DiagonalDownRightTouchInputToGameKeyEventAction.new().jinit_DiagonalDownRightTouchInputToGameKeyEventAction_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return DiagonalDownRightTouchInputToGameKeyEventAction.instance
 
 func jinit_DiagonalDownRightTouchInputToGameKeyEventAction_0():
     jclinit_DiagonalDownRightTouchInputToGameKeyEventAction()
     super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Diagonal Down Right Action", TouchMotionGestureFactory.getInstance_0().DIAGONAL_DOWN_RIGHT, PlatformInputMappingFactory.getInstance_0().getPersistentInputMappingInstance_0().getInputMapping_0())
     self.jfields_DiagonalDownRightTouchInputToGameKeyEventAction()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

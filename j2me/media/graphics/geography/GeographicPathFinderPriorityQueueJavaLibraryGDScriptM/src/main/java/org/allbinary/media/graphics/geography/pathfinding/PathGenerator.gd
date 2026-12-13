@@ -40,7 +40,7 @@ func init_2(geographicMapInterface, totalPaths):
 
 func getInstanceNoCache_3(geographicMapInterface, pathFindingInfo, totalPaths):
     var geographicMapCellPositionBasicArrayList = create_3(geographicMapInterface, pathFindingInfo, totalPaths)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapCellPositionBasicArrayList
 
 func createList_4(geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths):
@@ -49,24 +49,24 @@ func createList_4(geographicMapInterface, geographicMapCellHistory, pathFindingI
 
 func create_3(geographicMapInterface, pathFindingInfo, totalPaths):
     var startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicPathFinderInterface = pathFindingInfo.getPathFinder_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPath_3(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapCellPositionBasicArrayList
 
 func createN_4(geographicMapInterface, pathFindingInfo, totalPaths, multipassState):
     var startPathFindingNodeList = pathFindingInfo.getStartPathFindingNodeList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var endPathFindingNodeList = pathFindingInfo.getEndPathFindingNodeList_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicPathFinderInterface = pathFindingInfo.getPathFinder_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapCellPositionBasicArrayList = geographicPathFinderInterface.searchTotalPathN_4(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return geographicMapCellPositionBasicArrayList
 
 func isValid_2(pathList, geographicMapCellHistory):

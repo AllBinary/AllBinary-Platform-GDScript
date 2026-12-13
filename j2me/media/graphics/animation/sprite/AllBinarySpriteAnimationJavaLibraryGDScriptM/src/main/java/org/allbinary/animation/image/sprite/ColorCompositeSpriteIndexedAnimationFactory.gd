@@ -15,13 +15,13 @@ func jfields_ColorCompositeSpriteIndexedAnimationFactory():
 func jinit_ColorCompositeSpriteIndexedAnimationFactory_5(image, basicColorArray, width, height, animationBehaviorFactory):
     super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance_0(), width, height, 0, 0, animationBehaviorFactory)
     self.jfields_ColorCompositeSpriteIndexedAnimationFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.basicColorArray = basicColorArray
     return self
 
 func getInstance_1(instanceId):
     var sprite = self.animationFactorySpriteScaleUtil.createImage_5(getImage_0(), self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return SpriteIndexedAnimation.new().jinit_SpriteIndexedAnimation_4(sprite, getImage_0(), self.basicColorArray, self.animationBehaviorFactory.getOrCreateInstance_0())
 
 func getInstanceAnimation_1(animationInterface):

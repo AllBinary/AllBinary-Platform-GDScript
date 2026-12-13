@@ -15,12 +15,12 @@ func jfields_CharacterFrictionProperties():
 func jinit_CharacterFrictionProperties_3(airFriction, waterFriction, collisionFriction):
     super.jinit_FrictionProperties_0()
     self.jfields_CharacterFrictionProperties()
-    self.AIR_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - airFriction)
-    if JThrowable.pending != null: return self
-    self.COLLISION_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - collisionFriction)
-    if JThrowable.pending != null: return self
-    self.WATER_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - waterFriction)
-    if JThrowable.pending != null: return self
+    self.AIR_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - airFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.COLLISION_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - collisionFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.WATER_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - waterFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getWATER_FRICTION_NOMINATOR_0():

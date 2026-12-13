@@ -16,14 +16,14 @@ func jfields_VehicleFrictionProperties():
 func jinit_VehicleFrictionProperties_4(tireFriction, brakeFriction, airFriction, crashFriction):
     super.jinit_FrictionProperties_0()
     self.jfields_VehicleFrictionProperties()
-    self.TIRE_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - tireFriction)
-    if JThrowable.pending != null: return self
-    self.BRAKE_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - brakeFriction)
-    if JThrowable.pending != null: return self
-    self.AIR_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - airFriction)
-    if JThrowable.pending != null: return self
-    self.CRASH_FRICTION_NOMINATOR = J.jint(FrictionData.getFrictionDenominator_0() - crashFriction)
-    if JThrowable.pending != null: return self
+    self.TIRE_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - tireFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.BRAKE_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - brakeFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.AIR_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - airFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.CRASH_FRICTION_NOMINATOR = (((int(FrictionData.getFrictionDenominator_0() - crashFriction) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getTireFrictionNominator_0():

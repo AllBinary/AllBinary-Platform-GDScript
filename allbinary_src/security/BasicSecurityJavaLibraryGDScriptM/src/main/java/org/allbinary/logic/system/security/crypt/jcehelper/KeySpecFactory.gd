@@ -41,23 +41,27 @@ func jinit_KeySpecFactory_0():
 func getInstance_2(algorithm, keyData):
     while true:
         var tsUtil = TsUtil.getInstance_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         if (tsUtil.compareTo_2(algorithm, self.DES) == 0):
-            return DESKeySpec.new().jinit_DESKeySpec_1(keyData)
+            var jreturnN66729 = DESKeySpec.new().jinit_DESKeySpec_1(keyData)
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN66729
         elif (tsUtil.compareTo_2(algorithm, self.DESEDE) == 0):
-            return DESedeKeySpec.new().jinit_DESedeKeySpec_1(keyData)
+            var jreturnN66694 = DESedeKeySpec.new().jinit_DESedeKeySpec_1(keyData)
+            if JThrowable.any_pending and JThrowable.pending != null: break
+            return jreturnN66694
         else:
             JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
             break
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         PreLogUtil.putOE_4(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

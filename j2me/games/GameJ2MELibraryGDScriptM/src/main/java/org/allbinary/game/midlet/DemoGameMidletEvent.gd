@@ -13,13 +13,13 @@ func jfields_DemoGameMidletEvent():
 func jinit_DemoGameMidletEvent_2(anyType, demoGameMidletState):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_DemoGameMidletEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.demoGameMidletState = demoGameMidletState
     return self
 
 func init_1(anyType):
     setSource_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setDemoGameMidletState_1(demoGameMidletState):
     self.demoGameMidletState = demoGameMidletState

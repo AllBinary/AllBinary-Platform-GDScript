@@ -32,6 +32,6 @@ func jinit_TouchButtonReverseResource_0():
     jclinit_TouchButtonReverseResource()
     super.jinit_TouchButtonResource_2("/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
     self.jfields_TouchButtonReverseResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

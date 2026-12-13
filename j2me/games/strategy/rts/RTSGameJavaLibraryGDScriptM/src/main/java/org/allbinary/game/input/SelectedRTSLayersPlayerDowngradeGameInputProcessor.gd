@@ -12,10 +12,10 @@ func jfields_SelectedRTSLayersPlayerDowngradeGameInputProcessor():
 func jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(selectedRTSLayersPlayerGameInput):
     super.jinit_SelectedRTSLayersPlayerGameInputProcessor_1(selectedRTSLayersPlayerGameInput)
     self.jfields_SelectedRTSLayersPlayerDowngradeGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.selectedRTSLayersPlayerGameInput.downgrade_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

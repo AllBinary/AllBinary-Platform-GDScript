@@ -17,7 +17,7 @@ func jinit_CanvasUtil_0():
 
 static func getKeyName_1(key):
     var commonPhoneStrings = CommonPhoneStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (key == Canvas.jget_UP()):
         return commonPhoneStrings.UP
     elif (key == Canvas.jget_DOWN()):

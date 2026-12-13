@@ -42,71 +42,71 @@ func jinit_AbPathData_0():
 
 func getExtensionIndex_1(filePath):
     var indexOfFileExtensionDelmiter = J.s_lastIndexOf_1(filePath, self.EXTENSION_SEP)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     var indexOfLatDelimiter = J.s_lastIndexOf_1(filePath, self.SEPARATORCHAR)
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (indexOfFileExtensionDelmiter < 0):
-        return J.jint(-1)
+        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if (indexOfFileExtensionDelmiter < indexOfLatDelimiter):
-        return J.jint(-1)
+        return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     return indexOfFileExtensionDelmiter
 
 func getExtensionWithDot_1(filePath):
     var indexOfFileExtensionDelmiter = getExtensionIndex_1(filePath)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var extension = StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (indexOfFileExtensionDelmiter >= 0):
         extension = J.s_substring_1(filePath, indexOfFileExtensionDelmiter)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return extension
 
 func getExtension_1(filePath):
     var indexOfFileExtensionDelmiter = getExtensionIndex_1(filePath)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var extension = StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (indexOfFileExtensionDelmiter >= 0):
-        extension = J.s_substring_1(filePath, J.jint(indexOfFileExtensionDelmiter + 1))
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        extension = J.s_substring_1(filePath, (((int(indexOfFileExtensionDelmiter + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return extension
 
 func getNameFromPath_1(path):
     var endIndex = J.s_lastIndexOf_1(path, self.SEPARATORCHAR)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (endIndex < 0):
         endIndex = J.s_lastIndexOf_1(path, FilePathData.getInstance_0().SEPARATORCHAR)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (endIndex < 0):
         return path
-    if (J.s_length_0(path) == J.jint(endIndex + 1)):
+    if (J.s_length_0(path) == (((int(endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
         var categoryName = J.s_substring_2(path, 0, endIndex)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return getNameFromPath_1(categoryName)
     else:
-        var categoryName = J.s_substring_1(path, J.jint(endIndex + 1))
-        if JThrowable.pending != null: return J.jnil()
+        var categoryName = J.s_substring_1(path, (((int(endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return categoryName
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func removeNameFromPath_1(path):
     var endIndex = J.s_lastIndexOf_1(path, self.SEPARATORCHAR)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (endIndex < 0):
         endIndex = J.s_lastIndexOf_1(path, FilePathData.getInstance_0().SEPARATORCHAR)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (endIndex < 0):
         return StringUtil.getInstance_0().EMPTY_STRING
-    if JThrowable.pending != null: return J.jnil()
-    if (J.s_length_0(path) == J.jint(endIndex + 1)):
-        return removeNameFromPath_1(J.s_substring_2(path, 0, J.jint(endIndex - 1)))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if (J.s_length_0(path) == (((int(endIndex + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+        return removeNameFromPath_1(J.s_substring_2(path, 0, (((int(endIndex - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
     else:
         var pathWithoutName = J.s_substring_2(path, 0, endIndex)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return pathWithoutName
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 

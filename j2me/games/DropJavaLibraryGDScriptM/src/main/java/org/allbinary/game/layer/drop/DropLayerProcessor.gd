@@ -37,9 +37,9 @@ static func getInstance_0():
 
 func process_1(allBinaryLayerManager):
     var list = getList_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var size = list.size_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var layerInterface = null
     var dropLayerInterface = null
     if true:
@@ -48,11 +48,11 @@ func process_1(allBinaryLayerManager):
             layerInterface = list.objectArray[index]
             dropLayerInterface = layerInterface
             layerInterface = dropLayerInterface.getDroppedLayer_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             allBinaryLayerManager.append_1(layerInterface)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

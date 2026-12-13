@@ -28,7 +28,7 @@ func jinit_ErrorSound_0():
     jclinit_ErrorSound()
     super.jinit_CompositeSound_1("resource:/wav/error.wav")
     self.jfields_ErrorSound()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 static func getInstance_0():

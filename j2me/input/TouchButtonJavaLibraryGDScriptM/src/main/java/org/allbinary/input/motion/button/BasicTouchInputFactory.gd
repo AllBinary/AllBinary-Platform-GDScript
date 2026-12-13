@@ -46,8 +46,8 @@ static func getInstance_0():
     jclinit_BasicTouchInputFactory()
     if J.jsame(BasicTouchInputFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         BasicTouchInputFactory.instance = BasicTouchInputFactory.new().jinit_BasicTouchInputFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return BasicTouchInputFactory.instance
 
 func jinit_BasicTouchInputFactory_0():
@@ -55,84 +55,84 @@ func jinit_BasicTouchInputFactory_0():
     super.jinit_JObject_0()
     self.jfields_BasicTouchInputFactory()
     var MAX = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 41), "Button 7 - Testing Only May Cross Over Key Values")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 42), "Button 8 - Testing Only May Cross Over Key Values")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_SIX = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 30), "Button 6")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_FIVE = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 31), "Button 5")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_FOUR = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 32), "Button 4")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_THREE = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 33), "Button 3")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_TWO = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 34), "Button 2")
-    if JThrowable.pending != null: return self
-    self.SPECIAL_BUTTON_ONE = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 35), "Button 1")
-    if JThrowable.pending != null: return self
-    self.UP = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 36), "Up Button")
-    if JThrowable.pending != null: return self
-    self.LEFT = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 37), "Left Button")
-    if JThrowable.pending != null: return self
-    self.RIGHT = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 38), "Right Button")
-    if JThrowable.pending != null: return self
-    self.DOWN = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 39), "Down Button")
-    if JThrowable.pending != null: return self
-    self.NONE = TouchButtonInput.new().jinit_TouchButtonInput_2(J.jint(MAX - 40), "No Button")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 41) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 7 - Testing Only May Cross Over Key Values")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 42) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 8 - Testing Only May Cross Over Key Values")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_SIX = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 30) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 6")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_FIVE = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 31) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 5")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_FOUR = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 32) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 4")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_THREE = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 33) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 3")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_TWO = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 34) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 2")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.SPECIAL_BUTTON_ONE = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 35) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Button 1")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 36) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Button")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LEFT = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 37) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Left Button")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.RIGHT = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 38) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Right Button")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 39) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Down Button")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.NONE = TouchButtonInput.new().jinit_TouchButtonInput_2((((int(MAX - 40) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "No Button")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_1(inputToGameKeyMapping):
     if (not self.initialized):
         self.initialized = true
         self.list.add_1(self.UP)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.LEFT)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.RIGHT)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.DOWN)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_TWO)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_FOUR)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_THREE)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_ONE)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_FIVE)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_SIX)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_SIX)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_SEVEN_TESTING_ONLY)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.list.add_1(self.SPECIAL_BUTTON_EIGHT_TESTING_ONLY)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         updateAllFromList_2(self.list, inputToGameKeyMapping)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateAll_1(inputToGameKeyMapping):
     updateAllFromList_2(self.list, inputToGameKeyMapping)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateAllFromList_2(list, inputToGameKeyMapping):
-    self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).appendint_1(list.size_0()).toString_0(), self, "updateAll")
-    if JThrowable.pending != null: return
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(CommonLabels.getInstance_0().START_LABEL).appendint_1(list.size_0())), self, "updateAll")
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var touchButtonInput = null
     if true:
-        var index = J.jint(list.size_0() - 1)
+        var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             touchButtonInput = list.objectArray[index]
             touchButtonInput.update_1(inputToGameKeyMapping)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getList_0():
     return self.list

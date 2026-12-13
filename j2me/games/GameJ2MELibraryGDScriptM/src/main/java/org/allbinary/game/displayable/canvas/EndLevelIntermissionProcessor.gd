@@ -18,5 +18,5 @@ func jinit_EndLevelIntermissionProcessor_1(gameCanvas):
 
 func process_0():
     self.gameCanvas.processEndLevelIntermissionGameState_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

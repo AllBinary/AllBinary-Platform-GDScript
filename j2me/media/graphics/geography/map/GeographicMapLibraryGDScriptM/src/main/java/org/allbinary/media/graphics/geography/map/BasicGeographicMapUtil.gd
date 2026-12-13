@@ -49,16 +49,16 @@ func getBorderingRow_2(direction, oldGeographicMapCellPosition):
             return oldGeographicMapCellPosition.getRow_0()
         if jfall0 or jsw0 == 2:
             jfall0 = true
-            return J.jint(oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE)
+            return (oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE)
         if jfall0 or jsw0 == 3:
             jfall0 = true
-            return J.jint(oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE)
+            return (oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE)
         if jfall0 or not (jsw0 in [0, 1, 2, 3]):
             jfall0 = true
             JThrowable.jraise(Exception.new().jinit_Exception_1("Only Four Directions"))
             return 0
         break
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func getBorderingColumn_2(direction, oldGeographicMapCellPosition):
     var LOCATION_CHANGE = 1
@@ -67,10 +67,10 @@ func getBorderingColumn_2(direction, oldGeographicMapCellPosition):
     while true:
         if jfall1 or jsw1 == 0:
             jfall1 = true
-            return J.jint(oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE)
+            return (oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE)
         if jfall1 or jsw1 == 1:
             jfall1 = true
-            return J.jint(oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE)
+            return (oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE)
         if jfall1 or jsw1 == 2:
             jfall1 = true
             return oldGeographicMapCellPosition.getColumn_0()
@@ -82,17 +82,17 @@ func getBorderingColumn_2(direction, oldGeographicMapCellPosition):
             JThrowable.jraise(Exception.new().jinit_Exception_1("Only Four Directions"))
             return 0
         break
-    if JThrowable.pending != null: return 0
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
 
 func isSameCellPosition_2(fromGeographicMapCellPosition, toGeographicMapCellPosition):
     var fromColumn = fromGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var fromRow = fromGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var goColumn = toGeographicMapCellPosition.getColumn_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     var goRow = toGeographicMapCellPosition.getRow_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if ((fromColumn == goColumn) and (fromRow == goRow)):
         return true
     else:
@@ -107,7 +107,7 @@ func getAllBinaryTiledLayerArray_3(geographicMapInterfaceArray, tiledLayerArray,
     var size = J.jlen(geographicMapInterfaceArray)
     var count = 0
     if true:
-        var index = J.jint(size + startIndex)
+        var index = (((int(size + startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         var jfor0 = true
         while true:
             if jfor0:
@@ -121,8 +121,8 @@ func getAllBinaryTiledLayerArray_3(geographicMapInterfaceArray, tiledLayerArray,
             var jtemp1 = count
             count = J.jint(count + 1)
             tiledLayerArray[jtemp1] = geographicMapInterface.getAllBinaryTiledLayer_0()
-            if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return tiledLayerArray
 
 func move_3(geographicMapInterfaceArray, dx, dy):
@@ -141,8 +141,8 @@ func move_3(geographicMapInterfaceArray, dx, dy):
             if not ((jtemp4 >= 0)): break
             geographicMapInterface = geographicMapInterfaceArray[index]
             geographicMapInterface.getAllBinaryTiledLayer_0().moveDXY_2(dx, dy)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setPosition_3(geographicMapInterfaceArray, x, y):
     var geographicMapInterface = null
@@ -160,6 +160,6 @@ func setPosition_3(geographicMapInterfaceArray, x, y):
             if not ((jtemp7 >= 0)): break
             geographicMapInterface = geographicMapInterfaceArray[index]
             geographicMapInterface.getAllBinaryTiledLayer_0().setPosition_3(x, y, geographicMapInterface.getAllBinaryTiledLayer_0().getZP_0())
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

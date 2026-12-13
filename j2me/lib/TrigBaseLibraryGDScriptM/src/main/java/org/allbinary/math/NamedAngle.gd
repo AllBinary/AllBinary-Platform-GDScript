@@ -13,7 +13,7 @@ func jfields_NamedAngle():
 func jinit_NamedAngle_2(angle, name):
     super.jinit_Angle_1(angle)
     self.jfields_NamedAngle()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.name = name
     return self
 

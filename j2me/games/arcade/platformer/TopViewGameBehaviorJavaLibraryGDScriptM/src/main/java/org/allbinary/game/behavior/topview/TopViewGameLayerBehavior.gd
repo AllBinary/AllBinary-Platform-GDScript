@@ -27,9 +27,9 @@ func gravity_0():
 
 func land_1(velocityProperties):
     velocityProperties.getVelocityYBasicDecimalP_0().setint_1(0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     landReset_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func landReset_0():
     self.gravityActionIndex = 0
@@ -40,27 +40,27 @@ func landReset_0():
 func up_4(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier):
     if (not self.isJumpOver):
         if (self.gravityActionIndex < self.maxGravityActionIndex):
-            var acceleration2 = J.jint(J.jint(-acceleration.getForward_0()) * accelerationMultiplier)
-            if JThrowable.pending != null: return
+            var acceleration2 = (((int((((int(-acceleration.getForward_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) * accelerationMultiplier) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            if JThrowable.any_pending and JThrowable.pending != null: return
             velocityProperties.getVelocityYBasicDecimalP_0().addint_1(acceleration2)
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             velocityProperties.limitXYToForwardAndReverseMaxVelocity_0()
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             self.gravityActionIndex = J.jint(self.gravityActionIndex + 1)
         else:
             pass
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         pass
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if self.isJumpAction:
         jumpBehavior.process_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.isJumpAction = false
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func inputFrames_1(velocityProperties):
     if ((self.gravityActionIndex > 0) and (velocityProperties.getVelocityYBasicDecimalP_0().getUnscaled_0() > 0)):
         self.isJumpOver = true
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

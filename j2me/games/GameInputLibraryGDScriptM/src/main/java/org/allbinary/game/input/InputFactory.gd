@@ -40,8 +40,8 @@ static func getInstance_0():
     jclinit_InputFactory()
     if J.jsame(InputFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         InputFactory.instance = InputFactory.new().jinit_InputFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return InputFactory.instance
 
 func jinit_InputFactory_0():
@@ -61,11 +61,11 @@ func add_2(id, input):
 
 func getInstanceById_1(id):
     if (id < 0):
-        id = J.jint(-id)
+        id = (((int(-id) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if (id > J.jlen(self.inputIntegerArray)):
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Warning id: ").appendint_1(id).toString_0(), self, self.commonStrings.GET_INSTANCE)
-        if JThrowable.pending != null: return J.jnil()
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Warning id: ").appendint_1(id)), self, self.commonStrings.GET_INSTANCE)
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return self.NO_INPUT
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.inputIntegerArray[id]
 

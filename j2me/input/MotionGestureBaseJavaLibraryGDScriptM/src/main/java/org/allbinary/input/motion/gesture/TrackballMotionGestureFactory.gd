@@ -32,8 +32,8 @@ static func getInstance_0():
     jclinit_TrackballMotionGestureFactory()
     if J.jsame(TrackballMotionGestureFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         TrackballMotionGestureFactory.instance = TrackballMotionGestureFactory.new().jinit_TrackballMotionGestureFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return TrackballMotionGestureFactory.instance
 
 func jinit_TrackballMotionGestureFactory_0():
@@ -41,14 +41,14 @@ func jinit_TrackballMotionGestureFactory_0():
     super.jinit_JObject_0()
     self.jfields_TrackballMotionGestureFactory()
     var MAX = InputFactory.getInstance_0().MAX
-    if JThrowable.pending != null: return self
-    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 26), "L Trackball")
-    if JThrowable.pending != null: return self
-    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 27), "R Trackball")
-    if JThrowable.pending != null: return self
-    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 28), "Up Trackball")
-    if JThrowable.pending != null: return self
-    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2(J.jint(MAX - 29), "D Trackball")
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.LEFT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 26) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "L Trackball")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.RIGHT = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 27) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "R Trackball")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 28) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "Up Trackball")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN = MotionGestureInput.new().jinit_MotionGestureInput_2((((int(MAX - 29) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), "D Trackball")
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

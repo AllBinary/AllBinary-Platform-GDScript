@@ -19,9 +19,9 @@ static func log_2(message, anyType):
         JThrowable.jraise(Exception.new().jinit_Exception_1(message))
         break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         PreLogUtil.putOE_4(CommonStrings.getInstance_0().EXCEPTION, anyType, "log", e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

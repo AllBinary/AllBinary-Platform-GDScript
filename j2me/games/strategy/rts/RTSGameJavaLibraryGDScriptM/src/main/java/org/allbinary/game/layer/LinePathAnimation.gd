@@ -36,5 +36,5 @@ static func getInstance_0():
 
 func paint_4(graphics, point, nextPoint, tiledLayer):
     graphics.drawLine_4(nextPoint.getX_0(), nextPoint.getY_0(), point.getX_0(), point.getY_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

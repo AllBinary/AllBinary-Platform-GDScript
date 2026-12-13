@@ -42,11 +42,11 @@ func jfields_JOrientation():
 static func getInstance_3(yaw, pitch, roll):
     jclinit_JOrientation()
     JOrientation.SINGLETON.yaw.setint_1(yaw)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     JOrientation.SINGLETON.pitch.setint_1(pitch)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     JOrientation.SINGLETON.roll.setint_1(roll)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return JOrientation.SINGLETON
 
 func jinit_JOrientation_3(yaw, pitch, roll):
@@ -54,27 +54,27 @@ func jinit_JOrientation_3(yaw, pitch, roll):
     super.jinit_JObject_0()
     self.jfields_JOrientation()
     self.yaw.setint_1(yaw)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.pitch.setint_1(pitch)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.roll.setint_1(roll)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("Y: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.yaw.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.yaw))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" P: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.pitch.toString_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.pitch))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" R: ")
-    if JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.roll.toString_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    stringBuffer.append_1(J.d_toString_0(self.roll))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 

@@ -38,5 +38,5 @@ static func getInstance_0():
 
 func init_0():
     PreLogUtil.put_3("No Touch Button = No Compound Motion Gestures", self, self.commonStrings.INIT)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

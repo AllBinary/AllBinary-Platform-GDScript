@@ -12,7 +12,7 @@ func jfields_CollidableNeverCollideBehavior():
 func jinit_CollidableNeverCollideBehavior_1(isCollidable):
     super.jinit_CollidableBaseBehavior_1(isCollidable)
     self.jfields_CollidableNeverCollideBehavior()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isCollision_2(ownerLayer, allbinaryCollidableLayer):

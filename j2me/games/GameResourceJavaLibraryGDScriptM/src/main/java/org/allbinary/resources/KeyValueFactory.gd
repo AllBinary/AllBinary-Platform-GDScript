@@ -39,6 +39,6 @@ static func getInstance_0():
 func get_1(key):
     if (not self.MAP.containsKey_1(key)):
         return key
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return self.MAP.get_1(key)
 

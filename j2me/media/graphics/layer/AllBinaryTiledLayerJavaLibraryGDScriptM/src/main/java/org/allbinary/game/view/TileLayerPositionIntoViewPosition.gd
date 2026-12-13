@@ -14,7 +14,7 @@ func jfields_TileLayerPositionIntoViewPosition():
 func jinit_TileLayerPositionIntoViewPosition_0():
     super.jinit_ViewPosition_3(0, 0, 0)
     self.jfields_TileLayerPositionIntoViewPosition()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX_0():

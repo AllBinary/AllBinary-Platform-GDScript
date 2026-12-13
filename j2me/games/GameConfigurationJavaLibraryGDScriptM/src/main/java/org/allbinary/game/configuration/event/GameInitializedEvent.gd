@@ -15,13 +15,13 @@ func jfields_GameInitializedEvent():
 func jinit_GameInitializedEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_GameInitializedEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setLevel_1(level):
     self.level = level
     self.resourceLoadingLevel = ResourceLoadingLevelFactory.getInstance_0().LEVEL
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getLevel_0():
     return self.level
@@ -29,7 +29,7 @@ func getLevel_0():
 func setResourceLoadingLevel_1(resourceLoadingLevel):
     self.resourceLoadingLevel = resourceLoadingLevel
     self.level = self.resourceLoadingLevel.getLevel_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getResourceLoadingLevel_0():
     return self.resourceLoadingLevel

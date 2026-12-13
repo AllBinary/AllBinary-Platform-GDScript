@@ -45,12 +45,12 @@ static func getInstance_0():
 
 func getFormType_0():
     var displayInfo = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var formType = null
     if displayInfo.isPortrait_0():
         formType = self.VERTICAL_CENTER_FORM
     else:
         formType = self.HORIZONTAL_FORM
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return formType
 

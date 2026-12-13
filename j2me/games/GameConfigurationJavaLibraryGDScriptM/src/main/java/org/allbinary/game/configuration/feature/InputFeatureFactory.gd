@@ -47,10 +47,10 @@ func jinit_InputFeatureFactory_0():
 
 func isSingleKeyProcessing_0():
     var features = Features.getInstance_0()
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
     if (features.isFeature_1(self.SINGLE_KEY_REPEAT_PRESS) or features.isFeature_1(self.SINGLE_KEY_PRESS)):
         return true
     else:
         return false
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

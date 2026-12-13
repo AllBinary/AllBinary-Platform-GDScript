@@ -38,5 +38,5 @@ func jinit_DisplayChangeEventHandler_0():
 func process_2(eventObject, eventListenerInterface):
     var displayChangeEventListener = (eventListenerInterface)
     displayChangeEventListener.onDisplayChangeEvent_1(eventObject)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

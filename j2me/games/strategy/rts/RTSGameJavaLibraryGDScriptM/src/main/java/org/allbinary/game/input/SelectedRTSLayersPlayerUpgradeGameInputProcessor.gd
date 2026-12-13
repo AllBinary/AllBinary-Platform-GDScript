@@ -12,10 +12,10 @@ func jfields_SelectedRTSLayersPlayerUpgradeGameInputProcessor():
 func jinit_SelectedRTSLayersPlayerUpgradeGameInputProcessor_1(selectedRTSLayersPlayerGameInput):
     super.jinit_SelectedRTSLayersPlayerGameInputProcessor_1(selectedRTSLayersPlayerGameInput)
     self.jfields_SelectedRTSLayersPlayerUpgradeGameInputProcessor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processEvent_2(allbinaryLayerManager, gameKeyEvent):
     self.selectedRTSLayersPlayerGameInput.upgrade_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

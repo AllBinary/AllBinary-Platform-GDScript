@@ -38,7 +38,7 @@ func delete_1(itemNum):
     pass
 
 func append_1(item):
-    return J.jint(-1)
+    return (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func insert_2(itemNum, item):
     pass

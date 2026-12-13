@@ -32,6 +32,6 @@ func jinit_HighScoreCommandsFactory_0():
     jclinit_HighScoreCommandsFactory()
     super.jinit_HighScoreCommandsBaseFactory_1([HighScoreCommands.getInstance_0().PERSONAL, HighScoreCommands.getInstance_0().WORLD])
     self.jfields_HighScoreCommandsFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

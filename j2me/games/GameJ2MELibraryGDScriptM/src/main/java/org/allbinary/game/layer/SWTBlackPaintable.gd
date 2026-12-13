@@ -20,5 +20,5 @@ func jinit_SWTBlackPaintable_0():
 
 func paint_1(graphics):
     self.basicSetColorUtil.setBasicColorP_2(graphics, self.BLACK)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

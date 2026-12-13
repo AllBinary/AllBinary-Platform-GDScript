@@ -19,5 +19,5 @@ func isCollision_2(myLayer, myLayer2):
         return false
     else:
         return true
-    if JThrowable.pending != null: return false
+    if JThrowable.any_pending and JThrowable.pending != null: return false
 

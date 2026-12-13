@@ -15,24 +15,24 @@ func jinit_OnlyTouchButtonRecognizer_0():
     super.jinit_MotionRecognizer_0()
     self.jfields_OnlyTouchButtonRecognizer()
     self.touchButtonRecognizer = TouchButtonRecognizer.new().jinit_TouchButtonRecognizer_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func processStartMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonRecognizer.pressTouchButtonInput_3(x, y, deviceId):
         self.touchButtonProcessing = true
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processEndMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonProcessing:
         self.touchButtonProcessing = false
     if self.touchButtonRecognizer.releaseTouchButtonInput_3(x, y, deviceId):
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processDraggedMotionEvent_4(x, y, deviceId, modifiers):
     if self.touchButtonProcessing:
         self.touchButtonRecognizer.pressTouchButtonInput_3(x, y, deviceId)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

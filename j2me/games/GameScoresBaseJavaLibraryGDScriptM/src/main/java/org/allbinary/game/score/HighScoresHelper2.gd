@@ -26,28 +26,28 @@ func getSelectedHighScores_0():
 
 func setHighScoresArray_1(highScoresArrayP):
     super.setHighScoresArray_1(highScoresArrayP)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.setSize_1(J.jlen(self.highScoresArrayP))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     selectHighScores_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func selectHighScores_0():
     if (J.jlen(self.highScoresArrayP) == 0):
         setSelectedHighScores_1(NullHighScoresSingletonFactory.getInstance_0())
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         return
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var highScores = self.highScoresArrayP[self.circularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var index = 0
     while ((highScores.getTotal_0() < 1) and (index < J.jlen(self.highScoresArrayP))):
         highScores = self.highScoresArrayP[self.circularIndexUtil.next_0()]
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         index = J.jint(index + 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setSelectedHighScores_1(highScores)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

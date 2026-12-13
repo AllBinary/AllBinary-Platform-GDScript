@@ -21,7 +21,7 @@ var animationInterface = null
 var backgroundColor = 0
 
 func jfields_SelectionHudPaintable():
-    self.y = J.jint(CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + 17)
+    self.y = (((int(CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + 17) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     self.updateMyFontProcessor = UpdateMyFontProcessor.new().jinit_UpdateMyFontProcessor_1(self)
     self.myFontProcessor = self.updateMyFontProcessor
     self.basicColor = BasicColorFactory.getInstance_0().BLACK
@@ -34,36 +34,36 @@ func jinit_SelectionHudPaintable_0():
     super.jinit_InitUpdatePaintable_0()
     self.jfields_SelectionHudPaintable()
     update_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(10000)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func updateMeasurement_1(graphics):
     var commonButtons = CommonButtons.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var font = graphics.getFont_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     setHeight_1((commonButtons.STANDARD_BUTTON_SIZE + font.getHeight_0()))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
     var commonButtons = CommonButtons.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var touchButtonLocationHelper = TouchButtonLocationHelper.new().jinit_TouchButtonLocationHelper_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
-    if JThrowable.pending != null: return
-    self.x = J.jint(commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0())
-    if JThrowable.pending != null: return
-    self.textX = J.jint(getX_0() + 4)
-    if JThrowable.pending != null: return
-    self.width = J.jint(displayInfoSingleton.getLastWidth_0() - J.jint(getX_0() * 2))
-    if JThrowable.pending != null: return
-    self.imageX = J.jint(J.jint(getWidth_0() + touchButtonLocationHelper.getColumnsRemainderHalf_0()) - 10)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.x = (((int(commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.textX = (((int(getX_0() + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.width = (((int(displayInfoSingleton.getLastWidth_0() - (((int(getX_0() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    self.imageX = (((int((((int(getWidth_0() + touchButtonLocationHelper.getColumnsRemainderHalf_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
 
 func updateSelectionInfo_0():
@@ -90,7 +90,7 @@ func getName_0():
 func setBasicColorP_1(basicColor):
     self.basicColor = basicColor
     setColor_1(basicColor.intValue_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBasicColorP_0():
     return self.basicColor
@@ -115,13 +115,13 @@ func getX_0():
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(self.backgroundColor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawRect_4(getX_0(), self.y, getWidth_0(), getHeight_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.setColor_1(getColor_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawString_4(getName_0(), self.textX, self.y, 0)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

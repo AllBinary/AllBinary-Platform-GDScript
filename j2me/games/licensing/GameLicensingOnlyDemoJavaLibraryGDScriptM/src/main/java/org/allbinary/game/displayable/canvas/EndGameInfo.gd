@@ -24,15 +24,15 @@ func jinit_EndGameInfo_0():
 func update_2(gameInfo, myCanvas):
     if gameInfo.isLastLevel_0():
         setWinStr_1(self.TEASER_DEMO_GAME_END_LAST_LEVEL)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setGameOverStr_1(self.TEASER_DEMO_GAME_END_LAST_LEVEL)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setWinStr_1(self.NORMAL_GAME_OVER_WIN)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         setGameOverStr_1(self.TEASER_DEMO_GAME_END)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getGameOverStr_0():
     return self.gameOverStr

@@ -38,13 +38,13 @@ static func getInstance_0():
 
 func add_1(displayChangeEventListener):
     self.list.add_1(displayChangeEventListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     DisplayChangeEventHandler.getInstance_0().addListenerInterface_1(displayChangeEventListener)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func clear_0():
     var displayChangeEventHandler = DisplayChangeEventHandler.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var displayChangeEventListener = null
     if true:
         var index = self.list.size_0()
@@ -59,8 +59,8 @@ func clear_0():
             if not ((jtemp2 >= 0)): break
             displayChangeEventListener = self.list.objectArray[index]
             displayChangeEventHandler.removeListener_1(displayChangeEventListener)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

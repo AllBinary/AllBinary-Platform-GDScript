@@ -18,5 +18,5 @@ func jinit_SetAndRemoveProcessor_1(updateMeasurementProcessor):
 
 func process_0():
     self.updateMeasurementProcessor.setAndRemoveProcess_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -32,6 +32,6 @@ func jinit_TouchButtonFireResource_0():
     jclinit_TouchButtonFireResource()
     super.jinit_TouchButtonResource_2("/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
     self.jfields_TouchButtonFireResource()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

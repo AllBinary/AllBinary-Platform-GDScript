@@ -63,25 +63,25 @@ func loadFileAsList_3(inputStream, max, byteArray1):
 
 func loadFileAsListReturnLine_4(inputStream, max, byteArray1, includeReturnLine):
     var stringList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (inputStream == null):
         return stringList
     var byteArray = self.nullUtil.NULL_BYTE_ARRAY
     while true:
         var outputStream2 = ByteArrayOutputStream.new().jinit_ByteArrayOutputStream_1(max)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         byteArray = self.streamUtil.getByteArray_3(inputStream, outputStream2, byteArray1)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.streamUtil.close_1(inputStream)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.streamUtil.close_1(inputStream)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.ADD, e)
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (byteArray == null):
         return stringList
     var size = J.jlen(byteArray)
@@ -90,31 +90,31 @@ func loadFileAsListReturnLine_4(inputStream, max, byteArray1, includeReturnLine)
     var returnLine = 0
     while (index < size):
         startIndex = index
-        while ((index < J.jint(size - 1)) and (byteArray[index] != J.jbyte(10))):
+        while ((index < (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) and (byteArray[index] != (((int(10) + 0x80) & 0xFF) - 0x80))):
             index = J.jint(index + 1)
         if (includeReturnLine == 0):
-            if ((index > 0) and (byteArray[J.jint(index - 1)] == J.jbyte(13))):
+            if ((index > 0) and (byteArray[(((int(index - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)] == (((int(13) + 0x80) & 0xFF) - 0x80))):
                 returnLine = 1
             else:
                 returnLine = 0
-        var s = J.jnewstring(byteArray, startIndex, (J.jint(J.jint(J.jint(index + includeReturnLine) - returnLine) - startIndex)))
-        if JThrowable.pending != null: return J.jnil()
+        var s = J.jnewstring(byteArray, startIndex, ((((int((((int((((int(index + includeReturnLine) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - returnLine) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - startIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringList.add_1(s)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return stringList
 
 func createStringFromArrayOfStrings_1(stringArray):
     var stringMaker = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var size = J.jlen(stringArray)
     if true:
         var index = 0
         while (index < size):
             stringMaker.append_1(stringArray[index])
-            if JThrowable.pending != null: return J.jnil()
+            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.pending != null: return J.jnil()
-    return stringMaker.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringMaker)
 

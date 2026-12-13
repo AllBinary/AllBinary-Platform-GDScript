@@ -23,7 +23,7 @@ func jfields_BufferedGameCanvasPaintHelper():
     self.offScreenImage = J.jnewarray(BufferedGameCanvasPaintHelper.MAX_IMAGES, null)
     self.previousImage = NullImage.jget_NULL_IMAGE()
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(BufferedGameCanvasPaintHelper.MAX_IMAGES)
-    self.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt_2(J.jint(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1), BufferedGameCanvasPaintHelper.MAX_IMAGES)
+    self.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt_2((((int(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), BufferedGameCanvasPaintHelper.MAX_IMAGES)
     self.anchor = Anchor.jget_TOP_LEFT()
     return self
 
@@ -37,15 +37,15 @@ func jinit_BufferedGameCanvasPaintHelper_1(gameCanvas):
 func process_0():
     var myCanvas = (self.gameCanvas)
     myCanvas.draw_1(self.offScreenImage[self.circularIndexUtil.getIndex_0()].getGraphics_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.drawCircularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     self.previousImage = self.offScreenImage[self.drawCircularIndexUtil.getIndex_0()]
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawImage_4(self.previousImage, 0, 0, self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -35,26 +35,26 @@ static func getInstance_0():
     return AnimationFrameToImageUtil.instance
 
 func getInstanceTranslate_3(width, height, animationInterface):
-    var image = GameFeatureImageCacheFactory.getInstance_0().get_3(J.d_getClass_0(AnimationFrameToImageUtil.instance).getName_0(), (((J.jint(width * 3)) >> (1 & 31))), (((J.jint(height * 3)) >> (1 & 31))))
-    if JThrowable.pending != null: return J.jnil()
+    var image = GameFeatureImageCacheFactory.getInstance_0().get_3(J.d_getClass_0(AnimationFrameToImageUtil.instance).getName_0(), ((((((int(width * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31))), ((((((int(height * 3) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) >> (1 & 31))))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var graphics = image.getGraphics_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var tranlateX = ((width >> (2 & 31)))
     var tranlateY = ((height >> (2 & 31)))
     graphics.translate_2(tranlateX, tranlateY)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     animationInterface.paintXY_3(graphics, 0, 0)
-    if JThrowable.pending != null: return J.jnil()
-    graphics.translate_2(J.jint(-tranlateX), J.jint(-tranlateY))
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    graphics.translate_2((((int(-tranlateX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-tranlateY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 
 func getInstanceWH_3(width, height, animationInterface):
     var image = GameFeatureImageCacheFactory.getInstance_0().get_3(J.d_getClass_0(AnimationFrameToImageUtil.instance).getName_0(), width, height)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var graphics = image.getGraphics_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     animationInterface.paintXY_3(graphics, 0, 0)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return image
 

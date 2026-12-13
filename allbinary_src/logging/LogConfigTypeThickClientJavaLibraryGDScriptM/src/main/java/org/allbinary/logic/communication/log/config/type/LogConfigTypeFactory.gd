@@ -50,8 +50,8 @@ func jinit_LogConfigTypeFactory_0():
     super.jinit_JObject_0()
     self.jfields_LogConfigTypeFactory()
     LogConfigTypes.jget_LOGGING().add_1(self.OS_)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     LogConfigTypes.jget_LOGGING().add_1(self.FACTORYERROR)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

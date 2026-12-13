@@ -36,9 +36,9 @@ static func getInstance_0():
 
 func keepOnBorderdMapX_4(terrainTiledLayer, x, width, mapBorderBufferWidth):
     var newX = x
-    var maxRight = J.jint(J.jint(terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth)
-    if JThrowable.pending != null: return 0
-    if (J.jint(x + width) > maxRight):
+    var maxRight = ((terrainTiledLayer.getWidth_0() - width) - mapBorderBufferWidth)
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
+    if ((((int(x + width) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > maxRight):
         newX = maxRight
     if (x < mapBorderBufferWidth):
         newX = mapBorderBufferWidth
@@ -46,9 +46,9 @@ func keepOnBorderdMapX_4(terrainTiledLayer, x, width, mapBorderBufferWidth):
 
 func keepOnBorderdMapY_4(terrainTiledLayer, y, height, mapBorderBufferHeight):
     var newY = y
-    var maxBottom = J.jint(J.jint(terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight)
-    if JThrowable.pending != null: return 0
-    if (J.jint(y + height) > maxBottom):
+    var maxBottom = ((terrainTiledLayer.getHeight_0() - height) - mapBorderBufferHeight)
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
+    if ((((int(y + height) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) > maxBottom):
         newY = maxBottom
     if (y < mapBorderBufferHeight):
         newY = mapBorderBufferHeight
@@ -56,8 +56,8 @@ func keepOnBorderdMapY_4(terrainTiledLayer, y, height, mapBorderBufferHeight):
 
 func keepOnMapX_3(terrainTiledLayer, x, width):
     var newX = x
-    var maxRight = J.jint(terrainTiledLayer.getWidth_0() - width)
-    if JThrowable.pending != null: return 0
+    var maxRight = (terrainTiledLayer.getWidth_0() - width)
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (x >= maxRight):
         newX = maxRight
     if (x < 0):
@@ -66,8 +66,8 @@ func keepOnMapX_3(terrainTiledLayer, x, width):
 
 func keepOnMapY_3(terrainTiledLayer, y, height):
     var newY = y
-    var maxBottom = J.jint(terrainTiledLayer.getHeight_0() - height)
-    if JThrowable.pending != null: return 0
+    var maxBottom = (terrainTiledLayer.getHeight_0() - height)
+    if JThrowable.any_pending and JThrowable.pending != null: return 0
     if (y >= maxBottom):
         newY = maxBottom
     if (y < 0):

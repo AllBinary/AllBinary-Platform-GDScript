@@ -12,7 +12,7 @@ func jfields_AutoCompoundRotationAnimationInterfaceFactory():
 func jinit_AutoCompoundRotationAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory):
     super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
     self.jfields_AutoCompoundRotationAnimationInterfaceFactory()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func createArray_1(size):

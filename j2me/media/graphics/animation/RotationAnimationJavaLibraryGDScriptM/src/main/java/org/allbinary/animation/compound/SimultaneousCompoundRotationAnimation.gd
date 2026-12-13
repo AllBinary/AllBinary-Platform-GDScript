@@ -13,7 +13,7 @@ func jfields_SimultaneousCompoundRotationAnimation():
 func jinit_SimultaneousCompoundRotationAnimation_2(animationInterfaceArray, animationBehavior):
     super.jinit_RotationAnimation_3(AngleInfo.getInstance_1(AngleFactory.getInstance_0().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance_1(4), animationBehavior)
     self.jfields_SimultaneousCompoundRotationAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.animationInterfaceArray = animationInterfaceArray
     return self
 
@@ -30,8 +30,8 @@ func setFrame_1(frameIndex):
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             self.animationInterfaceArray[index].setFrame_1(frameIndex)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getFrame_0():
     return self.animationInterfaceArray[0].getFrame_0()
@@ -55,8 +55,8 @@ func previousFrame_0():
             var jtemp3 = index
             if not ((jtemp3 >= 0)): break
             self.animationInterfaceArray[index].previousFrame_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextFrame_0():
     if true:
@@ -71,8 +71,8 @@ func nextFrame_0():
             var jtemp4 = index
             if not ((jtemp4 >= 0)): break
             self.animationInterfaceArray[index].nextFrame_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousRotation_0():
     if true:
@@ -87,8 +87,8 @@ func previousRotation_0():
             var jtemp5 = index
             if not ((jtemp5 >= 0)): break
             self.animationInterfaceArray[index].previousRotation_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func nextRotation_0():
     if true:
@@ -103,8 +103,8 @@ func nextRotation_0():
             var jtemp6 = index
             if not ((jtemp6 >= 0)): break
             self.animationInterfaceArray[index].nextRotation_0()
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setSequence_1(sequence):
     pass
@@ -125,8 +125,8 @@ func paintXY_3(graphics, x, y):
             var jtemp7 = index
             if not ((jtemp7 >= 0)): break
             self.animationInterfaceArray[index].paintXY_3(graphics, x, y)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintThreedXYZ_4(graphics, x, y, z):
     if true:
@@ -141,8 +141,8 @@ func paintThreedXYZ_4(graphics, x, y, z):
             var jtemp8 = index
             if not ((jtemp8 >= 0)): break
             self.animationInterfaceArray[index].paintThreedXYZ_4(graphics, x, y, z)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrameByDirection_1(direction):
     if true:
@@ -157,8 +157,8 @@ func setFrameByDirection_1(direction):
             var jtemp9 = index
             if not ((jtemp9 >= 0)): break
             self.animationInterfaceArray[index].setFrameByDirection_1(direction)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrameToAngle_1(angle):
     if true:
@@ -173,12 +173,12 @@ func setFrameToAngle_1(angle):
             var jtemp10 = index
             if not ((jtemp10 >= 0)): break
             self.animationInterfaceArray[index].setFrameToAngle_1(angle)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func adjustFrameToAngle_1(newAngle):
     adjustFrame_1(newAngle.getValue_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func adjustFrame_1(angle):
     if true:
@@ -193,8 +193,8 @@ func adjustFrame_1(angle):
             var jtemp11 = index
             if not ((jtemp11 >= 0)): break
             self.animationInterfaceArray[index].adjustFrame_1(angle)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getAngleInfoP_0():
     return self.animationInterfaceArray[0].getAngleInfoP_0()
@@ -218,6 +218,6 @@ func set_1(gl):
             var jtemp12 = index
             if not ((jtemp12 >= 0)): break
             self.animationInterfaceArray[index].set_1(gl)
-            if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

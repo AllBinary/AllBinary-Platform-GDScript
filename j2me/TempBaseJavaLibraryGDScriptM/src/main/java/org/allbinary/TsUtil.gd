@@ -41,12 +41,12 @@ func intBitsToFloat_1(bits):
     return Float.intBitsToFloat_1(bits)
 
 func hashCode_1(anyType):
-    return anyType.hashCode_0()
+    return J.d_hashCode_0(anyType)
 
 func waitFor_2(any, timeoutMillis):
     var anyType = any
     anyType.wait_1(timeoutMillis)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func compareTo_2(a, b):
     return J.s_compareTo_1(a, b)

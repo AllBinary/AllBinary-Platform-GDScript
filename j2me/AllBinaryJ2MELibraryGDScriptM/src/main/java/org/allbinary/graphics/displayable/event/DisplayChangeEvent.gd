@@ -12,6 +12,6 @@ func jfields_DisplayChangeEvent():
 func jinit_DisplayChangeEvent_1(anyType):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_DisplayChangeEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

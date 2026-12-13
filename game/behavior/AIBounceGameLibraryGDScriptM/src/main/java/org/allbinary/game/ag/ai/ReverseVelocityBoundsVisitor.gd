@@ -19,7 +19,7 @@ func jinit_ReverseVelocityBoundsVisitor_1(layerInterface):
     self.layerInterface = layerInterface
     var velocityInterfaceCompositeInterface = layerInterface
     self.velocityInterface = velocityInterfaceCompositeInterface.getVelocityProperties_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX_0():
@@ -30,25 +30,25 @@ func getY_0():
 
 func minX_0():
     if (self.velocityInterface.getVelocityXBasicDecimalP_0().getUnscaled_0() < 0):
-        self.velocityInterface.getVelocityXBasicDecimalP_0().multiplyint_1(J.jint(-1))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        self.velocityInterface.getVelocityXBasicDecimalP_0().multiplyint_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func maxX_0():
     if (self.velocityInterface.getVelocityXBasicDecimalP_0().getUnscaled_0() > 0):
-        self.velocityInterface.getVelocityXBasicDecimalP_0().multiplyint_1(J.jint(-1))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        self.velocityInterface.getVelocityXBasicDecimalP_0().multiplyint_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func minY_0():
     if (self.velocityInterface.getVelocityYBasicDecimalP_0().getUnscaled_0() < 0):
-        self.velocityInterface.getVelocityYBasicDecimalP_0().multiplyint_1(J.jint(-1))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        self.velocityInterface.getVelocityYBasicDecimalP_0().multiplyint_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func maxY_0():
     if (self.velocityInterface.getVelocityYBasicDecimalP_0().getUnscaled_0() > 0):
-        self.velocityInterface.getVelocityYBasicDecimalP_0().multiplyint_1(J.jint(-1))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        self.velocityInterface.getVelocityYBasicDecimalP_0().multiplyint_1((((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

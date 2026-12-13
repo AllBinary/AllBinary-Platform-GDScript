@@ -19,13 +19,13 @@ func jfields_TweenedImageAnimation():
 func jinit_TweenedImageAnimation_5(image, dx, dy, totalFrames, animationBehavior):
     super.jinit_IndexedAnimation_1(animationBehavior)
     self.jfields_TweenedImageAnimation()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.image = image
     self.dx = dx
     self.dy = dy
     self.totalFrames = totalFrames
     self.circularIndexUtil = CircularIndexUtil.createInstance_1(self.totalFrames)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getAnimationSize_0():
@@ -33,15 +33,15 @@ func getAnimationSize_0():
 
 func nextFrame_0():
     self.circularIndexUtil.next_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func previousFrame_0():
     self.circularIndexUtil.previous_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setFrame_1(index):
     self.circularIndexUtil.setIndex_1(index)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getFrame_0():
     return self.circularIndexUtil.getIndex_0()
@@ -57,17 +57,17 @@ func getSequence_0():
 
 func paintXY_3(graphics, x, y):
     var frame = getFrame_0()
-    if JThrowable.pending != null: return
-    var currentX = J.jint(self.dx * frame)
-    var currentY = J.jint(self.dy * frame)
-    graphics.drawImage_4(self.image, J.jint(x + currentX), J.jint(y + currentY), self.anchor)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    var currentX = (((int(self.dx * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var currentY = (((int(self.dy * frame) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    graphics.drawImage_4(self.image, (((int(x + currentX) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + currentY) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.anchor)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func close_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func finalize_0():
     DisposalUtil.getInstance_0().disposeImage_1(self.image)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

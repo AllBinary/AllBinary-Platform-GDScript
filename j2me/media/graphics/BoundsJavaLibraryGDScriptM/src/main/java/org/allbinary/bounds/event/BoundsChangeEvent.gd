@@ -12,7 +12,7 @@ func jfields_BoundsChangeEvent():
 func jinit_BoundsChangeEvent_1(rectangle):
     super.jinit_AllBinaryEventObject_1(rectangle)
     self.jfields_BoundsChangeEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getRectangle_0():

@@ -12,7 +12,7 @@ func jfields_SourceCollisionHelper():
 func jinit_SourceCollisionHelper_1(layerInterface):
     super.jinit_CollisionHelper_1(layerInterface)
     self.jfields_SourceCollisionHelper()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isCollidable_1(layerInterface):

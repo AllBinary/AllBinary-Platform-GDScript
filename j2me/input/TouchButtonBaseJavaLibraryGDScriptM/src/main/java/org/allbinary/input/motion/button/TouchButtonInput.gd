@@ -20,27 +20,27 @@ func jfields_TouchButtonInput():
 func jinit_TouchButtonInput_2(id, name):
     super.jinit_JInput_2(id, name)
     self.jfields_TouchButtonInput()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var inputFactory = InputFactory.getInstance_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     inputFactory.add_2(getId_0(), self)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func update_1(inputToGameKeyMapping):
     while true:
         var gameKey = inputToGameKeyMapping.getInstance_1(getId_0())
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         self.gameKeyEvent = self.gameKeyEventFactory.getInstanceForInput_2(self, gameKey)
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         var commonStrings = CommonStrings.getInstance_0()
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.UPDATE, e)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getSourceId_0():
     return self.TOUCH_BUTTON_SOURCE_ID

@@ -12,16 +12,16 @@ func jfields_PathFinderGraphHackVisitor():
 func jinit_PathFinderGraphHackVisitor_4(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight):
     super.jinit_BasePathFinderGraphVisitor_4(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
     self.jfields_PathFinderGraphHackVisitor()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func visit_3(graph, startPathFindingNodeList, endPathFindingNodeList):
     fixStart_2(graph, startPathFindingNodeList)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     fixEnd_2(graph, endPathFindingNodeList)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     fixOverPassEdges_1(graph)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fixStart_2(graph, startPathFindingNodeList):
     pass

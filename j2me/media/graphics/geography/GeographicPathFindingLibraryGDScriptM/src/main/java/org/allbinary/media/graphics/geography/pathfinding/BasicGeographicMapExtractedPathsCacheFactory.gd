@@ -43,11 +43,11 @@ func init_2(maxConcurrentPaths, maxPaths):
             var index = maxConcurrentPaths
             while (index >= self.maxConcurrentPaths):
                 self.list.add_1(BasicArrayListS.new().jinit_BasicArrayListS_1(maxPaths))
-                if JThrowable.pending != null: return
+                if JThrowable.any_pending and JThrowable.pending != null: return
                 index = J.jint(index - 1)
-        if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
         self.maxConcurrentPaths = maxConcurrentPaths
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.maxPaths = maxPaths
 
 func getPaths_0():
@@ -55,18 +55,18 @@ func getPaths_0():
         return self.list.removeAt_1(0)
     else:
         return BasicArrayListS.new().jinit_BasicArrayListS_1(self.maxPaths)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func release_1(list):
     if true:
-        var index = J.jint(list.size_0() - 1)
+        var index = (((int(list.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
             BasicGeographicMapExtractedPathCacheFactory.getInstance_0().release_1(list.get_1(index))
-            if JThrowable.pending != null: return
+            if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     list.clear_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     self.list.add_1(list)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

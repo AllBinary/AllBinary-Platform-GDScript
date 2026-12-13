@@ -52,8 +52,8 @@ func getTimeDelayHelper_0():
 
 func toHashtable_0():
     var hashtable = StdUtil.getInstance_0().createHashtable_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     hashtable.put_2(InputProbability.INPUT_PROBABILITY, self)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return hashtable
 

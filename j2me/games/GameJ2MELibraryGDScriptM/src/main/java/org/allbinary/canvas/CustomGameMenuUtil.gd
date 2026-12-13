@@ -16,13 +16,13 @@ func jinit_CustomGameMenuUtil_0():
 
 static func add_1(canvas):
     var gameCommandsFactory = GameCommandsFactory.getInstance_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if AppletUtil.isAppletLoader_1(canvas):
         pass
     elif J2MEUtil.isHTML_0():
         pass
     else:
         canvas.addCommand_1(gameCommandsFactory.EXIT_COMMAND)
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

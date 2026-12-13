@@ -34,24 +34,24 @@ func jinit_GeographicMapCellPositionFactory_0():
 
 func getInstance_1(geographicMapInterface):
     var commonStrings = CommonStrings.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapCellPositionFactoryCanBeNull = GeographicMapCellPositionFactory.hashtable.get_1(allBinaryTiledLayer.getDataId_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (geographicMapCellPositionFactoryCanBeNull == null):
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint_1(J.d_intValue_0(allBinaryTiledLayer.getDataId_0())).toString_0(), self, commonStrings.GET_INSTANCE)
-        if JThrowable.pending != null: return J.jnil()
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Creating GeographicMapCellPositionFactory for TileLayer: ").appendint_1(J.d_intValue_0(allBinaryTiledLayer.getDataId_0()))), self, commonStrings.GET_INSTANCE)
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory.new().jinit_BasicGeographicMapCellPositionFactory_1(geographicMapInterface)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         GeographicMapCellPositionFactory.hashtable.put_2(allBinaryTiledLayer.getDataId_0(), geographicMapCellPositionFactoryCanBeNull)
-        if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return geographicMapCellPositionFactoryCanBeNull
     else:
-        self.logUtil.putF_3(StringMaker.new().jinit_StringMaker_0().append_1("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint_1(J.d_intValue_0(allBinaryTiledLayer.getDataId_0())).toString_0(), self, commonStrings.GET_INSTANCE)
-        if JThrowable.pending != null: return J.jnil()
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Reusing GeographicMapCellPositionFactory for TileLayer: ").appendint_1(J.d_intValue_0(allBinaryTiledLayer.getDataId_0()))), self, commonStrings.GET_INSTANCE)
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return geographicMapCellPositionFactoryCanBeNull
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 static func getHashtable_0():
     jclinit_GeographicMapCellPositionFactory()

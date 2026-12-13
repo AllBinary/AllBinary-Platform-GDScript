@@ -12,7 +12,7 @@ func jfields_SelectableTextItem():
 func jinit_SelectableTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor):
     super.jinit_ABTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor)
     self.jfields_SelectableTextItem()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func isFocusable_0():
@@ -20,13 +20,13 @@ func isFocusable_0():
 
 func paintXY_3(graphics, x, y):
     self.myFontProcessor.process_1(graphics)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     var stringComponent = getLabelStringComponent_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
     if (stringComponent != null):
-        graphics.setColor_1(J.d_intValue_0(stringComponent.getForegroundBasicColor_0()))
-        if JThrowable.pending != null: return
-    if JThrowable.pending != null: return
-    graphics.drawString_4(getLabel_0(), J.jint(x + 2), y, 0)
-    if JThrowable.pending != null: return
+        graphics.setColor_1(stringComponent.getForegroundBasicColor_0().intValue_0())
+        if JThrowable.any_pending and JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.drawString_4(getLabel_0(), (((int(x + 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), y, 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

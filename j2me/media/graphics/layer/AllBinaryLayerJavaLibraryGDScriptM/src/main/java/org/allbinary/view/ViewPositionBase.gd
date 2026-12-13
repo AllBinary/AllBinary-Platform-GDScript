@@ -28,7 +28,7 @@ func jinit_ViewPositionBase_3(x, y, z):
     jclinit_ViewPositionBase()
     super.jinit_GPoint_3(x, y, z)
     self.jfields_ViewPositionBase()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getX2_0():

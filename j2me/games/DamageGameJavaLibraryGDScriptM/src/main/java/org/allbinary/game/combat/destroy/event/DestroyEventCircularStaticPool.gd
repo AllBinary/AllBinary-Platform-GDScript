@@ -39,12 +39,12 @@ func jinit_DestroyEventCircularStaticPool_0():
 
 func init_1(combatGameCanvas):
     self.EVENT_POOL.initAllBinaryEventCircularPool_1(DestroyEventFactory.new().jinit_DestroyEventFactory_1(combatGameCanvas))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getInstanceForLayer_1(layerInterface):
     var destroyedEvent = self.EVENT_POOL.getNextInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     destroyedEvent.setLayerInterfaceForCircularStaticPool_1(layerInterface)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return destroyedEvent
 

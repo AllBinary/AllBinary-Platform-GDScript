@@ -52,7 +52,7 @@ static func getInstance_0():
     jclinit_BasicGroupFactory()
     if J.jsame(BasicGroupFactory.instance, NullUtil.getInstance_0().NULL_OBJECT):
         BasicGroupFactory.instance = BasicGroupFactory.new().jinit_BasicGroupFactory_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return BasicGroupFactory.instance
 

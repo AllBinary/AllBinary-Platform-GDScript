@@ -56,22 +56,22 @@ func jinit_DirectionFactory_0():
     super.jinit_JObject_0()
     self.jfields_DirectionFactory()
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     var commonSeps = CommonSeps.getInstance_0()
-    if JThrowable.pending != null: return self
-    self.UP_LEFT = Direction.new().jinit_Direction_4("UP LEFT", stringBuffer.append_1(self.UP.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.LEFT.getOtherName_0()).toString_0(), 4, 0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP_LEFT = Direction.new().jinit_Direction_4("UP LEFT", J.d_toString_0(stringBuffer.append_1(self.UP.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.LEFT.getOtherName_0())), 4, 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
-    self.UP_RIGHT = Direction.new().jinit_Direction_4("UP RIGHT", stringBuffer.append_1(self.UP.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.RIGHT.getOtherName_0()).toString_0(), 5, 0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.UP_RIGHT = Direction.new().jinit_Direction_4("UP RIGHT", J.d_toString_0(stringBuffer.append_1(self.UP.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.RIGHT.getOtherName_0())), 5, 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
-    self.DOWN_LEFT = Direction.new().jinit_Direction_4("DOWN LEFT", stringBuffer.append_1(self.DOWN.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.LEFT.getOtherName_0()).toString_0(), 6, 0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN_LEFT = Direction.new().jinit_Direction_4("DOWN LEFT", J.d_toString_0(stringBuffer.append_1(self.DOWN.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.LEFT.getOtherName_0())), 6, 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     stringBuffer.delete_2(0, stringBuffer.length_0())
-    if JThrowable.pending != null: return self
-    self.DOWN_RIGHT = Direction.new().jinit_Direction_4("DOWN RIGHT", stringBuffer.append_1(self.DOWN.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.RIGHT.getOtherName_0()).toString_0(), 7, 0)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
+    self.DOWN_RIGHT = Direction.new().jinit_Direction_4("DOWN RIGHT", J.d_toString_0(stringBuffer.append_1(self.DOWN.getOtherName_0()).append_1(commonSeps.SPACE).append_1(self.RIGHT.getOtherName_0())), 7, 0)
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

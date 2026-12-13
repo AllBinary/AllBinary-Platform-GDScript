@@ -24,7 +24,7 @@ static func jclinit_GameKeyEvent():
     if jclinitstate_GameKeyEvent:
         return
     jclinitstate_GameKeyEvent = true
-    NONE = GameKeyEvent.new().jinit_GameKeyEvent_6(NullUtil.getInstance_0().NULL_OBJECT, J.jint(-1), J.jint(-1), J.jint(-1), J.jint(-1), false)
+    NONE = GameKeyEvent.new().jinit_GameKeyEvent_6(NullUtil.getInstance_0().NULL_OBJECT, (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), false)
 
 func jfields_GameKeyEvent():
     return self
@@ -37,20 +37,20 @@ func jinit_GameKeyEvent_6(anyType, sourceId, originalKey, gameActionKey, key, re
     jclinit_GameKeyEvent()
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_GameKeyEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.sourceId = sourceId
     setOriginalKey_1(originalKey)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.key = key
     setGameActionKey_1(gameActionKey)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setRepeatEvents_1(repeated)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_1(anyType):
     setSource_1(anyType)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setRepeatEvents_1(repeated):
     self.repeated = repeated
@@ -63,12 +63,12 @@ func getKey_0():
 
 func toString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1("\nKey: ")
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.appendint_1(getKey_0())
-    if JThrowable.pending != null: return J.jnil()
-    return stringBuffer.toString_0()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    return J.d_toString_0(stringBuffer)
 
 func getOriginalKey_0():
     return self.originalKey

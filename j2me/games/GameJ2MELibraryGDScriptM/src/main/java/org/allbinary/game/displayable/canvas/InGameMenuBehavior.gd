@@ -36,25 +36,25 @@ static func getInstance_0():
 
 func onDisplayChangeEvent_2(allBinaryGameCanvas, displayChangeEvent):
     allBinaryGameCanvas.updateMenuFromEvent_1(displayChangeEvent)
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initSpecialPaint_1(allBinaryGameCanvas):
     allBinaryGameCanvas.setNonBotPaintableP_1(GameCanvasNonBotPaintable.new().jinit_GameCanvasNonBotPaintable_1(allBinaryGameCanvas))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initMenu_1(allBinaryGameCanvas):
     allBinaryGameCanvas.initMenu2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateMenu_1(allBinaryGameCanvas):
     allBinaryGameCanvas.initMenu2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func popupMenu_1(allBinaryGameCanvas):
     allBinaryGameCanvas.popupMenu2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func closeMenu_1(allBinaryGameCanvas):
     allBinaryGameCanvas.closeMenu2_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

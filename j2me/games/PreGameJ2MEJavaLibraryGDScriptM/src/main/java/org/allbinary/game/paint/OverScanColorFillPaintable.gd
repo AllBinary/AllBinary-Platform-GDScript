@@ -12,12 +12,12 @@ func jfields_OverScanColorFillPaintable():
 func jinit_OverScanColorFillPaintable_1(basicColor):
     super.jinit_ColorFillPaintable_1(basicColor)
     self.jfields_OverScanColorFillPaintable()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func paint_1(graphics):
     graphics.setColor_1(self.colorP)
-    if JThrowable.pending != null: return
-    graphics.fillRect_4(J.jint(-graphics.getClipX_0()), J.jint(-graphics.getClipY_0()), J.jint(self.displayInfoSingleton.getLastWidth_0() + (J.jint(graphics.getClipX_0() * 2))), J.jint(self.displayInfoSingleton.getLastHeight_0() + (J.jint(graphics.getClipY_0() * 2))))
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
+    graphics.fillRect_4((((int(-graphics.getClipX_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(-graphics.getClipY_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(self.displayInfoSingleton.getLastWidth_0() + ((((int(graphics.getClipX_0() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(self.displayInfoSingleton.getLastHeight_0() + ((((int(graphics.getClipY_0() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

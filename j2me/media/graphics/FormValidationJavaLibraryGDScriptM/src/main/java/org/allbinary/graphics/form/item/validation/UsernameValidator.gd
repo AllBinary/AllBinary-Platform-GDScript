@@ -12,6 +12,6 @@ func jfields_UsernameValidator():
 func jinit_UsernameValidator_4(textFieldItem, min, max, allowOnEmpty):
     super.jinit_TextFieldItemValidator_4(textFieldItem, min, max, allowOnEmpty)
     self.jfields_UsernameValidator()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 

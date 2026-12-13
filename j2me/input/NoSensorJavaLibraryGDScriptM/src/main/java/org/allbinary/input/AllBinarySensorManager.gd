@@ -36,8 +36,8 @@ static func getInstance_0():
     jclinit_AllBinarySensorManager()
     if J.jsame(AllBinarySensorManager.instance, NullUtil.getInstance_0().NULL_OBJECT):
         AllBinarySensorManager.instance = AllBinarySensorManager.new().jinit_AllBinarySensorManager_0()
-        if JThrowable.pending != null: return J.jnil()
-    if JThrowable.pending != null: return J.jnil()
+        if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return AllBinarySensorManager.instance
 
 func jinit_AllBinarySensorManager_0():
@@ -46,15 +46,15 @@ func jinit_AllBinarySensorManager_0():
     self.jfields_AllBinarySensorManager()
     while true:
         GyroSensorFactory.init_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         AccelerometerSensorFactory.init_0()
-        if JThrowable.pending != null: break
+        if JThrowable.any_pending and JThrowable.pending != null: break
         break
-    if JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+    if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()
         self.logUtil.put_4(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        if JThrowable.pending != null: return self
-    if JThrowable.pending != null: return self
+        if JThrowable.any_pending and JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():

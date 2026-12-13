@@ -37,10 +37,10 @@ static func getInstance_0():
 
 func getInstanceXYZ_4(pickedUpLayerInterfaceFactoryInterface, x, y, z):
     var pickupLayer = getNextInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     pickupLayer.initXYZ_3(x, y, z)
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     pickupLayer.init_2(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface.getAnimationInterface_0())
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return pickupLayer
 

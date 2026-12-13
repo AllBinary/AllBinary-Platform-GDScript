@@ -33,9 +33,9 @@ func jinit_LogFactory_0():
 static func getInstanceD_0():
     jclinit_LogFactory()
     var stringUtil = StringUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var nullUtil = NullUtil.getInstance_0()
-    if JThrowable.pending != null: return J.jnil()
+    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return Log.new().jinit_Log_4(stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT, stringUtil.EMPTY_STRING, nullUtil.NULL_OBJECT)
 
 static func getInstance_4(specialMessage, anyType, functionName, exception):

@@ -18,12 +18,12 @@ func jfields_GameNotificationEvent():
 func jinit_GameNotificationEvent_5(anyType, string, seconds, basicColor, permanent):
     super.jinit_AllBinaryEventObject_1(anyType)
     self.jfields_GameNotificationEvent()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     setString_1(string)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.seconds = seconds
     setBasicColorP_1(basicColor)
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     self.removeable = permanent
     return self
 

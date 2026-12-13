@@ -30,7 +30,7 @@ func jinit_CountedPickedUpLayerInterfaceFactoryPool_0():
     super.jinit_JObject_0()
     self.jfields_CountedPickedUpLayerInterfaceFactoryPool()
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    if JThrowable.pending != null: return self
+    if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getList_0():
@@ -43,5 +43,5 @@ static func getInstance_0():
 static func init_0():
     jclinit_CountedPickedUpLayerInterfaceFactoryPool()
     CountedPickedUpLayerInterfaceFactoryPool.SINGLETON = CountedPickedUpLayerInterfaceFactoryPool.new().jinit_CountedPickedUpLayerInterfaceFactoryPool_0()
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 

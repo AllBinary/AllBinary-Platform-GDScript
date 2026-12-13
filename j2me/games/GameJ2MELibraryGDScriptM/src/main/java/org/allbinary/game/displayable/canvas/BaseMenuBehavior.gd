@@ -39,7 +39,7 @@ func onDisplayChangeEvent_2(allBinaryGameCanvas, displayChangeEvent):
 
 func initSpecialPaint_1(allBinaryGameCanvas):
     allBinaryGameCanvas.setNonBotPaintableP_1(NullPaintable.getInstance_0())
-    if JThrowable.pending != null: return
+    if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initMenu_1(allBinaryGameCanvas):
     pass
