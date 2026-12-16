@@ -5,26 +5,26 @@ extends RTSFormInput
 
 const jinterfaces_WaypointRTSFormInput = " "
 const jclassname_WaypointRTSFormInput = "org.allbinary.game.input.form.WaypointRTSFormInput"
-var WAYPOINT_EVENT = null
+var WAYPOINT_EVENT_pWaypointRTSFormInput = null
 var dragToSpotGameNotificationEvent = null
 var spotTakenGameNotificationEvent = null
 var buildingCollisionGameNotificationEvent = null
 var roadCollisionGameNotificationEvent = null
 var newWaypointGameNotificationEvent = null
 var noMoneyGameNotificationEvent = null
-var isPrimaryWaypointCreator = false
-var stickyAssociatedRtsLayer = null
+var isPrimaryWaypointCreator_pWaypointRTSFormInput = false
+var stickyAssociatedRtsLayer_pWaypointRTSFormInput = null
 
 func jfields_WaypointRTSFormInput():
-    self.WAYPOINT_EVENT = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullRTSLayer.NULL_RTS_LAYER)
-    self.stickyAssociatedRtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.WAYPOINT_EVENT_pWaypointRTSFormInput = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullRTSLayer.jget_NULL_RTS_LAYER())
+    self.stickyAssociatedRtsLayer_pWaypointRTSFormInput = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     return self
 
 func jinit_WaypointRTSFormInput_2(groupInterface, isPrimaryWaypointCreator):
     super.jinit_RTSFormInput_1(groupInterface)
     self.jfields_WaypointRTSFormInput()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.isPrimaryWaypointCreator = isPrimaryWaypointCreator
+    self.isPrimaryWaypointCreator_pWaypointRTSFormInput = isPrimaryWaypointCreator
     var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var basicColorFactory = BasicColorFactory.getInstance_0()
@@ -123,7 +123,7 @@ func processStickyGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, la
     if JThrowable.any_pending and JThrowable.pending != null: return
     setStickyItemSelected_1(true)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.stickyAssociatedRtsLayer = associatedRtsLayer
+    self.stickyAssociatedRtsLayer_pWaypointRTSFormInput = associatedRtsLayer
     getHashtable_0().put_2(Layer.jget_ID(), associatedRtsLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -238,19 +238,19 @@ func attemptBuild_4(rtsPlayerLayerInterface, layerManager, layerInterface, itemI
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func addWayPoint_1(layerInterface):
-    var stickyAssociatedAdvandedRtsLayer = self.stickyAssociatedRtsLayer
+    var stickyAssociatedAdvandedRtsLayer = self.stickyAssociatedRtsLayer_pWaypointRTSFormInput
     var list = stickyAssociatedAdvandedRtsLayer.getWaypointBehavior_0().getOwnedWaypointList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     RTSLayerUtil.getInstance_0().destroyAndClear_1(list)
     if JThrowable.any_pending and JThrowable.pending != null: return
     list.add_1(layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if self.isPrimaryWaypointCreator:
+    if self.isPrimaryWaypointCreator_pWaypointRTSFormInput:
         PrimaryWaypointHelper.getInstance_0().setWaypointLayer_1(layerInterface)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.WAYPOINT_EVENT.setRtsLayer_1(layerInterface)
+    self.WAYPOINT_EVENT_pWaypointRTSFormInput.setRtsLayer_1(layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    WaypointEventHandlerFactory.getInstance_1(layerInterface.getGroupInterface_0()[0]).fireEvent_1(self.WAYPOINT_EVENT)
+    WaypointEventHandlerFactory.getInstance_1(layerInterface.getGroupInterface_0()[0]).fireEvent_1(self.WAYPOINT_EVENT_pWaypointRTSFormInput)
     if JThrowable.any_pending and JThrowable.pending != null: return
 

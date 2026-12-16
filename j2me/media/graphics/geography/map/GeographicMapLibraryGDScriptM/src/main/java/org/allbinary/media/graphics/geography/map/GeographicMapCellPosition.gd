@@ -5,8 +5,8 @@ extends CellPosition
 
 const jinterfaces_GeographicMapCellPosition = " "
 const jclassname_GeographicMapCellPosition = "org.allbinary.media.graphics.geography.map.GeographicMapCellPosition"
-var point = null
-var midPoint = null
+var point_pGeographicMapCellPosition = null
+var midPoint_pGeographicMapCellPosition = null
 
 func jfields_GeographicMapCellPosition():
     return self
@@ -21,18 +21,18 @@ func jinit_GeographicMapCellPosition_6(column, row, columns, rows, width, height
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var pointFactory = PointFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.point = pointFactory.createXY_2(x, y)
+    self.point_pGeographicMapCellPosition = pointFactory.createXY_2(x, y)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.midPoint = pointFactory.createXY_2((((int(x + ((width >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + ((height >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    self.midPoint_pGeographicMapCellPosition = pointFactory.createXY_2((((int(x + ((width >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(y + ((height >> (1 & 31)))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func getPoint_0():
-    return self.point
+    return self.point_pGeographicMapCellPosition
 
 func getMidPoint_0():
-    return self.midPoint
+    return self.midPoint_pGeographicMapCellPosition
 
 func setMidPoint_1(midPoint):
-    self.midPoint = midPoint
+    self.midPoint_pGeographicMapCellPosition = midPoint
 

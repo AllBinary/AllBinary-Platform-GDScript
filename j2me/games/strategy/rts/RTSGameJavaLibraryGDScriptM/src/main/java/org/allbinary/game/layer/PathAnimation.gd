@@ -6,26 +6,26 @@ extends JAnimation
 const jinterfaces_PathAnimation = " "
 const jclassname_PathAnimation = "org.allbinary.game.layer.PathAnimation"
 var logUtil = null
-var linePathAnimation = null
-var pathFindingLayer = null
+var linePathAnimation_pPathAnimation = null
+var pathFindingLayer_pPathAnimation = null
 var allBinaryGameLayerManagerP = null
-var startColor = null
-var middleColor = null
-var endColor = null
+var startColor_pPathAnimation = null
+var middleColor_pPathAnimation = null
+var endColor_pPathAnimation = null
 
 func jfields_PathAnimation():
     self.logUtil = LogUtil.getInstance_0()
     self.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance_0()
-    self.startColor = BasicColorFactory.getInstance_0().RED
-    self.middleColor = BasicColorFactory.getInstance_0().BLUE
-    self.endColor = BasicColorFactory.getInstance_0().GREEN
+    self.startColor_pPathAnimation = BasicColorFactory.getInstance_0().RED
+    self.middleColor_pPathAnimation = BasicColorFactory.getInstance_0().BLUE
+    self.endColor_pPathAnimation = BasicColorFactory.getInstance_0().GREEN
     return self
 
 func jinit_PathAnimation_2(pathFindingLayer, linePathAnimation):
     super.jinit_JAnimation_0()
     self.jfields_PathAnimation()
-    self.pathFindingLayer = pathFindingLayer
-    self.linePathAnimation = linePathAnimation
+    self.pathFindingLayer_pPathAnimation = pathFindingLayer
+    self.linePathAnimation_pPathAnimation = linePathAnimation
     return self
 
 func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
@@ -36,7 +36,7 @@ func nextFrame_0():
 
 func paintXY_3(graphics, x, y):
     while true:
-        var waypointBehaviorBase = self.pathFindingLayer.getWaypointBehavior_0()
+        var waypointBehaviorBase = self.pathFindingLayer_pPathAnimation.getWaypointBehavior_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         if (waypointBehaviorBase != null):
             var geographicMapCellHistory = waypointBehaviorBase.getCurrentGeographicMapCellHistory_0()
@@ -51,7 +51,7 @@ func paintXY_3(graphics, x, y):
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                var geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                var geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
                 var nextPoint = null
                 var point = null
                 var start = (((int(size - 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -59,17 +59,17 @@ func paintXY_3(graphics, x, y):
                     var index = 0
                     while (index < (((int(size - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                         if (index == start):
-                            setBasicColorP_1(self.startColor)
+                            setBasicColorP_1(self.startColor_pPathAnimation)
                             if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
                             if JThrowable.any_pending and JThrowable.pending != null: break
                         elif geographicMapCellHistory.isVisited_1(geographicMapCellPosition):
-                            setBasicColorP_1(self.endColor)
+                            setBasicColorP_1(self.endColor_pPathAnimation)
                             if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
                             if JThrowable.any_pending and JThrowable.pending != null: break
                         else:
-                            setBasicColorP_1(self.middleColor)
+                            setBasicColorP_1(self.middleColor_pPathAnimation)
                             if JThrowable.any_pending and JThrowable.pending != null: break
                             self.basicSetColorUtil.setBasicColorP3_3(graphics, getBasicColorP_0(), getColor_0())
                             if JThrowable.any_pending and JThrowable.pending != null: break
@@ -82,7 +82,7 @@ func paintXY_3(graphics, x, y):
                         if JThrowable.any_pending and JThrowable.pending != null: break
                         nextPoint = geographicMapCellPosition.getMidPoint_0()
                         if JThrowable.any_pending and JThrowable.pending != null: break
-                        self.linePathAnimation.paint_4(graphics, point, nextPoint, tiledLayer)
+                        self.linePathAnimation_pPathAnimation.paint_4(graphics, point, nextPoint, tiledLayer)
                         if JThrowable.any_pending and JThrowable.pending != null: break
                         index = J.jint(index + 1)
                 if JThrowable.any_pending and JThrowable.pending != null: break

@@ -5,9 +5,9 @@ extends JObject
 
 const jinterfaces_Driver = " "
 const jclassname_Driver = "org.allbinary.game.layer.Driver"
-var turnSpeed = null
-var trackPathSelectionSkill = null
-var aggression = null
+var turnSpeed_pDriver = null
+var trackPathSelectionSkill_pDriver = null
+var aggression_pDriver = null
 static var NULL_DRIVER = null
 static func jget_NULL_DRIVER():
     jclinit_Driver()
@@ -25,8 +25,8 @@ static func jclinit_Driver():
     NULL_DRIVER = Driver.new().jinit_Driver_3(SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), Aggression.new().jinit_Aggression_3(SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), SmallIntegerSingletonFactory.getInstance_0().getAt_1(0), SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)))
 
 func jfields_Driver():
-    self.turnSpeed = SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)
-    self.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)
+    self.turnSpeed_pDriver = SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)
+    self.trackPathSelectionSkill_pDriver = SmallIntegerSingletonFactory.getInstance_0().getAt_1(0)
     return self
 
 func jinit_Driver_3(turnSpeed, trackPathSelectionSkill, aggression):
@@ -37,24 +37,24 @@ func jinit_Driver_3(turnSpeed, trackPathSelectionSkill, aggression):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setTrackPathSelectionSkill_1(trackPathSelectionSkill)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.aggression = aggression
+    self.aggression_pDriver = aggression
     return self
 
 func getTurnSpeed_0():
-    return self.turnSpeed
+    return self.turnSpeed_pDriver
 
 func setTurnSpeed_1(turnSpeed):
-    self.turnSpeed = turnSpeed
+    self.turnSpeed_pDriver = turnSpeed
 
 func getTrackPathSelectionSkill_0():
-    return self.trackPathSelectionSkill
+    return self.trackPathSelectionSkill_pDriver
 
 func setTrackPathSelectionSkill_1(trackPathSelectionSkill):
-    self.trackPathSelectionSkill = trackPathSelectionSkill
+    self.trackPathSelectionSkill_pDriver = trackPathSelectionSkill
 
 func getAggression_0():
-    return self.aggression
+    return self.aggression_pDriver
 
 func setAggression_1(aggression):
-    self.aggression = aggression
+    self.aggression_pDriver = aggression
 

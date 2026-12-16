@@ -6,10 +6,10 @@ extends BuildingRTSFormInput
 const jinterfaces_BuildingAdvancedRTSFormInput = " "
 const jclassname_BuildingAdvancedRTSFormInput = "org.allbinary.game.input.form.BuildingAdvancedRTSFormInput"
 var atLeastOneHouseGameNotificationEvent = null
-var BUILD_BUILDING_RTS_LAYER_EVENT = null
+var BUILD_BUILDING_RTS_LAYER_EVENT_pBuildingAdvancedRTSFormInput = null
 
 func jfields_BuildingAdvancedRTSFormInput():
-    self.BUILD_BUILDING_RTS_LAYER_EVENT = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+    self.BUILD_BUILDING_RTS_LAYER_EVENT_pBuildingAdvancedRTSFormInput = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER())
     return self
 
 func jinit_BuildingAdvancedRTSFormInput_2(groupInterface, isUnitProducer):
@@ -56,12 +56,12 @@ func isBuildAttemptValid_2(rtsPlayerLayerInterface, layerInterface):
     return super.isBuildAttemptValid_2(rtsPlayerLayerInterface, layerInterface)
 
 func add_3(rtsPlayerLayerInterface, layerManager, layerInterface):
-    self.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer_1(layerInterface)
+    self.BUILD_BUILDING_RTS_LAYER_EVENT_pBuildingAdvancedRTSFormInput.setRtsLayer_1(layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    BuildingEventHandler.getInstance_0().fireEvent_1(self.BUILD_BUILDING_RTS_LAYER_EVENT)
+    BuildingEventHandler.getInstance_0().fireEvent_1(self.BUILD_BUILDING_RTS_LAYER_EVENT_pBuildingAdvancedRTSFormInput)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (rtsPlayerLayerInterface).isLocalPlayer_0():
-        LocalPlayerBuildingEventHandler.getInstance_0().fireEvent_1(self.BUILD_BUILDING_RTS_LAYER_EVENT)
+        LocalPlayerBuildingEventHandler.getInstance_0().fireEvent_1(self.BUILD_BUILDING_RTS_LAYER_EVENT_pBuildingAdvancedRTSFormInput)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.add_3(rtsPlayerLayerInterface, layerManager, layerInterface)

@@ -5,13 +5,13 @@ extends JObject
 
 const jinterfaces_VisibleCellPositionsSingleton = " BuildingEventListenerInterface ScrollMapEventListenerInterface "
 const jclassname_VisibleCellPositionsSingleton = "org.allbinary.game.input.form.VisibleCellPositionsSingleton"
-var stationaryVisibleCellPositions = null
-var visibleCellPositions = null
-var currentlyVisibleCellPositions = null
+var stationaryVisibleCellPositions_pVisibleCellPositionsSingleton = null
+var visibleCellPositions_pVisibleCellPositionsSingleton = null
+var currentlyVisibleCellPositions_pVisibleCellPositionsSingleton = null
 var ALL_VISIBLE_TILEDLAYER = null
-var simpleTiledLayer = null
-var paintSimpleTiledLayer = null
-var currentIndex = 0
+var simpleTiledLayer_pVisibleCellPositionsSingleton = null
+var paintSimpleTiledLayer_pVisibleCellPositionsSingleton = null
+var currentIndex_pVisibleCellPositionsSingleton = 0
 static var instance = null
 static func jget_instance():
     jclinit_VisibleCellPositionsSingleton()
@@ -29,12 +29,12 @@ static func jclinit_VisibleCellPositionsSingleton():
     instance = VisibleCellPositionsSingleton.new().jinit_VisibleCellPositionsSingleton_0()
 
 func jfields_VisibleCellPositionsSingleton():
-    self.stationaryVisibleCellPositions = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
-    self.visibleCellPositions = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
-    self.currentlyVisibleCellPositions = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
+    self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
+    self.visibleCellPositions_pVisibleCellPositionsSingleton = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
+    self.currentlyVisibleCellPositions_pVisibleCellPositionsSingleton = NullUtil.getInstance_0().NULL_SHORT_ARRAY_ARRAY
     self.ALL_VISIBLE_TILEDLAYER = SimpleTiledLayer.new().jinit_SimpleTiledLayer_4(0, 0, 0, 0)
-    self.simpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-    self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
+    self.simpleTiledLayer_pVisibleCellPositionsSingleton = self.ALL_VISIBLE_TILEDLAYER
+    self.paintSimpleTiledLayer_pVisibleCellPositionsSingleton = self.ALL_VISIBLE_TILEDLAYER
     return self
 
 static func getInstance_0():
@@ -52,15 +52,15 @@ func jinit_VisibleCellPositionsSingleton_0():
     return self
 
 func init_1(simpleTiledLayer):
-    self.paintSimpleTiledLayer = self.ALL_VISIBLE_TILEDLAYER
-    self.currentIndex = 0
+    self.paintSimpleTiledLayer_pVisibleCellPositionsSingleton = self.ALL_VISIBLE_TILEDLAYER
+    self.currentIndex_pVisibleCellPositionsSingleton = 0
     var rows = simpleTiledLayer.getRows_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var columns = simpleTiledLayer.getColumns_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.stationaryVisibleCellPositions = J.jnewarray2(rows, columns, 0)
-    self.visibleCellPositions = J.jnewarray2(rows, columns, 0)
-    self.currentlyVisibleCellPositions = J.jnewarray2(rows, columns, 0)
+    self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton = J.jnewarray2(rows, columns, 0)
+    self.visibleCellPositions_pVisibleCellPositionsSingleton = J.jnewarray2(rows, columns, 0)
+    self.currentlyVisibleCellPositions_pVisibleCellPositionsSingleton = J.jnewarray2(rows, columns, 0)
     setSimpleTiledLayer_1(simpleTiledLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -69,7 +69,7 @@ func onEvent_1(eventObject):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onBuildingEvent_1(event):
-    self.paintSimpleTiledLayer = self.simpleTiledLayer
+    self.paintSimpleTiledLayer_pVisibleCellPositionsSingleton = self.simpleTiledLayer_pVisibleCellPositionsSingleton
 
 func onMoveEvent_1(scrollMapEvent):
     move_2(scrollMapEvent.getDx_0(), scrollMapEvent.getDy_0())
@@ -81,7 +81,7 @@ func addStationaryCellPositions_1(list):
         while (index >= 0):
             var cellPosition = list.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
+            self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -92,31 +92,31 @@ func removeStationaryCellPositions_1(list):
         while (index >= 0):
             var cellPosition = list.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] - 1
+            self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] - 1
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
-    if (self.currentIndex == 0):
-        var temp = self.currentlyVisibleCellPositions
-        self.currentlyVisibleCellPositions = self.visibleCellPositions
-        self.visibleCellPositions = temp
+    if (self.currentIndex_pVisibleCellPositionsSingleton == 0):
+        var temp = self.currentlyVisibleCellPositions_pVisibleCellPositionsSingleton
+        self.currentlyVisibleCellPositions_pVisibleCellPositionsSingleton = self.visibleCellPositions_pVisibleCellPositionsSingleton
+        self.visibleCellPositions_pVisibleCellPositionsSingleton = temp
         if true:
-            var index = (((int(J.jlen(self.visibleCellPositions) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            var index = (((int(J.jlen(self.visibleCellPositions_pVisibleCellPositionsSingleton) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
                 if true:
-                    var index2 = (((int(J.jlen(self.visibleCellPositions[0]) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+                    var index2 = (((int(J.jlen(self.visibleCellPositions_pVisibleCellPositionsSingleton[0]) - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
                     while (index2 >= 0):
-                        self.visibleCellPositions[index][index2] = self.stationaryVisibleCellPositions[index][index2]
+                        self.visibleCellPositions_pVisibleCellPositionsSingleton[index][index2] = self.stationaryVisibleCellPositions_pVisibleCellPositionsSingleton[index][index2]
                         index2 = J.jint(index2 - 1)
                 index = J.jint(index - 1)
-    self.currentIndex = J.jint(self.currentIndex + 1)
-    if (self.currentIndex > 10):
-        self.currentIndex = 0
+    self.currentIndex_pVisibleCellPositionsSingleton = J.jint(self.currentIndex_pVisibleCellPositionsSingleton + 1)
+    if (self.currentIndex_pVisibleCellPositionsSingleton > 10):
+        self.currentIndex_pVisibleCellPositionsSingleton = 0
 
 func shouldProcess_0():
-    if (self.currentIndex == 0):
+    if (self.currentIndex_pVisibleCellPositionsSingleton == 0):
         return true
     else:
         return false
@@ -127,13 +127,13 @@ func addCellPositions_1(list):
         while (index >= 0):
             var cellPosition = list.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
+            self.visibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] = self.visibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] + 1
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isVisible_1(cellPosition):
-    if (self.visibleCellPositions[cellPosition.getRow_0()][cellPosition.getColumn_0()] > 0):
+    if (self.visibleCellPositions_pVisibleCellPositionsSingleton[cellPosition.getRow_0()][cellPosition.getColumn_0()] > 0):
         return true
     else:
         return false
@@ -144,12 +144,12 @@ func move_2(dx, dy):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
-    self.paintSimpleTiledLayer.paint_2(graphics, self.currentlyVisibleCellPositions)
+    self.paintSimpleTiledLayer_pVisibleCellPositionsSingleton.paint_2(graphics, self.currentlyVisibleCellPositions_pVisibleCellPositionsSingleton)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setSimpleTiledLayer_1(simpleTiledLayer):
-    self.simpleTiledLayer = simpleTiledLayer
+    self.simpleTiledLayer_pVisibleCellPositionsSingleton = simpleTiledLayer
 
 func getSimpleTiledLayer_0():
-    return self.simpleTiledLayer
+    return self.simpleTiledLayer_pVisibleCellPositionsSingleton
 

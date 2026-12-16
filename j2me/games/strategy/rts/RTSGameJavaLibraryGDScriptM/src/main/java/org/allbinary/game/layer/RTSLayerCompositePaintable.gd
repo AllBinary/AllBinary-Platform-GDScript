@@ -5,15 +5,15 @@ extends Paintable
 
 const jinterfaces_RTSLayerCompositePaintable = " "
 const jclassname_RTSLayerCompositePaintable = "org.allbinary.game.layer.RTSLayerCompositePaintable"
-var upgradeCost = null
-var downGradeCost = null
-var UPGRADE = "Up: $"
-var DOWNGRADE = "Down: $-"
+var upgradeCost_pRTSLayerCompositePaintable = null
+var downGradeCost_pRTSLayerCompositePaintable = null
+var UPGRADE_pRTSLayerCompositePaintable = "Up: $"
+var DOWNGRADE_pRTSLayerCompositePaintable = "Down: $-"
 var upgradableRTSLayerHudPaintable = null
 
 func jfields_RTSLayerCompositePaintable():
-    self.upgradeCost = StringUtil.getInstance_0().EMPTY_STRING
-    self.downGradeCost = StringUtil.getInstance_0().EMPTY_STRING
+    self.upgradeCost_pRTSLayerCompositePaintable = StringUtil.getInstance_0().EMPTY_STRING
+    self.downGradeCost_pRTSLayerCompositePaintable = StringUtil.getInstance_0().EMPTY_STRING
     return self
 
 func jinit_RTSLayerCompositePaintable_1(upgradableRTSLayerHudPaintable):
@@ -24,14 +24,14 @@ func jinit_RTSLayerCompositePaintable_1(upgradableRTSLayerHudPaintable):
 
 func update_1(rtsLayer):
     if rtsLayer.isUpgradeable_0():
-        setUpgradeCost_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.UPGRADE).appendint_1(rtsLayer.getUpgradeCost_0())))
+        setUpgradeCost_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.UPGRADE_pRTSLayerCompositePaintable).appendint_1(rtsLayer.getUpgradeCost_0())))
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setUpgradeCost_1(StringUtil.getInstance_0().EMPTY_STRING)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     if rtsLayer.isDowngradeable_0():
-        setDownGradeCost_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.DOWNGRADE).appendint_1(rtsLayer.getDowngradeCost_0())))
+        setDownGradeCost_1(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.DOWNGRADE_pRTSLayerCompositePaintable).appendint_1(rtsLayer.getDowngradeCost_0())))
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         setDownGradeCost_1(StringUtil.getInstance_0().EMPTY_STRING)
@@ -45,14 +45,14 @@ func paint_1(graphics):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setUpgradeCost_1(upgradeCost):
-    self.upgradeCost = upgradeCost
+    self.upgradeCost_pRTSLayerCompositePaintable = upgradeCost
 
 func getUpgradeCost_0():
-    return self.upgradeCost
+    return self.upgradeCost_pRTSLayerCompositePaintable
 
 func setDownGradeCost_1(downGradeCost):
-    self.downGradeCost = downGradeCost
+    self.downGradeCost_pRTSLayerCompositePaintable = downGradeCost
 
 func getDownGradeCost_0():
-    return self.downGradeCost
+    return self.downGradeCost_pRTSLayerCompositePaintable
 

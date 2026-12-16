@@ -5,7 +5,7 @@ extends BasicEventHandler
 
 const jinterfaces_GeographicMapEventHandler = " "
 const jclassname_GeographicMapEventHandler = "org.allbinary.media.graphics.geography.map.GeographicMapEventHandler"
-var list = null
+var list_pGeographicMapEventHandler = null
 static var instance = null
 static func jget_instance():
     jclinit_GeographicMapEventHandler()
@@ -23,7 +23,7 @@ static func jclinit_GeographicMapEventHandler():
     instance = GeographicMapEventHandler.new().jinit_GeographicMapEventHandler_0()
 
 func jfields_GeographicMapEventHandler():
-    self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.list_pGeographicMapEventHandler = BasicArrayListD.new().jinit_BasicArrayListD_0()
     return self
 
 static func getInstance_0():
@@ -38,26 +38,26 @@ func jinit_GeographicMapEventHandler_0():
     return self
 
 func addListener_1(gameLayer):
-    if (not self.list.contains_1(gameLayer)):
-        self.list.add_1(gameLayer)
+    if (not self.list_pGeographicMapEventHandler.contains_1(gameLayer)):
+        self.list_pGeographicMapEventHandler.add_1(gameLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
-    self.list.clear_0()
+    self.list_pGeographicMapEventHandler.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
-    self.list.remove_1(eventListenerInterface)
+    self.list_pGeographicMapEventHandler.remove_1(eventListenerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_0():
     if true:
-        var index = self.list.size_0()
+        var index = self.list_pGeographicMapEventHandler.size_0()
         var jfor0 = true
         while true:
             if jfor0:
@@ -68,7 +68,7 @@ func fireEvent_0():
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             while true:
-                var gameLayer = self.list.get_1(index)
+                var gameLayer = self.list_pGeographicMapEventHandler.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 gameLayer.move_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break

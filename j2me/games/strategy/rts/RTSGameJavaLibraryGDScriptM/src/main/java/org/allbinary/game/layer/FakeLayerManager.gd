@@ -5,12 +5,12 @@ extends AllBinaryGameLayerManager
 
 const jinterfaces_FakeLayerManager = " GeographicMapCompositeInterface "
 const jclassname_FakeLayerManager = "org.allbinary.game.layer.FakeLayerManager"
-var geographicMapInterfaceArray = null
-var cachedGeographicMapCellTypes = null
+var geographicMapInterfaceArray_pFakeLayerManager = null
+var cachedGeographicMapCellTypes_pFakeLayerManager = null
 
 func jfields_FakeLayerManager():
-    self.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-    self.cachedGeographicMapCellTypes = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+    self.geographicMapInterfaceArray_pFakeLayerManager = BasicGeographicMap.jget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY()
+    self.cachedGeographicMapCellTypes_pFakeLayerManager = GeographicMapCellType.jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY()
     return self
 
 func jinit_FakeLayerManager_1(gameInfo):
@@ -20,12 +20,12 @@ func jinit_FakeLayerManager_1(gameInfo):
     return self
 
 func getGeographicMapInterface_0():
-    return self.geographicMapInterfaceArray
+    return self.geographicMapInterfaceArray_pFakeLayerManager
 
 func setGeographicMapInterface_1(geographicMapInterfaceArray):
-    self.geographicMapInterfaceArray = geographicMapInterfaceArray
-    self.cachedGeographicMapCellTypes = J.jnewarray(J.jlen(self.geographicMapInterfaceArray), null)
+    self.geographicMapInterfaceArray_pFakeLayerManager = geographicMapInterfaceArray
+    self.cachedGeographicMapCellTypes_pFakeLayerManager = J.jnewarray(J.jlen(self.geographicMapInterfaceArray_pFakeLayerManager), null)
 
 func geographicMapCellTypeArray_0():
-    return self.cachedGeographicMapCellTypes
+    return self.cachedGeographicMapCellTypes_pFakeLayerManager
 

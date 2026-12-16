@@ -7,23 +7,23 @@ const jinterfaces_RTSPlayerGameInput = " "
 const jclassname_RTSPlayerGameInput = "org.allbinary.game.input.RTSPlayerGameInput"
 var inputProcessorArray = null
 var removeInputProcessorArray = null
-var inputList = null
-var isSingleKeyProcessing = false
-var gameCanvas = null
-var motionGestureInputList = null
-var scrollPlayerGameInput = null
-var selectedRTSLayerPlayerGameInput = null
-var towerInfoPaintable = null
-var rtsPlayerLayerInterface = null
-var layerPositionFinderInterface = null
-var selectedRtsFormInput = null
+var inputList_pRTSPlayerGameInput = null
+var isSingleKeyProcessing_pRTSPlayerGameInput = false
+var gameCanvas_pRTSPlayerGameInput = null
+var motionGestureInputList_pRTSPlayerGameInput = null
+var scrollPlayerGameInput_pRTSPlayerGameInput = null
+var selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput = null
+var towerInfoPaintable_pRTSPlayerGameInput = null
+var rtsPlayerLayerInterface_pRTSPlayerGameInput = null
+var layerPositionFinderInterface_pRTSPlayerGameInput = null
+var selectedRtsFormInput_pRTSPlayerGameInput = null
 
 func jfields_RTSPlayerGameInput():
     self.inputProcessorArray = J.jnewarray(InputFactory.getInstance_0().MAX, null)
     self.removeInputProcessorArray = J.jnewarray(InputFactory.getInstance_0().MAX, null)
-    self.isSingleKeyProcessing = (Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_PRESS))
-    self.motionGestureInputList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.selectedRtsFormInput = NullRTSFormInputFactory.getInstance_0()
+    self.isSingleKeyProcessing_pRTSPlayerGameInput = (Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_PRESS))
+    self.motionGestureInputList_pRTSPlayerGameInput = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.selectedRtsFormInput_pRTSPlayerGameInput = NullRTSFormInputFactory.getInstance_0()
     return self
 
 func jinit_RTSPlayerGameInput_7(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface):
@@ -32,30 +32,30 @@ func jinit_RTSPlayerGameInput_7(gameCanvas, inputList, playerInputId, towerInfoP
     if JThrowable.any_pending and JThrowable.pending != null: return self
     initInputProcessors_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.gameCanvas = gameCanvas
-    self.inputList = inputList
-    self.towerInfoPaintable = towerInfoPaintable
-    self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-    self.selectedRTSLayerPlayerGameInput = SelectedRTSLayersPlayerGameInput.new().jinit_SelectedRTSLayersPlayerGameInput_5(getRTSLayerInfoPaintable_0(), getRtsPlayerLayerInterface_0(), self.inputList, playerInputId, selectRTSLayerVisitorFactoryInterface)
+    self.gameCanvas_pRTSPlayerGameInput = gameCanvas
+    self.inputList_pRTSPlayerGameInput = inputList
+    self.towerInfoPaintable_pRTSPlayerGameInput = towerInfoPaintable
+    self.rtsPlayerLayerInterface_pRTSPlayerGameInput = rtsPlayerLayerInterface
+    self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput = SelectedRTSLayersPlayerGameInput.new().jinit_SelectedRTSLayersPlayerGameInput_5(getRTSLayerInfoPaintable_0(), getRtsPlayerLayerInterface_0(), self.inputList_pRTSPlayerGameInput, playerInputId, selectRTSLayerVisitorFactoryInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    if not J.jsame(self.rtsPlayerLayerInterface, NullRTSLayer.NULL_RTS_LAYER):
-        setSelectedRtsFormInput_1(self.rtsPlayerLayerInterface.getRTSFormInput_0())
+    if not J.jsame(self.rtsPlayerLayerInterface_pRTSPlayerGameInput, NullRTSLayer.jget_NULL_RTS_LAYER()):
+        setSelectedRtsFormInput_1(self.rtsPlayerLayerInterface_pRTSPlayerGameInput.getRTSFormInput_0())
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    var geographicMapCompositeInterface = self.gameCanvas.getLayerManager_0()
+    var geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput.getLayerManager_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.scrollPlayerGameInput = ScrollMapPlayerGameInput.new().jinit_ScrollMapPlayerGameInput_3(geographicMapInterface, self.inputList, playerInputId)
+    self.scrollPlayerGameInput_pRTSPlayerGameInput = ScrollMapPlayerGameInput.new().jinit_ScrollMapPlayerGameInput_3(geographicMapInterface, self.inputList_pRTSPlayerGameInput, playerInputId)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.layerPositionFinderInterface = layerPositionFinderInterface
+    self.layerPositionFinderInterface_pRTSPlayerGameInput = layerPositionFinderInterface
     return self
 
 func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
-    self.selectedRTSLayerPlayerGameInput.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
+    self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(self.selectedRtsFormInput, NullRTSFormInputFactory.getInstance_0()):
-        self.selectedRtsFormInput.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
+    if not J.jsame(self.selectedRtsFormInput_pRTSPlayerGameInput, NullRTSFormInputFactory.getInstance_0()):
+        self.selectedRtsFormInput_pRTSPlayerGameInput.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -73,11 +73,11 @@ func onDisplayChangeEvent_1(displayChangeEvent):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func left_0():
-    self.rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0().processInputKey_1(Canvas.jget_LEFT())
+    self.rtsPlayerLayerInterface_pRTSPlayerGameInput.getCurrentScrollSelectionForm_0().processInputKey_1(Canvas.jget_LEFT())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func right_0():
-    self.rtsPlayerLayerInterface.getCurrentScrollSelectionForm_0().processInputKey_1(Canvas.jget_RIGHT())
+    self.rtsPlayerLayerInterface_pRTSPlayerGameInput.getCurrentScrollSelectionForm_0().processInputKey_1(Canvas.jget_RIGHT())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func initInputProcessors_0():
@@ -104,13 +104,13 @@ func processInput_1(layerManager):
     while true:
         processMotionInput_1(layerManager)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var size = self.inputList.size_0()
+        var size = self.inputList_pRTSPlayerGameInput.size_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         var key = 0
         if true:
             var index = 0
             while (index < size):
-                var gameKeyEvent = self.inputList.get_1(index)
+                var gameKeyEvent = self.inputList_pRTSPlayerGameInput.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 key = gameKeyEvent.getKey_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
@@ -144,7 +144,7 @@ func processMotionInput_1(layerManager):
 func select_1(motionGestureEvent):
     var point = motionGestureEvent.getCurrentPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var geographicMapCompositeInterface = self.gameCanvas.getLayerManager_0()
+    var geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput.getLayerManager_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -156,10 +156,10 @@ func select_1(motionGestureEvent):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var geographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow_2(x, y)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
+    if not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
         SecondaryPlayerQueueFactory.getInstance_0().add_1(SelectSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var layer = self.layerPositionFinderInterface.getLayerInterface_1(geographicMapCellPosition)
+        var layer = self.layerPositionFinderInterface_pRTSPlayerGameInput.getLayerInterface_1(geographicMapCellPosition)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if J.jsame(layer, AllBinaryLayer.jget_NULL_ALLBINARY_LAYER()):
             layer = CollidableDestroyableDamageableLayer.getNullInstance_0()
@@ -185,7 +185,7 @@ func setSelectedRTSLayer_2(rtsLayer, geographicMapCellPosition):
 func paint_1(graphics):
     var geographicMapCellPosition = getSelectedRtsFormInput_0().getSelectedGeographicCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var geographicMapCompositeInterface = self.gameCanvas.getLayerManager_0()
+    var geographicMapCompositeInterface = self.gameCanvas_pRTSPlayerGameInput.getLayerManager_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -211,7 +211,7 @@ func paint_1(graphics):
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 index = J.jint(index - 1)
         if JThrowable.any_pending and JThrowable.pending != null: return
-    elif not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
+    elif not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
         var point = geographicMapCellPosition.getPoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         width = allBinaryTiledLayer.getCellWidth_0()
@@ -226,31 +226,31 @@ func updatePaintable_0():
     pass
 
 func getSelectedBuildingPlayerGameInput_0():
-    return self.selectedRTSLayerPlayerGameInput
+    return self.selectedRTSLayerPlayerGameInput_pRTSPlayerGameInput
 
 func getSelectedRtsFormInput_0():
-    return self.selectedRtsFormInput
+    return self.selectedRtsFormInput_pRTSPlayerGameInput
 
 func setSelectedRtsFormInput_1(selectedRtsFormInput):
     self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("RTSFormInput: ").append_1(StringUtil.getInstance_0().toString_1(selectedRtsFormInput))), self, "setSelectedRtsFormInput")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.selectedRtsFormInput = selectedRtsFormInput
+    self.selectedRtsFormInput_pRTSPlayerGameInput = selectedRtsFormInput
 
 func getRtsPlayerLayerInterface_0():
-    return self.rtsPlayerLayerInterface
+    return self.rtsPlayerLayerInterface_pRTSPlayerGameInput
 
 func getRTSLayerInfoPaintable_0():
-    return self.towerInfoPaintable
+    return self.towerInfoPaintable_pRTSPlayerGameInput
 
 func getMotionGestureInputList_0():
-    return self.motionGestureInputList
+    return self.motionGestureInputList_pRTSPlayerGameInput
 
 func getGameCanvas_0():
-    return self.gameCanvas
+    return self.gameCanvas_pRTSPlayerGameInput
 
 func isIsSingleKeyProcessing_0():
-    return self.isSingleKeyProcessing
+    return self.isSingleKeyProcessing_pRTSPlayerGameInput
 
 func getScrollPlayerGameInput_0():
-    return self.scrollPlayerGameInput
+    return self.scrollPlayerGameInput_pRTSPlayerGameInput
 

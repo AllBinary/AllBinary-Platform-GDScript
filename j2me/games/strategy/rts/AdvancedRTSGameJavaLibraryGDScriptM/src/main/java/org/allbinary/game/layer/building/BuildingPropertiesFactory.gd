@@ -37,7 +37,7 @@ static func getInstance_0():
     return BuildingPropertiesFactory.instance
 
 func getEfficiencyPerLevel_1(buildingLayer):
-    return ((10000 / buildingLayer.getMaxLevel_0()) + J.jfrem(10000, buildingLayer.getMaxLevel_0()))
+    return (((int(J.jdiv(10000, buildingLayer.getMaxLevel_0()) + J.jrem(10000, buildingLayer.getMaxLevel_0())) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func getDamageFloaters_1(buildingLayer):
     var damageFloaters = DamageFloaters.getInstance_0()

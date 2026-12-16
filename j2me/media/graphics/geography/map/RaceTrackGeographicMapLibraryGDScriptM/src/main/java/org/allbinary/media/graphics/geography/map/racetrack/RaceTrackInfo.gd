@@ -5,14 +5,14 @@ extends JObject
 
 const jinterfaces_RaceTrackInfo = " "
 const jclassname_RaceTrackInfo = "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo"
-var id = null
-var name = null
-var raceTrackFrictionProperties = null
-var foregroundBasicColor = null
-var backgroundBasicColor = null
-var qualifyTime = 0
-var worstContinuePosition = 0
-var totalLaps = 0
+var id_pRaceTrackInfo = null
+var name_pRaceTrackInfo = null
+var raceTrackFrictionProperties_pRaceTrackInfo = null
+var foregroundBasicColor_pRaceTrackInfo = null
+var backgroundBasicColor_pRaceTrackInfo = null
+var qualifyTime_pRaceTrackInfo = 0
+var worstContinuePosition_pRaceTrackInfo = 0
+var totalLaps_pRaceTrackInfo = 0
 
 func jfields_RaceTrackInfo():
     return self
@@ -20,61 +20,61 @@ func jfields_RaceTrackInfo():
 func jinit_RaceTrackInfo_8(id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps):
     super.jinit_JObject_0()
     self.jfields_RaceTrackInfo()
-    self.id = id
-    self.name = name
-    self.raceTrackFrictionProperties = raceTrackFrictionProperties
-    self.backgroundBasicColor = backgroundBasicColor
-    self.foregroundBasicColor = foregroundBasicColor
-    self.qualifyTime = qualifyTime
-    self.worstContinuePosition = worstContinuePosition
-    self.totalLaps = totalLaps
+    self.id_pRaceTrackInfo = id
+    self.name_pRaceTrackInfo = name
+    self.raceTrackFrictionProperties_pRaceTrackInfo = raceTrackFrictionProperties
+    self.backgroundBasicColor_pRaceTrackInfo = backgroundBasicColor
+    self.foregroundBasicColor_pRaceTrackInfo = foregroundBasicColor
+    self.qualifyTime_pRaceTrackInfo = qualifyTime
+    self.worstContinuePosition_pRaceTrackInfo = worstContinuePosition
+    self.totalLaps_pRaceTrackInfo = totalLaps
     return self
 
 func getId_0():
-    return self.id
+    return self.id_pRaceTrackInfo
 
 func setId_1(id):
-    self.id = id
+    self.id_pRaceTrackInfo = id
 
 func getName_0():
-    return self.name
+    return self.name_pRaceTrackInfo
 
 func setName_1(name):
-    self.name = name
+    self.name_pRaceTrackInfo = name
 
 func getQualifyTime_0():
-    return self.qualifyTime
+    return self.qualifyTime_pRaceTrackInfo
 
 func setQualifyTime_1(qualifyTime):
-    self.qualifyTime = qualifyTime
+    self.qualifyTime_pRaceTrackInfo = qualifyTime
 
 func getWorstContinuePosition_0():
-    return self.worstContinuePosition
+    return self.worstContinuePosition_pRaceTrackInfo
 
 func setWorstContinuePosition_1(worstContinuePosition):
-    self.worstContinuePosition = worstContinuePosition
+    self.worstContinuePosition_pRaceTrackInfo = worstContinuePosition
 
 func getTotalLaps_0():
-    return self.totalLaps
+    return self.totalLaps_pRaceTrackInfo
 
 func setTotalLaps_1(totalLaps):
-    self.totalLaps = totalLaps
+    self.totalLaps_pRaceTrackInfo = totalLaps
 
 func getForegroundBasicColor_0():
-    return self.foregroundBasicColor
+    return self.foregroundBasicColor_pRaceTrackInfo
 
 func setForegroundBasicColor_1(foregroundBasicColor):
-    self.foregroundBasicColor = foregroundBasicColor
+    self.foregroundBasicColor_pRaceTrackInfo = foregroundBasicColor
 
 func getBackgroundBasicColor_0():
-    return self.backgroundBasicColor
+    return self.backgroundBasicColor_pRaceTrackInfo
 
 func setBackgroundBasicColor_1(backgroundBasicColor):
-    self.backgroundBasicColor = backgroundBasicColor
+    self.backgroundBasicColor_pRaceTrackInfo = backgroundBasicColor
 
 func getRaceTrackFrictionProperties_0():
-    return self.raceTrackFrictionProperties
+    return self.raceTrackFrictionProperties_pRaceTrackInfo
 
 func setRaceTrackFrictionProperties_1(raceTrackFrictionProperties):
-    self.raceTrackFrictionProperties = raceTrackFrictionProperties
+    self.raceTrackFrictionProperties_pRaceTrackInfo = raceTrackFrictionProperties
 

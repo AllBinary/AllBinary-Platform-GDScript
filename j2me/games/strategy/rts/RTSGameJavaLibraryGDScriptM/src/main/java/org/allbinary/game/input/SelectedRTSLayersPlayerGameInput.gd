@@ -6,23 +6,23 @@ extends PlayerGameInput
 const jinterfaces_SelectedRTSLayersPlayerGameInput = " "
 const jclassname_SelectedRTSLayersPlayerGameInput = "org.allbinary.game.input.SelectedRTSLayersPlayerGameInput"
 var inputProcessorArray = null
-var list = null
+var list_pSelectedRTSLayersPlayerGameInput = null
 var isSingleKeyProcessing = false
-var selectedRTSLayersList = null
-var preSelectedRTSLayersList = null
-var paintSelectedRTSLayersList = null
-var rtsPlayerLayerInterface = null
-var selectRTSLayerVisitorInterface = null
-var upgradeGameNotificationEvent = null
-var noMoneyGameNotificationEvent = null
-var downgradeGameNotificationEvent = null
+var selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = null
+var preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = null
+var paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = null
+var rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput = null
+var selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput = null
+var upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = null
+var noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = null
+var downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = null
 
 func jfields_SelectedRTSLayersPlayerGameInput():
     self.inputProcessorArray = J.jnewarray(InputFactory.getInstance_0().MAX, null)
     self.isSingleKeyProcessing = (Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance_0().isFeature_1(InputFeatureFactory.getInstance_0().SINGLE_KEY_PRESS))
-    self.selectedRTSLayersList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.preSelectedRTSLayersList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
+    self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
     return self
 
 func jinit_SelectedRTSLayersPlayerGameInput_5(towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface):
@@ -31,19 +31,19 @@ func jinit_SelectedRTSLayersPlayerGameInput_5(towerInfoPaintable, rtsPlayerLayer
     if JThrowable.any_pending and JThrowable.pending != null: return self
     initInputProcessors_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.rtsPlayerLayerInterface = rtsPlayerLayerInterface
-    self.list = list
-    self.selectRTSLayerVisitorInterface = selectRTSLayerVisitorFactoryInterface.create_1(self)
+    self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput = rtsPlayerLayerInterface
+    self.list_pSelectedRTSLayersPlayerGameInput = list
+    self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput = selectRTSLayerVisitorFactoryInterface.create_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var basicColorFactory = BasicColorFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.upgradeGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().UPGRADE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().UPGRADE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.noMoneyGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NO_MONEY, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NO_MONEY, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.downgradeGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().DOWNGRADE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().DOWNGRADE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -51,15 +51,15 @@ func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     var geographicMapCompositeInterface = allBinaryGameLayerManager
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.upgradeGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.noMoneyGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.downgradeGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelected_1(rtsLayer):
-    if self.selectedRTSLayersList.contains_1(rtsLayer):
+    if self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.contains_1(rtsLayer):
         return true
     else:
         return false
@@ -68,32 +68,32 @@ func isSelected_1(rtsLayer):
 func upgrade_0():
     var anyChanged = false
     if true:
-        var index = (((int(self.selectedRTSLayersList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var index = (((int(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            var rtsLayer = self.selectedRTSLayersList.get_1(index)
+            var rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             if rtsLayer.isUpgradeable_0():
-                var capital = self.rtsPlayerLayerInterface.getCapital_0()
+                var capital = self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.getCapital_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 var upgradeCost = rtsLayer.getUpgradeCost_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 if (upgradeCost <= capital.getTotalMoney_0()):
                     anyChanged = true
-                    self.rtsPlayerLayerInterface.add_1(UpgradeSound.getInstance_0())
+                    self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.add_1(UpgradeSound.getInstance_0())
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     rtsLayer.upgrade_0()
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     capital.removeMoney_1(upgradeCost)
                     if JThrowable.any_pending and JThrowable.pending != null: return
-                    if (not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.upgradeGameNotificationEvent)
+                    if (not self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.implmentsArtificialIntelligenceCompositeInterface_0()):
+                        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.upgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
                         if JThrowable.any_pending and JThrowable.pending != null: return
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 else:
-                    self.rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
+                    self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.add_1(ErrorSound.getInstance_0())
                     if JThrowable.any_pending and JThrowable.pending != null: return
-                    if (not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.noMoneyGameNotificationEvent)
+                    if (not self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.implmentsArtificialIntelligenceCompositeInterface_0()):
+                        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.noMoneyGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
                         if JThrowable.any_pending and JThrowable.pending != null: return
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return
@@ -101,7 +101,7 @@ func upgrade_0():
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if anyChanged:
-        var rtsPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput_0())
+        var rtsPlayerGameInput = (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.getPlayerGameInput_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
         rtsPlayerGameInput.updatePaintable_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -110,7 +110,7 @@ func upgrade_0():
 func downgrade_0():
     var anyChanged = false
     if true:
-        var index = self.selectedRTSLayersList.size_0()
+        var index = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0()
         var jfor1 = true
         while true:
             if jfor1:
@@ -120,28 +120,28 @@ func downgrade_0():
             index = J.jint(index - 1)
             var jtemp16 = index
             if not ((jtemp16 >= 0)): break
-            var rtsLayer = self.selectedRTSLayersList.get_1(index)
+            var rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             if rtsLayer.isDowngradeable_0():
                 anyChanged = true
-                self.rtsPlayerLayerInterface.add_1(DowngradeSound.getInstance_0())
+                self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.add_1(DowngradeSound.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 var downgradeCost = rtsLayer.getDowngradeCost_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 rtsLayer.downgrade_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                var capital = self.rtsPlayerLayerInterface.getCapital_0()
+                var capital = self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.getCapital_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 capital.addMoney_1(downgradeCost)
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                if (not self.rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.downgradeGameNotificationEvent)
+                if (not self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.implmentsArtificialIntelligenceCompositeInterface_0()):
+                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.downgradeGameNotificationEvent_pSelectedRTSLayersPlayerGameInput)
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     if anyChanged:
-        var rtsPlayerGameInput = (self.rtsPlayerLayerInterface.getPlayerGameInput_0())
+        var rtsPlayerGameInput = (self.rtsPlayerLayerInterface_pSelectedRTSLayersPlayerGameInput.getPlayerGameInput_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
         rtsPlayerGameInput.updatePaintable_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -156,20 +156,20 @@ func initInputProcessors_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processInputKey_1(key):
-    if (self.selectedRTSLayersList != null):
+    if (self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput != null):
         self.inputProcessorArray[key].processEvent_2(AllBinaryGameLayerManager.getNullInstance_0(), GameKeyEvent.jget_NONE())
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processInput_1(layerManager):
     while true:
-        var size = self.list.size_0()
+        var size = self.list_pSelectedRTSLayersPlayerGameInput.size_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         var key = 0
         if true:
             var index = 0
             while (index < size):
-                var gameKeyEvent = self.list.get_1(index)
+                var gameKeyEvent = self.list_pSelectedRTSLayersPlayerGameInput.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 key = gameKeyEvent.getKey_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
@@ -192,23 +192,23 @@ func processInput_1(layerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getSelectedBasicArrayList_0():
-    return self.selectedRTSLayersList
+    return self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
 
 func addSelectedRTSLayer_1(selectedLayer):
-    self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
+    self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if J.jsame(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance_0()):
         deselectAll_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.selectedRTSLayersList.clear_0()
+        self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.clear_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        if (not self.selectedRTSLayersList.contains_1(selectedLayer)):
-            self.selectedRTSLayersList.add_1(selectedLayer)
+        if (not self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.contains_1(selectedLayer)):
+            self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.add_1(selectedLayer)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
 
 func setSelectedRTSLayer_1(selectedLayer):
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
@@ -221,31 +221,31 @@ func setSelectedRTSLayer_1(selectedLayer):
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "setSelectedRTSLayer")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
+    self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.selectRTSLayerVisitorInterface.visit_1(selectedLayer)
+    self.selectRTSLayerVisitorInterface_pSelectedRTSLayersPlayerGameInput.visit_1(selectedLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
     deselectAll_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (self.selectedRTSLayersList.size_0() > 0):
+    if (self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() > 0):
         getPreSelectedRTSLayersList_0().clear_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         var tempList = getPreSelectedRTSLayersList_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.preSelectedRTSLayersList = self.selectedRTSLayersList
-        self.selectedRTSLayersList = tempList
-        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Preselected: ").append_1(J.d_toString_0(self.preSelectedRTSLayersList))), self, "setSelectedRTSLayer")
+        self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
+        self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = tempList
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Preselected: ").append_1(J.d_toString_0(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))), self, "setSelectedRTSLayer")
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     if not J.jsame(selectedLayer, CollidableDestroyableDamageableLayer.getNullInstance_0()):
-        self.selectedRTSLayersList.add_1(selectedLayer)
+        self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.add_1(selectedLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.paintSelectedRTSLayersList = self.selectedRTSLayersList
+    self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
 
 func getLastSelectedRtsLayer_0():
     if isAnyRTSLayerSelected_0():
-        return self.selectedRTSLayersList.get_1((((int(self.selectedRTSLayersList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        return self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1((((int(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     else:
         return CollidableDestroyableDamageableLayer.getNullInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -255,14 +255,14 @@ func selectAllPreselected_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1("Select all Preselected: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(J.d_toString_0(self.preSelectedRTSLayersList))
+    stringBuffer.append_1(J.d_toString_0(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selectAllPreselected")
     if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = (((int(self.preSelectedRTSLayersList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var index = (((int(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            var rtsLayer = self.preSelectedRTSLayersList.get_1(index)
+            var rtsLayer = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             rtsLayer.select_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -274,27 +274,27 @@ func deselectAllPreselected_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1("Deselect all Preselected: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(J.d_toString_0(self.preSelectedRTSLayersList))
+    stringBuffer.append_1(J.d_toString_0(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "deselectAllPreselected")
     if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = (((int(self.preSelectedRTSLayersList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var index = (((int(self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            var rtsLayer = self.preSelectedRTSLayersList.get_1(index)
+            var rtsLayer = self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             rtsLayer.deselect_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.preSelectedRTSLayersList.clear_0()
+    self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func deselectAll_0():
     if true:
-        var index = (((int(self.selectedRTSLayersList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var index = (((int(self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         while (index >= 0):
-            var rtsLayer = self.selectedRTSLayersList.get_1(index)
+            var rtsLayer = self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             rtsLayer.deselect_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -302,14 +302,14 @@ func deselectAll_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isAnyRTSLayerSelected_0():
-    if (self.selectedRTSLayersList.size_0() == 0):
+    if (self.selectedRTSLayersList_pSelectedRTSLayersPlayerGameInput.size_0() == 0):
         return false
     if JThrowable.any_pending and JThrowable.pending != null: return false
     return true
 
 func getPaintSelectedRTSLayersList_0():
-    return self.paintSelectedRTSLayersList
+    return self.paintSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
 
 func getPreSelectedRTSLayersList_0():
-    return self.preSelectedRTSLayersList
+    return self.preSelectedRTSLayersList_pSelectedRTSLayersPlayerGameInput
 

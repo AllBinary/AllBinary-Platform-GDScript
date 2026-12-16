@@ -16,7 +16,7 @@ func jinit_MultiGeographicMapBehavior_0():
 
 func getCellTypeAt_3(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition):
     var size = J.jlen(geographicMapInterfaceArray)
-    var cellType = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+    var cellType = GeographicMapCellType.jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE()
     if true:
         var index = size
         var jfor0 = true

@@ -5,11 +5,11 @@ extends BasicHud
 
 const jinterfaces_PositionWidget = " "
 const jclassname_PositionWidget = "org.allbinary.game.layer.hud.basic.PositionWidget"
-var position = 0
-var positionString = null
+var position_pPositionWidget = 0
+var positionString_pPositionWidget = null
 
 func jfields_PositionWidget():
-    self.positionString = StringUtil.getInstance_0().EMPTY_STRING
+    self.positionString_pPositionWidget = StringUtil.getInstance_0().EMPTY_STRING
     return self
 
 func jinit_PositionWidget_4(position, location, direction, basicColor):
@@ -21,15 +21,15 @@ func jinit_PositionWidget_4(position, location, direction, basicColor):
     return self
 
 func get_0():
-    return self.position
+    return self.position_pPositionWidget
 
 func set_1(position):
-    self.position = position
-    self.positionString = PositionWidget.toString_1(get_0())
+    self.position_pPositionWidget = position
+    self.positionString_pPositionWidget = PositionWidget.toString_1(get_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
-    super.paintString_2(graphics, self.positionString)
+    super.paintString_2(graphics, self.positionString_pPositionWidget)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func toString_1(position):

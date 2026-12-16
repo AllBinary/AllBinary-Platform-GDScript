@@ -6,7 +6,7 @@ extends JObject
 const jinterfaces_GeographicMapCellTypeFactory = " "
 const jclassname_GeographicMapCellTypeFactory = "org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory"
 var logUtil = null
-var geographicMapCellTypeArray = null
+var geographicMapCellTypeArray_pGeographicMapCellTypeFactory = null
 static var instance = null
 static func jget_instance():
     jclinit_GeographicMapCellTypeFactory()
@@ -25,7 +25,7 @@ static func jclinit_GeographicMapCellTypeFactory():
 
 func jfields_GeographicMapCellTypeFactory():
     self.logUtil = LogUtil.getInstance_0()
-    self.geographicMapCellTypeArray = J.jnewarray(512, null)
+    self.geographicMapCellTypeArray_pGeographicMapCellTypeFactory = J.jnewarray(512, null)
     return self
 
 func jinit_GeographicMapCellTypeFactory_0():
@@ -39,10 +39,10 @@ static func getInstance_0():
     return GeographicMapCellTypeFactory.instance
 
 func get_1(type):
-    return self.geographicMapCellTypeArray[type]
+    return self.geographicMapCellTypeArray_pGeographicMapCellTypeFactory[type]
 
 func getGeographicMapCellTypeArray_0():
-    return self.geographicMapCellTypeArray
+    return self.geographicMapCellTypeArray_pGeographicMapCellTypeFactory
 
 func getStartType_0():
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

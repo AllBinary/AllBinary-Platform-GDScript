@@ -5,11 +5,11 @@ extends JObject
 
 const jinterfaces_UnitTechnologySingletonFactory = " "
 const jclassname_UnitTechnologySingletonFactory = "org.allbinary.game.rts.technology.UnitTechnologySingletonFactory"
-var damage = 0
-var health = 0
-var reload = 0
-var repair = 0
-var speed = 0
+var damage_pUnitTechnologySingletonFactory = 0
+var health_pUnitTechnologySingletonFactory = 0
+var reload_pUnitTechnologySingletonFactory = 0
+var repair_pUnitTechnologySingletonFactory = 0
+var speed_pUnitTechnologySingletonFactory = 0
 static var instance = null
 static func jget_instance():
     jclinit_UnitTechnologySingletonFactory()
@@ -53,32 +53,32 @@ func init_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getDamage_0():
-    return self.damage
+    return self.damage_pUnitTechnologySingletonFactory
 
 func setDamage_1(damage):
-    self.damage = damage
+    self.damage_pUnitTechnologySingletonFactory = damage
 
 func getHealth_0():
-    return self.health
+    return self.health_pUnitTechnologySingletonFactory
 
 func setHealth_1(health):
-    self.health = health
+    self.health_pUnitTechnologySingletonFactory = health
 
 func getReload_0():
-    return self.reload
+    return self.reload_pUnitTechnologySingletonFactory
 
 func setReload_1(reload):
-    self.reload = reload
+    self.reload_pUnitTechnologySingletonFactory = reload
 
 func getRepair_0():
-    return self.repair
+    return self.repair_pUnitTechnologySingletonFactory
 
 func setRepair_1(repair):
-    self.repair = repair
+    self.repair_pUnitTechnologySingletonFactory = repair
 
 func getSpeed_0():
-    return self.speed
+    return self.speed_pUnitTechnologySingletonFactory
 
 func setSpeed_1(speed):
-    self.speed = speed
+    self.speed_pUnitTechnologySingletonFactory = speed
 

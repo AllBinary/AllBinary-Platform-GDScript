@@ -31,10 +31,10 @@ func getPathFindingInfo_1(geographicMapCellPosition):
     var endGeographicMapCellPosition = getEndGeographicMapCellPosition_1(startGeographicMapCellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (endGeographicMapCellPosition == null):
-        return PathFindingInfo.NULL_PATH_FINDING_INFO
+        return PathFindingInfo.jget_NULL_PATH_FINDING_INFO()
     if J.jsame(startGeographicMapCellPosition, endGeographicMapCellPosition):
         if self.ownerLayer.shouldHandleStartSameAsEnd_0():
-            return PathFindingInfo.NULL_PATH_FINDING_INFO
+            return PathFindingInfo.jget_NULL_PATH_FINDING_INFO()
         else:
             JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("Start should not be End: ") + J.jstr(endGeographicMapCellPosition))))
             return J.jnil()
@@ -65,9 +65,9 @@ func getPathsList_3(geographicMapCellPosition, pathFindingInfo, multipassState):
         if (pathFindingInfo == null):
             self.logUtil.putF_3((J.jstrs("pathFindingInfo: ") + J.jstr(pathFindingInfo)), self, "getPathsList")
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var jreturnN82646 = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
+            var jreturnN106481 = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
-            return jreturnN82646
+            return jreturnN106481
         if JThrowable.any_pending and JThrowable.pending != null: break
         var geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
         var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
@@ -81,9 +81,9 @@ func getPathsList_3(geographicMapCellPosition, pathFindingInfo, multipassState):
             if JThrowable.any_pending and JThrowable.pending != null: break
             return list
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var jreturnN83033 = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
+        var jreturnN106868 = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
-        return jreturnN83033
+        return jreturnN106868
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
         var e = JThrowable.take()

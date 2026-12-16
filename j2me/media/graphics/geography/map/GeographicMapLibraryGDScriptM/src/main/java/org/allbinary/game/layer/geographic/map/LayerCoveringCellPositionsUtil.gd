@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_LayerCoveringCellPositionsUtil = " "
 const jclassname_LayerCoveringCellPositionsUtil = "org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil"
-var cellPositionsUtil = null
+var cellPositionsUtil_pLayerCoveringCellPositionsUtil = null
 static var instance = null
 static func jget_instance():
     jclinit_LayerCoveringCellPositionsUtil()
@@ -23,7 +23,7 @@ static func jclinit_LayerCoveringCellPositionsUtil():
     instance = LayerCoveringCellPositionsUtil.new().jinit_LayerCoveringCellPositionsUtil_0()
 
 func jfields_LayerCoveringCellPositionsUtil():
-    self.cellPositionsUtil = CellPositionsUtil.getInstance_0()
+    self.cellPositionsUtil_pLayerCoveringCellPositionsUtil = CellPositionsUtil.getInstance_0()
     return self
 
 func jinit_LayerCoveringCellPositionsUtil_0():
@@ -44,13 +44,13 @@ func getAllXY_5(geographicMapInterface, layerInterface, x, y, reusableList):
 func getAll_4(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList):
     reusableList.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var columns = (layerInterface.getWidth_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0())
+    var columns = J.jdiv(layerInterface.getWidth_0(), geographicMapInterface.getAllBinaryTiledLayer_0().getCellWidth_0())
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var rows = (layerInterface.getHeight_0() / geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0())
+    var rows = J.jdiv(layerInterface.getHeight_0(), geographicMapInterface.getAllBinaryTiledLayer_0().getCellHeight_0())
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (columns == 0):
         columns = 1
     if (rows == 0):
         rows = 1
-    return self.cellPositionsUtil.getAll_5(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
+    return self.cellPositionsUtil_pLayerCoveringCellPositionsUtil.getAll_5(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
 

@@ -6,13 +6,13 @@ extends SelectionHudPaintable
 const jinterfaces_BuildingInfoHudPaintable = " "
 const jclassname_BuildingInfoHudPaintable = "org.allbinary.game.layer.building.BuildingInfoHudPaintable"
 var logUtil = null
-var HEALTH = "Health:"
-var productivityHud = null
-var efficiencyHud = null
-var healthHud = null
-var maxHealthHud = null
-var rtsLayer = null
-var currentHealth = 0
+var HEALTH_pBuildingInfoHudPaintable = "Health:"
+var productivityHud_pBuildingInfoHudPaintable = null
+var efficiencyHud_pBuildingInfoHudPaintable = null
+var healthHud_pBuildingInfoHudPaintable = null
+var maxHealthHud_pBuildingInfoHudPaintable = null
+var rtsLayer_pBuildingInfoHudPaintable = null
+var currentHealth_pBuildingInfoHudPaintable = 0
 static var instance = null
 static func jget_instance():
     jclinit_BuildingInfoHudPaintable()
@@ -31,7 +31,7 @@ static func jclinit_BuildingInfoHudPaintable():
 
 func jfields_BuildingInfoHudPaintable():
     self.logUtil = LogUtil.getInstance_0()
-    self.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.rtsLayer_pBuildingInfoHudPaintable = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     return self
 
 static func getInstance_0():
@@ -59,9 +59,9 @@ func jinit_BuildingInfoHudPaintable_0():
         if JThrowable.any_pending and JThrowable.pending != null: break
         efficiencyHud = BuildingNumberHud.new().jinit_BuildingNumberHud_9("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        healthHud = BuildingNumberHud.new().jinit_BuildingNumberHud_9(self.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
+        healthHud = BuildingNumberHud.new().jinit_BuildingNumberHud_9(self.HEALTH_pBuildingInfoHudPaintable, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        maxHealthHud = BuildingNumberHud.new().jinit_BuildingNumberHud_9("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (((int(J.s_length_0(self.HEALTH) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), false)
+        maxHealthHud = BuildingNumberHud.new().jinit_BuildingNumberHud_9("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, (((int(J.s_length_0(self.HEALTH_pBuildingInfoHudPaintable) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), false)
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
@@ -71,18 +71,18 @@ func jinit_BuildingInfoHudPaintable_0():
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.productivityHud = productivityHud
-    self.efficiencyHud = efficiencyHud
-    self.healthHud = healthHud
-    self.maxHealthHud = maxHealthHud
+    self.productivityHud_pBuildingInfoHudPaintable = productivityHud
+    self.efficiencyHud_pBuildingInfoHudPaintable = efficiencyHud
+    self.healthHud_pBuildingInfoHudPaintable = healthHud
+    self.maxHealthHud_pBuildingInfoHudPaintable = maxHealthHud
     return self
 
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var totalLength = (((int(J.s_length_0(self.HEALTH) + MathUtil.getInstance_0().getTotalDigits_1(self.currentHealth)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var totalLength = (((int(J.s_length_0(self.HEALTH_pBuildingInfoHudPaintable) + MathUtil.getInstance_0().getTotalDigits_1(self.currentHealth_pBuildingInfoHudPaintable)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.maxHealthHud.setX_1((self.textX + MyFontProcessor.defaultStringWidth_2(font, totalLength)))
+    self.maxHealthHud_pBuildingInfoHudPaintable.setX_1((self.textX + MyFontProcessor.defaultStringWidth_2(font, totalLength)))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = MyFontProcessor.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -90,13 +90,13 @@ func updateMeasurement_1(graphics):
 func setBasicColorP_1(basicColor):
     super.setBasicColorP_1(basicColor)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.productivityHud.setBasicColorP_1(basicColor)
+    self.productivityHud_pBuildingInfoHudPaintable.setBasicColorP_1(basicColor)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.efficiencyHud.setBasicColorP_1(basicColor)
+    self.efficiencyHud_pBuildingInfoHudPaintable.setBasicColorP_1(basicColor)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.healthHud.setBasicColorP_1(basicColor)
+    self.healthHud_pBuildingInfoHudPaintable.setBasicColorP_1(basicColor)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.maxHealthHud.setBasicColorP_1(basicColor)
+    self.maxHealthHud_pBuildingInfoHudPaintable.setBasicColorP_1(basicColor)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
@@ -104,45 +104,45 @@ func paint_1(graphics):
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor.process_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.productivityHud.paint_1(graphics)
+    self.productivityHud_pBuildingInfoHudPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.efficiencyHud.paint_1(graphics)
+    self.efficiencyHud_pBuildingInfoHudPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.healthHud.paint_1(graphics)
+    self.healthHud_pBuildingInfoHudPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.maxHealthHud.paint_1(graphics)
+    self.maxHealthHud_pBuildingInfoHudPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
     getAnimationInterface_0().paintXY_3(graphics, self.imageX, self.y)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateSelectionInfo_0():
-    var buildingLayer = self.rtsLayer
+    var buildingLayer = self.rtsLayer_pBuildingInfoHudPaintable
     setName_1(buildingLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     setAnimationInterface_1(buildingLayer.getVerticleBuildAnimationInterface_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.productivityHud.set_1(buildingLayer.getProductivity_0())
+    self.productivityHud_pBuildingInfoHudPaintable.set_1(buildingLayer.getProductivity_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.efficiencyHud.set_1((buildingLayer.getEfficiency_0() / 100))
+    self.efficiencyHud_pBuildingInfoHudPaintable.set_1(J.jdiv(buildingLayer.getEfficiency_0(), 100))
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.currentHealth = buildingLayer.getHealthInterface_0().getHealth_0()
+    self.currentHealth_pBuildingInfoHudPaintable = buildingLayer.getHealthInterface_0().getHealth_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.healthHud.set_1(self.currentHealth)
+    self.healthHud_pBuildingInfoHudPaintable.set_1(self.currentHealth_pBuildingInfoHudPaintable)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.myFontProcessor = self.updateMyFontProcessor
-    self.maxHealthHud.set_1(buildingLayer.getHealthInterface_0().getMaxHealth_0())
+    self.maxHealthHud_pBuildingInfoHudPaintable.set_1(buildingLayer.getHealthInterface_0().getMaxHealth_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setRtsLayer_1(rtsLayer):
-    self.rtsLayer = rtsLayer
+    self.rtsLayer_pBuildingInfoHudPaintable = rtsLayer
 class BuildingNumberHud extends NumberStringHud:
     const jinterfaces_BuildingNumberHud = " "
     const jclassname_BuildingNumberHud = "org.allbinary.game.layer.building.BuildingNumberHud"
-    var baseTextX = 0
-    var baseY = 0
-    var row = 0
-    var prefixLength = 0
-    var positionBeforeMeasurement = false
+    var baseTextX_pBuildingNumberHud = 0
+    var baseY_pBuildingNumberHud = 0
+    var row_pBuildingNumberHud = 0
+    var prefixLength_pBuildingNumberHud = 0
+    var positionBeforeMeasurement_pBuildingNumberHud = false
     
     func jfields_BuildingNumberHud():
         return self
@@ -151,25 +151,25 @@ class BuildingNumberHud extends NumberStringHud:
         super.jinit_NumberStringHud_6(label, maximum, basicHudFactory.ABSOLUTE, basicHudFactory.HORIZONTAL, 0, basicColor)
         self.jfields_BuildingNumberHud()
         if JThrowable.any_pending and JThrowable.pending != null: return self
-        self.baseTextX = baseTextX
-        self.baseY = baseY
-        self.row = row
-        self.prefixLength = prefixLength
-        self.positionBeforeMeasurement = positionBeforeMeasurement
+        self.baseTextX_pBuildingNumberHud = baseTextX
+        self.baseY_pBuildingNumberHud = baseY
+        self.row_pBuildingNumberHud = row
+        self.prefixLength_pBuildingNumberHud = prefixLength
+        self.positionBeforeMeasurement_pBuildingNumberHud = positionBeforeMeasurement
         return self
     
     func updateMeasurement_1(graphics):
-        if (not self.positionBeforeMeasurement):
+        if (not self.positionBeforeMeasurement_pBuildingNumberHud):
             super.updateMeasurement_1(graphics)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         var font = graphics.getFont_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.updateMaxWidth = (((int(self.baseTextX + (((int(self.prefixLength * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.updateMaxWidth = (((int(self.baseTextX_pBuildingNumberHud + (((int(self.prefixLength_pBuildingNumberHud * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.updateMaxHeight = (((int(self.baseY + (((int(self.row * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        self.updateMaxHeight = (((int(self.baseY_pBuildingNumberHud + (((int(self.row_pBuildingNumberHud * font.getHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if self.positionBeforeMeasurement:
+        if self.positionBeforeMeasurement_pBuildingNumberHud:
             super.updateMeasurement_1(graphics)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return

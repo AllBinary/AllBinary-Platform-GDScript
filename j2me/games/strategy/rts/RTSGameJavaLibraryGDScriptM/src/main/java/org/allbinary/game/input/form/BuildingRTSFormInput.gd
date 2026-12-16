@@ -5,48 +5,48 @@ extends RTSFormInput
 
 const jinterfaces_BuildingRTSFormInput = " "
 const jclassname_BuildingRTSFormInput = "org.allbinary.game.input.form.BuildingRTSFormInput"
-var isUnitProducer = false
-var buildOnPathGameNotificationEvent = null
-var spotTakenGameNotificationEvent = null
-var selectBuildSpotGameNotificationEvent = null
-var roadCollisionGameNotificationEvent = null
-var noMoneyGameNotificationEvent = null
-var buildingCollisionGameNotificationEvent = null
-var structureToCloseCollisionGameNotificationEvent = null
-var buildingGameNotificationEvent = null
-var mapEdgeGameNotificationEvent = null
-var dropCellPositionHistory = null
+var isUnitProducer_pBuildingRTSFormInput = false
+var buildOnPathGameNotificationEvent_pBuildingRTSFormInput = null
+var spotTakenGameNotificationEvent_pBuildingRTSFormInput = null
+var selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput = null
+var roadCollisionGameNotificationEvent_pBuildingRTSFormInput = null
+var noMoneyGameNotificationEvent_pBuildingRTSFormInput = null
+var buildingCollisionGameNotificationEvent_pBuildingRTSFormInput = null
+var structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput = null
+var buildingGameNotificationEvent_pBuildingRTSFormInput = null
+var mapEdgeGameNotificationEvent_pBuildingRTSFormInput = null
+var dropCellPositionHistory_pBuildingRTSFormInput = null
 
 func jfields_BuildingRTSFormInput():
-    self.dropCellPositionHistory = DropCellPositionHistory.getInstance_0()
+    self.dropCellPositionHistory_pBuildingRTSFormInput = DropCellPositionHistory.getInstance_0()
     return self
 
 func jinit_BuildingRTSFormInput_2(groupInterface, isUnitProducer):
     super.jinit_RTSFormInput_1(groupInterface)
     self.jfields_BuildingRTSFormInput()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.isUnitProducer = isUnitProducer
+    self.isUnitProducer_pBuildingRTSFormInput = isUnitProducer
     var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var basicColorFactory = BasicColorFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.buildOnPathGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILD_ON_PATH, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILD_ON_PATH, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.spotTakenGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().SPOT_TAKEN, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.spotTakenGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().SPOT_TAKEN, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.selectBuildSpotGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().SELECT_BUILD_SPOT, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().SELECT_BUILD_SPOT, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.roadCollisionGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().ROAD_COLLISION, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().ROAD_COLLISION, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.noMoneyGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NO_MONEY, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.noMoneyGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NO_MONEY, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.buildingCollisionGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILDING_COLLISION, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILDING_COLLISION, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.structureToCloseCollisionGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.buildingGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILDING, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.buildingGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().BUILDING, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.mapEdgeGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().MAP_EDGE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().MAP_EDGE, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -56,23 +56,23 @@ func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     var geographicMapCompositeInterface = allBinaryGameLayerManager
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.buildOnPathGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.spotTakenGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.spotTakenGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.selectBuildSpotGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.roadCollisionGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.noMoneyGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.noMoneyGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.buildingCollisionGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.structureToCloseCollisionGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.buildingGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.buildingGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.mapEdgeGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex):
@@ -82,7 +82,7 @@ func processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerMan
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isPositionBlocked_0():
-    return self.dropCellPositionHistory.isCellPositionWithDrop_1(getSelectedGeographicCellPosition_0())
+    return self.dropCellPositionHistory_pBuildingRTSFormInput.isCellPositionWithDrop_1(getSelectedGeographicCellPosition_0())
 
 func isDemoLocked_1(item):
     var factoryItem = item
@@ -115,7 +115,7 @@ func buildFromMotionInput_4(rtsPlayerLayerInterface, layerManager, item, itemInd
     if JThrowable.any_pending and JThrowable.pending != null: return
     var geographicMapCellPosition = getSelectedGeographicCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
+    if not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
         if (not isPositionBlocked_0()):
             var geographicMapCellType = geographicMapInterface.getCellTypeAt_1(geographicMapCellPosition)
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -141,7 +141,7 @@ func buildFromMotionInput_4(rtsPlayerLayerInterface, layerManager, item, itemInd
                 rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildOnPathGameNotificationEvent)
+                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildOnPathGameNotificationEvent_pBuildingRTSFormInput)
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -149,7 +149,7 @@ func buildFromMotionInput_4(rtsPlayerLayerInterface, layerManager, item, itemInd
             rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
             if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                GameNotificationEventHandler.getInstance_0().fireEvent_1(self.spotTakenGameNotificationEvent)
+                GameNotificationEventHandler.getInstance_0().fireEvent_1(self.spotTakenGameNotificationEvent_pBuildingRTSFormInput)
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -157,7 +157,7 @@ func buildFromMotionInput_4(rtsPlayerLayerInterface, layerManager, item, itemInd
         rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.selectBuildSpotGameNotificationEvent)
+            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.selectBuildSpotGameNotificationEvent_pBuildingRTSFormInput)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -186,7 +186,7 @@ func attemptBuild_4(rtsPlayerLayerInterface, layerManager, layerInterface, itemI
                 rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return false
                 if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.roadCollisionGameNotificationEvent)
+                    GameNotificationEventHandler.getInstance_0().fireEvent_1(self.roadCollisionGameNotificationEvent_pBuildingRTSFormInput)
                     if JThrowable.any_pending and JThrowable.pending != null: return false
                 if JThrowable.any_pending and JThrowable.pending != null: return false
                 return false
@@ -227,7 +227,7 @@ func attemptBuild_4(rtsPlayerLayerInterface, layerManager, layerInterface, itemI
         rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.noMoneyGameNotificationEvent)
+            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.noMoneyGameNotificationEvent_pBuildingRTSFormInput)
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return false
@@ -237,20 +237,20 @@ func isBuildAttemptValid_2(rtsPlayerLayerInterface, layerInterface):
     var geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
     var occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if self.dropCellPositionHistory.anyCellPositionWithDrop_1(occupyList):
+    if self.dropCellPositionHistory_pBuildingRTSFormInput.anyCellPositionWithDrop_1(occupyList):
         rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildingCollisionGameNotificationEvent)
+            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildingCollisionGameNotificationEvent_pBuildingRTSFormInput)
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return false
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if (self.isUnitProducer and self.dropCellPositionHistory.anyCellPositionWithDrop_1(geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList_0())):
+    if (self.isUnitProducer_pBuildingRTSFormInput and self.dropCellPositionHistory_pBuildingRTSFormInput.anyCellPositionWithDrop_1(geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList_0())):
         rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.structureToCloseCollisionGameNotificationEvent)
+            GameNotificationEventHandler.getInstance_0().fireEvent_1(self.structureToCloseCollisionGameNotificationEvent_pBuildingRTSFormInput)
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return false
@@ -259,7 +259,7 @@ func isBuildAttemptValid_2(rtsPlayerLayerInterface, layerInterface):
             rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())
             if JThrowable.any_pending and JThrowable.pending != null: return false
             if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-                GameNotificationEventHandler.getInstance_0().fireEvent_1(self.mapEdgeGameNotificationEvent)
+                GameNotificationEventHandler.getInstance_0().fireEvent_1(self.mapEdgeGameNotificationEvent_pBuildingRTSFormInput)
                 if JThrowable.any_pending and JThrowable.pending != null: return false
             if JThrowable.any_pending and JThrowable.pending != null: return false
             return false
@@ -271,7 +271,7 @@ func add_3(rtsPlayerLayerInterface, layerManager, layerInterface):
     var geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
     var occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.dropCellPositionHistory.addAll_2(occupyList, layerInterface)
+    self.dropCellPositionHistory_pBuildingRTSFormInput.addAll_2(occupyList, layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
     var rtsPlayerGameInput = rtsPlayerLayerInterface.getPlayerGameInput_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -282,7 +282,7 @@ func add_3(rtsPlayerLayerInterface, layerManager, layerInterface):
     rtsPlayerLayerInterface.add_1(BuildingSound.getInstance_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface_0()):
-        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildingGameNotificationEvent)
+        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.buildingGameNotificationEvent_pBuildingRTSFormInput)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -6,21 +6,21 @@ extends UnitWaypointBehavior
 const jinterfaces_UnitWaypointBehavior2 = " "
 const jclassname_UnitWaypointBehavior2 = "org.allbinary.game.layer.unit.UnitWaypointBehavior2"
 var logUtil = null
-var unitWaypointStrings = null
-var basicColorFactory = null
-var layerDistanceUtil = null
-var pathFindingThreadPool = null
-var progressTimeDelayHelper = null
-var wanderPathsList = null
-var waypointPathRunnable = null
-var sensorRange = 0
-var closeRange = 0
-var nextUnvisitedPathGeographicMapCellPosition = null
-var afterNextUnvisitedPathGeographicMapCellPosition = null
-var waitingOnTargetPath = false
-var waitingOnWaypointPath = false
-var targetWithoutCachedPathLayerInterface = null
-var buildingSteeringVisitor = null
+var unitWaypointStrings_pUnitWaypointBehavior2 = null
+var basicColorFactory_pUnitWaypointBehavior2 = null
+var layerDistanceUtil_pUnitWaypointBehavior2 = null
+var pathFindingThreadPool_pUnitWaypointBehavior2 = null
+var progressTimeDelayHelper_pUnitWaypointBehavior2 = null
+var wanderPathsList_pUnitWaypointBehavior2 = null
+var waypointPathRunnable_pUnitWaypointBehavior2 = null
+var sensorRange_pUnitWaypointBehavior2 = 0
+var closeRange_pUnitWaypointBehavior2 = 0
+var nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = null
+var afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = null
+var waitingOnTargetPath_pUnitWaypointBehavior2 = false
+var waitingOnWaypointPath_pUnitWaypointBehavior2 = false
+var targetWithoutCachedPathLayerInterface_pUnitWaypointBehavior2 = null
+var buildingSteeringVisitor_pUnitWaypointBehavior2 = null
 static var runningWaypointPathList = null
 static func jget_runningWaypointPathList():
     jclinit_UnitWaypointBehavior2()
@@ -55,14 +55,14 @@ static func jclinit_UnitWaypointBehavior2():
 
 func jfields_UnitWaypointBehavior2():
     self.logUtil = LogUtil.getInstance_0()
-    self.unitWaypointStrings = UnitWaypointStrings.getInstance_0()
-    self.basicColorFactory = BasicColorFactory.getInstance_0()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance_0()
-    self.pathFindingThreadPool = PathFindingThreadPool.getInstance_0()
-    self.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.afterNextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance_0()
-    self.buildingSteeringVisitor = BuildingSteeringVisitor.jnew(self).jinit_BuildingSteeringVisitor_0()
+    self.unitWaypointStrings_pUnitWaypointBehavior2 = UnitWaypointStrings.getInstance_0()
+    self.basicColorFactory_pUnitWaypointBehavior2 = BasicColorFactory.getInstance_0()
+    self.layerDistanceUtil_pUnitWaypointBehavior2 = LayerDistanceUtil.getInstance_0()
+    self.pathFindingThreadPool_pUnitWaypointBehavior2 = PathFindingThreadPool.getInstance_0()
+    self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.targetWithoutCachedPathLayerInterface_pUnitWaypointBehavior2 = CollidableDestroyableDamageableLayer.getNullInstance_0()
+    self.buildingSteeringVisitor_pUnitWaypointBehavior2 = BuildingSteeringVisitor.jnew(self).jinit_BuildingSteeringVisitor_0()
     return self
 
 func jinit_UnitWaypointBehavior2_2(ownerAdvancedRTSGameLayer, fakeWaypoint):
@@ -70,44 +70,44 @@ func jinit_UnitWaypointBehavior2_2(ownerAdvancedRTSGameLayer, fakeWaypoint):
     super.jinit_UnitWaypointBehavior_2(ownerAdvancedRTSGameLayer, fakeWaypoint)
     self.jfields_UnitWaypointBehavior2()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.progressTimeDelayHelper = TimeDelayHelper.new().jinit_TimeDelayHelper_1(5000)
+    self.progressTimeDelayHelper_pUnitWaypointBehavior2 = TimeDelayHelper.new().jinit_TimeDelayHelper_1(5000)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.wanderPathsList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.wanderPathsList_pUnitWaypointBehavior2 = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     var features = Features.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.waypointPathRunnable = (MultipassWaypointPathRunnable.new().jinit_MultipassWaypointPathRunnable_0() if J2MEUtil.isHTML_0() else WaypointPathRunnable.new().jinit_WaypointPathRunnable_0())
+    self.waypointPathRunnable_pUnitWaypointBehavior2 = (MultipassWaypointPathRunnable.new().jinit_MultipassWaypointPathRunnable_0() if J2MEUtil.isHTML_0() else WaypointPathRunnable.new().jinit_WaypointPathRunnable_0())
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func initRange_1(weaponRange):
     super.initRange_1(weaponRange)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.closeRange = weaponRange
-    self.sensorRange = (((int(weaponRange * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-    self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange_3(self.associatedAdvancedRTSGameLayer, self.closeRange, self.sensorRange)
+    self.closeRange_pUnitWaypointBehavior2 = weaponRange
+    self.sensorRange_pUnitWaypointBehavior2 = (((int(weaponRange * 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange_3(self.associatedAdvancedRTSGameLayer, self.closeRange_pUnitWaypointBehavior2, self.sensorRange_pUnitWaypointBehavior2)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getNextUnvisitedPathGeographicMapCellPosition_0():
-    return self.nextUnvisitedPathGeographicMapCellPosition
+    return self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2
 
 func isRunning_0():
-    if self.waypointPathRunnable.isRunning_0():
+    if self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0():
         return true
     else:
         return false
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func processTick_1(allBinaryLayerManager):
-    if self.waypointPathRunnable.isRunning_0():
+    if self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0():
         if not J.jsame(self.waypointPathsListP, UnitWaypointBehavior2.runningWaypointPathList):
-            self.waypointPathRunnable.setRunning_1(false)
+            self.waypointPathRunnable_pUnitWaypointBehavior2.setRunning_1(false)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if self.waitingOnTargetPath:
+            if self.waitingOnTargetPath_pUnitWaypointBehavior2:
                 setTargetPath_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
-            elif self.waitingOnWaypointPath:
-                setWaypointPath_1(self.waypointPathRunnable.getTargetLayer_0())
+            elif self.waitingOnWaypointPath_pUnitWaypointBehavior2:
+                setWaypointPath_1(self.waypointPathRunnable_pUnitWaypointBehavior2.getTargetLayer_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
             else:
                 JThrowable.jraise(Exception.new().jinit_Exception_1("Should not happen"))
@@ -119,19 +119,19 @@ func processTick_1(allBinaryLayerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return
     processTargetList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (not self.waypointPathRunnable.isRunning_0()):
+    if (not self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0()):
         processWaypoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (not self.waypointPathRunnable.isRunning_0()):
+    if (not self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0()):
         processTargeting_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (not self.waypointPathRunnable.isRunning_0()):
+    if (not self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0()):
         teleportIfNoProgress_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
@@ -139,7 +139,7 @@ func processTick_1(allBinaryLayerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func onEnemyMovement_1(layerInterface):
-    var anotherTargetDistance = self.layerDistanceUtil.getDistance_2(self.associatedAdvancedRTSGameLayer, layerInterface)
+    var anotherTargetDistance = self.layerDistanceUtil_pUnitWaypointBehavior2.getDistance_2(self.associatedAdvancedRTSGameLayer, layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if J.jsame(layerInterface, self.currentTargetLayerInterfaceP):
         setCurrentTargetDistance_1(anotherTargetDistance)
@@ -170,12 +170,12 @@ func processPossibleTarget_2(layerInterface, anotherTargetDistance):
 
 func teleportIfNoProgress_0():
     if (isTrackingWaypoint_0() or self.associatedAdvancedRTSGameLayer.getParentLayer_0().isDestroyed_0()):
-        if (self.progressTimeDelayHelper.isTimeTNT_0() and not J.jsame(self.nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)):
-            self.associatedAdvancedRTSGameLayer.teleportTo_1(self.nextUnvisitedPathGeographicMapCellPosition)
+        if (self.progressTimeDelayHelper_pUnitWaypointBehavior2.isTimeTNT_0() and not J.jsame(self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())):
+            self.associatedAdvancedRTSGameLayer.teleportTo_1(self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         if getCompleteTimeDelayHelper_0().isTimeTNT_0():
-            var geographicMapCellPosition = self.currentGeographicMapCellHistoryP.getTracked_0().get_1((((int(self.currentGeographicMapCellHistoryP.getSize_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+            var geographicMapCellPosition = self.currentGeographicMapCellHistoryP.getTracked_0().get_1((self.currentGeographicMapCellHistoryP.getSize_0() - 1))
             if JThrowable.any_pending and JThrowable.pending != null: return
             self.associatedAdvancedRTSGameLayer.teleportTo_1(geographicMapCellPosition)
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -185,7 +185,7 @@ func teleportIfNoProgress_0():
 func setTarget_2(layerInterface, anotherTargetDistance):
     self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget_4(self.associatedAdvancedRTSGameLayer, self, layerInterface, anotherTargetDistance)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.TARGET, BasicColorFactory.getInstance_0().GREEN)
+    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.TARGET, BasicColorFactory.getInstance_0().GREEN)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.associatedAdvancedRTSGameLayer.setLoad_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -208,7 +208,7 @@ func setTarget_2(layerInterface, anotherTargetDistance):
         setWaypointPathsList_1(list)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (self.waypointPathsListP == null):
-            self.targetWithoutCachedPathLayerInterface = self.currentTargetLayerInterfaceP
+            self.targetWithoutCachedPathLayerInterface_pUnitWaypointBehavior2 = self.currentTargetLayerInterfaceP
         elif (self.waypointPathsListP.size_0() != 0):
             setTargetPath_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -220,13 +220,13 @@ func setTargetPath_0():
         if self.currentTargetLayerInterfaceP.isDestroyed_0():
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPath_1(self.associatedAdvancedRTSGameLayer)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.KILL, self.basicColorFactory_pUnitWaypointBehavior2.ORANGE)
             if JThrowable.any_pending and JThrowable.pending != null: return
             clearTarget_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
             return
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if J.jsame(self.currentTargetLayerInterfaceP, self.waypointPathRunnable.getTargetLayer_0()):
+        if J.jsame(self.currentTargetLayerInterfaceP, self.waypointPathRunnable_pUnitWaypointBehavior2.getTargetLayer_0()):
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPathIgnoreNewPath_2(self.associatedAdvancedRTSGameLayer, self)
             if JThrowable.any_pending and JThrowable.pending != null: return
             insertWaypoint_2(0, self.currentTargetLayerInterfaceP)
@@ -237,9 +237,9 @@ func setTargetPath_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setGeographicMapCellHistoryPath_1(geographicMapCellPositionBasicArrayList):
-    setCurrentPathGeographicMapCellPosition_1(SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+    setCurrentPathGeographicMapCellPosition_1(SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
     super.setGeographicMapCellHistoryPath_1(geographicMapCellPositionBasicArrayList)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -252,9 +252,9 @@ func processWaypoint_0():
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypoint_4(self.associatedAdvancedRTSGameLayer, self, targetLayer, size)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if targetLayer.isDestroyed_0():
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.WAYPOINT_DESTROYED_SHORT, self.basicColorFactory.YELLOW)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED_SHORT, self.basicColorFactory_pUnitWaypointBehavior2.YELLOW)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            removeWaypoint_2(targetLayer, self.unitWaypointStrings.WAYPOINT_DESTROYED)
+            removeWaypoint_2(targetLayer, self.unitWaypointStrings_pUnitWaypointBehavior2.WAYPOINT_DESTROYED)
             if JThrowable.any_pending and JThrowable.pending != null: return
         else:
             var geographicMapCellPosition = self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition_0()
@@ -270,9 +270,9 @@ func processWaypoint_0():
                     var oldWaypointLayer = self.currentTargetLayerInterfaceP
                     oldWaypointLayer.getWaypointBehavior_0().getWaypoint_0().visit_1(self.associatedAdvancedRTSGameLayer)
                     if JThrowable.any_pending and JThrowable.pending != null: return
-                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.ALL_VISITED_SHORT, self.basicColorFactory.GREEN)
+                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED_SHORT, self.basicColorFactory_pUnitWaypointBehavior2.GREEN)
                     if JThrowable.any_pending and JThrowable.pending != null: return
-                    removeWaypoint_2(self.currentTargetLayerInterfaceP, self.unitWaypointStrings.ALL_VISITED)
+                    removeWaypoint_2(self.currentTargetLayerInterfaceP, self.unitWaypointStrings_pUnitWaypointBehavior2.ALL_VISITED)
                     if JThrowable.any_pending and JThrowable.pending != null: return
                 if JThrowable.any_pending and JThrowable.pending != null: return
             elif ((self.currentTargetLayerInterfaceP == null) or self.waypointOverridesAttacking):
@@ -281,8 +281,8 @@ func processWaypoint_0():
                 setWaypointPathsList_1(list)
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 if (self.waypointPathsListP == null):
-                    self.waitingOnWaypointPath = true
-                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.THINKING, self.basicColorFactory.GREEN)
+                    self.waitingOnWaypointPath_pUnitWaypointBehavior2 = true
+                    self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING, self.basicColorFactory_pUnitWaypointBehavior2.GREEN)
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     runWaypointPathTask_1(targetLayer)
                     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -298,31 +298,31 @@ func wander_0():
     if self.currentGeographicMapCellHistoryP.isAllVisited2_0():
         self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.wander_1(self.associatedAdvancedRTSGameLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.WANDERING, self.basicColorFactory.RED)
+        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.WANDERING, self.basicColorFactory_pUnitWaypointBehavior2.RED)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.wanderPathsList.clear_0()
+        self.wanderPathsList_pUnitWaypointBehavior2.clear_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.wanderPathsList.add_1(self.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList_0())
+        self.wanderPathsList_pUnitWaypointBehavior2.add_1(self.associatedAdvancedRTSGameLayer.getSurroundingGeographicMapCellPositionList_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        setRandomGeographicMapCellHistory_1(self.wanderPathsList)
+        setRandomGeographicMapCellHistory_1(self.wanderPathsList_pUnitWaypointBehavior2)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     visitIfAtMidPoint_1(getCurrentPathGeographicMapCellPosition_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     updateCurrentPathGeographicMapCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.associatedAdvancedRTSGameLayer.trackTo_1(self.unitWaypointStrings.NEXT_PATH_NODE)
+    self.associatedAdvancedRTSGameLayer.trackTo_1(self.unitWaypointStrings_pUnitWaypointBehavior2.NEXT_PATH_NODE)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func visitIfAtMidPoint_1(geographicMapCellPosition):
     var unitLayer = self.associatedAdvancedRTSGameLayer
-    if (not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) and J.jsame(self.nextUnvisitedPathGeographicMapCellPosition, geographicMapCellPosition)):
+    if (not J.jsame(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) and J.jsame(self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2, geographicMapCellPosition)):
         var point = geographicMapCellPosition.getMidPoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        var afterNextPoint = self.afterNextUnvisitedPathGeographicMapCellPosition.getMidPoint_0()
+        var afterNextPoint = self.afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2.getMidPoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return false
         var beyondMidPoint = true
-        if J.jsame(geographicMapCellPosition.getColumn_0(), self.afterNextUnvisitedPathGeographicMapCellPosition.getColumn_0()):
+        if (geographicMapCellPosition.getColumn_0() == self.afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2.getColumn_0()):
             pass
         elif (point.getX_0() < afterNextPoint.getX_0()):
             if ((((int(unitLayer.getXP_0() + unitLayer.getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < point.getX_0()):
@@ -333,7 +333,7 @@ func visitIfAtMidPoint_1(geographicMapCellPosition):
                 beyondMidPoint = false
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if J.jsame(geographicMapCellPosition.getRow_0(), self.afterNextUnvisitedPathGeographicMapCellPosition.getRow_0()):
+        if (geographicMapCellPosition.getRow_0() == self.afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2.getRow_0()):
             pass
         elif (point.getY_0() < afterNextPoint.getY_0()):
             if ((((int(unitLayer.getYP_0() + unitLayer.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < point.getY_0()):
@@ -351,7 +351,7 @@ func visitIfAtMidPoint_1(geographicMapCellPosition):
     return false
 
 func processTargetList_0():
-    self.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer.getNullInstance_0()
+    self.targetWithoutCachedPathLayerInterface_pUnitWaypointBehavior2 = CollidableDestroyableDamageableLayer.getNullInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
         var index = (((int(getPossibleTargetList_0().size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -367,9 +367,9 @@ func processTargetList_0():
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(self.targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance_0()):
-        self.waitingOnTargetPath = true
-        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.THINKING_ABOUT_TARGET, self.basicColorFactory.GREEN)
+    if not J.jsame(self.targetWithoutCachedPathLayerInterface_pUnitWaypointBehavior2, CollidableDestroyableDamageableLayer.getNullInstance_0()):
+        self.waitingOnTargetPath_pUnitWaypointBehavior2 = true
+        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.THINKING_ABOUT_TARGET, self.basicColorFactory_pUnitWaypointBehavior2.GREEN)
         if JThrowable.any_pending and JThrowable.pending != null: return
         runWaypointPathTask_1(self.currentTargetLayerInterfaceP)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -382,7 +382,7 @@ func processTargeting_0():
         if self.currentTargetLayerInterfaceP.isDestroyed_0():
             self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.targetDestroyed_1(self.associatedAdvancedRTSGameLayer)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.KILL, self.basicColorFactory.ORANGE)
+            self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.KILL, self.basicColorFactory_pUnitWaypointBehavior2.ORANGE)
             if JThrowable.any_pending and JThrowable.pending != null: return
             clearTarget_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -393,7 +393,7 @@ func processTargeting_0():
         if isTrackingWaypoint_0():
             updateCurrentPathGeographicMapCellPosition_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            var point = self.nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0()
+            var point = self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2.getMidPoint_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
             dx = (((int((((int(self.associatedAdvancedRTSGameLayer.getXP_0() + self.associatedAdvancedRTSGameLayer.getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - point.getX_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -417,7 +417,7 @@ func processTargeting_0():
             if JThrowable.any_pending and JThrowable.pending != null: return
         else:
             if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
-                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.STOP, self.basicColorFactory.YELLOW)
+                self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.STOP, self.basicColorFactory_pUnitWaypointBehavior2.YELLOW)
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
             self.associatedAdvancedRTSGameLayer.allStop_0()
@@ -428,14 +428,14 @@ func processTargeting_0():
 func updateCurrentPathGeographicMapCellPosition_0():
     setLastPathGeographicMapCellPosition_1(getCurrentPathGeographicMapCellPosition_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    setCurrentPathGeographicMapCellPosition_1(self.nextUnvisitedPathGeographicMapCellPosition)
+    setCurrentPathGeographicMapCellPosition_1(self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.nextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP.getFirstUnvisited_0()
+    self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = self.currentGeographicMapCellHistoryP.getFirstUnvisited_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.afterNextUnvisitedPathGeographicMapCellPosition = self.currentGeographicMapCellHistoryP.getAfterIfNotLast_1(self.nextUnvisitedPathGeographicMapCellPosition)
+    self.afterNextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2 = self.currentGeographicMapCellHistoryP.getAfterIfNotLast_1(self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(getCurrentPathGeographicMapCellPosition_0(), self.nextUnvisitedPathGeographicMapCellPosition):
-        self.progressTimeDelayHelper.setStartTimeTNT_0()
+    if not J.jsame(getCurrentPathGeographicMapCellPosition_0(), self.nextUnvisitedPathGeographicMapCellPosition_pUnitWaypointBehavior2):
+        self.progressTimeDelayHelper_pUnitWaypointBehavior2.setStartTimeTNT_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -451,26 +451,26 @@ func setWaypointPath_1(waypointLayer):
     else:
         waypointLayer.getWaypointBehavior_0().getWaypoint_0().visit_1(self.associatedAdvancedRTSGameLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.ALREADY_THERE_SHORT, self.basicColorFactory.YELLOW)
+        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE_SHORT, self.basicColorFactory_pUnitWaypointBehavior2.YELLOW)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        removeWaypoint_2(waypointLayer, self.unitWaypointStrings.ALREADY_THERE)
+        removeWaypoint_2(waypointLayer, self.unitWaypointStrings_pUnitWaypointBehavior2.ALREADY_THERE)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func runWaypointPathTask_1(waypointLayer):
     setWaypointPathsList_1(UnitWaypointBehavior2.runningWaypointPathList)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if self.waypointPathRunnable.isRunning_0():
+    if self.waypointPathRunnable_pUnitWaypointBehavior2.isRunning_0():
         JThrowable.jraise(Exception.new().jinit_Exception_1("Should never be running here"))
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.waypointPathRunnable.setRunning_1(true)
+    self.waypointPathRunnable_pUnitWaypointBehavior2.setRunning_1(true)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.waypointPathRunnable.setUnitLayer_1(self.associatedAdvancedRTSGameLayer)
+    self.waypointPathRunnable_pUnitWaypointBehavior2.setUnitLayer_1(self.associatedAdvancedRTSGameLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.waypointPathRunnable.setTargetLayer_1(waypointLayer)
+    self.waypointPathRunnable_pUnitWaypointBehavior2.setTargetLayer_1(waypointLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.pathFindingThreadPool.runTask_1(self.waypointPathRunnable)
+    self.pathFindingThreadPool_pUnitWaypointBehavior2.runTask_1(self.waypointPathRunnable_pUnitWaypointBehavior2)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeWaypoint_2(waypointLayer, reason):
@@ -518,10 +518,10 @@ func isWaypointListEmptyOrOnlyTargets_0():
     return true
 
 func isCloseRange_2(layerInterface, targetDistance):
-    return (targetDistance < (((int(self.closeRange + layerInterface.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    return (targetDistance < (((int(self.closeRange_pUnitWaypointBehavior2 + layerInterface.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func isInSensorRange_2(layerInterface, targetDistance):
-    return (targetDistance < (((int(self.sensorRange + layerInterface.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    return (targetDistance < (((int(self.sensorRange_pUnitWaypointBehavior2 + layerInterface.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 
 func getCurrentTargetingStateString_0():
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
@@ -559,14 +559,14 @@ func addWaypointFromUser_1(advancedRTSGameLayer):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addBuildingChase_2(allbinaryLayer, cellPosition):
-    if (not self.buildingSteeringVisitor.getList_0().contains_1(allbinaryLayer)):
-        self.buildingSteeringVisitor.getList_0().add_1(allbinaryLayer)
+    if (not self.buildingSteeringVisitor_pUnitWaypointBehavior2.getList_0().contains_1(allbinaryLayer)):
+        self.buildingSteeringVisitor_pUnitWaypointBehavior2.getList_0().add_1(allbinaryLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.buildingSteeringVisitor.getPositionList_0().add_1(cellPosition)
+        self.buildingSteeringVisitor_pUnitWaypointBehavior2.getPositionList_0().add_1(cellPosition)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (not getSteeringVisitorList_0().contains_1(self.buildingSteeringVisitor)):
-        getSteeringVisitorList_0().add_1(self.buildingSteeringVisitor)
+    if (not getSteeringVisitorList_0().contains_1(self.buildingSteeringVisitor_pUnitWaypointBehavior2)):
+        getSteeringVisitorList_0().add_1(self.buildingSteeringVisitor_pUnitWaypointBehavior2)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -580,10 +580,10 @@ class BuildingSteeringVisitor extends SteeringVisitor:
         var r = BuildingSteeringVisitor.new()
         r.jouter = o
         return r
-    var positionList = null
+    var positionList_pBuildingSteeringVisitor = null
     
     func jfields_BuildingSteeringVisitor():
-        self.positionList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+        self.positionList_pBuildingSteeringVisitor = BasicArrayListD.new().jinit_BasicArrayListD_0()
         return self
     
     func jinit_BuildingSteeringVisitor_0():
@@ -605,19 +605,19 @@ class BuildingSteeringVisitor extends SteeringVisitor:
                 if clear:
                     getList_0().clear_0()
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    self.positionList.clear_0()
+                    self.positionList_pBuildingSteeringVisitor.clear_0()
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    var jreturnN88036 = NullUtil.getInstance_0().NULL_OBJECT
+                    var jreturnN117061 = NullUtil.getInstance_0().NULL_OBJECT
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    return jreturnN88036
+                    return jreturnN117061
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                var jreturnN88067 = BooleanFactory.getInstance_0().FALSE
+                var jreturnN117092 = BooleanFactory.getInstance_0().FALSE
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                return jreturnN88067
+                return jreturnN117092
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var jreturnN88098 = NullUtil.getInstance_0().NULL_OBJECT
+            var jreturnN117123 = NullUtil.getInstance_0().NULL_OBJECT
             if JThrowable.any_pending and JThrowable.pending != null: break
-            return jreturnN88098
+            return jreturnN117123
             break
         if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e = JThrowable.take()
@@ -629,5 +629,5 @@ class BuildingSteeringVisitor extends SteeringVisitor:
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     
     func getPositionList_0():
-        return self.positionList
+        return self.positionList_pBuildingSteeringVisitor
 

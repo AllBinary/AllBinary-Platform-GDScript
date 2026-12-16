@@ -49,10 +49,10 @@ func getBorderingRow_2(direction, oldGeographicMapCellPosition):
             return oldGeographicMapCellPosition.getRow_0()
         if jfall0 or jsw0 == 2:
             jfall0 = true
-            return (oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE)
+            return (((int(oldGeographicMapCellPosition.getRow_0() + LOCATION_CHANGE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if jfall0 or jsw0 == 3:
             jfall0 = true
-            return (oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE)
+            return (((int(oldGeographicMapCellPosition.getRow_0() - LOCATION_CHANGE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if jfall0 or not (jsw0 in [0, 1, 2, 3]):
             jfall0 = true
             JThrowable.jraise(Exception.new().jinit_Exception_1("Only Four Directions"))
@@ -67,10 +67,10 @@ func getBorderingColumn_2(direction, oldGeographicMapCellPosition):
     while true:
         if jfall1 or jsw1 == 0:
             jfall1 = true
-            return (oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE)
+            return (((int(oldGeographicMapCellPosition.getColumn_0() - LOCATION_CHANGE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if jfall1 or jsw1 == 1:
             jfall1 = true
-            return (oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE)
+            return (((int(oldGeographicMapCellPosition.getColumn_0() + LOCATION_CHANGE) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if jfall1 or jsw1 == 2:
             jfall1 = true
             return oldGeographicMapCellPosition.getColumn_0()

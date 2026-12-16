@@ -5,13 +5,13 @@ extends RaceTrackGeographicMapCellTypeFactory
 
 const jinterfaces_NormalRaceTrackGeographicMapCellTypeFactory = " "
 const jclassname_NormalRaceTrackGeographicMapCellTypeFactory = "org.allbinary.media.graphics.geography.map.racetrack.NormalRaceTrackGeographicMapCellTypeFactory"
-static var instanceC = null
+static var instanceC_NormalRaceTrackGeographicMapCellTypeFactory = null
 static func jget_instanceC():
     jclinit_NormalRaceTrackGeographicMapCellTypeFactory()
-    return instanceC
+    return instanceC_NormalRaceTrackGeographicMapCellTypeFactory
 static func jset_instanceC(value):
     jclinit_NormalRaceTrackGeographicMapCellTypeFactory()
-    instanceC = value
+    instanceC_NormalRaceTrackGeographicMapCellTypeFactory = value
     return value
 
 static var jclinitstate_NormalRaceTrackGeographicMapCellTypeFactory = false
@@ -19,14 +19,14 @@ static func jclinit_NormalRaceTrackGeographicMapCellTypeFactory():
     if jclinitstate_NormalRaceTrackGeographicMapCellTypeFactory:
         return
     jclinitstate_NormalRaceTrackGeographicMapCellTypeFactory = true
-    instanceC = NormalRaceTrackGeographicMapCellTypeFactory.new().jinit_NormalRaceTrackGeographicMapCellTypeFactory_0()
+    instanceC_NormalRaceTrackGeographicMapCellTypeFactory = NormalRaceTrackGeographicMapCellTypeFactory.new().jinit_NormalRaceTrackGeographicMapCellTypeFactory_0()
 
 func jfields_NormalRaceTrackGeographicMapCellTypeFactory():
     return self
 
 static func getInstance_0():
     jclinit_NormalRaceTrackGeographicMapCellTypeFactory()
-    return NormalRaceTrackGeographicMapCellTypeFactory.instanceC
+    return NormalRaceTrackGeographicMapCellTypeFactory.instanceC_NormalRaceTrackGeographicMapCellTypeFactory
 
 func jinit_NormalRaceTrackGeographicMapCellTypeFactory_0():
     jclinit_NormalRaceTrackGeographicMapCellTypeFactory()

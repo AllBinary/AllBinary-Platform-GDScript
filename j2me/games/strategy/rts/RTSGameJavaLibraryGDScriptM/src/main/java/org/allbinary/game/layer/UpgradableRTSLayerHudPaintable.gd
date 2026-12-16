@@ -5,18 +5,18 @@ extends SelectionHudPaintable
 
 const jinterfaces_UpgradableRTSLayerHudPaintable = " "
 const jclassname_UpgradableRTSLayerHudPaintable = "org.allbinary.game.layer.UpgradableRTSLayerHudPaintable"
-var PERCENT = "%"
-var rtsLayer = null
+var PERCENT_pUpgradableRTSLayerHudPaintable = "%"
+var rtsLayer_pUpgradableRTSLayerHudPaintable = null
 var costY = 0
 var costY1 = 0
-var percentCompleteX2 = 0
-var rtsLayerCompositePaintableLateInit = null
-var charHeight = 0
-var charWidth = 0
-var percentComplete = 0
-var percentCompleteX = 0
-var percentCompleteArray = null
-var currentTotalDigits = 0
+var percentCompleteX2_pUpgradableRTSLayerHudPaintable = 0
+var rtsLayerCompositePaintableLateInit_pUpgradableRTSLayerHudPaintable = null
+var charHeight_pUpgradableRTSLayerHudPaintable = 0
+var charWidth_pUpgradableRTSLayerHudPaintable = 0
+var percentComplete_pUpgradableRTSLayerHudPaintable = 0
+var percentCompleteX_pUpgradableRTSLayerHudPaintable = 0
+var percentCompleteArray_pUpgradableRTSLayerHudPaintable = null
+var currentTotalDigits_pUpgradableRTSLayerHudPaintable = 0
 static var instance = null
 static func jget_instance():
     jclinit_UpgradableRTSLayerHudPaintable()
@@ -34,8 +34,8 @@ static func jclinit_UpgradableRTSLayerHudPaintable():
     instance = UpgradableRTSLayerHudPaintable.new().jinit_UpgradableRTSLayerHudPaintable_0()
 
 func jfields_UpgradableRTSLayerHudPaintable():
-    self.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance_0()
-    self.percentCompleteArray = CharArrayFactory.getInstance_0().getZeroCharArray_0()
+    self.rtsLayer_pUpgradableRTSLayerHudPaintable = CollidableDestroyableDamageableLayer.getNullInstance_0()
+    self.percentCompleteArray_pUpgradableRTSLayerHudPaintable = CharArrayFactory.getInstance_0().getZeroCharArray_0()
     return self
 
 static func getInstance_0():
@@ -54,9 +54,9 @@ func updateMeasurement_1(graphics):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var font = graphics.getFont_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.charHeight = font.getHeight_0()
+    self.charHeight_pUpgradableRTSLayerHudPaintable = font.getHeight_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.charWidth = MyFontProcessor.defaultCharWidth_1(font)
+    self.charWidth_pUpgradableRTSLayerHudPaintable = MyFontProcessor.defaultCharWidth_1(font)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func update_0():
@@ -65,22 +65,22 @@ func update_0():
     var commonButtons = CommonButtons.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.costY = ((self.y + commonButtons.STANDARD_BUTTON_SIZE))
-    self.costY1 = (((self.y + commonButtons.STANDARD_BUTTON_SIZE) - self.charHeight))
-    self.percentCompleteX2 = ((self.imageX + commonButtons.STANDARD_BUTTON_SIZE) - self.charWidth)
+    self.costY1 = (((self.y + commonButtons.STANDARD_BUTTON_SIZE) - self.charHeight_pUpgradableRTSLayerHudPaintable))
+    self.percentCompleteX2_pUpgradableRTSLayerHudPaintable = ((self.imageX + commonButtons.STANDARD_BUTTON_SIZE) - self.charWidth_pUpgradableRTSLayerHudPaintable)
     var displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (displayInfoSingleton.getLastWidth_0() > 320):
-        self.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable.new().jinit_UpgradableWideRTSLayerPaintable_1(self)
+        self.rtsLayerCompositePaintableLateInit_pUpgradableRTSLayerHudPaintable = UpgradableWideRTSLayerPaintable.new().jinit_UpgradableWideRTSLayerPaintable_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        self.rtsLayerCompositePaintableLateInit = RTSLayerCompositePaintable.new().jinit_RTSLayerCompositePaintable_1(self)
+        self.rtsLayerCompositePaintableLateInit_pUpgradableRTSLayerHudPaintable = RTSLayerCompositePaintable.new().jinit_RTSLayerCompositePaintable_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateSelectionInfo_0():
     var rtsLayer = getRtsLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.rtsLayerCompositePaintableLateInit.update_1(rtsLayer)
+    self.rtsLayerCompositePaintableLateInit_pUpgradableRTSLayerHudPaintable.update_1(rtsLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
     setAnimationInterface_1(rtsLayer.getVerticleBuildAnimationInterface_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -90,34 +90,34 @@ func updateSelectionInfo_0():
 func updateInfo_0():
     var rtsLayer = getRtsLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.percentComplete = rtsLayer.getPercentComplete_0()
+    self.percentComplete_pUpgradableRTSLayerHudPaintable = rtsLayer.getPercentComplete_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (self.percentComplete < 10):
-        self.percentCompleteX = 32
-    elif (self.percentComplete < 100):
-        self.percentCompleteX = 24
+    if (self.percentComplete_pUpgradableRTSLayerHudPaintable < 10):
+        self.percentCompleteX_pUpgradableRTSLayerHudPaintable = 32
+    elif (self.percentComplete_pUpgradableRTSLayerHudPaintable < 100):
+        self.percentCompleteX_pUpgradableRTSLayerHudPaintable = 24
     else:
-        self.percentCompleteX = 16
-    self.percentCompleteArray = getPrimitiveLongUtil_0().getCharArray_1(self.percentComplete)
+        self.percentCompleteX_pUpgradableRTSLayerHudPaintable = 16
+    self.percentCompleteArray_pUpgradableRTSLayerHudPaintable = getPrimitiveLongUtil_0().getCharArray_1(self.percentComplete_pUpgradableRTSLayerHudPaintable)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.currentTotalDigits = getPrimitiveLongUtil_0().getCurrentTotalDigits_0()
+    self.currentTotalDigits_pUpgradableRTSLayerHudPaintable = getPrimitiveLongUtil_0().getCurrentTotalDigits_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
     super.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.rtsLayerCompositePaintableLateInit.paint_1(graphics)
+    self.rtsLayerCompositePaintableLateInit_pUpgradableRTSLayerHudPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    graphics.drawChars_6(self.percentCompleteArray, 0, self.currentTotalDigits, (self.imageX + self.percentCompleteX), self.costY, 0)
+    graphics.drawChars_6(self.percentCompleteArray_pUpgradableRTSLayerHudPaintable, 0, self.currentTotalDigits_pUpgradableRTSLayerHudPaintable, (self.imageX + self.percentCompleteX_pUpgradableRTSLayerHudPaintable), self.costY, 0)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    graphics.drawString_4(self.PERCENT, self.percentCompleteX2, self.costY, 0)
+    graphics.drawString_4(self.PERCENT_pUpgradableRTSLayerHudPaintable, self.percentCompleteX2_pUpgradableRTSLayerHudPaintable, self.costY, 0)
     if JThrowable.any_pending and JThrowable.pending != null: return
     getAnimationInterface_0().paintXY_3(graphics, self.imageX, self.y)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setRtsLayer_1(rtsLayer):
-    self.rtsLayer = rtsLayer
+    self.rtsLayer_pUpgradableRTSLayerHudPaintable = rtsLayer
 
 func getRtsLayer_0():
-    return self.rtsLayer
+    return self.rtsLayer_pUpgradableRTSLayerHudPaintable
 

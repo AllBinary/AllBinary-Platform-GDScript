@@ -6,17 +6,17 @@ extends Waypoint2LogHelper
 const jinterfaces_Waypoint2SelectedLogHelper = " "
 const jclassname_Waypoint2SelectedLogHelper = "org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper"
 var logUtil = null
-var commonSeps = null
-var positionStrings = null
-var stringUtil = null
-var ENEMY_POSSIBLE_TARGET = " Enemy Possible Target: "
-var CLOSE_RANGE = "closeRange: "
-var SENSOR_RANGE = " sensorRange: "
-var ONLY_TARGETS = " Only Targets: "
-var SHORTER_THAN_CURRENT_TARGET_DISTANCE = " isShorterThanCurrentTargetDistance: "
-var CURRENT_TARGET_DESTROYED = " isCurrentTargetDestroyed: "
-var CURRENT_TARGET_NOT_AVAILABLE = " isCurrentTargetNotAvailable: "
-var PROCESS_POSSIBLE_TARGET = "selected: processPossibleTarget1"
+var commonSeps_pWaypoint2SelectedLogHelper = null
+var positionStrings_pWaypoint2SelectedLogHelper = null
+var stringUtil_pWaypoint2SelectedLogHelper = null
+var ENEMY_POSSIBLE_TARGET_pWaypoint2SelectedLogHelper = " Enemy Possible Target: "
+var CLOSE_RANGE_pWaypoint2SelectedLogHelper = "closeRange: "
+var SENSOR_RANGE_pWaypoint2SelectedLogHelper = " sensorRange: "
+var ONLY_TARGETS_pWaypoint2SelectedLogHelper = " Only Targets: "
+var SHORTER_THAN_CURRENT_TARGET_DISTANCE_pWaypoint2SelectedLogHelper = " isShorterThanCurrentTargetDistance: "
+var CURRENT_TARGET_DESTROYED_pWaypoint2SelectedLogHelper = " isCurrentTargetDestroyed: "
+var CURRENT_TARGET_NOT_AVAILABLE_pWaypoint2SelectedLogHelper = " isCurrentTargetNotAvailable: "
+var PROCESS_POSSIBLE_TARGET_pWaypoint2SelectedLogHelper = "selected: processPossibleTarget1"
 static var instanceC = null
 static func jget_instanceC():
     jclinit_Waypoint2SelectedLogHelper()
@@ -35,9 +35,9 @@ static func jclinit_Waypoint2SelectedLogHelper():
 
 func jfields_Waypoint2SelectedLogHelper():
     self.logUtil = LogUtil.getInstance_0()
-    self.commonSeps = CommonSeps.getInstance_0()
-    self.positionStrings = PositionStrings.getInstance_0()
-    self.stringUtil = StringUtil.getInstance_0()
+    self.commonSeps_pWaypoint2SelectedLogHelper = CommonSeps.getInstance_0()
+    self.positionStrings_pWaypoint2SelectedLogHelper = PositionStrings.getInstance_0()
+    self.stringUtil_pWaypoint2SelectedLogHelper = StringUtil.getInstance_0()
     return self
 
 func jinit_Waypoint2SelectedLogHelper_0():
@@ -55,11 +55,11 @@ func initRange_3(associatedAdvancedRTSGameLayer, closeRange, sensorRange):
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.CLOSE_RANGE)
+    stringBuffer.append_1(self.CLOSE_RANGE_pWaypoint2SelectedLogHelper)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(closeRange)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.SENSOR_RANGE)
+    stringBuffer.append_1(self.SENSOR_RANGE_pWaypoint2SelectedLogHelper)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(sensorRange)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -72,23 +72,23 @@ func processPossibleTarget_6(associatedAdvancedRTSGameLayer, waypointBehaviorBas
         if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        stringBuffer.append_1(self.ONLY_TARGETS)
+        stringBuffer.append_1(self.ONLY_TARGETS_pWaypoint2SelectedLogHelper)
         if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendboolean_1(waypointBehaviorBase.isWaypointListEmptyOrOnlyTargets_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        stringBuffer.append_1(self.SHORTER_THAN_CURRENT_TARGET_DISTANCE)
+        stringBuffer.append_1(self.SHORTER_THAN_CURRENT_TARGET_DISTANCE_pWaypoint2SelectedLogHelper)
         if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendboolean_1(isShorterThanCurrentTargetDistance)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        stringBuffer.append_1(self.CURRENT_TARGET_DESTROYED)
+        stringBuffer.append_1(self.CURRENT_TARGET_DESTROYED_pWaypoint2SelectedLogHelper)
         if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendboolean_1(isCurrentTargetDestroyed)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        stringBuffer.append_1(self.CURRENT_TARGET_NOT_AVAILABLE)
+        stringBuffer.append_1(self.CURRENT_TARGET_NOT_AVAILABLE_pWaypoint2SelectedLogHelper)
         if JThrowable.any_pending and JThrowable.pending != null: return
         stringBuffer.appendboolean_1(((waypointBehaviorBase.getCurrentTargetLayerInterface_0() == null)))
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, self.PROCESS_POSSIBLE_TARGET)
+        self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, self.PROCESS_POSSIBLE_TARGET_pWaypoint2SelectedLogHelper)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -97,11 +97,11 @@ func processSetTarget_4(associatedAdvancedRTSGameLayer, waypointBehaviorBase, la
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointBehaviorBase.getCurrentTargetingStateString_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.ENEMY_POSSIBLE_TARGET)
+    stringBuffer.append_1(self.ENEMY_POSSIBLE_TARGET_pWaypoint2SelectedLogHelper)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(layerInterface.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -117,11 +117,11 @@ func processPossibleTargetCloser_4(associatedAdvancedRTSGameLayer, waypointBehav
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointBehaviorBase.getCurrentTargetingStateString_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.ENEMY_POSSIBLE_TARGET)
+    stringBuffer.append_1(self.ENEMY_POSSIBLE_TARGET_pWaypoint2SelectedLogHelper)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(layerInterface.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -137,7 +137,7 @@ func setTarget_4(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInte
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointBehaviorBase.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -169,9 +169,9 @@ func setTargetPathIgnoreNewPath_2(associatedAdvancedRTSGameLayer, waypointBehavi
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointBehaviorBase.getCurrentTargetLayerInterface_0().getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(waypointBehaviorBase.getCurrentTargetLayerInterface_0()))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(waypointBehaviorBase.getCurrentTargetLayerInterface_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: setTargetPath")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -191,7 +191,7 @@ func processWaypoint_4(associatedAdvancedRTSGameLayer, waypointBehaviorBase, tar
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Target: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(waypointBehaviorBase.getCurrentTargetLayerInterface_0()))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(waypointBehaviorBase.getCurrentTargetLayerInterface_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" isTrackingWaypoint: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -211,15 +211,15 @@ func processWaypointTracked_2(associatedAdvancedRTSGameLayer, waypointBehaviorBa
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" currentPathGeographicMapCellPosition: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(waypointBehaviorBase.getCurrentPathGeographicMapCellPosition_0()))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(waypointBehaviorBase.getCurrentPathGeographicMapCellPosition_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" nextUnvisitedPathGeographicMapCellPosition: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0()))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Tracked: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(waypointBehaviorBase.getCurrentGeographicMapCellHistory_0().getTracked_0()))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(waypointBehaviorBase.getCurrentGeographicMapCellHistory_0().getTracked_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: processWaypoint")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -231,7 +231,7 @@ func processWaypointTrackedVisit_2(associatedAdvancedRTSGameLayer, geographicMap
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Visited: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(geographicMapCellPosition))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(geographicMapCellPosition))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: processWaypoint")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -253,15 +253,15 @@ func processTargeting_3(associatedAdvancedRTSGameLayer, dx, dy):
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.positionStrings.DX_LABEL)
+    stringBuffer.append_1(self.positionStrings_pWaypoint2SelectedLogHelper.DX_LABEL)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(dx)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.positionStrings.DY_LABEL)
+    stringBuffer.append_1(self.positionStrings_pWaypoint2SelectedLogHelper.DY_LABEL)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(dy)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -275,13 +275,13 @@ func processTargetingNonWayPoint_3(associatedAdvancedRTSGameLayer, dx, dy):
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Targeting Non Waypoint ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.positionStrings.DX_LABEL)
+    stringBuffer.append_1(self.positionStrings_pWaypoint2SelectedLogHelper.DX_LABEL)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(dx)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.positionStrings.DY_LABEL)
+    stringBuffer.append_1(self.positionStrings_pWaypoint2SelectedLogHelper.DY_LABEL)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.appendint_1(dy)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -293,7 +293,7 @@ func removeWaypoint_4(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, way
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(unitWaypointBehavior2.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -313,13 +313,13 @@ func removeWaypointList_3(associatedAdvancedRTSGameLayer, unitWaypointBehavior2,
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypoint2SelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(unitWaypointBehavior2.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Waypoints: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(list))
+    stringBuffer.append_1(self.stringUtil_pWaypoint2SelectedLogHelper.toString_1(list))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: removeWaypoint")
     if JThrowable.any_pending and JThrowable.pending != null: return

@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_ColorFromEventUtil = " "
 const jclassname_ColorFromEventUtil = "org.allbinary.media.graphics.geography.map.ColorFromEventUtil"
-var YELLOW = null
+var YELLOW_pColorFromEventUtil = null
 var COLOR_INT = 0
 static var instance = null
 static func jget_instance():
@@ -24,8 +24,8 @@ static func jclinit_ColorFromEventUtil():
     instance = ColorFromEventUtil.new().jinit_ColorFromEventUtil_0()
 
 func jfields_ColorFromEventUtil():
-    self.YELLOW = BasicColorFactory.getInstance_0().YELLOW
-    self.COLOR_INT = self.YELLOW.intValue_0()
+    self.YELLOW_pColorFromEventUtil = BasicColorFactory.getInstance_0().YELLOW
+    self.COLOR_INT = self.YELLOW_pColorFromEventUtil.intValue_0()
     return self
 
 func jinit_ColorFromEventUtil_0():
@@ -39,7 +39,7 @@ static func getInstance_0():
     return ColorFromEventUtil.instance
 
 func getForegroundColor_1(gameCanvasInterface):
-    var color = self.YELLOW
+    var color = self.YELLOW_pColorFromEventUtil
     var geographicMapCompositeInterface = gameCanvasInterface.getLayerManager_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]

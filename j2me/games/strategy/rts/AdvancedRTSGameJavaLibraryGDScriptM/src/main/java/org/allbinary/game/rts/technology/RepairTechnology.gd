@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_RepairTechnology = " RTSInterface "
 const jclassname_RepairTechnology = "org.allbinary.game.rts.technology.RepairTechnology"
-var level = 0
-var maxLevel = 0
+var level_pRepairTechnology = 0
+var maxLevel_pRepairTechnology = 0
 
 func jfields_RepairTechnology():
     return self
@@ -14,7 +14,7 @@ func jfields_RepairTechnology():
 func jinit_RepairTechnology_1(maxLevel):
     super.jinit_JObject_0()
     self.jfields_RepairTechnology()
-    self.maxLevel = maxLevel
+    self.maxLevel_pRepairTechnology = maxLevel
     return self
 
 func isCompleted_0():
@@ -24,10 +24,10 @@ func getPercentComplete_0():
     return 0
 
 func getLevel_0():
-    return self.level
+    return self.level_pRepairTechnology
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pRepairTechnology
 
 func getCost_0():
     return 0
@@ -52,10 +52,10 @@ func isUpgradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
-    self.level = J.jint(self.level + 1)
+    self.level_pRepairTechnology = J.jint(self.level_pRepairTechnology + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setRepair_1((unitTechnologySingletonFactory.getRepair_0() + ((((int(getLevel_0() * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    unitTechnologySingletonFactory.setRepair_1((((int(unitTechnologySingletonFactory.getRepair_0() + ((((int(getLevel_0() * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():

@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_RaceTrackAdjacentDropLayerFactory = " "
 const jclassname_RaceTrackAdjacentDropLayerFactory = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory"
-var list = null
-var basicArrayListUtil = null
+var list_pRaceTrackAdjacentDropLayerFactory = null
+var basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory = null
 static var DROP_LAYER_FACTORY = null
 static func jget_DROP_LAYER_FACTORY():
     jclinit_RaceTrackAdjacentDropLayerFactory()
@@ -24,8 +24,8 @@ static func jclinit_RaceTrackAdjacentDropLayerFactory():
     DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory.new().jinit_RaceTrackAdjacentDropLayerFactory_0()
 
 func jfields_RaceTrackAdjacentDropLayerFactory():
-    self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance_0()
+    self.list_pRaceTrackAdjacentDropLayerFactory = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory = BasicArrayListUtil.getInstance_0()
     return self
 
 func jinit_RaceTrackAdjacentDropLayerFactory_0():
@@ -36,7 +36,7 @@ func jinit_RaceTrackAdjacentDropLayerFactory_0():
     return self
 
 func clear_0():
-    self.list.clear_0()
+    self.list_pRaceTrackAdjacentDropLayerFactory.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 static func getInstance_0():
@@ -44,12 +44,12 @@ static func getInstance_0():
     return RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
 
 func getSize_0():
-    return self.list.size_0()
+    return self.list_pRaceTrackAdjacentDropLayerFactory.size_0()
 
 func getRandomInstance_0():
-    return self.basicArrayListUtil.getRandom_1(self.list)
+    return self.basicArrayListUtil_pRaceTrackAdjacentDropLayerFactory.getRandom_1(self.list_pRaceTrackAdjacentDropLayerFactory)
 
 func add_1(layerInterfaceFactoryInterface):
-    self.list.add_1(layerInterfaceFactoryInterface)
+    self.list_pRaceTrackAdjacentDropLayerFactory.add_1(layerInterfaceFactoryInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -5,7 +5,7 @@ extends Visitor
 
 const jinterfaces_SelectAdvancedRTSLayerVisitor = " "
 const jclassname_SelectAdvancedRTSLayerVisitor = "org.allbinary.game.input.SelectAdvancedRTSLayerVisitor"
-var selectedRTSLayersPlayerGameInput = null
+var selectedRTSLayersPlayerGameInput_pSelectAdvancedRTSLayerVisitor = null
 
 func jfields_SelectAdvancedRTSLayerVisitor():
     return self
@@ -13,7 +13,7 @@ func jfields_SelectAdvancedRTSLayerVisitor():
 func jinit_SelectAdvancedRTSLayerVisitor_1(selectedRTSLayersPlayerGameInput):
     super.jinit_Visitor_0()
     self.jfields_SelectAdvancedRTSLayerVisitor()
-    self.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
+    self.selectedRTSLayersPlayerGameInput_pSelectAdvancedRTSLayerVisitor = selectedRTSLayersPlayerGameInput
     return self
 
 func visit_1(anyType):
@@ -22,7 +22,7 @@ func visit_1(anyType):
         var rtsGameLayer = selectedLayer
         var assignWaypointsUtil = AssignWaypointsUtil.getInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        var list = self.selectedRTSLayersPlayerGameInput.getSelectedBasicArrayList_0()
+        var list = self.selectedRTSLayersPlayerGameInput_pSelectAdvancedRTSLayerVisitor.getSelectedBasicArrayList_0()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         var currentRTSLayer = null
         var unitLayer = null

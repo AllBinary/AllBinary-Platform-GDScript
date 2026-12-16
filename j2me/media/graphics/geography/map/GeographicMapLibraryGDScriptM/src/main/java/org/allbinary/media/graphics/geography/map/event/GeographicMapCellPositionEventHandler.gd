@@ -5,7 +5,7 @@ extends BasicEventHandler
 
 const jinterfaces_GeographicMapCellPositionEventHandler = " "
 const jclassname_GeographicMapCellPositionEventHandler = "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler"
-var list = null
+var list_pGeographicMapCellPositionEventHandler = null
 static var instance = null
 static func jget_instance():
     jclinit_GeographicMapCellPositionEventHandler()
@@ -23,7 +23,7 @@ static func jclinit_GeographicMapCellPositionEventHandler():
     instance = GeographicMapCellPositionEventHandler.new().jinit_GeographicMapCellPositionEventHandler_0()
 
 func jfields_GeographicMapCellPositionEventHandler():
-    self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.list_pGeographicMapCellPositionEventHandler = BasicArrayListD.new().jinit_BasicArrayListD_0()
     return self
 
 static func getInstance_0():
@@ -38,26 +38,26 @@ func jinit_GeographicMapCellPositionEventHandler_0():
     return self
 
 func addListener_1(miniMapLayer):
-    if (not self.list.contains_1(miniMapLayer)):
-        self.list.add_1(miniMapLayer)
+    if (not self.list_pGeographicMapCellPositionEventHandler.contains_1(miniMapLayer)):
+        self.list_pGeographicMapCellPositionEventHandler.add_1(miniMapLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeAllListeners_0():
-    self.list.clear_0()
+    self.list_pGeographicMapCellPositionEventHandler.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeAllListeners_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeListener_1(eventListenerInterface):
-    self.list.remove_1(eventListenerInterface)
+    self.list_pGeographicMapCellPositionEventHandler.remove_1(eventListenerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.removeListener_1(eventListenerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func fireEvent_1(eventObject):
     if true:
-        var index = self.list.size_0()
+        var index = self.list_pGeographicMapCellPositionEventHandler.size_0()
         var jfor0 = true
         while true:
             if jfor0:
@@ -68,7 +68,7 @@ func fireEvent_1(eventObject):
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             while true:
-                var miniMapLayer = self.list.get_1(index)
+                var miniMapLayer = self.list_pGeographicMapCellPositionEventHandler.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 miniMapLayer.onGeographicMapCellPositionEvent_1(eventObject)
                 if JThrowable.any_pending and JThrowable.pending != null: break
@@ -85,7 +85,7 @@ func fireEvent_1(eventObject):
 func fireRemoveEvent_1(eventObject):
     var list = self.eventListenerInterfaceList
     if true:
-        var index = self.list.size_0()
+        var index = self.list_pGeographicMapCellPositionEventHandler.size_0()
         var jfor1 = true
         while true:
             if jfor1:
@@ -96,7 +96,7 @@ func fireRemoveEvent_1(eventObject):
             var jtemp4 = index
             if not ((jtemp4 >= 0)): break
             while true:
-                var miniMapLayer = self.list.get_1(index)
+                var miniMapLayer = self.list_pGeographicMapCellPositionEventHandler.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent_1(eventObject)
                 if JThrowable.any_pending and JThrowable.pending != null: break

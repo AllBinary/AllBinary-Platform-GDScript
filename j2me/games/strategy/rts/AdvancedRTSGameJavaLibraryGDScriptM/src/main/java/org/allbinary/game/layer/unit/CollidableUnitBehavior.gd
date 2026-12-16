@@ -5,12 +5,12 @@ extends CollidableRTSBehavior
 
 const jinterfaces_CollidableUnitBehavior = " "
 const jclassname_CollidableUnitBehavior = "org.allbinary.game.layer.unit.CollidableUnitBehavior"
-var layerPartialCellPositionsUtil = null
-var simpleSteeringVisitor = null
+var layerPartialCellPositionsUtil_pCollidableUnitBehavior = null
+var simpleSteeringVisitor_pCollidableUnitBehavior = null
 
 func jfields_CollidableUnitBehavior():
-    self.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance_0()
-    self.simpleSteeringVisitor = SimpleSteeringVisitor.jnew(self).jinit_SimpleSteeringVisitor_0()
+    self.layerPartialCellPositionsUtil_pCollidableUnitBehavior = LayerPartialCellPositionsUtil.getInstance_0()
+    self.simpleSteeringVisitor_pCollidableUnitBehavior = SimpleSteeringVisitor.jnew(self).jinit_SimpleSteeringVisitor_0()
     return self
 
 func jinit_CollidableUnitBehavior_1(collidable):
@@ -50,15 +50,15 @@ func steer_2(ownerLayer, collidableInterfaceCompositeInterface):
 func chase_2(ownerLayer, collidableInterfaceCompositeInterface):
     var rtsLayer = collidableInterfaceCompositeInterface
     if (rtsLayer.getType_0() == UnitLayer.getStaticType_0()):
-        if (not self.simpleSteeringVisitor.getList_0().contains_1(collidableInterfaceCompositeInterface)):
-            self.simpleSteeringVisitor.getList_0().add_1(collidableInterfaceCompositeInterface)
+        if (not self.simpleSteeringVisitor_pCollidableUnitBehavior.getList_0().contains_1(collidableInterfaceCompositeInterface)):
+            self.simpleSteeringVisitor_pCollidableUnitBehavior.getList_0().add_1(collidableInterfaceCompositeInterface)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         var ownerUnitLayer = ownerLayer
         var list = ownerUnitLayer.getUnitWaypointBehavior_0().getSteeringVisitorList_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if (not list.contains_1(self.simpleSteeringVisitor)):
-            list.add_1(self.simpleSteeringVisitor)
+        if (not list.contains_1(self.simpleSteeringVisitor_pCollidableUnitBehavior)):
+            list.add_1(self.simpleSteeringVisitor_pCollidableUnitBehavior)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -80,7 +80,7 @@ func collideUnit_2(ownerLayer, unitLayer):
     if ((ownerLayer.getXP_0() < unitLayer.getXP_0()) and (ownerLayer.getX2_0() > unitLayer.getXP_0())):
         var diff = (((int(ownerLayer.getWidth_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, J.jint(-diff), 0, partialPositionList)
+        self.layerPartialCellPositionsUtil_pCollidableUnitBehavior.getAllDXY_5(basicGeographicMap, ownerLayer, J.jint(-diff), 0, partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = (((int(unitLayer.getXP_0() - diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -94,7 +94,7 @@ func collideUnit_2(ownerLayer, unitLayer):
             ownerLayer.setPosition_3(x, y, ownerLayer.getZP_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
+        self.layerPartialCellPositionsUtil_pCollidableUnitBehavior.getAllDXY_5(basicGeographicMap, unitLayer, diff, 0, partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = (((int(unitLayer.getXP_0() + diff) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -112,7 +112,7 @@ func collideUnit_2(ownerLayer, unitLayer):
     if ((ownerLayer.getYP_0() < unitLayer.getYP_0()) and (ownerLayer.getY2_0() > unitLayer.getYP_0())):
         var diff = (((int(ownerLayer.getHeight_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, ownerLayer, 0, J.jint(-diff), partialPositionList)
+        self.layerPartialCellPositionsUtil_pCollidableUnitBehavior.getAllDXY_5(basicGeographicMap, ownerLayer, 0, J.jint(-diff), partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = ownerLayer.getXP_0()
@@ -126,7 +126,7 @@ func collideUnit_2(ownerLayer, unitLayer):
             ownerLayer.setPosition_3(x, y, ownerLayer.getZP_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerPartialCellPositionsUtil.getAllDXY_5(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
+        self.layerPartialCellPositionsUtil_pCollidableUnitBehavior.getAllDXY_5(basicGeographicMap, unitLayer, 0, diff, partialPositionList)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (not dropCellPositionHistory.anyCellPositionWithDrop_1(partialPositionList)):
             var x = unitLayer.getXP_0()
@@ -171,17 +171,17 @@ class SimpleSteeringVisitor extends SteeringVisitor:
                 if clear:
                     getList_0().clear_0()
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    var jreturnN82240 = NullUtil.getInstance_0().NULL_OBJECT
+                    var jreturnN109787 = NullUtil.getInstance_0().NULL_OBJECT
                     if JThrowable.any_pending and JThrowable.pending != null: break
-                    return jreturnN82240
+                    return jreturnN109787
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                var jreturnN82271 = BooleanFactory.getInstance_0().TRUE
+                var jreturnN109818 = BooleanFactory.getInstance_0().TRUE
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                return jreturnN82271
+                return jreturnN109818
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var jreturnN82302 = NullUtil.getInstance_0().NULL_OBJECT
+            var jreturnN109849 = NullUtil.getInstance_0().NULL_OBJECT
             if JThrowable.any_pending and JThrowable.pending != null: break
-            return jreturnN82302
+            return jreturnN109849
             break
         if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e = JThrowable.take()

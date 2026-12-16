@@ -5,16 +5,16 @@ extends JObject
 
 const jinterfaces_WaypointPathRunnableBase = " RunnableInterface PriorityRunnable "
 const jclassname_WaypointPathRunnableBase = "org.allbinary.game.layer.WaypointPathRunnableBase"
-var layerDistanceUtil = null
+var layerDistanceUtil_pWaypointPathRunnableBase = null
 var pathFindingLayer = null
 var targetPathFindingLayer = null
 var priorityP = 0
 var runningP = false
 
 func jfields_WaypointPathRunnableBase():
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance_0()
-    self.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.layerDistanceUtil_pWaypointPathRunnableBase = LayerDistanceUtil.getInstance_0()
+    self.pathFindingLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
+    self.targetPathFindingLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     self.priorityP = Integer.MAX_VALUE
     return self
 
@@ -41,7 +41,7 @@ func setPriority_0():
     var pathFindingLayer = self.pathFindingLayer
     var targetLayer = self.targetPathFindingLayer
     if (targetLayer != null):
-        var distance = self.layerDistanceUtil.getDistance_2(targetLayer, pathFindingLayer)
+        var distance = self.layerDistanceUtil_pWaypointPathRunnableBase.getDistance_2(targetLayer, pathFindingLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
         var distanceCategory = J.jdiv(distance, 70)
         self.priorityP = distanceCategory

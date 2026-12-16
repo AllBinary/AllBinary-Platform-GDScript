@@ -6,22 +6,22 @@ extends JObject
 const jinterfaces_RTSFormInput = " "
 const jclassname_RTSFormInput = "org.allbinary.game.input.form.RTSFormInput"
 var logUtil = null
-var groupCommonFactory = null
-var hashtable = null
+var groupCommonFactory_pRTSFormInput = null
+var hashtable_pRTSFormInput = null
 var newUnconstructedRTSLayerInterfaceArray = null
 var groupInterfaceArray = null
-var selectedGeographicCellPosition = null
-var stickyItemSelected = false
-var selectedStickyItemIndex = 0
-var selectedStickyItem = null
+var selectedGeographicCellPosition_pRTSFormInput = null
+var stickyItemSelected_pRTSFormInput = false
+var selectedStickyItemIndex_pRTSFormInput = 0
+var selectedStickyItem_pRTSFormInput = null
 
 func jfields_RTSFormInput():
     self.logUtil = LogUtil.getInstance_0()
-    self.groupCommonFactory = GroupCommonFactory.getInstance_0()
-    self.hashtable = StdUtil.getInstance_0().createHashtable_0()
+    self.groupCommonFactory_pRTSFormInput = GroupCommonFactory.getInstance_0()
+    self.hashtable_pRTSFormInput = StdUtil.getInstance_0().createHashtable_0()
     self.newUnconstructedRTSLayerInterfaceArray = J.jnewarray(7, null)
-    self.selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.selectedStickyItem = ABCustomItem.getNullInstance_0()
+    self.selectedGeographicCellPosition_pRTSFormInput = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.selectedStickyItem_pRTSFormInput = ABCustomItem.getNullInstance_0()
     return self
 
 func jinit_RTSFormInput_1(groupInterfaceArray):
@@ -36,10 +36,10 @@ func jinit_RTSFormInput_1(groupInterfaceArray):
             index = J.jint(index + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.groupInterfaceArray = groupInterfaceArray
-    self.hashtable.put_2(DirectionFactory.getInstance_0().NAME, DirectionFactory.getInstance_0().DOWN)
+    self.hashtable_pRTSFormInput.put_2(DirectionFactory.getInstance_0().NAME, DirectionFactory.getInstance_0().DOWN)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     if (groupInterfaceArray != null):
-        self.hashtable.put_2(self.groupCommonFactory.ID, groupInterfaceArray)
+        self.hashtable_pRTSFormInput.put_2(self.groupCommonFactory_pRTSFormInput.ID, groupInterfaceArray)
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
@@ -107,38 +107,38 @@ func getInstance_3(layerManager, aItem, geographicMapCellPosition):
     var cellPoint = geographicMapCellPosition.getPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (layerInterfaceFactoryInterface != null):
-        self.hashtable.put_2(AllBinaryGameLayerManager.jget_ID(), layerManager)
+        self.hashtable_pRTSFormInput.put_2(AllBinaryGameLayerManager.jget_ID(), layerManager)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         return layerInterfaceFactoryInterface.getNextInstance_4(getHashtable_0(), cellPoint.getX_0(), cellPoint.getY_0(), cellPoint.getZ_0())
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return CollidableDestroyableDamageableLayer.getNullInstance_0()
 
 func getSelectedGeographicCellPosition_0():
-    return self.selectedGeographicCellPosition
+    return self.selectedGeographicCellPosition_pRTSFormInput
 
 func setSelectedGeographicCellPosition_1(selectedGeographicCellPosition):
     self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1("Selected GeographicMapCellPosition: ").append_1(J.d_toString_0(selectedGeographicCellPosition))), self, "setSelectedGeographicCellPosition")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.selectedGeographicCellPosition = selectedGeographicCellPosition
+    self.selectedGeographicCellPosition_pRTSFormInput = selectedGeographicCellPosition
 
 func isStickyItemSelected_0():
-    return self.stickyItemSelected
+    return self.stickyItemSelected_pRTSFormInput
 
 func setStickyItemSelected_1(stickyItemSelected):
-    self.stickyItemSelected = stickyItemSelected
+    self.stickyItemSelected_pRTSFormInput = stickyItemSelected
 
 func getSelectedStickyItem_0():
-    return self.selectedStickyItem
+    return self.selectedStickyItem_pRTSFormInput
 
 func setSelectedStickyItem_1(selectedStickyItem):
-    self.selectedStickyItem = selectedStickyItem
+    self.selectedStickyItem_pRTSFormInput = selectedStickyItem
 
 func getSelectedStickyItemIndex_0():
-    return self.selectedStickyItemIndex
+    return self.selectedStickyItemIndex_pRTSFormInput
 
 func setSelectedStickyItemIndex_1(selectedStickyItemIndex):
-    self.selectedStickyItemIndex = selectedStickyItemIndex
+    self.selectedStickyItemIndex_pRTSFormInput = selectedStickyItemIndex
 
 func getHashtable_0():
-    return self.hashtable
+    return self.hashtable_pRTSFormInput
 

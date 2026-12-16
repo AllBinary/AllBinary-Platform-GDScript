@@ -5,31 +5,31 @@ extends BasicHud
 
 const jinterfaces_VelocityWidget = " "
 const jclassname_VelocityWidget = "org.allbinary.game.layer.hud.basic.VelocityWidget"
-var KILOMETERS_PER_HOUR_STR = null
-var totalChars = 0
-var velocity = 0
-var maxVelocity = 0
-var string = null
-var totalDigits = 1
-var powerOfTenVelocity = 0
-var primitiveLongUtil = null
-var offset = 0
-var offset2 = 0
+var KILOMETERS_PER_HOUR_STR_pVelocityWidget = null
+var totalChars_pVelocityWidget = 0
+var velocity_pVelocityWidget = 0
+var maxVelocity_pVelocityWidget = 0
+var string_pVelocityWidget = null
+var totalDigits_pVelocityWidget = 1
+var powerOfTenVelocity_pVelocityWidget = 0
+var primitiveLongUtil_pVelocityWidget = null
+var offset_pVelocityWidget = 0
+var offset2_pVelocityWidget = 0
 
 func jfields_VelocityWidget():
-    self.KILOMETERS_PER_HOUR_STR = [32, 107, 109, 47, 104]
-    self.totalChars = J.jlen(self.KILOMETERS_PER_HOUR_STR)
-    self.string = PrimitiveLongSingleton.getInstance_0().ZERO
+    self.KILOMETERS_PER_HOUR_STR_pVelocityWidget = [32, 107, 109, 47, 104]
+    self.totalChars_pVelocityWidget = J.jlen(self.KILOMETERS_PER_HOUR_STR_pVelocityWidget)
+    self.string_pVelocityWidget = PrimitiveLongSingleton.getInstance_0().ZERO
     return self
 
 func jinit_VelocityWidget_4(powerOfTenVelocity, location, direction, basicColor):
     super.jinit_BasicHud_4(location, direction, 2, basicColor)
     self.jfields_VelocityWidget()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.powerOfTenVelocity = powerOfTenVelocity
-    self.maxVelocity = powerOfTenVelocity
-    self.velocity = 0
-    self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(powerOfTenVelocity)
+    self.powerOfTenVelocity_pVelocityWidget = powerOfTenVelocity
+    self.maxVelocity_pVelocityWidget = powerOfTenVelocity
+    self.velocity_pVelocityWidget = 0
+    self.primitiveLongUtil_pVelocityWidget = PrimitiveLongUtil.createPowerOfTen_1(powerOfTenVelocity)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.updateMaxHeight = 14
     return self
@@ -37,45 +37,45 @@ func jinit_VelocityWidget_4(powerOfTenVelocity, location, direction, basicColor)
 func updateMeasurement_1(graphics):
     var font = graphics.getFont_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.updateMaxWidth = (((int(font.getSize_0() * ((((int((((int(5 + MathUtil.getInstance_0().getTotalDigits_1(self.powerOfTenVelocity)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.updateMaxWidth = (((int(font.getSize_0() * ((((int((((int(5 + MathUtil.getInstance_0().getTotalDigits_1(self.powerOfTenVelocity_pVelocityWidget)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.updateMeasurement_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.offset = (((int(MyFontProcessor.defaultStringWidth_2(font, self.primitiveLongUtil.getMaxDigits_0()) + MyFontProcessor.defaultStringWidth_2(font, 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.offset_pVelocityWidget = (((int(MyFontProcessor.defaultStringWidth_2(font, self.primitiveLongUtil_pVelocityWidget.getMaxDigits_0()) + MyFontProcessor.defaultStringWidth_2(font, 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.offset2 = (((int((((int(self.offset - MyFontProcessor.defaultStringWidth_2(font, self.totalDigits)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - MyFontProcessor.defaultStringWidth_2(font, 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.offset2_pVelocityWidget = (((int((((int(self.offset_pVelocityWidget - MyFontProcessor.defaultStringWidth_2(font, self.totalDigits_pVelocityWidget)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - MyFontProcessor.defaultStringWidth_2(font, 2)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func get_0():
-    return self.velocity
+    return self.velocity_pVelocityWidget
 
 func add_1(value):
-    set_1((((int(self.velocity + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    set_1((((int(self.velocity_pVelocityWidget + value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func set_1(value):
-    var lastVelocity = self.velocity
-    self.velocity = value
-    if (self.velocity > self.maxVelocity):
-        self.velocity = 0
-    if (lastVelocity != self.velocity):
-        self.string = self.primitiveLongUtil.getCharArray_1((((int(self.velocity * 18) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    var lastVelocity = self.velocity_pVelocityWidget
+    self.velocity_pVelocityWidget = value
+    if (self.velocity_pVelocityWidget > self.maxVelocity_pVelocityWidget):
+        self.velocity_pVelocityWidget = 0
+    if (lastVelocity != self.velocity_pVelocityWidget):
+        self.string_pVelocityWidget = self.primitiveLongUtil_pVelocityWidget.getCharArray_1((((int(self.velocity_pVelocityWidget * 18) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if JThrowable.any_pending and JThrowable.pending != null: return
         if OpenGLFeatureUtil.getInstance_0().isAnyThreed_0():
-            self.totalDigits = (((int(self.primitiveLongUtil.getCurrentTotalDigits_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            self.totalDigits_pVelocityWidget = (((int(self.primitiveLongUtil_pVelocityWidget.getCurrentTotalDigits_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if JThrowable.any_pending and JThrowable.pending != null: return
         else:
-            self.totalDigits = self.primitiveLongUtil.getCurrentTotalDigits_0()
+            self.totalDigits_pVelocityWidget = self.primitiveLongUtil_pVelocityWidget.getCurrentTotalDigits_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.myFontProcessor = self.updateMyFontProcessor
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reduce_1(value):
-    set_1((((int(self.velocity - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+    set_1((((int(self.velocity_pVelocityWidget - value) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
-    super.paintDXY_9(graphics, self.string, 0, self.totalDigits, self.KILOMETERS_PER_HOUR_STR, 0, self.totalChars, self.offset2, self.offset)
+    super.paintDXY_9(graphics, self.string_pVelocityWidget, 0, self.totalDigits_pVelocityWidget, self.KILOMETERS_PER_HOUR_STR_pVelocityWidget, 0, self.totalChars_pVelocityWidget, self.offset2_pVelocityWidget, self.offset_pVelocityWidget)
     if JThrowable.any_pending and JThrowable.pending != null: return
 

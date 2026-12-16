@@ -12,35 +12,35 @@ var rtsLayer2LogHelper = null
 var waypointLogHelperP = null
 var waypoint2LogHelperP = null
 var waypointRunnableLogHelperP = null
-var rtsFormInput = null
-var verticleBuildAnimationInterface = null
+var rtsFormInput_pRTSLayer = null
+var verticleBuildAnimationInterface_pRTSLayer = null
 var rangeAnimation = null
 var initRangeAnimation = null
 var sensorRangeAnimation = null
 var initSensorRangeAnimation = null
 var baseAnimationInterface = null
-var buildFrameTimeHelper = null
-var buildAnimationInterface = null
-var animationInterface = null
+var buildFrameTimeHelper_pRTSLayer = null
+var buildAnimationInterface_pRTSLayer = null
+var animationInterface_pRTSLayer = null
 var initAnimationInterface = null
 var indexedButShouldBeRotationAnimationInterface = null
 var emptyAnimationInterface = null
 var destroyAnimationInterface = null
 var fireTimeHelper = null
-var rootName = null
+var rootName_pRTSLayer = null
 var hashtable = null
-var BUILD_VALUE = 63
+var BUILD_VALUE_pRTSLayer = 63
 var geographicMapCellPositionAreaBase = null
-var healthInterface = null
-var level = 1
-var maxLevel = 1
-var hackVerticleBuild = 0
+var healthInterface_pRTSLayer = null
+var level_pRTSLayer = 1
+var maxLevel_pRTSLayer = 1
+var hackVerticleBuild_pRTSLayer = 0
 var slightAngle = 0
 var percentCompleteP = 0
-var destroyed = false
-var selected = false
-var rtsLayerUtil = null
-var layerDistanceUtil = null
+var destroyed_pRTSLayer = false
+var selected_pRTSLayer = false
+var rtsLayerUtil_pRTSLayer = null
+var layerDistanceUtil_pRTSLayer = null
 static var id = 0
 static func jget_id():
     return id
@@ -67,13 +67,13 @@ func jfields_RTSLayer():
     self.waypointLogHelperP = WaypointLogHelper.getInstance_0()
     self.waypoint2LogHelperP = Waypoint2LogHelper.getInstance_0()
     self.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance_0()
-    self.buildFrameTimeHelper = TimeDelayHelper.new().jinit_TimeDelayHelper_1(50)
+    self.buildFrameTimeHelper_pRTSLayer = TimeDelayHelper.new().jinit_TimeDelayHelper_1(50)
     self.fireTimeHelper = TimeDelayHelper.new().jinit_TimeDelayHelper_1(700)
     self.hashtable = StdUtil.getInstance_0().createHashtable_0()
-    self.healthInterface = Health.jget_NULL_HEALTH()
-    self.hackVerticleBuild = self.BUILD_VALUE
-    self.rtsLayerUtil = RTSLayerUtil.getInstance_0()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance_0()
+    self.healthInterface_pRTSLayer = Health.jget_NULL_HEALTH()
+    self.hackVerticleBuild_pRTSLayer = self.BUILD_VALUE_pRTSLayer
+    self.rtsLayerUtil_pRTSLayer = RTSLayerUtil.getInstance_0()
+    self.layerDistanceUtil_pRTSLayer = LayerDistanceUtil.getInstance_0()
     return self
 
 static func createSimulatedInstance_1(remoteInfo):
@@ -89,14 +89,14 @@ func jinit_RTSLayer_16(remoteInfo, groupInterface, rootName, name, healthInterfa
     if JThrowable.any_pending and JThrowable.pending != null: return self
     initInputProcessors_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.rootName = rootName
-    self.healthInterface = healthInterface
-    self.rtsFormInput = rtsFormInput
+    self.rootName_pRTSLayer = rootName
+    self.healthInterface_pRTSLayer = healthInterface
+    self.rtsFormInput_pRTSLayer = rtsFormInput
     setPosition_3(x, y, self.z)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.verticleBuildAnimationInterface = verticleBuildAnimationInterfaceFactoryInterface.getInstance_1(0)
+    self.verticleBuildAnimationInterface_pRTSLayer = verticleBuildAnimationInterfaceFactoryInterface.getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance_1(0)
+    self.buildAnimationInterface_pRTSLayer = buildAnimationInterfaceFactoryInterface.getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return self
@@ -113,7 +113,7 @@ func jinit_RTSLayer_16(remoteInfo, groupInterface, rootName, name, healthInterfa
     self.initRangeAnimation = animation
     self.sensorRangeAnimation = animation
     self.initSensorRangeAnimation = animation
-    self.animationInterface = self.initAnimationInterface
+    self.animationInterface_pRTSLayer = self.initAnimationInterface
     self.geographicMapCellPositionAreaBase = GeographicMapCellPositionArea.new().jinit_GeographicMapCellPositionArea_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
@@ -140,8 +140,8 @@ func updateWaypointBehavior_1(geographicMapInterface):
 func construct_1(rtsPlayerLayerInterface):
     ViewPositionEventHandler.getInstance_0().addListener_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.animationInterface = self.buildAnimationInterface
-    self.hackVerticleBuild = 0
+    self.animationInterface_pRTSLayer = self.buildAnimationInterface_pRTSLayer
+    self.hackVerticleBuild_pRTSLayer = 0
 
 func select_0():
     self.rangeAnimation = self.initRangeAnimation
@@ -158,10 +158,10 @@ func deselect_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setSelected_1(selected):
-    self.selected = selected
+    self.selected_pRTSLayer = selected
 
 func isSelected_0():
-    return self.selected
+    return self.selected_pRTSLayer
 
 func getPercentComplete_0():
     return self.percentCompleteP
@@ -174,7 +174,7 @@ func initInputProcessors_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processBuiltTick_1(allBinaryLayerManager):
-    self.animationInterface = self.indexedButShouldBeRotationAnimationInterface
+    self.animationInterface_pRTSLayer = self.indexedButShouldBeRotationAnimationInterface
 
 func processTick_1(allBinaryLayerManager):
     while true:
@@ -223,27 +223,27 @@ func getSourceId_0():
     return RTSLayer.id
 
 func downgrade_0():
-    self.rtsLayerUtil.downgrade_1(self)
+    self.rtsLayerUtil_pRTSLayer.downgrade_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func upgrade_0():
-    self.rtsLayerUtil.upgrade_1(self)
+    self.rtsLayerUtil_pRTSLayer.upgrade_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isCompleted_0():
-    if (self.hackVerticleBuild < self.BUILD_VALUE):
+    if (self.hackVerticleBuild_pRTSLayer < self.BUILD_VALUE_pRTSLayer):
         return false
     else:
         return true
 
 func build_0():
-    if self.buildFrameTimeHelper.isTimeTNT_0():
-        self.animationInterface = self.buildAnimationInterface
-        self.verticleBuildAnimationInterface.nextFrame_0()
+    if self.buildFrameTimeHelper_pRTSLayer.isTimeTNT_0():
+        self.animationInterface_pRTSLayer = self.buildAnimationInterface_pRTSLayer
+        self.verticleBuildAnimationInterface_pRTSLayer.nextFrame_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.hackVerticleBuild = J.jint(self.hackVerticleBuild + 1)
+        self.hackVerticleBuild_pRTSLayer = J.jint(self.hackVerticleBuild_pRTSLayer + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.percentCompleteP = J.jdiv((((int(100 * self.hackVerticleBuild) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.BUILD_VALUE)
+    self.percentCompleteP = J.jdiv((((int(100 * self.hackVerticleBuild_pRTSLayer) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.BUILD_VALUE_pRTSLayer)
     getHudPaintable_0().updateInfo_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -251,13 +251,13 @@ func isSelfUpgradeable_0():
     return true
 
 func getCost_0():
-    return self.rtsLayerUtil.getCost_1(self)
+    return self.rtsLayerUtil_pRTSLayer.getCost_1(self)
 
 func getDowngradeCost_0():
-    return self.rtsLayerUtil.getDowngradeCost_1(self)
+    return self.rtsLayerUtil_pRTSLayer.getDowngradeCost_1(self)
 
 func getUpgradeCost_0():
-    return self.rtsLayerUtil.getUpgradeCost_1(self)
+    return self.rtsLayerUtil_pRTSLayer.getUpgradeCost_1(self)
 
 func isUpgradeable_0():
     if (getLevel_0() < getMaxLevel_0()):
@@ -274,22 +274,22 @@ func isDowngradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func getLevel_0():
-    return self.level
+    return self.level_pRTSLayer
 
 func setLevel_1(level):
-    self.level = level
+    self.level_pRTSLayer = level
 
 func getVerticleBuildAnimationInterface_0():
-    return self.verticleBuildAnimationInterface
+    return self.verticleBuildAnimationInterface_pRTSLayer
 
 func getAnimationInterface_0():
-    return self.animationInterface
+    return self.animationInterface_pRTSLayer
 
 func setAnimationInterface_1(animationInterface):
-    self.animationInterface = animationInterface
+    self.animationInterface_pRTSLayer = animationInterface
 
 func setTarget_1(targetGameLayer):
-    var anotherTargetDistance = self.layerDistanceUtil.getDistance_2(self, targetGameLayer)
+    var anotherTargetDistance = self.layerDistanceUtil_pRTSLayer.getDistance_2(self, targetGameLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
     var waypointBehaviorBase = getWaypointBehavior_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -305,25 +305,25 @@ func getHudPaintable_0():
     return J.jnil()
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pRTSLayer
 
 func setMaxLevel_1(maxLevel):
-    self.maxLevel = maxLevel
+    self.maxLevel_pRTSLayer = maxLevel
 
 func getHealthInterface_0():
-    return self.healthInterface
+    return self.healthInterface_pRTSLayer
 
 func setHealthInterface_1(healthInterface):
-    self.healthInterface = healthInterface
+    self.healthInterface_pRTSLayer = healthInterface
 
 func getRTSFormInput_0():
-    return self.rtsFormInput
+    return self.rtsFormInput_pRTSLayer
 
 func isDestroyed_0():
-    return self.destroyed
+    return self.destroyed_pRTSLayer
 
 func setDestroyed_1(destroyed):
-    self.destroyed = destroyed
+    self.destroyed_pRTSLayer = destroyed
     if isDestroyed_0():
         DestroyedLayerProcessor.getInstance_0().add_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -439,7 +439,7 @@ func implmentsGameInputInterface_0():
     return true
 
 func getRootName_0():
-    return self.rootName
+    return self.rootName_pRTSLayer
 
 func getRotationAnimationInterface_0():
     return self.indexedButShouldBeRotationAnimationInterface

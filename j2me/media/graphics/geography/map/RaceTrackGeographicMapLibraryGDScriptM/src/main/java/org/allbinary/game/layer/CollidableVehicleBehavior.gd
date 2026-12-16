@@ -6,8 +6,8 @@ extends CollidableDestroyableDamageableBehavior
 const jinterfaces_CollidableVehicleBehavior = " "
 const jclassname_CollidableVehicleBehavior = "org.allbinary.game.layer.CollidableVehicleBehavior"
 var totalImpactVelocity = 0
-var halfImpactVelocityX = 0
-var halfImpactVelocityY = 0
+var halfImpactVelocityX_pCollidableVehicleBehavior = 0
+var halfImpactVelocityY_pCollidableVehicleBehavior = 0
 
 func jfields_CollidableVehicleBehavior():
     return self
@@ -50,19 +50,19 @@ func collideVehicle_2(ownerLayer, vehiclePropertiesCompositeInterface):
     var impactVelocityY = (ownerVehicleProperties.getVelocityProperties_0().getVelocityYBasicDecimalP_0().getUnscaled_0() - vehicleProperties.getVelocityProperties_0().getVelocityYBasicDecimalP_0().getUnscaled_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (impactVelocityX != 0):
-        self.halfImpactVelocityX = ((impactVelocityX >> (1 & 63)))
-        ownerVehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityX)
+        self.halfImpactVelocityX_pCollidableVehicleBehavior = ((impactVelocityX >> (1 & 63)))
+        ownerVehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityX_pCollidableVehicleBehavior)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        vehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityX)
+        vehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityX_pCollidableVehicleBehavior)
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         pass
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (impactVelocityY != 0):
-        self.halfImpactVelocityY = ((impactVelocityY >> (1 & 63)))
-        ownerVehicleProperties.getVelocityProperties_0().getVelocityYBasicDecimalP_0().addlong_1(self.halfImpactVelocityY)
+        self.halfImpactVelocityY_pCollidableVehicleBehavior = ((impactVelocityY >> (1 & 63)))
+        ownerVehicleProperties.getVelocityProperties_0().getVelocityYBasicDecimalP_0().addlong_1(self.halfImpactVelocityY_pCollidableVehicleBehavior)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        vehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityY)
+        vehicleProperties.getVelocityProperties_0().getVelocityXBasicDecimalP_0().addlong_1(self.halfImpactVelocityY_pCollidableVehicleBehavior)
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
         pass

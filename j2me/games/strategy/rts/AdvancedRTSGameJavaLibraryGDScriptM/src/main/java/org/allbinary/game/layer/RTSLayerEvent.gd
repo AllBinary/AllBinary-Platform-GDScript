@@ -5,10 +5,10 @@ extends AllBinaryEventObject
 
 const jinterfaces_RTSLayerEvent = " "
 const jclassname_RTSLayerEvent = "org.allbinary.game.layer.RTSLayerEvent"
-var rtsLayer = null
+var rtsLayer_pRTSLayerEvent = null
 
 func jfields_RTSLayerEvent():
-    self.rtsLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.rtsLayer_pRTSLayerEvent = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     return self
 
 func jinit_RTSLayerEvent_1(rtsLayer):
@@ -29,8 +29,8 @@ func toString_0():
     return J.d_toString_0(stringBuffer)
 
 func getRtsLayer_0():
-    return self.rtsLayer
+    return self.rtsLayer_pRTSLayerEvent
 
 func setRtsLayer_1(rtsLayer):
-    self.rtsLayer = rtsLayer
+    self.rtsLayer_pRTSLayerEvent = rtsLayer
 

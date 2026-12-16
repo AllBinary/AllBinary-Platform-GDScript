@@ -5,13 +5,13 @@ extends RaceTrackDropCellPositionGenerator
 
 const jinterfaces_RaceTrackRandomDropCellPositionGenerator = " "
 const jclassname_RaceTrackRandomDropCellPositionGenerator = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackRandomDropCellPositionGenerator"
-var myRandomFactory = null
-var cellsPerRowOrColumn = 3
-var totalCells = 0
-var rowArray = null
-var columnArray = null
-var cellWidth = 0
-var cellHeight = 0
+var myRandomFactory_pRaceTrackRandomDropCellPositionGenerator = null
+var cellsPerRowOrColumn_pRaceTrackRandomDropCellPositionGenerator = 3
+var totalCells_pRaceTrackRandomDropCellPositionGenerator = 0
+var rowArray_pRaceTrackRandomDropCellPositionGenerator = null
+var columnArray_pRaceTrackRandomDropCellPositionGenerator = null
+var cellWidth_pRaceTrackRandomDropCellPositionGenerator = 0
+var cellHeight_pRaceTrackRandomDropCellPositionGenerator = 0
 static var SINGLETON = null
 static func jget_SINGLETON():
     jclinit_RaceTrackRandomDropCellPositionGenerator()
@@ -29,10 +29,10 @@ static func jclinit_RaceTrackRandomDropCellPositionGenerator():
     SINGLETON = RaceTrackRandomDropCellPositionGenerator.new().jinit_RaceTrackRandomDropCellPositionGenerator_0()
 
 func jfields_RaceTrackRandomDropCellPositionGenerator():
-    self.myRandomFactory = MyRandomFactory.getInstance_0()
-    self.totalCells = (((int(self.cellsPerRowOrColumn * self.cellsPerRowOrColumn) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-    self.rowArray = [0, 1, 2, 0, 1, 2, 0, 1, 2]
-    self.columnArray = [0, 0, 0, 1, 1, 1, 2, 2, 2]
+    self.myRandomFactory_pRaceTrackRandomDropCellPositionGenerator = MyRandomFactory.getInstance_0()
+    self.totalCells_pRaceTrackRandomDropCellPositionGenerator = (((int(self.cellsPerRowOrColumn_pRaceTrackRandomDropCellPositionGenerator * self.cellsPerRowOrColumn_pRaceTrackRandomDropCellPositionGenerator) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.rowArray_pRaceTrackRandomDropCellPositionGenerator = [0, 1, 2, 0, 1, 2, 0, 1, 2]
+    self.columnArray_pRaceTrackRandomDropCellPositionGenerator = [0, 0, 0, 1, 1, 1, 2, 2, 2]
     return self
 
 static func getInstance_0():
@@ -51,9 +51,9 @@ func update_2(allBinaryGameLayerManager, geographicMapInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.cellWidth = (tiledLayer.getCellWidth_0() / self.cellsPerRowOrColumn)
+    self.cellWidth_pRaceTrackRandomDropCellPositionGenerator = J.jdiv(tiledLayer.getCellWidth_0(), self.cellsPerRowOrColumn_pRaceTrackRandomDropCellPositionGenerator)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.cellHeight = (tiledLayer.getCellHeight_0() / self.cellsPerRowOrColumn)
+    self.cellHeight_pRaceTrackRandomDropCellPositionGenerator = J.jdiv(tiledLayer.getCellHeight_0(), self.cellsPerRowOrColumn_pRaceTrackRandomDropCellPositionGenerator)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func drop_2(allBinaryLayerManager, index):
@@ -61,13 +61,13 @@ func drop_2(allBinaryLayerManager, index):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var point = geographicMapCellPosition.getPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var randomCell = self.myRandomFactory.getAbsoluteNextInt_1(self.totalCells)
+    var randomCell = self.myRandomFactory_pRaceTrackRandomDropCellPositionGenerator.getAbsoluteNextInt_1(self.totalCells_pRaceTrackRandomDropCellPositionGenerator)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var row = self.rowArray[randomCell]
-    var column = self.columnArray[randomCell]
-    var x = (((int(point.getX_0() + ((((int(row * self.cellWidth) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var row = self.rowArray_pRaceTrackRandomDropCellPositionGenerator[randomCell]
+    var column = self.columnArray_pRaceTrackRandomDropCellPositionGenerator[randomCell]
+    var x = (((int(point.getX_0() + ((((int(row * self.cellWidth_pRaceTrackRandomDropCellPositionGenerator) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var y = (((int(point.getY_0() + ((((int(column * self.cellHeight) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var y = (((int(point.getY_0() + ((((int(column * self.cellHeight_pRaceTrackRandomDropCellPositionGenerator) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     var pickedUpLayerInterfaceFactory = DropLayerFactory.getInstance_0().getRandomInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return

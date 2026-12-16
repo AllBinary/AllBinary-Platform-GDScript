@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_SpeedTechnology = " RTSInterface "
 const jclassname_SpeedTechnology = "org.allbinary.game.rts.technology.SpeedTechnology"
-var level = 0
-var maxLevel = 0
+var level_pSpeedTechnology = 0
+var maxLevel_pSpeedTechnology = 0
 
 func jfields_SpeedTechnology():
     return self
@@ -14,7 +14,7 @@ func jfields_SpeedTechnology():
 func jinit_SpeedTechnology_1(maxLevel):
     super.jinit_JObject_0()
     self.jfields_SpeedTechnology()
-    self.maxLevel = maxLevel
+    self.maxLevel_pSpeedTechnology = maxLevel
     return self
 
 func isCompleted_0():
@@ -24,10 +24,10 @@ func getPercentComplete_0():
     return 0
 
 func getLevel_0():
-    return self.level
+    return self.level_pSpeedTechnology
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pSpeedTechnology
 
 func getCost_0():
     return 0
@@ -52,10 +52,10 @@ func isUpgradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
-    self.level = J.jint(self.level + 1)
+    self.level_pSpeedTechnology = J.jint(self.level_pSpeedTechnology + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setSpeed_1((unitTechnologySingletonFactory.getSpeed_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    unitTechnologySingletonFactory.setSpeed_1((((int(unitTechnologySingletonFactory.getSpeed_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():

@@ -5,36 +5,36 @@ extends AdvancedRTSGameLayer
 
 const jinterfaces_UnitLayer = " BuildingEventListenerInterface TrackingEventListenerInterface "
 const jclassname_UnitLayer = "org.allbinary.game.layer.unit.UnitLayer"
-var basicColorFactory = null
-var groupCommonFactory = null
-var layerPartialCellPositionsUtil = null
-var layerDistanceUtil = null
-var angleFactory = null
-var cellPositionFactory = null
-var maxResourceLoad = 0
-var vehicleProperties = null
+var basicColorFactory_pUnitLayer = null
+var groupCommonFactory_pUnitLayer = null
+var layerPartialCellPositionsUtil_pUnitLayer = null
+var layerDistanceUtil_pUnitLayer = null
+var angleFactory_pUnitLayer = null
+var cellPositionFactory_pUnitLayer = null
+var maxResourceLoad_pUnitLayer = 0
+var vehicleProperties_pUnitLayer = null
 var accelerationBasicDecimal = null
 var decelerationBasicDecimal = null
-var trackingEvent = null
-var damageFloaters = null
-var damageFloatersPaintableInterface = null
-var healthBar = null
-var moveSoundInterface = null
-var initResourceAnimation = null
-var resourceAnimation = null
-var initPathAnimation = null
-var pathAnimation = null
-var captionAnimationHelper = null
-var decalAnimation = null
-var waypointLayerInterfaceFactoryInterface = null
-var resourceLoad = 0
-var weaponRange = 0
+var trackingEvent_pUnitLayer = null
+var damageFloaters_pUnitLayer = null
+var damageFloatersPaintableInterface_pUnitLayer = null
+var healthBar_pUnitLayer = null
+var moveSoundInterface_pUnitLayer = null
+var initResourceAnimation_pUnitLayer = null
+var resourceAnimation_pUnitLayer = null
+var initPathAnimation_pUnitLayer = null
+var pathAnimation_pUnitLayer = null
+var captionAnimationHelper_pUnitLayer = null
+var decalAnimation_pUnitLayer = null
+var waypointLayerInterfaceFactoryInterface_pUnitLayer = null
+var resourceLoad_pUnitLayer = 0
+var weaponRange_pUnitLayer = 0
 var rtsLogHelper = null
 var rotationAnimationInterfaceP = null
-var movementAngle = null
-var steeringInsideGeographicMapCellPosition = null
-var sensorGeographicMapCellPositionList = null
-var CAPITAL_EVENT = null
+var movementAngle_pUnitLayer = null
+var steeringInsideGeographicMapCellPosition_pUnitLayer = null
+var sensorGeographicMapCellPositionList_pUnitLayer = null
+var CAPITAL_EVENT_pUnitLayer = null
 static var partialPositionList = null
 static func jget_partialPositionList():
     jclinit_UnitLayer()
@@ -68,22 +68,22 @@ static func jclinit_UnitLayer():
     partialPositionList = BasicArrayListS.new().jinit_BasicArrayListS_1(4)
 
 func jfields_UnitLayer():
-    self.basicColorFactory = BasicColorFactory.getInstance_0()
-    self.groupCommonFactory = GroupCommonFactory.getInstance_0()
-    self.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil.getInstance_0()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance_0()
-    self.angleFactory = AngleFactory.getInstance_0()
-    self.cellPositionFactory = CellPositionFactory.getInstance_0()
+    self.basicColorFactory_pUnitLayer = BasicColorFactory.getInstance_0()
+    self.groupCommonFactory_pUnitLayer = GroupCommonFactory.getInstance_0()
+    self.layerPartialCellPositionsUtil_pUnitLayer = LayerPartialCellPositionsUtil.getInstance_0()
+    self.layerDistanceUtil_pUnitLayer = LayerDistanceUtil.getInstance_0()
+    self.angleFactory_pUnitLayer = AngleFactory.getInstance_0()
+    self.cellPositionFactory_pUnitLayer = CellPositionFactory.getInstance_0()
     self.accelerationBasicDecimal = BasicDecimal.new().jinit_BasicDecimal_1(1600)
     self.decelerationBasicDecimal = BasicDecimal.new().jinit_BasicDecimal_1(J.jint(-1000))
-    self.resourceAnimation = NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0)
-    self.pathAnimation = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
-    self.captionAnimationHelper = CaptionAnimationHelper.new().jinit_CaptionAnimationHelper_5(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(LayerCaptionResources.getInstance_0().RESOURCE).getInstance_1(0), J.jint(-23), J.jint(-25), 6, 0)
+    self.resourceAnimation_pUnitLayer = NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0)
+    self.pathAnimation_pUnitLayer = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
+    self.captionAnimationHelper_pUnitLayer = CaptionAnimationHelper.new().jinit_CaptionAnimationHelper_5(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance_0().get_1(LayerCaptionResources.getInstance_0().RESOURCE).getInstance_1(0), J.jint(-23), J.jint(-25), 6, 0)
     self.rtsLogHelper = RTSLayerLogHelper.getInstance_0()
-    self.movementAngle = self.angleFactory.NOT_ANGLE
-    self.steeringInsideGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.sensorGeographicMapCellPositionList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.CAPITAL_EVENT = CapitalEvent.new().jinit_CapitalEvent_1(self)
+    self.movementAngle_pUnitLayer = self.angleFactory_pUnitLayer.NOT_ANGLE
+    self.steeringInsideGeographicMapCellPosition_pUnitLayer = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.sensorGeographicMapCellPositionList_pUnitLayer = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.CAPITAL_EVENT_pUnitLayer = CapitalEvent.new().jinit_CapitalEvent_1(self)
     return self
 
 func jinit_UnitLayer_25(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, vehicleProperties, healthInterface, maxResourceLoad, moveSoundInterface, waypointLayerInterfaceFactoryInterface, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, direction, x, y, z, viewPosition):
@@ -93,63 +93,63 @@ func jinit_UnitLayer_25(remoteInfo, parentLayer, advancedRTSProperties, groupInt
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setCollidableInferface_1(CollidableUnitBehavior.new().jinit_CollidableUnitBehavior_1(true))
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface
-    self.maxResourceLoad = J.d_shortValue_0(maxResourceLoad)
+    self.waypointLayerInterfaceFactoryInterface_pUnitLayer = waypointLayerInterfaceFactoryInterface
+    self.maxResourceLoad_pUnitLayer = J.d_shortValue_0(maxResourceLoad)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.moveSoundInterface = moveSoundInterface
+    self.moveSoundInterface_pUnitLayer = moveSoundInterface
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().DAMAGE_FLOATERS):
-        self.damageFloaters = PtsDamageFloaters.new().jinit_PtsDamageFloaters_1(self)
+        self.damageFloaters_pUnitLayer = PtsDamageFloaters.new().jinit_PtsDamageFloaters_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return self
-        self.damageFloatersPaintableInterface = self.damageFloaters
+        self.damageFloatersPaintableInterface_pUnitLayer = self.damageFloaters_pUnitLayer
     else:
-        self.damageFloatersPaintableInterface = NullPaintable.getInstance_0()
+        self.damageFloatersPaintableInterface_pUnitLayer = NullPaintable.getInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
-        self.damageFloaters = DamageFloaters.new().jinit_DamageFloaters_0()
+        self.damageFloaters_pUnitLayer = DamageFloaters.new().jinit_DamageFloaters_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
     if Features.getInstance_0().isFeature_1(GameFeatureFactory.getInstance_0().HEALTH_BARS):
-        self.healthBar = HealthBar.new().jinit_HealthBar_4(self, getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(self, BasicHudFactory.getInstance_0().BOTTOMLEFT), J.jint(-1))
+        self.healthBar_pUnitLayer = HealthBar.new().jinit_HealthBar_4(self, getHealthInterface_0(), HealthBarTwodAnimation.new().jinit_HealthBarTwodAnimation_2(self, BasicHudFactory.getInstance_0().BOTTOMLEFT), J.jint(-1))
         if JThrowable.any_pending and JThrowable.pending != null: return self
     else:
-        self.healthBar = NullPaintable.getInstance_0()
+        self.healthBar_pUnitLayer = NullPaintable.getInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.decalAnimation = decalAnimationInterfaceFactoryInterface.getInstance_1(0)
+    self.decalAnimation_pUnitLayer = decalAnimationInterfaceFactoryInterface.getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.initResourceAnimation = resourceAnimationInterfaceFactoryInterface.getInstance_1(0)
+    self.initResourceAnimation_pUnitLayer = resourceAnimationInterfaceFactoryInterface.getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.initResourceAnimation.setFrameByDirection_1(direction)
+    self.initResourceAnimation_pUnitLayer.setFrameByDirection_1(direction)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.decalAnimation.setFrameByDirection_1(direction)
+    self.decalAnimation_pUnitLayer.setFrameByDirection_1(direction)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.rotationAnimationInterfaceP = self.indexedButShouldBeRotationAnimationInterface
     self.rotationAnimationInterfaceP.setFrameByDirection_1(direction)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setMaxLevel_1(12)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.vehicleProperties = vehicleProperties
-    self.trackingEvent = TrackingEvent.new().jinit_TrackingEvent_1(self)
+    self.vehicleProperties_pUnitLayer = vehicleProperties
+    self.trackingEvent_pUnitLayer = TrackingEvent.new().jinit_TrackingEvent_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.initPathAnimation = PathAnimation.new().jinit_PathAnimation_2(self, LinePathRelativeAnimation.getInstance_0())
+    self.initPathAnimation_pUnitLayer = PathAnimation.new().jinit_PathAnimation_2(self, LinePathRelativeAnimation.getInstance_0())
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     super.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.initPathAnimation.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
+    self.initPathAnimation_pUnitLayer.setAllBinaryGameLayerManager_1(allBinaryGameLayerManager)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateWaypointBehavior_1(geographicMapInterface):
     var hashtable = StdUtil.getInstance_0().createHashtable_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    hashtable.put_2(self.groupCommonFactory.ID, getGroupInterface_0())
+    hashtable.put_2(self.groupCommonFactory_pUnitLayer.ID, getGroupInterface_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     hashtable.put_2(Layer.jget_ID(), self)
     if JThrowable.any_pending and JThrowable.pending != null: return
     hashtable.put_2(AllBinaryGameLayerManager.jget_ID(), self.allBinaryGameLayerManagerP)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    setWaypointBehavior_1(UnitWaypointBehavior2.new().jinit_UnitWaypointBehavior2_2(self, self.waypointLayerInterfaceFactoryInterface.getNextInstance_4(hashtable, self.x, self.y, self.z)))
+    setWaypointBehavior_1(UnitWaypointBehavior2.new().jinit_UnitWaypointBehavior2_2(self, self.waypointLayerInterfaceFactoryInterface_pUnitLayer.getNextInstance_4(hashtable, self.x, self.y, self.z)))
     if JThrowable.any_pending and JThrowable.pending != null: return
     var features = Features.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -182,17 +182,17 @@ func updateSensorGeographicMapCellPositionList_0():
     if VisibleCellPositionsSingleton.getInstance_0().shouldProcess_0():
         var currentGeographicMapCellPosition = getCurrentGeographicMapCellPosition_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.sensorGeographicMapCellPositionList.clear_0()
+        self.sensorGeographicMapCellPositionList_pUnitLayer.clear_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.sensorGeographicMapCellPositionList.add_1(currentGeographicMapCellPosition)
+        self.sensorGeographicMapCellPositionList_pUnitLayer.add_1(currentGeographicMapCellPosition)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var sensorRange = (((int(self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        var sensorRange = (((int(self.weaponRange_pUnitLayer * UnitLayer.SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         var geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
         var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
         if JThrowable.any_pending and JThrowable.pending != null: return
         var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var totalCells = (((sensorRange / tiledLayer.getCellHeight_0())) / 2)
+        var totalCells = J.jdiv((J.jdiv(sensorRange, tiledLayer.getCellHeight_0())), 2)
         if JThrowable.any_pending and JThrowable.pending != null: return
         var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -224,8 +224,8 @@ func updateSensorGeographicMapCellPositionList_0():
                     while (index2 >= firstRow):
                         var geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(index, index2)
                         if JThrowable.any_pending and JThrowable.pending != null: return
-                        if (not self.sensorGeographicMapCellPositionList.contains_1(geographicMapCellPosition)):
-                            self.sensorGeographicMapCellPositionList.add_1(geographicMapCellPosition)
+                        if (not self.sensorGeographicMapCellPositionList_pUnitLayer.contains_1(geographicMapCellPosition)):
+                            self.sensorGeographicMapCellPositionList_pUnitLayer.add_1(geographicMapCellPosition)
                             if JThrowable.any_pending and JThrowable.pending != null: return
                         if JThrowable.any_pending and JThrowable.pending != null: return
                         index2 = J.jint(index2 - 1)
@@ -235,15 +235,15 @@ func updateSensorGeographicMapCellPositionList_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getSensorGeographicMapCellPositionList_0():
-    return self.sensorGeographicMapCellPositionList
+    return self.sensorGeographicMapCellPositionList_pUnitLayer
 
 func select_0():
-    self.pathAnimation = self.initPathAnimation
+    self.pathAnimation_pUnitLayer = self.initPathAnimation_pUnitLayer
     super.select_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func deselect_0():
-    self.pathAnimation = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
+    self.pathAnimation_pUnitLayer = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return
     super.deselect_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -280,7 +280,7 @@ func setClosestGeographicMapCellHistory_1(pathsList):
             if JThrowable.any_pending and JThrowable.pending != null: return
             var geographicMapCellPosition = geographicMapCellPositionBasicArrayList.get_1((((int(geographicMapCellPositionBasicArrayList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             if JThrowable.any_pending and JThrowable.pending != null: return
-            currentDistance = self.layerDistanceUtil.getDistanceAt_2(self, geographicMapCellPosition.getMidPoint_0())
+            currentDistance = self.layerDistanceUtil_pUnitLayer.getDistanceAt_2(self, geographicMapCellPosition.getMidPoint_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
             if (currentDistance < shortestDistance):
                 shortestDistance = currentDistance
@@ -330,14 +330,14 @@ func initRangeHack_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     var weaponProperties = basicWeaponPart.getWeaponProperties_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.weaponRange = weaponProperties.getRange_0()
+    self.weaponRange_pUnitLayer = weaponProperties.getRange_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.initRangeAnimation = AdjustedCircleAnimation.createW_4(self.weaponRange, self.weaponRange, getWidth_0(), self.basicColorFactory.GREEN)
+    self.initRangeAnimation = AdjustedCircleAnimation.createW_4(self.weaponRange_pUnitLayer, self.weaponRange_pUnitLayer, getWidth_0(), self.basicColorFactory_pUnitLayer.GREEN)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var sensorRange = (((int(self.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
-    self.initSensorRangeAnimation = AdjustedCircleAnimation.createW_4(sensorRange, sensorRange, getWidth_0(), self.basicColorFactory.RED)
+    var sensorRange = (((int(self.weaponRange_pUnitLayer * UnitLayer.SENSOR_RANGE_MULTIPLIER) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.initSensorRangeAnimation = AdjustedCircleAnimation.createW_4(sensorRange, sensorRange, getWidth_0(), self.basicColorFactory_pUnitLayer.RED)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    getUnitWaypointBehavior_0().initRange_1(self.weaponRange)
+    getUnitWaypointBehavior_0().initRange_1(self.weaponRange_pUnitLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.fireTimeHelper.delay = (J.jd2i(weaponProperties.getReloadTime_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -374,7 +374,7 @@ func processBuiltTick_1(allBinaryLayerManager):
         super.processBuiltTick_1(allBinaryLayerManager)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.captionAnimationHelper.tick_0()
+    self.captionAnimationHelper_pUnitLayer.tick_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     getUnitWaypointBehavior_0().processTick_1(allBinaryLayerManager)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -382,7 +382,7 @@ func processBuiltTick_1(allBinaryLayerManager):
 func teleportTo_1(geographicMapCellPosition):
     var point = geographicMapCellPosition.getMidPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    setPosition_3((point.getX_0() - getHalfWidth_0()), (point.getY_0() - getHalfHeight_0()), self.z)
+    setPosition_3((((int(point.getX_0() - getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(point.getY_0() - getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), self.z)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getCurrentGeographicMapCellPosition_0():
@@ -408,17 +408,17 @@ func fire_2(layerManager, gameKeyEvent):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func left_0():
-    self.initResourceAnimation.previousRotation_0()
+    self.initResourceAnimation_pUnitLayer.previousRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.decalAnimation.previousRotation_0()
+    self.decalAnimation_pUnitLayer.previousRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.rotationAnimationInterfaceP.previousRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func right_0():
-    self.initResourceAnimation.nextRotation_0()
+    self.initResourceAnimation_pUnitLayer.nextRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.decalAnimation.nextRotation_0()
+    self.decalAnimation_pUnitLayer.nextRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.rotationAnimationInterfaceP.nextRotation_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -517,9 +517,9 @@ func trackTo_1(reason):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var dx = (((getXP_0() + getHalfWidth_0())) - point.getX_0())
+    var dx = (((int(((((int(getXP_0() + getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) - point.getX_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var dy = (((getYP_0() + getHalfHeight_0())) - point.getY_0())
+    var dy = (((int(((((int(getYP_0() + getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) - point.getY_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.rtsLogHelper.trackTo_5(self, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -546,7 +546,7 @@ func turnTo_3(dx, dy, targetAngle):
     if JThrowable.any_pending and JThrowable.pending != null: return false
     var angle = FrameUtil.getInstance_0().adjustAngleToFrameAngle_1((((int(angleInfo.getAngle_0() - 270) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    self.rtsLogHelper.turnTo_8(self, dx, dy, angleInfo, angle, self.movementAngle, evading, targetAngle)
+    self.rtsLogHelper.turnTo_8(self, dx, dy, angleInfo, angle, self.movementAngle_pUnitLayer, evading, targetAngle)
     if JThrowable.any_pending and JThrowable.pending != null: return false
     var gameKeyEventFactory = GameKeyEventFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
@@ -554,40 +554,40 @@ func turnTo_3(dx, dy, targetAngle):
         self.rtsLogHelper.doneMoving_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return true
-    elif ((J.jd2i(self.movementAngle.getValue_0())) == angle):
-        if ((dx > 0) and J.jsame(self.movementAngle, self.angleFactory.LEFT)):
+    elif ((J.jd2i(self.movementAngle_pUnitLayer.getValue_0())) == angle):
+        if ((dx > 0) and J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.LEFT)):
             self.rtsLogHelper.movingLeft_1(self)
             if JThrowable.any_pending and JThrowable.pending != null: return false
             return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if ((dx < 0) and J.jsame(self.movementAngle, self.angleFactory.RIGHT)):
+        if ((dx < 0) and J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.RIGHT)):
             self.rtsLogHelper.movingRight_1(self)
             if JThrowable.any_pending and JThrowable.pending != null: return false
             return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if ((dy > 0) and J.jsame(self.movementAngle, self.angleFactory.UP)):
+        if ((dy > 0) and J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.UP)):
             self.rtsLogHelper.movingUp_1(self)
             if JThrowable.any_pending and JThrowable.pending != null: return false
             return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if ((dy < 0) and J.jsame(self.movementAngle, self.angleFactory.DOWN)):
+        if ((dy < 0) and J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.DOWN)):
             self.rtsLogHelper.movingDown_1(self)
             if JThrowable.any_pending and JThrowable.pending != null: return false
             return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
         self.rtsLogHelper.currentMoveEnded_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return false
-        if (J.jsame(self.movementAngle, self.angleFactory.LEFT) or J.jsame(self.movementAngle, self.angleFactory.RIGHT)):
+        if (J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.LEFT) or J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.RIGHT)):
             handleDeltalY_2(dx, dy)
             if JThrowable.any_pending and JThrowable.pending != null: return false
-        elif (J.jsame(self.movementAngle, self.angleFactory.UP) or J.jsame(self.movementAngle, self.angleFactory.DOWN)):
+        elif (J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.UP) or J.jsame(self.movementAngle_pUnitLayer, self.angleFactory_pUnitLayer.DOWN)):
             handleDeltalX_2(dx, dy)
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return true
     else:
-        if not J.jsame(nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION):
-            if not J.jsame(self.steeringInsideGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition):
+        if not J.jsame(nextUnvisitedPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()):
+            if not J.jsame(self.steeringInsideGeographicMapCellPosition_pUnitLayer, nextUnvisitedPathGeographicMapCellPosition):
                 if ((Math.abs_1(dx) > Math.abs_1(dy)) and (dy != 0)):
                     handleDeltalY_2(dx, dy)
                     if JThrowable.any_pending and JThrowable.pending != null: return false
@@ -599,7 +599,7 @@ func turnTo_3(dx, dy, targetAngle):
                     if JThrowable.any_pending and JThrowable.pending != null: return false
                 if JThrowable.any_pending and JThrowable.pending != null: return false
             if JThrowable.any_pending and JThrowable.pending != null: return false
-            var deltaAngle2 = (self.movementAngle.getValue_0() - angle)
+            var deltaAngle2 = (self.movementAngle_pUnitLayer.getValue_0() - angle)
             if JThrowable.any_pending and JThrowable.pending != null: return false
             if (deltaAngle2 > 0):
                 self.rtsLogHelper.rotateRight_1(self)
@@ -625,12 +625,12 @@ func handleDeltalX_2(dx, dy):
     var nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (dx > 0):
-        self.movementAngle = self.angleFactory.LEFT
-        self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
+        self.movementAngle_pUnitLayer = self.angleFactory_pUnitLayer.LEFT
+        self.steeringInsideGeographicMapCellPosition_pUnitLayer = nextUnvisitedPathGeographicMapCellPosition
     else:
-        self.movementAngle = self.angleFactory.RIGHT
-        self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
-    self.rtsLogHelper.handle_2(self, self.movementAngle)
+        self.movementAngle_pUnitLayer = self.angleFactory_pUnitLayer.RIGHT
+        self.steeringInsideGeographicMapCellPosition_pUnitLayer = nextUnvisitedPathGeographicMapCellPosition
+    self.rtsLogHelper.handle_2(self, self.movementAngle_pUnitLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func handleDeltalY_2(dx, dy):
@@ -638,12 +638,12 @@ func handleDeltalY_2(dx, dy):
     var nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (dy > 0):
-        self.movementAngle = self.angleFactory.UP
-        self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
+        self.movementAngle_pUnitLayer = self.angleFactory_pUnitLayer.UP
+        self.steeringInsideGeographicMapCellPosition_pUnitLayer = nextUnvisitedPathGeographicMapCellPosition
     else:
-        self.movementAngle = self.angleFactory.DOWN
-        self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition
-    self.rtsLogHelper.handle_2(self, self.movementAngle)
+        self.movementAngle_pUnitLayer = self.angleFactory_pUnitLayer.DOWN
+        self.steeringInsideGeographicMapCellPosition_pUnitLayer = nextUnvisitedPathGeographicMapCellPosition
+    self.rtsLogHelper.handle_2(self, self.movementAngle_pUnitLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func trackToDXYTargetAngle_3(dx, dy, targetAngle):
@@ -676,14 +676,14 @@ func fireOrMove_0():
     if getUnitWaypointBehavior_0().needToMove_0():
         self.rtsLayer2LogHelper.steeringUp_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if (self.showMoreCaptionStates and (not self.captionAnimationHelper.isShowing_0())):
-            self.captionAnimationHelper.update_2(UnitLayer.MOVE, self.basicColorFactory.GREEN)
+        if (self.showMoreCaptionStates and (not self.captionAnimationHelper_pUnitLayer.isShowing_0())):
+            self.captionAnimationHelper_pUnitLayer.update_2(UnitLayer.MOVE, self.basicColorFactory_pUnitLayer.GREEN)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         getGameKeyEventList_0().add_1(gameKeyEventFactory.getInstanceForKey_2(self, Canvas.jget_UP()))
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        self.captionAnimationHelper.update_2(CommonPhoneStrings.getInstance_0().FIRE, self.basicColorFactory.RED)
+        self.captionAnimationHelper_pUnitLayer.update_2(CommonPhoneStrings.getInstance_0().FIRE, self.basicColorFactory_pUnitLayer.RED)
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.rtsLayer2LogHelper.steeringFireOrStop_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -711,11 +711,11 @@ func move_0():
             var geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
             var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
             if JThrowable.any_pending and JThrowable.pending != null: break
-            self.layerPartialCellPositionsUtil.getAllDXY_5(geographicMapInterface, self, J.jd2i(velocityXScaled), J.jd2i(velocityYScaled), UnitLayer.getPartialpositionlist_0())
+            self.layerPartialCellPositionsUtil_pUnitLayer.getAllDXY_5(geographicMapInterface, self, J.jd2i(velocityXScaled), J.jd2i(velocityYScaled), UnitLayer.getPartialpositionlist_0())
             if JThrowable.any_pending and JThrowable.pending != null: break
             var cellPosition = DropCellPositionHistory.getInstance_0().getCellPositionWithDrop_1(UnitLayer.getPartialpositionlist_0())
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if J.jsame(cellPosition, self.cellPositionFactory.NONE):
+            if J.jsame(cellPosition, self.cellPositionFactory_pUnitLayer.NONE):
                 var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 var tiledLayerUtil = TiledLayerUtil.getInstance_0()
@@ -745,7 +745,7 @@ func move_0():
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         if (getUnitWaypointBehavior_0().isMovingFromStopped_0() and isVisible_0()):
-            SecondaryPlayerQueueFactory.getInstance_0().add_1(self.moveSoundInterface)
+            SecondaryPlayerQueueFactory.getInstance_0().add_1(self.moveSoundInterface_pUnitLayer)
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
@@ -773,21 +773,21 @@ func paint_1(graphics):
         if JThrowable.any_pending and JThrowable.pending != null: return
         var viewY = viewPosition.getY_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.decalAnimation.paintXY_3(graphics, viewX, viewY)
+        self.decalAnimation_pUnitLayer.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.rangeAnimation.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
         self.sensorRangeAnimation.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.damageFloatersPaintableInterface.paint_1(graphics)
+        self.damageFloatersPaintableInterface_pUnitLayer.paint_1(graphics)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.healthBar.paint_1(graphics)
+        self.healthBar_pUnitLayer.paint_1(graphics)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.captionAnimationHelper.paintXY_3(graphics, viewX, viewY)
+        self.captionAnimationHelper_pUnitLayer.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.pathAnimation.paintXY_3(graphics, viewX, viewY)
+        self.pathAnimation_pUnitLayer.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.resourceAnimation.paintXY_3(graphics, viewX, viewY)
+        self.resourceAnimation_pUnitLayer.paintXY_3(graphics, viewX, viewY)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -798,12 +798,12 @@ func onBuildingEvent_1(event):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getVehicleProperties_0():
-    return self.vehicleProperties
+    return self.vehicleProperties_pUnitLayer
 
 func damage_2(damage, damageType):
     super.damage_2(damage, damageType)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.damageFloaters.add_1(damage)
+    self.damageFloaters_pUnitLayer.add_1(damage)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (damage > 0):
         getHealthInterface_0().damage_1(damage)
@@ -852,29 +852,29 @@ func setDestroyed_1(destroyed):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getLoad_0():
-    return self.resourceLoad
+    return self.resourceLoad_pUnitLayer
 
 func clearResourceAnimation_0():
-    self.resourceAnimation = NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0)
+    self.resourceAnimation_pUnitLayer = NullIndexedAnimationFactory.getFactoryInstance_0().getInstance_1(0)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setLoad_1(resource):
     if (resource > 0):
-        self.resourceAnimation = self.initResourceAnimation
+        self.resourceAnimation_pUnitLayer = self.initResourceAnimation_pUnitLayer
     else:
         clearResourceAnimation_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.resourceLoad = resource
+    self.resourceLoad_pUnitLayer = resource
 
 func addLoad_1(resource):
-    self.resourceLoad = (((int(self.resourceLoad + resource) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.resourceLoad_pUnitLayer = (((int(self.resourceLoad_pUnitLayer + resource) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func handleCost_1(ownerLayer):
     if (getLoad_0() > 0):
-        self.CAPITAL_EVENT.setValue_1(getLoad_0())
+        self.CAPITAL_EVENT_pUnitLayer.setValue_1(getLoad_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        CapitalEventHandlerFactory.getInstance_1(ownerLayer.getGroupInterface_0()[0]).fireEvent_1(self.CAPITAL_EVENT)
+        CapitalEventHandlerFactory.getInstance_1(ownerLayer.getGroupInterface_0()[0]).fireEvent_1(self.CAPITAL_EVENT_pUnitLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
         setLoad_1(0)
         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -905,16 +905,16 @@ func getUnitWaypointBehavior_0():
     return getWaypointBehavior_0()
 
 func getTrackingEvent_0():
-    return self.trackingEvent
+    return self.trackingEvent_pUnitLayer
 
 func getCaptionAnimationHelper_0():
-    return self.captionAnimationHelper
+    return self.captionAnimationHelper_pUnitLayer
 
 func isSelfUpgradeable_0():
     return false
 
 func getMaxResourceLoad_0():
-    return self.maxResourceLoad
+    return self.maxResourceLoad_pUnitLayer
 
 static func getPartialpositionlist_0():
     jclinit_UnitLayer()

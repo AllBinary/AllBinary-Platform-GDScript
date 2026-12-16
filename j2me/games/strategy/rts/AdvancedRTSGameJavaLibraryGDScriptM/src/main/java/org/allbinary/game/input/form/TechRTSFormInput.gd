@@ -5,11 +5,11 @@ extends RTSFormInput
 
 const jinterfaces_TechRTSFormInput = " "
 const jclassname_TechRTSFormInput = "org.allbinary.game.input.form.TechRTSFormInput"
-var EVENT = null
+var EVENT_pTechRTSFormInput = null
 var noMoneyGameNotificationEvent = null
 
 func jfields_TechRTSFormInput():
-    self.EVENT = AllBinaryEventObject.new().jinit_AllBinaryEventObject_1(self)
+    self.EVENT_pTechRTSFormInput = AllBinaryEventObject.new().jinit_AllBinaryEventObject_1(self)
     return self
 
 func jinit_TechRTSFormInput_1(groupInterface):
@@ -61,7 +61,7 @@ func processGameSpecific_5(associatedRtsLayer, rtsPlayerLayerInterface, layerMan
             if JThrowable.any_pending and JThrowable.pending != null: return
             technologyRTSInterfaceImageItem.update_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            TechEventHandler.getInstance_0().fireEvent_1(self.EVENT)
+            TechEventHandler.getInstance_0().fireEvent_1(self.EVENT_pTechRTSFormInput)
             if JThrowable.any_pending and JThrowable.pending != null: return
         else:
             rtsPlayerLayerInterface.add_1(ErrorSound.getInstance_0())

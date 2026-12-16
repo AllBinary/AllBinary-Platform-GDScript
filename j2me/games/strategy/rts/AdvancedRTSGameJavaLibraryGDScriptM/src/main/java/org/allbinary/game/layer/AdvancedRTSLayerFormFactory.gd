@@ -6,7 +6,7 @@ extends RTSLayerFormFactory
 const jinterfaces_AdvancedRTSLayerFormFactory = " "
 const jclassname_AdvancedRTSLayerFormFactory = "org.allbinary.game.layer.AdvancedRTSLayerFormFactory"
 var logUtil = null
-var scrollSelectionForm = null
+var scrollSelectionForm_pAdvancedRTSLayerFormFactory = null
 
 func jfields_AdvancedRTSLayerFormFactory():
     self.logUtil = LogUtil.getInstance_0()
@@ -30,9 +30,9 @@ func jinit_AdvancedRTSLayerFormFactory_2(label, itemArrayFactoryInterface):
         self.logUtil.put_4(commonStrings.EXCEPTION, self, commonStrings.CONSTRUCTOR, e)
         if JThrowable.any_pending and JThrowable.pending != null: return self
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.scrollSelectionForm = scrollSelectionForm
+    self.scrollSelectionForm_pAdvancedRTSLayerFormFactory = scrollSelectionForm
     return self
 
 func getInstance_1(rtsLayer):
-    return self.scrollSelectionForm
+    return self.scrollSelectionForm_pAdvancedRTSLayerFormFactory
 

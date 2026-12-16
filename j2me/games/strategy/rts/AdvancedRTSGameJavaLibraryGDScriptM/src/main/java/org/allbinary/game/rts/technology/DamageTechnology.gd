@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_DamageTechnology = " RTSInterface "
 const jclassname_DamageTechnology = "org.allbinary.game.rts.technology.DamageTechnology"
-var level = 0
-var maxLevel = 0
+var level_pDamageTechnology = 0
+var maxLevel_pDamageTechnology = 0
 
 func jfields_DamageTechnology():
     return self
@@ -14,7 +14,7 @@ func jfields_DamageTechnology():
 func jinit_DamageTechnology_1(maxLevel):
     super.jinit_JObject_0()
     self.jfields_DamageTechnology()
-    self.maxLevel = maxLevel
+    self.maxLevel_pDamageTechnology = maxLevel
     return self
 
 func isCompleted_0():
@@ -24,10 +24,10 @@ func getPercentComplete_0():
     return 0
 
 func getLevel_0():
-    return self.level
+    return self.level_pDamageTechnology
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pDamageTechnology
 
 func getCost_0():
     return 0
@@ -52,10 +52,10 @@ func isUpgradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
-    self.level = J.jint(self.level + 1)
+    self.level_pDamageTechnology = J.jint(self.level_pDamageTechnology + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setDamage_1((unitTechnologySingletonFactory.getDamage_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    unitTechnologySingletonFactory.setDamage_1((((int(unitTechnologySingletonFactory.getDamage_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():

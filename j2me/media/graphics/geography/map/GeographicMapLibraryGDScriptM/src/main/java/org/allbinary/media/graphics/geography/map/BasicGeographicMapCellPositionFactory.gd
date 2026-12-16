@@ -9,9 +9,9 @@ var logUtil = null
 var geographicMapCellPositionArray = null
 var geographicMapInterface = null
 var geographicMapCellPositionFactoryInterface = null
-var columns = 0
-var rows = 0
-var tiledLayer = null
+var columns_pBasicGeographicMapCellPositionFactory = 0
+var rows_pBasicGeographicMapCellPositionFactory = 0
+var tiledLayer_pBasicGeographicMapCellPositionFactory = null
 
 func jfields_BasicGeographicMapCellPositionFactory():
     self.logUtil = LogUtil.getInstance_0()
@@ -23,19 +23,19 @@ func jinit_BasicGeographicMapCellPositionFactory_1(geographicMapInterface):
     self.geographicMapInterface = geographicMapInterface
     self.geographicMapCellPositionFactoryInterface = self.geographicMapInterface.getGeographicMapCellPositionFactoryInterface_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.tiledLayer = self.geographicMapInterface.getAllBinaryTiledLayer_0()
+    self.tiledLayer_pBasicGeographicMapCellPositionFactory = self.geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.columns = self.tiledLayer.getColumns_0()
+    self.columns_pBasicGeographicMapCellPositionFactory = self.tiledLayer_pBasicGeographicMapCellPositionFactory.getColumns_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.rows = self.tiledLayer.getRows_0()
+    self.rows_pBasicGeographicMapCellPositionFactory = self.tiledLayer_pBasicGeographicMapCellPositionFactory.getRows_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.geographicMapCellPositionArray = J.jnewarray2(self.rows, self.columns, null)
+    self.geographicMapCellPositionArray = J.jnewarray2(self.rows_pBasicGeographicMapCellPositionFactory, self.columns_pBasicGeographicMapCellPositionFactory, null)
     init_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
-    var tiledLayer = self.tiledLayer
+    var tiledLayer = self.tiledLayer_pBasicGeographicMapCellPositionFactory
     var columns = getColumns_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var rows = getRows_0()
@@ -58,7 +58,7 @@ func init_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func visit_1(geographicMapCelPositionFactoryInitVisitorInterface):
-    var tiledLayer = self.tiledLayer
+    var tiledLayer = self.tiledLayer_pBasicGeographicMapCellPositionFactory
     var columns = getColumns_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var rows = getRows_0()
@@ -99,15 +99,15 @@ func getInstance_1(anotherMapGeographicMapCellPosition):
 func createInstance_4(i_column, i_row, width, height):
     var cellPositionCanBeNull = self.geographicMapCellPositionArray[i_row][i_column]
     if (cellPositionCanBeNull == null):
-        cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface.getInstance_7(self.geographicMapInterface, i_column, i_row, self.columns, self.rows, width, height)
+        cellPositionCanBeNull = self.geographicMapCellPositionFactoryInterface.getInstance_7(self.geographicMapInterface, i_column, i_row, self.columns_pBasicGeographicMapCellPositionFactory, self.rows_pBasicGeographicMapCellPositionFactory, width, height)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         self.geographicMapCellPositionArray[i_row][i_column] = cellPositionCanBeNull
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return cellPositionCanBeNull
 
 func getColumns_0():
-    return self.columns
+    return self.columns_pBasicGeographicMapCellPositionFactory
 
 func getRows_0():
-    return self.rows
+    return self.rows_pBasicGeographicMapCellPositionFactory
 

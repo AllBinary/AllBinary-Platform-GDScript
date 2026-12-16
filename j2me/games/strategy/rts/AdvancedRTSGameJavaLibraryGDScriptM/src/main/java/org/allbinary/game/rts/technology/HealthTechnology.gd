@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_HealthTechnology = " RTSInterface "
 const jclassname_HealthTechnology = "org.allbinary.game.rts.technology.HealthTechnology"
-var level = 0
-var maxLevel = 0
+var level_pHealthTechnology = 0
+var maxLevel_pHealthTechnology = 0
 
 func jfields_HealthTechnology():
     return self
@@ -14,7 +14,7 @@ func jfields_HealthTechnology():
 func jinit_HealthTechnology_1(maxLevel):
     super.jinit_JObject_0()
     self.jfields_HealthTechnology()
-    self.maxLevel = maxLevel
+    self.maxLevel_pHealthTechnology = maxLevel
     return self
 
 func isCompleted_0():
@@ -24,10 +24,10 @@ func getPercentComplete_0():
     return 0
 
 func getLevel_0():
-    return self.level
+    return self.level_pHealthTechnology
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pHealthTechnology
 
 func getCost_0():
     return 0
@@ -52,10 +52,10 @@ func isUpgradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
-    self.level = J.jint(self.level + 1)
+    self.level_pHealthTechnology = J.jint(self.level_pHealthTechnology + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setHealth_1((unitTechnologySingletonFactory.getHealth_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    unitTechnologySingletonFactory.setHealth_1((((int(unitTechnologySingletonFactory.getHealth_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():

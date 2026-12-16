@@ -6,7 +6,7 @@ extends JObject
 const jinterfaces_AssignWaypointsUtil = " "
 const jclassname_AssignWaypointsUtil = "org.allbinary.game.input.form.AssignWaypointsUtil"
 var logUtil = null
-var WAYPOINT_EVENT = null
+var WAYPOINT_EVENT_pAssignWaypointsUtil = null
 static var instance = null
 static func jget_instance():
     jclinit_AssignWaypointsUtil()
@@ -25,7 +25,7 @@ static func jclinit_AssignWaypointsUtil():
 
 func jfields_AssignWaypointsUtil():
     self.logUtil = LogUtil.getInstance_0()
-    self.WAYPOINT_EVENT = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
+    self.WAYPOINT_EVENT_pAssignWaypointsUtil = RTSLayerEvent.new().jinit_RTSLayerEvent_1(NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER())
     return self
 
 func jinit_AssignWaypointsUtil_0():
@@ -49,18 +49,18 @@ func set_2(unitLayer, ownerAdvancedRTSGameLayer):
             while (index >= 0):
                 var ownedWaypointLayer = list.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                self.WAYPOINT_EVENT.setRtsLayer_1(ownedWaypointLayer)
+                self.WAYPOINT_EVENT_pAssignWaypointsUtil.setRtsLayer_1(ownedWaypointLayer)
                 if JThrowable.any_pending and JThrowable.pending != null: break
-                unitWaypointBehavior.onWaypointEvent_1(self.WAYPOINT_EVENT)
+                unitWaypointBehavior.onWaypointEvent_1(self.WAYPOINT_EVENT_pAssignWaypointsUtil)
                 if JThrowable.any_pending and JThrowable.pending != null: break
                 index = J.jint(index - 1)
         if JThrowable.any_pending and JThrowable.pending != null: break
         var waypointLayer = PrimaryWaypointHelper.getInstance_0().getWaypointLayer_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if not J.jsame(waypointLayer, NullPathFindingLayer.NULL_PATH_FINDING_LAYER):
-            self.WAYPOINT_EVENT.setRtsLayer_1(waypointLayer)
+        if not J.jsame(waypointLayer, NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()):
+            self.WAYPOINT_EVENT_pAssignWaypointsUtil.setRtsLayer_1(waypointLayer)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            unitWaypointBehavior.onWaypointEvent_1(self.WAYPOINT_EVENT)
+            unitWaypointBehavior.onWaypointEvent_1(self.WAYPOINT_EVENT_pAssignWaypointsUtil)
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         break

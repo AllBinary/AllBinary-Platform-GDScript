@@ -5,10 +5,10 @@ extends InitUpdatePaintable
 
 const jinterfaces_RTSLayerInfoPaintable = " "
 const jclassname_RTSLayerInfoPaintable = "org.allbinary.game.layer.RTSLayerInfoPaintable"
-var initUpdatePaintable = null
+var initUpdatePaintable_pRTSLayerInfoPaintable = null
 
 func jfields_RTSLayerInfoPaintable():
-    self.initUpdatePaintable = NullInitUpdatePaintable.getInstance_0()
+    self.initUpdatePaintable_pRTSLayerInfoPaintable = NullInitUpdatePaintable.getInstance_0()
     return self
 
 func jinit_RTSLayerInfoPaintable_0():
@@ -18,18 +18,18 @@ func jinit_RTSLayerInfoPaintable_0():
     return self
 
 func update_0():
-    self.initUpdatePaintable.update_0()
+    self.initUpdatePaintable_pRTSLayerInfoPaintable.update_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
-    self.initUpdatePaintable.paint_1(graphics)
+    self.initUpdatePaintable_pRTSLayerInfoPaintable.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func updateRTSLayerInfoInit_1(hudPaintable):
-    self.initUpdatePaintable = hudPaintable
+    self.initUpdatePaintable_pRTSLayerInfoPaintable = hudPaintable
 
 func updateRTSLayerInfoSelection_1(hudPaintable):
     hudPaintable.updateSelectionInfo_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.initUpdatePaintable = hudPaintable
+    self.initUpdatePaintable_pRTSLayerInfoPaintable = hudPaintable
 

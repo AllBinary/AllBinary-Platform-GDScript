@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_CellPositionsUtil = " "
 const jclassname_CellPositionsUtil = "org.allbinary.media.graphics.geography.map.CellPositionsUtil"
-var reusableSingleThreadedSurroundingList = null
-var surroundArray = null
+var reusableSingleThreadedSurroundingList_pCellPositionsUtil = null
+var surroundArray_pCellPositionsUtil = null
 static var instance = null
 static func jget_instance():
     jclinit_CellPositionsUtil()
@@ -24,8 +24,8 @@ static func jclinit_CellPositionsUtil():
     instance = CellPositionsUtil.new().jinit_CellPositionsUtil_0()
 
 func jfields_CellPositionsUtil():
-    self.reusableSingleThreadedSurroundingList = BasicArrayListS.new().jinit_BasicArrayListS_1(8)
-    self.surroundArray = [[J.jint(-1), J.jint(-1)], [0, J.jint(-1)], [1, J.jint(-1)], [J.jint(-1), 1], [0, 1], [1, 1], [1, 0], [J.jint(-1), 0]]
+    self.reusableSingleThreadedSurroundingList_pCellPositionsUtil = BasicArrayListS.new().jinit_BasicArrayListS_1(8)
+    self.surroundArray_pCellPositionsUtil = [[J.jint(-1), J.jint(-1)], [0, J.jint(-1)], [1, J.jint(-1)], [J.jint(-1), 1], [0, 1], [1, 1], [1, 0], [J.jint(-1), 0]]
     return self
 
 func jinit_CellPositionsUtil_0():
@@ -43,9 +43,9 @@ func getAll_5(geographicMapInterface, topRightGeographicMapCellPosition, columns
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var lastColumn = (topRightGeographicMapCellPosition.getColumn_0() + columns)
+    var lastColumn = (((int(topRightGeographicMapCellPosition.getColumn_0() + columns) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var lastRow = (topRightGeographicMapCellPosition.getRow_0() + rows)
+    var lastRow = (((int(topRightGeographicMapCellPosition.getRow_0() + rows) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if ((((columns > 1) and (lastColumn > geographicMapInterface.getAllBinaryTiledLayer_0().getColumns_0()))) or (((rows > 1) and (lastRow > geographicMapInterface.getAllBinaryTiledLayer_0().getRows_0())))):
         return reusableList
@@ -56,7 +56,7 @@ func getAll_5(geographicMapInterface, topRightGeographicMapCellPosition, columns
             if true:
                 var columnIndex = 0
                 while (columnIndex < columns):
-                    var geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((topRightGeographicMapCellPosition.getColumn_0() + columnIndex), (topRightGeographicMapCellPosition.getRow_0() + rowIndex))
+                    var geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2((((int(topRightGeographicMapCellPosition.getColumn_0() + columnIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(topRightGeographicMapCellPosition.getRow_0() + rowIndex) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     reusableList.add_1(geographicMapCellPosition)
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -74,7 +74,7 @@ func getAllSurrounding_3(geographicMapInterface, occupyList, reusableList):
         while (index >= 0):
             var layerGeographicMapCellPosition = occupyList.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-            var surroundingGeographicMapCellPositionList = getAllSurroundingAt_3(geographicMapInterface, layerGeographicMapCellPosition, self.reusableSingleThreadedSurroundingList)
+            var surroundingGeographicMapCellPositionList = getAllSurroundingAt_3(geographicMapInterface, layerGeographicMapCellPosition, self.reusableSingleThreadedSurroundingList_pCellPositionsUtil)
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             if true:
                 var index2 = (((int(surroundingGeographicMapCellPositionList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
@@ -103,9 +103,9 @@ func getAllSurroundingAt_3(geographicMapInterface, layerGeographicMapCellPositio
     if true:
         var index = 0
         while (index < 8):
-            column = (layerGeographicMapCellPosition.getColumn_0() + self.surroundArray[index][0])
+            column = (layerGeographicMapCellPosition.getColumn_0() + self.surroundArray_pCellPositionsUtil[index][0])
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-            row = (layerGeographicMapCellPosition.getRow_0() + self.surroundArray[index][1])
+            row = (layerGeographicMapCellPosition.getRow_0() + self.surroundArray_pCellPositionsUtil[index][1])
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
             if tiledLayer.isOnTileLayer_2(column, row):
                 var geographicMapCellPosition = geographicMapCellPositionFactory.getAt_2(column, row)

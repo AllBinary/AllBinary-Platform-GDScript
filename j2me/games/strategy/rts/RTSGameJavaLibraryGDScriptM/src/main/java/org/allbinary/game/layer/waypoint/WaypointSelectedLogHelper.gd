@@ -6,8 +6,8 @@ extends WaypointLogHelper
 const jinterfaces_WaypointSelectedLogHelper = " "
 const jclassname_WaypointSelectedLogHelper = "org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper"
 var logUtil = null
-var commonSeps = null
-var stringUtil = null
+var commonSeps_pWaypointSelectedLogHelper = null
+var stringUtil_pWaypointSelectedLogHelper = null
 static var instanceC = null
 static func jget_instanceC():
     jclinit_WaypointSelectedLogHelper()
@@ -26,8 +26,8 @@ static func jclinit_WaypointSelectedLogHelper():
 
 func jfields_WaypointSelectedLogHelper():
     self.logUtil = LogUtil.getInstance_0()
-    self.commonSeps = CommonSeps.getInstance_0()
-    self.stringUtil = StringUtil.getInstance_0()
+    self.commonSeps_pWaypointSelectedLogHelper = CommonSeps.getInstance_0()
+    self.stringUtil_pWaypointSelectedLogHelper = StringUtil.getInstance_0()
     return self
 
 func jinit_WaypointSelectedLogHelper_0():
@@ -83,7 +83,7 @@ func addWaypointFromBuildingList_3(associatedAdvancedRTSGameLayer, advancedRTSGa
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Waypoints: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(list))
+    stringBuffer.append_1(self.stringUtil_pWaypointSelectedLogHelper.toString_1(list))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: onWaypointEvent")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -93,7 +93,7 @@ func insertWaypoint_4(associatedAdvancedRTSGameLayer, index, rtsLayer, waypointN
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypointSelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointName)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -111,7 +111,7 @@ func insertWaypointList_5(associatedAdvancedRTSGameLayer, index, rtsLayer, waypo
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypointSelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(waypointName)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -121,7 +121,7 @@ func insertWaypointList_5(associatedAdvancedRTSGameLayer, index, rtsLayer, waypo
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" Waypoints: ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(list))
+    stringBuffer.append_1(self.stringUtil_pWaypointSelectedLogHelper.toString_1(list))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: insertWaypoint")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -133,7 +133,7 @@ func setRandomGeographicMapCellHistoryList_2(associatedAdvancedRTSGameLayer, pat
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(associatedAdvancedRTSGameLayer.getName_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.commonSeps.SPACE)
+    stringBuffer.append_1(self.commonSeps_pWaypointSelectedLogHelper.SPACE)
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(CommonLabels.getInstance_0().START)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -141,7 +141,7 @@ func setRandomGeographicMapCellHistoryList_2(associatedAdvancedRTSGameLayer, pat
     if JThrowable.any_pending and JThrowable.pending != null: return
     stringBuffer.append_1(" -> ")
     if JThrowable.any_pending and JThrowable.pending != null: return
-    stringBuffer.append_1(self.stringUtil.toString_1(pathsList))
+    stringBuffer.append_1(self.stringUtil_pWaypointSelectedLogHelper.toString_1(pathsList))
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, "selected: setRandomGeographicMapCellHistory")
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -160,13 +160,13 @@ func setRandomGeographicMapCellHistory_1(associatedAdvancedRTSGameLayer):
 
 func setCurrentPathGeographicMapCellPosition_3(associatedAdvancedRTSGameLayer, existingCurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition):
     if (existingCurrentPathGeographicMapCellPosition == null):
-        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" currentPathGeographicMapCellPosition: ").append_1(self.stringUtil.toString_1(currentPathGeographicMapCellPosition))), self, "setCurrentPathGeographicMapCellPosition")
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" currentPathGeographicMapCellPosition: ").append_1(self.stringUtil_pWaypointSelectedLogHelper.toString_1(currentPathGeographicMapCellPosition))), self, "setCurrentPathGeographicMapCellPosition")
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setNextUnvisitedPathGeographicMapCellPosition_3(associatedAdvancedRTSGameLayer, existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition):
     if not J.jsame(existingNextUnvisitedPathGeographicMapCellPosition, nextUnvisitedPathGeographicMapCellPosition):
-        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" nextUnvisitedPathGeographicMapCellPosition: ").append_1(self.stringUtil.toString_1(nextUnvisitedPathGeographicMapCellPosition))), self, "setNextUnvisitedPathGeographicMapCellPosition")
+        self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(associatedAdvancedRTSGameLayer.getName_0()).append_1(" nextUnvisitedPathGeographicMapCellPosition: ").append_1(self.stringUtil_pWaypointSelectedLogHelper.toString_1(nextUnvisitedPathGeographicMapCellPosition))), self, "setNextUnvisitedPathGeographicMapCellPosition")
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -5,13 +5,13 @@ extends RaceTrackGeographicMapCellTypeFactory
 
 const jinterfaces_CloseLoopRaceTrackGeographicMapCellTypeFactory = " "
 const jclassname_CloseLoopRaceTrackGeographicMapCellTypeFactory = "org.allbinary.media.graphics.geography.map.racetrack.CloseLoopRaceTrackGeographicMapCellTypeFactory"
-static var instanceC = null
+static var instanceC_CloseLoopRaceTrackGeographicMapCellTypeFactory = null
 static func jget_instanceC():
     jclinit_CloseLoopRaceTrackGeographicMapCellTypeFactory()
-    return instanceC
+    return instanceC_CloseLoopRaceTrackGeographicMapCellTypeFactory
 static func jset_instanceC(value):
     jclinit_CloseLoopRaceTrackGeographicMapCellTypeFactory()
-    instanceC = value
+    instanceC_CloseLoopRaceTrackGeographicMapCellTypeFactory = value
     return value
 
 static var jclinitstate_CloseLoopRaceTrackGeographicMapCellTypeFactory = false
@@ -19,14 +19,14 @@ static func jclinit_CloseLoopRaceTrackGeographicMapCellTypeFactory():
     if jclinitstate_CloseLoopRaceTrackGeographicMapCellTypeFactory:
         return
     jclinitstate_CloseLoopRaceTrackGeographicMapCellTypeFactory = true
-    instanceC = CloseLoopRaceTrackGeographicMapCellTypeFactory.new().jinit_CloseLoopRaceTrackGeographicMapCellTypeFactory_0()
+    instanceC_CloseLoopRaceTrackGeographicMapCellTypeFactory = CloseLoopRaceTrackGeographicMapCellTypeFactory.new().jinit_CloseLoopRaceTrackGeographicMapCellTypeFactory_0()
 
 func jfields_CloseLoopRaceTrackGeographicMapCellTypeFactory():
     return self
 
 static func getInstance_0():
     jclinit_CloseLoopRaceTrackGeographicMapCellTypeFactory()
-    return CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC
+    return CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC_CloseLoopRaceTrackGeographicMapCellTypeFactory
 
 func jinit_CloseLoopRaceTrackGeographicMapCellTypeFactory_0():
     jclinit_CloseLoopRaceTrackGeographicMapCellTypeFactory()

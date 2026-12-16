@@ -6,56 +6,56 @@ extends WaypointBehaviorBase
 const jinterfaces_UnitWaypointBehavior = " WaypointEventListenerInterface "
 const jclassname_UnitWaypointBehavior = "org.allbinary.game.layer.unit.UnitWaypointBehavior"
 var commonSeps = null
-var unitWaypointStrings = null
-var longWeaponRange = 0
-var sensorAction = null
-var completeTimeDelayHelper = null
+var unitWaypointStrings_pUnitWaypointBehavior = null
+var longWeaponRange_pUnitWaypointBehavior = 0
+var sensorAction_pUnitWaypointBehavior = null
+var completeTimeDelayHelper_pUnitWaypointBehavior = null
 var currentGeographicMapCellHistoryP = null
-var lastPathGeographicMapCellPosition = null
-var currentPathGeographicMapCellPosition = null
-var FAKE_WAYPOINT_LAYER = null
+var lastPathGeographicMapCellPosition_pUnitWaypointBehavior = null
+var currentPathGeographicMapCellPosition_pUnitWaypointBehavior = null
+var FAKE_WAYPOINT_LAYER_pUnitWaypointBehavior = null
 var targetList = null
-var possibleTargetList = null
+var possibleTargetList_pUnitWaypointBehavior = null
 var associatedAdvancedRTSGameLayer = null
-var moving = false
-var movingFromStopped = false
+var moving_pUnitWaypointBehavior = false
+var movingFromStopped_pUnitWaypointBehavior = false
 var waypointPathsListP = null
-var currentTargetDistance = 0
+var currentTargetDistance_pUnitWaypointBehavior = 0
 var currentTargetLayerInterfaceP = null
-var trackingWaypoint = false
-var repeatedToLong = null
+var trackingWaypoint_pUnitWaypointBehavior = false
+var repeatedToLong_pUnitWaypointBehavior = null
 
 func jfields_UnitWaypointBehavior():
     self.commonSeps = CommonSeps.getInstance_0()
-    self.unitWaypointStrings = UnitWaypointStrings.getInstance_0()
-    self.sensorAction = SensorActionFactory.getInstance_0().ATTACK
-    self.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.currentPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    self.unitWaypointStrings_pUnitWaypointBehavior = UnitWaypointStrings.getInstance_0()
+    self.sensorAction_pUnitWaypointBehavior = SensorActionFactory.getInstance_0().ATTACK
+    self.lastPathGeographicMapCellPosition_pUnitWaypointBehavior = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    self.currentPathGeographicMapCellPosition_pUnitWaypointBehavior = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
     self.waypointPathsListP = BasicArrayListUtil.getInstance_0().getImmutableInstance_0()
-    self.currentTargetDistance = Integer.MAX_VALUE
+    self.currentTargetDistance_pUnitWaypointBehavior = Integer.MAX_VALUE
     self.currentTargetLayerInterfaceP = CollidableDestroyableDamageableLayer.getNullInstance_0()
-    self.repeatedToLong = TimeDelayHelper.new().jinit_TimeDelayHelper_1(22000)
+    self.repeatedToLong_pUnitWaypointBehavior = TimeDelayHelper.new().jinit_TimeDelayHelper_1(22000)
     return self
 
 func jinit_UnitWaypointBehavior_2(associatedAdvancedRTSGameLayer, fakeWaypoint):
     super.jinit_WaypointBehaviorBase_0()
     self.jfields_UnitWaypointBehavior()
     self.associatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer
-    self.completeTimeDelayHelper = TimeDelayHelper.new().jinit_TimeDelayHelper_1(30000)
+    self.completeTimeDelayHelper_pUnitWaypointBehavior = TimeDelayHelper.new().jinit_TimeDelayHelper_1(30000)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.targetList = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.possibleTargetList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.possibleTargetList_pUnitWaypointBehavior = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setWaypointPathsList_1(BasicArrayListUtil.getInstance_0().getImmutableInstance_0())
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.currentGeographicMapCellHistoryP = GeographicMapCellHistory.new().jinit_GeographicMapCellHistory_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.FAKE_WAYPOINT_LAYER = fakeWaypoint
+    self.FAKE_WAYPOINT_LAYER_pUnitWaypointBehavior = fakeWaypoint
     return self
 
 func initRange_1(weaponRange):
-    self.longWeaponRange = J.jdiv(weaponRange, 2)
+    self.longWeaponRange_pUnitWaypointBehavior = J.jdiv(weaponRange, 2)
 
 func onEvent_1(eventObject):
     ForcedLogUtil.log_2(EventStrings.getInstance_0().PERFORMANCE_MESSAGE, self)
@@ -136,9 +136,9 @@ func setRandomGeographicMapCellHistory_1(pathsList):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setGeographicMapCellHistoryPath_1(geographicMapCellPositionBasicArrayList):
-    self.lastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+    self.lastPathGeographicMapCellPosition_pUnitWaypointBehavior = SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
     if self.associatedAdvancedRTSGameLayer.showMoreCaptionStates:
-        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings.PATHING, BasicColorFactory.getInstance_0().GREEN)
+        self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper_0().update_2(self.unitWaypointStrings_pUnitWaypointBehavior.PATHING, BasicColorFactory.getInstance_0().GREEN)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.currentGeographicMapCellHistoryP.init_0()
@@ -169,10 +169,10 @@ func moveAwayFromBuilding_1(buildingLayer):
     var list = buildingLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if list.contains_1(geographicMapCellPosition):
-        if insertWaypoint_2(0, self.FAKE_WAYPOINT_LAYER):
+        if insertWaypoint_2(0, self.FAKE_WAYPOINT_LAYER_pUnitWaypointBehavior):
             self.associatedAdvancedRTSGameLayer.waypointLogHelperP.moveAwayFromBuilding_1(self.associatedAdvancedRTSGameLayer)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            setCurrentTargetLayerInterface_1(self.FAKE_WAYPOINT_LAYER)
+            setCurrentTargetLayerInterface_1(self.FAKE_WAYPOINT_LAYER_pUnitWaypointBehavior)
             if JThrowable.any_pending and JThrowable.pending != null: return
             var pathsList = buildingLayer.getMoveOutOfBuildAreaPath_1(geographicMapCellPosition)
             if JThrowable.any_pending and JThrowable.pending != null: return
@@ -184,12 +184,12 @@ func moveAwayFromBuilding_1(buildingLayer):
 func needToMove_0():
     self.associatedAdvancedRTSGameLayer.waypointLogHelperP.needToMove_2(self.associatedAdvancedRTSGameLayer, self)
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if ((isTrackingWaypoint_0() or J.jsame(self.sensorAction, SensorActionFactory.getInstance_0().EVADE)) or ((not J.jsame(self.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance_0()) and (getCurrentTargetDistance_0() >= (((int(self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))):
-        self.repeatedToLong.setStartTimeTNT_0()
+    if ((isTrackingWaypoint_0() or J.jsame(self.sensorAction_pUnitWaypointBehavior, SensorActionFactory.getInstance_0().EVADE)) or ((not J.jsame(self.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance_0()) and (getCurrentTargetDistance_0() >= (((int(self.longWeaponRange_pUnitWaypointBehavior + self.currentTargetLayerInterfaceP.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))):
+        self.repeatedToLong_pUnitWaypointBehavior.setStartTimeTNT_0()
         if JThrowable.any_pending and JThrowable.pending != null: return false
         return true
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if self.repeatedToLong.isTimeTNT_0():
+    if self.repeatedToLong_pUnitWaypointBehavior.isTimeTNT_0():
         var message = (J.jstrs("Repeating too long: ") + J.jstr(getMovementLogicAsString_0()))
         if JThrowable.any_pending and JThrowable.pending != null: return false
         ForcedLogUtil.log_2(message, self.associatedAdvancedRTSGameLayer)
@@ -206,7 +206,7 @@ func getMovementLogicAsString_0():
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" sensorAction: ")
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.sensorAction.name)
+    stringBuffer.append_1(self.sensorAction_pUnitWaypointBehavior.name)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(" getCurrentTargetLayerInterface: ")
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -219,16 +219,16 @@ func getMovementLogicAsString_0():
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         stringBuffer.append_1(" >= ")
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        stringBuffer.appendint_1((((int(self.longWeaponRange + self.currentTargetLayerInterfaceP.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
+        stringBuffer.appendint_1((((int(self.longWeaponRange_pUnitWaypointBehavior + self.currentTargetLayerInterfaceP.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return J.d_toString_0(stringBuffer)
 
 func isMovingFromStopped_0():
-    return self.movingFromStopped
+    return self.movingFromStopped_pUnitWaypointBehavior
 
 func setMovingFromStopped_1(movingFromStopped):
-    self.movingFromStopped = movingFromStopped
+    self.movingFromStopped_pUnitWaypointBehavior = movingFromStopped
 
 func setWaypointPathsList_1(waypointPathsList):
     self.waypointPathsListP = waypointPathsList
@@ -237,34 +237,34 @@ func getWaypointPathsList_0():
     return self.waypointPathsListP
 
 func isMoving_0():
-    return self.moving
+    return self.moving_pUnitWaypointBehavior
 
 func setMoving_1(moving):
-    self.moving = moving
+    self.moving_pUnitWaypointBehavior = moving
 
 func isTrackingWaypoint_0():
-    return self.trackingWaypoint
+    return self.trackingWaypoint_pUnitWaypointBehavior
 
 func getPossibleTargetList_0():
-    return self.possibleTargetList
+    return self.possibleTargetList_pUnitWaypointBehavior
 
 func setLastPathGeographicMapCellPosition_1(lastPathGeographicMapCellPosition):
-    self.lastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition
+    self.lastPathGeographicMapCellPosition_pUnitWaypointBehavior = lastPathGeographicMapCellPosition
 
 func getLastPathGeographicMapCellPosition_0():
-    return self.lastPathGeographicMapCellPosition
+    return self.lastPathGeographicMapCellPosition_pUnitWaypointBehavior
 
 func setCurrentPathGeographicMapCellPosition_1(currentPathGeographicMapCellPosition):
-    self.currentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition
+    self.currentPathGeographicMapCellPosition_pUnitWaypointBehavior = currentPathGeographicMapCellPosition
 
 func getCurrentPathGeographicMapCellPosition_0():
-    return self.currentPathGeographicMapCellPosition
+    return self.currentPathGeographicMapCellPosition_pUnitWaypointBehavior
 
 func setSensorAction_1(sensorAction):
-    self.sensorAction = sensorAction
+    self.sensorAction_pUnitWaypointBehavior = sensorAction
 
 func getSensorAction_0():
-    return self.sensorAction
+    return self.sensorAction_pUnitWaypointBehavior
 
 func setCurrentTargetLayerInterface_1(currentTargetLayerInterface):
     self.currentTargetLayerInterfaceP = currentTargetLayerInterface
@@ -273,17 +273,17 @@ func getCurrentTargetLayerInterface_0():
     return self.currentTargetLayerInterfaceP
 
 func setCurrentTargetDistance_1(currentTargetDistance):
-    self.currentTargetDistance = currentTargetDistance
+    self.currentTargetDistance_pUnitWaypointBehavior = currentTargetDistance
 
 func getCurrentTargetDistance_0():
-    return self.currentTargetDistance
+    return self.currentTargetDistance_pUnitWaypointBehavior
 
 func getCompleteTimeDelayHelper_0():
-    return self.completeTimeDelayHelper
+    return self.completeTimeDelayHelper_pUnitWaypointBehavior
 
 func getCurrentGeographicMapCellHistory_0():
     return self.currentGeographicMapCellHistoryP
 
 func setTrackingWaypoint_1(trackingWaypoint):
-    self.trackingWaypoint = trackingWaypoint
+    self.trackingWaypoint_pUnitWaypointBehavior = trackingWaypoint
 

@@ -37,7 +37,7 @@ static func getInstance_0():
 func createFakeRTSLayerHashtable_1(baseRaceTrackGeographicMap):
     var hashtable = RTSLayerUtil.getInstance_0().createFakeRTSLayerHashtable_1(baseRaceTrackGeographicMap)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    hashtable.put_2(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance_0().getAt_1(50))
+    hashtable.put_2(WorkWaypoint.jget_ID(), SmallIntegerSingletonFactory.getInstance_0().getAt_1(50))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return hashtable
 

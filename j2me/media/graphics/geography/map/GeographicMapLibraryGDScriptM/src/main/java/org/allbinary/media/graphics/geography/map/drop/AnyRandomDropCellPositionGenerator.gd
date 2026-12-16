@@ -26,7 +26,7 @@ func update_2(allBinaryGameLayerManager, geographicMapInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var total = (tiledLayer.getColumns_0() * tiledLayer.getRows_0())
+    var total = (((int(tiledLayer.getColumns_0() * tiledLayer.getRows_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     var randomColumn = 0
     var randomRow = 0

@@ -5,9 +5,9 @@ extends JObject
 
 const jinterfaces_GeographicMapDirectionUtil = " "
 const jclassname_GeographicMapDirectionUtil = "org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil"
-var MESSAGE = "Cell Position should have been cached!!!"
-var ERROR = "Error: "
-var EQUAL = " == "
+var MESSAGE_pGeographicMapDirectionUtil = "Cell Position should have been cached!!!"
+var ERROR_pGeographicMapDirectionUtil = "Error: "
+var EQUAL_pGeographicMapDirectionUtil = " == "
 static var instance = null
 static func jget_instance():
     jclinit_GeographicMapDirectionUtil()
@@ -60,7 +60,7 @@ func getDirectionFromCellPositionToAdjacentCellPosition_2(fromGeographicMapCellP
     elif J.jsame(fromGeographicMapCellPosition, toGeographicMapCellPosition):
         return directionFactory.NO_DIRECTION
     elif ((fromRow == goRow) and (fromColumn == goColumn)):
-        JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE))
+        JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE_pGeographicMapDirectionUtil))
         return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return directionFactory.NOT_BORDERED_WITH
@@ -98,7 +98,7 @@ func getEightDirectionFromCellPositionToAdjacentCellPosition_2(fromGeographicMap
     elif J.jsame(fromGeographicMapCellPosition, toGeographicMapCellPosition):
         return directionFactory.NO_DIRECTION
     elif ((fromRow == goRow) and (fromColumn == goColumn)):
-        JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE))
+        JThrowable.jraise(Exception.new().jinit_Exception_1(self.MESSAGE_pGeographicMapDirectionUtil))
         return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return directionFactory.NOT_BORDERED_WITH
@@ -165,11 +165,11 @@ func getEightDirectionFromCellPositionToCellPosition_2(fromGeographicMapCellPosi
             return directionFactory.DOWN
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.ERROR)
+    stringBuffer.append_1(self.ERROR_pGeographicMapDirectionUtil)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CellPosition.toStringCellPosition_1(fromGeographicMapCellPosition))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    stringBuffer.append_1(self.EQUAL)
+    stringBuffer.append_1(self.EQUAL_pGeographicMapDirectionUtil)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     stringBuffer.append_1(CellPosition.toStringCellPosition_1(toGeographicMapCellPosition))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

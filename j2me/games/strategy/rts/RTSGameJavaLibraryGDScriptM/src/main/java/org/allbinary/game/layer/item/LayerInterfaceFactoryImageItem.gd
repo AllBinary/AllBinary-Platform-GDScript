@@ -5,8 +5,8 @@ extends ABCustomImageItem
 
 const jinterfaces_LayerInterfaceFactoryImageItem = " "
 const jclassname_LayerInterfaceFactoryImageItem = "org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem"
-var animationArray = null
-var layerInterfaceFactoryInterface = null
+var animationArray_pLayerInterfaceFactoryImageItem = null
+var layerInterfaceFactoryInterface_pLayerInterfaceFactoryImageItem = null
 
 func jfields_LayerInterfaceFactoryImageItem():
     return self
@@ -15,18 +15,18 @@ func jinit_LayerInterfaceFactoryImageItem_7(label, img, layout, altText, basicCo
     super.jinit_ABCustomImageItem_6(label, img, layout, altText, basicColor, 0)
     self.jfields_LayerInterfaceFactoryImageItem()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.animationArray = animationArray
-    self.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
+    self.animationArray_pLayerInterfaceFactoryImageItem = animationArray
+    self.layerInterfaceFactoryInterface_pLayerInterfaceFactoryImageItem = layerInterfaceFactoryInterface
     return self
 
 func getLayerInterfaceFactoryInterface_0():
-    return self.layerInterfaceFactoryInterface
+    return self.layerInterfaceFactoryInterface_pLayerInterfaceFactoryImageItem
 
 func paintXY_3(graphics, x, y):
     super.paintXY_3(graphics, x, y)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if true:
-        var index = J.jlen(self.animationArray)
+        var index = J.jlen(self.animationArray_pLayerInterfaceFactoryImageItem)
         var jfor0 = true
         while true:
             if jfor0:
@@ -36,7 +36,7 @@ func paintXY_3(graphics, x, y):
             index = J.jint(index - 1)
             var jtemp1 = index
             if not ((jtemp1 >= 0)): break
-            self.animationArray[index].paintXY_3(graphics, x, y)
+            self.animationArray_pLayerInterfaceFactoryImageItem[index].paintXY_3(graphics, x, y)
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 

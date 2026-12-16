@@ -5,7 +5,7 @@ extends PickupLayer
 
 const jinterfaces_RaceTrackPickupLayer = " "
 const jclassname_RaceTrackPickupLayer = "org.allbinary.game.layer.pickup.RaceTrackPickupLayer"
-var viewPositionEventHandler = null
+var viewPositionEventHandler_pRaceTrackPickupLayer = null
 static var NAME = "RaceTrackPickupLayer"
 static func jget_NAME():
     return NAME
@@ -14,7 +14,7 @@ static func jset_NAME(value):
     return value
 
 func jfields_RaceTrackPickupLayer():
-    self.viewPositionEventHandler = ViewPositionEventHandler.getInstance_0()
+    self.viewPositionEventHandler_pRaceTrackPickupLayer = ViewPositionEventHandler.getInstance_0()
     return self
 
 func jinit_RaceTrackPickupLayer_0():
@@ -28,14 +28,14 @@ func setTiledLayer_1(tiledLayer):
     if JThrowable.any_pending and JThrowable.pending != null: return
     viewPosition.setTiledLayer_1(tiledLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.viewPositionEventHandler.addListener_1(self)
+    self.viewPositionEventHandler_pRaceTrackPickupLayer.addListener_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setDestroyed_1(destroyed):
     super.setDestroyed_1(destroyed)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if isDestroyed_0():
-        self.viewPositionEventHandler.removeListener_1(self)
+        self.viewPositionEventHandler_pRaceTrackPickupLayer.removeListener_1(self)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 

@@ -5,10 +5,10 @@ extends RTSLayerCompositePaintable
 
 const jinterfaces_UpgradableWideRTSLayerPaintable = " "
 const jclassname_UpgradableWideRTSLayerPaintable = "org.allbinary.game.layer.UpgradableWideRTSLayerPaintable"
-var cost = null
+var cost_pUpgradableWideRTSLayerPaintable = null
 
 func jfields_UpgradableWideRTSLayerPaintable():
-    self.cost = StringUtil.getInstance_0().EMPTY_STRING
+    self.cost_pUpgradableWideRTSLayerPaintable = StringUtil.getInstance_0().EMPTY_STRING
     return self
 
 func jinit_UpgradableWideRTSLayerPaintable_1(upgradableRTSLayerHudPaintable):
@@ -28,8 +28,8 @@ func paint_1(graphics):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func setCost_1(cost):
-    self.cost = cost
+    self.cost_pUpgradableWideRTSLayerPaintable = cost
 
 func getCost_0():
-    return self.cost
+    return self.cost_pUpgradableWideRTSLayerPaintable
 

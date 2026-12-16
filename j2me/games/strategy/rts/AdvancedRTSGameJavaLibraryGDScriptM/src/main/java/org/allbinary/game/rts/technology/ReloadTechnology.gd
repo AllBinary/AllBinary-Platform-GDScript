@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_ReloadTechnology = " RTSInterface "
 const jclassname_ReloadTechnology = "org.allbinary.game.rts.technology.ReloadTechnology"
-var level = 0
-var maxLevel = 0
+var level_pReloadTechnology = 0
+var maxLevel_pReloadTechnology = 0
 
 func jfields_ReloadTechnology():
     return self
@@ -14,7 +14,7 @@ func jfields_ReloadTechnology():
 func jinit_ReloadTechnology_1(maxLevel):
     super.jinit_JObject_0()
     self.jfields_ReloadTechnology()
-    self.maxLevel = maxLevel
+    self.maxLevel_pReloadTechnology = maxLevel
     return self
 
 func isCompleted_0():
@@ -24,10 +24,10 @@ func getPercentComplete_0():
     return 0
 
 func getLevel_0():
-    return self.level
+    return self.level_pReloadTechnology
 
 func getMaxLevel_0():
-    return self.maxLevel
+    return self.maxLevel_pReloadTechnology
 
 func getCost_0():
     return 0
@@ -52,10 +52,10 @@ func isUpgradeable_0():
     if JThrowable.any_pending and JThrowable.pending != null: return false
 
 func upgrade_0():
-    self.level = J.jint(self.level + 1)
+    self.level_pReloadTechnology = J.jint(self.level_pReloadTechnology + 1)
     var unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    unitTechnologySingletonFactory.setReload_1((unitTechnologySingletonFactory.getReload_0() + ((((int(getLevel_0() * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
+    unitTechnologySingletonFactory.setReload_1((((int(unitTechnologySingletonFactory.getReload_0() + ((((int(getLevel_0() * 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isSelfUpgradeable_0():

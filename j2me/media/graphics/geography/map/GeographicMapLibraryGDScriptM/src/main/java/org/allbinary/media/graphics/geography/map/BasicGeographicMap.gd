@@ -5,10 +5,10 @@ extends SimpleGeographicMap
 
 const jinterfaces_BasicGeographicMap = " GeographicMapInterface "
 const jclassname_BasicGeographicMap = "org.allbinary.media.graphics.geography.map.BasicGeographicMap"
-var mathUtil = null
-var geographicMapCellPositionFactory = null
-var geographicMapCellPositionFactoryInterface = null
-var geographicMapCellTypeFactory = null
+var mathUtil_pBasicGeographicMap = null
+var geographicMapCellPositionFactory_pBasicGeographicMap = null
+var geographicMapCellPositionFactoryInterface_pBasicGeographicMap = null
+var geographicMapCellTypeFactory_pBasicGeographicMap = null
 static var NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = null
 static func jget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY():
     jclinit_BasicGeographicMap()
@@ -26,7 +26,7 @@ static func jclinit_BasicGeographicMap():
     NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = J.jnewarray(0, null)
 
 func jfields_BasicGeographicMap():
-    self.mathUtil = MathUtil.getInstance_0()
+    self.mathUtil_pBasicGeographicMap = MathUtil.getInstance_0()
     return self
 
 func jinit_BasicGeographicMap_9(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory):
@@ -34,10 +34,10 @@ func jinit_BasicGeographicMap_9(id, name, cellTypeIdToGeographicMapCellType, til
     super.jinit_SimpleGeographicMap_6(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
     self.jfields_BasicGeographicMap()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface
-    self.geographicMapCellPositionFactory = geographicMapCellPositionBaseFactory.getInstance_1(self)
+    self.geographicMapCellPositionFactoryInterface_pBasicGeographicMap = geographicMapCellPositionFactoryInterface
+    self.geographicMapCellPositionFactory_pBasicGeographicMap = geographicMapCellPositionBaseFactory.getInstance_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.geographicMapCellTypeFactory = geographicMapCellTypeFactory
+    self.geographicMapCellTypeFactory_pBasicGeographicMap = geographicMapCellTypeFactory
     return self
 
 func getCellPosition_2(direction, oldGeographicMapCellPosition):
@@ -46,16 +46,16 @@ func getCellPosition_2(direction, oldGeographicMapCellPosition):
     while true:
         if jfall0 or jsw0 == 0:
             jfall0 = true
-            return self.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0())
+            return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2((((int(oldGeographicMapCellPosition.getColumn_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), oldGeographicMapCellPosition.getRow_0())
         if jfall0 or jsw0 == 1:
             jfall0 = true
-            return self.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0())
+            return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2((((int(oldGeographicMapCellPosition.getColumn_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), oldGeographicMapCellPosition.getRow_0())
         if jfall0 or jsw0 == 2:
             jfall0 = true
-            return self.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() - 1))
+            return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (((int(oldGeographicMapCellPosition.getRow_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if jfall0 or jsw0 == 3:
             jfall0 = true
-            return self.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() + 1))
+            return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (((int(oldGeographicMapCellPosition.getRow_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
         if jfall0 or not (jsw0 in [0, 1, 2, 3]):
             jfall0 = true
             JThrowable.jraise(Exception.new().jinit_Exception_1("Only Four Directions"))
@@ -69,35 +69,35 @@ func getCellPositionNoThrow_2(direction, oldGeographicMapCellPosition):
     while true:
         if jfall1 or jsw1 == 0:
             jfall1 = true
-            if ((oldGeographicMapCellPosition.getColumn_0() - 1) >= 0):
-                return self.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() - 1), oldGeographicMapCellPosition.getRow_0())
+            if ((((int(oldGeographicMapCellPosition.getColumn_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= 0):
+                return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2((((int(oldGeographicMapCellPosition.getColumn_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), oldGeographicMapCellPosition.getRow_0())
             else:
-                return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if jfall1 or jsw1 == 1:
             jfall1 = true
-            if ((oldGeographicMapCellPosition.getColumn_0() + 1) < getAllBinaryTiledLayer_0().getColumns_0()):
-                return self.geographicMapCellPositionFactory.getAt_2((oldGeographicMapCellPosition.getColumn_0() + 1), oldGeographicMapCellPosition.getRow_0())
+            if ((((int(oldGeographicMapCellPosition.getColumn_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < getAllBinaryTiledLayer_0().getColumns_0()):
+                return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2((((int(oldGeographicMapCellPosition.getColumn_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), oldGeographicMapCellPosition.getRow_0())
             else:
-                return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if jfall1 or jsw1 == 2:
             jfall1 = true
-            if ((oldGeographicMapCellPosition.getRow_0() - 1) >= 0):
-                return self.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() - 1))
+            if ((((int(oldGeographicMapCellPosition.getRow_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) >= 0):
+                return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (((int(oldGeographicMapCellPosition.getRow_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else:
-                return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if jfall1 or jsw1 == 3:
             jfall1 = true
-            if ((oldGeographicMapCellPosition.getRow_0() + 1) < getAllBinaryTiledLayer_0().getRows_0()):
-                return self.geographicMapCellPositionFactory.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (oldGeographicMapCellPosition.getRow_0() + 1))
+            if ((((int(oldGeographicMapCellPosition.getRow_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) < getAllBinaryTiledLayer_0().getRows_0()):
+                return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(oldGeographicMapCellPosition.getColumn_0(), (((int(oldGeographicMapCellPosition.getRow_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
             else:
-                return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+                return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
             if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
         if jfall1 or not (jsw1 in [0, 1, 2, 3]):
             jfall1 = true
-            return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+            return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
         break
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
@@ -115,31 +115,31 @@ func isOfFourDirections_2(oldGeographicMapCellPosition, newGeographicMapCellPosi
 func getCellPositionAtXY_2(x, y):
     var allBinaryTiledLayer = getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_column = self.mathUtil.abs_1((x / allBinaryTiledLayer.getCellHeight_0()))
+    var i_column = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(x, allBinaryTiledLayer.getCellHeight_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_row = self.mathUtil.abs_1((y / allBinaryTiledLayer.getCellWidth_0()))
+    var i_row = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(y, allBinaryTiledLayer.getCellWidth_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    return self.geographicMapCellPositionFactory.getAt_2(i_column, i_row)
+    return self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(i_column, i_row)
 
 func getCellPositionAtXYNoThrow_2(x, y):
     var allBinaryTiledLayer = getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_column = self.mathUtil.abs_1((x / allBinaryTiledLayer.getCellHeight_0()))
+    var i_column = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(x, allBinaryTiledLayer.getCellHeight_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_row = self.mathUtil.abs_1((y / allBinaryTiledLayer.getCellWidth_0()))
+    var i_row = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(y, allBinaryTiledLayer.getCellWidth_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if ((allBinaryTiledLayer.getColumns_0() > i_column) and (allBinaryTiledLayer.getRows_0() > i_row)):
         while true:
-            var jreturnN72041 = self.geographicMapCellPositionFactory.getAt_2(i_column, i_row)
+            var jreturnN75992 = self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(i_column, i_row)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            return jreturnN72041
+            return jreturnN75992
             break
         if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
             var e = JThrowable.take()
-            return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+            return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     else:
-        return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+        return SimpleGeographicMapCellPositionFactory.jget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
 
 func isOnMap_1(geographicMapCellPosition):
@@ -160,13 +160,13 @@ func getCellPositionAtNoThrow_5(x, y, x2, y2, geographicMapCellPositionList):
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var allBinaryTiledLayer = getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_columnMin = self.mathUtil.abs_1((x / allBinaryTiledLayer.getCellHeight_0()))
+    var i_columnMin = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(x, allBinaryTiledLayer.getCellHeight_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_rowMin = self.mathUtil.abs_1((y / allBinaryTiledLayer.getCellWidth_0()))
+    var i_rowMin = self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(y, allBinaryTiledLayer.getCellWidth_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_columnMax = (((int(self.mathUtil.abs_1((x2 / allBinaryTiledLayer.getCellHeight_0())) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var i_columnMax = (((int(self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(x2, allBinaryTiledLayer.getCellHeight_0())) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    var i_rowMax = (((int(self.mathUtil.abs_1((y2 / allBinaryTiledLayer.getCellWidth_0())) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    var i_rowMax = (((int(self.mathUtil_pBasicGeographicMap.abs_1(J.jdiv(y2, allBinaryTiledLayer.getCellWidth_0())) + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if true:
         var columnIndex = i_columnMin
@@ -175,7 +175,7 @@ func getCellPositionAtNoThrow_5(x, y, x2, y2, geographicMapCellPositionList):
                 var rowIndex = i_rowMin
                 while (rowIndex < i_rowMax):
                     if ((allBinaryTiledLayer.getColumns_0() > columnIndex) and (allBinaryTiledLayer.getRows_0() > rowIndex)):
-                        geographicMapCellPositionList.add_1(self.geographicMapCellPositionFactory.getAt_2(columnIndex, rowIndex))
+                        geographicMapCellPositionList.add_1(self.geographicMapCellPositionFactory_pBasicGeographicMap.getAt_2(columnIndex, rowIndex))
                         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                     rowIndex = J.jint(rowIndex + 1)
@@ -216,13 +216,13 @@ func getCellTypeAtXY_2(x, y):
     return getCellTypeAt_1(cellPosition)
 
 func getGeographicMapCellPositionFactory_0():
-    return self.geographicMapCellPositionFactory
+    return self.geographicMapCellPositionFactory_pBasicGeographicMap
 
 func getGeographicMapCellPositionFactoryInterface_0():
-    return self.geographicMapCellPositionFactoryInterface
+    return self.geographicMapCellPositionFactoryInterface_pBasicGeographicMap
 
 func getGeographicMapCellTypeFactory_0():
-    return self.geographicMapCellTypeFactory
+    return self.geographicMapCellTypeFactory_pBasicGeographicMap
 
 func getId_0():
     return super.getId_0()

@@ -39,7 +39,7 @@ func jinit_UnitRTSFormInput_1(groupInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.newUnitGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NEW_UNIT, smallIntegerSingletonFactory.getAt_1(2), basicColorFactory.WHITE, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    getHashtable_0().put_2(WorkWaypoint.ID, smallIntegerSingletonFactory.getAt_1(50))
+    getHashtable_0().put_2(WorkWaypoint.jget_ID(), smallIntegerSingletonFactory.getAt_1(50))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -120,7 +120,7 @@ func attemptBuild_5(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, l
         if JThrowable.any_pending and JThrowable.pending != null: return
         AssignWaypointsUtil.getInstance_0().set_2(layerInterface, associatedRtsLayer)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        layerManager.appendAt_2(layerInterface, PlayersSingletonFactory.total)
+        layerManager.appendAt_2(layerInterface, PlayersSingletonFactory.jget_total())
         if JThrowable.any_pending and JThrowable.pending != null: return
         var advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
         var advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface.getAdvancedPlayerOwnedRTSLayers_0()

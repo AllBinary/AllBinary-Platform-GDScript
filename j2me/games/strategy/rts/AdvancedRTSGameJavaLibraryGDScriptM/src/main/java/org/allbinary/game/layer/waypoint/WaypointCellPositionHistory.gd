@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_WaypointCellPositionHistory = " "
 const jclassname_WaypointCellPositionHistory = "org.allbinary.game.layer.waypoint.WaypointCellPositionHistory"
-var positionList = null
-var layerList = null
+var positionList_pWaypointCellPositionHistory = null
+var layerList_pWaypointCellPositionHistory = null
 static var SINGLETON = null
 static func jget_SINGLETON():
     jclinit_WaypointCellPositionHistory()
@@ -24,8 +24,8 @@ static func jclinit_WaypointCellPositionHistory():
     SINGLETON = WaypointCellPositionHistory.new().jinit_WaypointCellPositionHistory_0()
 
 func jfields_WaypointCellPositionHistory():
-    self.positionList = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.layerList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.positionList_pWaypointCellPositionHistory = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.layerList_pWaypointCellPositionHistory = BasicArrayListD.new().jinit_BasicArrayListD_0()
     return self
 
 func jinit_WaypointCellPositionHistory_0():
@@ -39,9 +39,9 @@ static func getInstance_0():
     return WaypointCellPositionHistory.SINGLETON
 
 func add_2(cellPosition, layerInterface):
-    self.positionList.add_1(cellPosition)
+    self.positionList_pWaypointCellPositionHistory.add_1(cellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.layerList.add_1(layerInterface)
+    self.layerList_pWaypointCellPositionHistory.add_1(layerInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func addList_2(list, layerInterface):
@@ -54,36 +54,36 @@ func addList_2(list, layerInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func remove_1(cellPosition):
-    var index = self.positionList.indexOf_1(cellPosition)
+    var index = self.positionList_pWaypointCellPositionHistory.indexOf_1(cellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (index >= 0):
-        self.positionList.removeAt_1(index)
+        self.positionList_pWaypointCellPositionHistory.removeAt_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.layerList.removeAt_1(index)
+        self.layerList_pWaypointCellPositionHistory.removeAt_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func removeLayer_1(layerInterface):
     var index = 0
     while (index != J.jint(-1)):
-        index = self.layerList.indexOf_1(layerInterface)
+        index = self.layerList_pWaypointCellPositionHistory.indexOf_1(layerInterface)
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (index >= 0):
-            self.positionList.removeAt_1(index)
+            self.positionList_pWaypointCellPositionHistory.removeAt_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.layerList.removeAt_1(index)
+            self.layerList_pWaypointCellPositionHistory.removeAt_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func clear_0():
-    self.positionList.clear_0()
+    self.positionList_pWaypointCellPositionHistory.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.layerList.clear_0()
+    self.layerList_pWaypointCellPositionHistory.clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func isCellPositionWithDrop_1(cellPosition):
-    return self.positionList.contains_1(cellPosition)
+    return self.positionList_pWaypointCellPositionHistory.contains_1(cellPosition)
 
 func anyCellPositionWithDrop_1(list):
     if true:
@@ -97,10 +97,10 @@ func anyCellPositionWithDrop_1(list):
     return false
 
 func getLayerInterface_1(cellPosition):
-    var index = self.positionList.indexOf_1(cellPosition)
+    var index = self.positionList_pWaypointCellPositionHistory.indexOf_1(cellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if (index >= 0):
-        return self.layerList.get_1(index)
+        return self.layerList_pWaypointCellPositionHistory.get_1(index)
     else:
         return AllBinaryLayer.jget_NULL_ALLBINARY_LAYER()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()

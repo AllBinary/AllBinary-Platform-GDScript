@@ -6,28 +6,28 @@ extends WaypointPathRunnableBase
 const jinterfaces_MultipassWaypointPathRunnable = " "
 const jclassname_MultipassWaypointPathRunnable = "org.allbinary.game.layer.MultipassWaypointPathRunnable"
 var logUtil = null
-var basicArrayListUtil = null
-var multipassState = null
-var done = false
-var list = null
-var pathFindingInfo = null
-var FIRST_RUNNABLE = null
-var SECOND_RUNNABLE = null
-var END_RUNNABLE = null
-var ALREADY_ENDED_RUNNABLE = null
-var currentPassRunnable = null
+var basicArrayListUtil_pMultipassWaypointPathRunnable = null
+var multipassState_pMultipassWaypointPathRunnable = null
+var done_pMultipassWaypointPathRunnable = false
+var list_pMultipassWaypointPathRunnable = null
+var pathFindingInfo_pMultipassWaypointPathRunnable = null
+var FIRST_RUNNABLE_pMultipassWaypointPathRunnable = null
+var SECOND_RUNNABLE_pMultipassWaypointPathRunnable = null
+var END_RUNNABLE_pMultipassWaypointPathRunnable = null
+var ALREADY_ENDED_RUNNABLE_pMultipassWaypointPathRunnable = null
+var currentPassRunnable_pMultipassWaypointPathRunnable = null
 
 func jfields_MultipassWaypointPathRunnable():
     self.logUtil = LogUtil.getInstance_0()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance_0()
-    self.multipassState = MultipassState.new().jinit_MultipassState_0()
-    self.list = self.basicArrayListUtil.getImmutableInstance_0()
-    self.pathFindingInfo = NullUtil.getInstance_0().NULL_OBJECT
-    self.FIRST_RUNNABLE = FirstRunnable.jnew(self).jinit_FirstRunnable_1(self)
-    self.SECOND_RUNNABLE = SecondRunnable.jnew(self).jinit_SecondRunnable_1(self)
-    self.END_RUNNABLE = EndRunnable.jnew(self).jinit_EndRunnable_1(self)
-    self.ALREADY_ENDED_RUNNABLE = MultipassWaypointPathRunnable.JAnon1.jnew(self).jinit_ARunnable_0().jfields_JAnon1()
-    self.currentPassRunnable = self.FIRST_RUNNABLE
+    self.basicArrayListUtil_pMultipassWaypointPathRunnable = BasicArrayListUtil.getInstance_0()
+    self.multipassState_pMultipassWaypointPathRunnable = MultipassState.new().jinit_MultipassState_0()
+    self.list_pMultipassWaypointPathRunnable = self.basicArrayListUtil_pMultipassWaypointPathRunnable.getImmutableInstance_0()
+    self.pathFindingInfo_pMultipassWaypointPathRunnable = NullUtil.getInstance_0().NULL_OBJECT
+    self.FIRST_RUNNABLE_pMultipassWaypointPathRunnable = FirstRunnable.jnew(self).jinit_FirstRunnable_1(self)
+    self.SECOND_RUNNABLE_pMultipassWaypointPathRunnable = SecondRunnable.jnew(self).jinit_SecondRunnable_1(self)
+    self.END_RUNNABLE_pMultipassWaypointPathRunnable = EndRunnable.jnew(self).jinit_EndRunnable_1(self)
+    self.ALREADY_ENDED_RUNNABLE_pMultipassWaypointPathRunnable = MultipassWaypointPathRunnable.JAnon1.jnew(self).jinit_ARunnable_0().jfields_JAnon1()
+    self.currentPassRunnable_pMultipassWaypointPathRunnable = self.FIRST_RUNNABLE_pMultipassWaypointPathRunnable
     return self
 
 func jinit_MultipassWaypointPathRunnable_0():
@@ -41,14 +41,14 @@ func setRunning_1(isRunning):
     if self.runningP:
         reset_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.done = false
+        self.done_pMultipassWaypointPathRunnable = false
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func run_0():
     var logUtil = LogUtil.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     while true:
-        self.currentPassRunnable.run_0()
+        self.currentPassRunnable_pMultipassWaypointPathRunnable.run_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
@@ -62,26 +62,26 @@ func run_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func reset2_0():
-    self.multipassState.step = 0
-    self.multipassState.iteration = 0
-    self.multipassState.iteration2 = 0
-    self.pathFindingInfo = NullUtil.getInstance_0().NULL_OBJECT
+    self.multipassState_pMultipassWaypointPathRunnable.step = 0
+    self.multipassState_pMultipassWaypointPathRunnable.iteration = 0
+    self.multipassState_pMultipassWaypointPathRunnable.iteration2 = 0
+    self.pathFindingInfo_pMultipassWaypointPathRunnable = NullUtil.getInstance_0().NULL_OBJECT
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func finish_0():
     reset2_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.currentPassRunnable = self.ALREADY_ENDED_RUNNABLE
-    self.done = true
+    self.currentPassRunnable_pMultipassWaypointPathRunnable = self.ALREADY_ENDED_RUNNABLE_pMultipassWaypointPathRunnable
+    self.done_pMultipassWaypointPathRunnable = true
 
 func isDone_0():
-    return self.done
+    return self.done_pMultipassWaypointPathRunnable
 
 func reset_0():
     reset2_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.currentPassRunnable = self.FIRST_RUNNABLE
-    self.done = false
+    self.currentPassRunnable_pMultipassWaypointPathRunnable = self.FIRST_RUNNABLE_pMultipassWaypointPathRunnable
+    self.done_pMultipassWaypointPathRunnable = false
 
 func processFirstRunnable_0():
     while true:
@@ -95,16 +95,16 @@ func processFirstRunnable_0():
             JThrowable.jraise(Exception.new().jinit_Exception_1("Should never be running here"))
             break
         if JThrowable.any_pending and JThrowable.pending != null: break
-        self.pathFindingInfo = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathFindingInfo_1(geographicMapCellPosition)
+        self.pathFindingInfo_pMultipassWaypointPathRunnable = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathFindingInfo_1(geographicMapCellPosition)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var localPathFindingInfo = self.pathFindingInfo
-        self.list = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
+        var localPathFindingInfo = self.pathFindingInfo_pMultipassWaypointPathRunnable
+        self.list_pMultipassWaypointPathRunnable = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState_pMultipassWaypointPathRunnable)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if not J.jsame(self.list, self.basicArrayListUtil.getImmutableInstance_0()):
-            self.END_RUNNABLE.run_0()
+        if not J.jsame(self.list_pMultipassWaypointPathRunnable, self.basicArrayListUtil_pMultipassWaypointPathRunnable.getImmutableInstance_0()):
+            self.END_RUNNABLE_pMultipassWaypointPathRunnable.run_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
         else:
-            self.currentPassRunnable = self.SECOND_RUNNABLE
+            self.currentPassRunnable_pMultipassWaypointPathRunnable = self.SECOND_RUNNABLE_pMultipassWaypointPathRunnable
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
     if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
@@ -123,11 +123,11 @@ func processSecondRunnable_0():
     while true:
         var geographicMapCellPosition = self.pathFindingLayer.getCurrentGeographicMapCellPosition_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
-        var localPathFindingInfo = self.pathFindingInfo
-        self.list = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
+        var localPathFindingInfo = self.pathFindingInfo_pMultipassWaypointPathRunnable
+        self.list_pMultipassWaypointPathRunnable = self.targetPathFindingLayer.getWaypointBehavior_0().getWaypoint_0().getPathsList_3(geographicMapCellPosition, localPathFindingInfo, self.multipassState_pMultipassWaypointPathRunnable)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if not J.jsame(self.list, self.basicArrayListUtil.getImmutableInstance_0()):
-            self.END_RUNNABLE.run_0()
+        if not J.jsame(self.list_pMultipassWaypointPathRunnable, self.basicArrayListUtil_pMultipassWaypointPathRunnable.getImmutableInstance_0()):
+            self.END_RUNNABLE_pMultipassWaypointPathRunnable.run_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
@@ -147,7 +147,7 @@ func processEndRunnable_0():
     while true:
         var waypointBehavior = self.pathFindingLayer.getWaypointBehavior_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
-        waypointBehavior.setWaypointPathsList_1(self.list)
+        waypointBehavior.setWaypointPathsList_1(self.list_pMultipassWaypointPathRunnable)
         if JThrowable.any_pending and JThrowable.pending != null: break
         self.pathFindingLayer.getWaypointRunnableLogHelper_0().end_1(self.pathFindingLayer)
         if JThrowable.any_pending and JThrowable.pending != null: break
@@ -171,7 +171,7 @@ class FirstRunnable extends ARunnable:
         var r = FirstRunnable.new()
         r.jouter = o
         return r
-    var multipassWaypointPathRunnable = null
+    var multipassWaypointPathRunnable_pFirstRunnable = null
     
     func jfields_FirstRunnable():
         return self
@@ -179,11 +179,11 @@ class FirstRunnable extends ARunnable:
     func jinit_FirstRunnable_1(multipassWaypointPathRunnable):
         super.jinit_ARunnable_0()
         self.jfields_FirstRunnable()
-        self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        self.multipassWaypointPathRunnable_pFirstRunnable = multipassWaypointPathRunnable
         return self
     
     func run_0():
-        self.multipassWaypointPathRunnable.processFirstRunnable_0()
+        self.multipassWaypointPathRunnable_pFirstRunnable.processFirstRunnable_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
 class SecondRunnable extends ARunnable:
     const jinterfaces_SecondRunnable = " "
@@ -193,7 +193,7 @@ class SecondRunnable extends ARunnable:
         var r = SecondRunnable.new()
         r.jouter = o
         return r
-    var multipassWaypointPathRunnable = null
+    var multipassWaypointPathRunnable_pSecondRunnable = null
     
     func jfields_SecondRunnable():
         return self
@@ -201,11 +201,11 @@ class SecondRunnable extends ARunnable:
     func jinit_SecondRunnable_1(multipassWaypointPathRunnable):
         super.jinit_ARunnable_0()
         self.jfields_SecondRunnable()
-        self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        self.multipassWaypointPathRunnable_pSecondRunnable = multipassWaypointPathRunnable
         return self
     
     func run_0():
-        self.multipassWaypointPathRunnable.processSecondRunnable_0()
+        self.multipassWaypointPathRunnable_pSecondRunnable.processSecondRunnable_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
 class EndRunnable extends ARunnable:
     const jinterfaces_EndRunnable = " "
@@ -215,7 +215,7 @@ class EndRunnable extends ARunnable:
         var r = EndRunnable.new()
         r.jouter = o
         return r
-    var multipassWaypointPathRunnable = null
+    var multipassWaypointPathRunnable_pEndRunnable = null
     
     func jfields_EndRunnable():
         return self
@@ -223,11 +223,11 @@ class EndRunnable extends ARunnable:
     func jinit_EndRunnable_1(multipassWaypointPathRunnable):
         super.jinit_ARunnable_0()
         self.jfields_EndRunnable()
-        self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
+        self.multipassWaypointPathRunnable_pEndRunnable = multipassWaypointPathRunnable
         return self
     
     func run_0():
-        self.multipassWaypointPathRunnable.processEndRunnable_0()
+        self.multipassWaypointPathRunnable_pEndRunnable.processEndRunnable_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
 
 class JAnon1 extends ARunnable:

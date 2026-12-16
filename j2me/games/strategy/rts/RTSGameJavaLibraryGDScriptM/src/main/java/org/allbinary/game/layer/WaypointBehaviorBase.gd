@@ -5,20 +5,20 @@ extends JObject
 
 const jinterfaces_WaypointBehaviorBase = " TickableInterface "
 const jclassname_WaypointBehaviorBase = "org.allbinary.game.layer.WaypointBehaviorBase"
-var ownedWaypointList = null
+var ownedWaypointList_pWaypointBehaviorBase = null
 var waypointOverridesAttacking = true
-var waypoint = null
-var steeringVisitorList = null
+var waypoint_pWaypointBehaviorBase = null
+var steeringVisitorList_pWaypointBehaviorBase = null
 
 func jfields_WaypointBehaviorBase():
-    self.waypoint = WaypointBase.NULL_WAYPOINT_BASE
-    self.steeringVisitorList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.waypoint_pWaypointBehaviorBase = WaypointBase.jget_NULL_WAYPOINT_BASE()
+    self.steeringVisitorList_pWaypointBehaviorBase = BasicArrayListD.new().jinit_BasicArrayListD_0()
     return self
 
 func jinit_WaypointBehaviorBase_0():
     super.jinit_JObject_0()
     self.jfields_WaypointBehaviorBase()
-    self.ownedWaypointList = BasicArrayListS.new().jinit_BasicArrayListS_1(1)
+    self.ownedWaypointList_pWaypointBehaviorBase = BasicArrayListS.new().jinit_BasicArrayListS_1(1)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -32,16 +32,16 @@ func processTick_1(allBinaryLayerManager):
     pass
 
 func getOwnedWaypointList_0():
-    return self.ownedWaypointList
+    return self.ownedWaypointList_pWaypointBehaviorBase
 
 func getWaypoint_0():
-    return self.waypoint
+    return self.waypoint_pWaypointBehaviorBase
 
 func setWaypoint_1(waypoint):
-    self.waypoint = waypoint
+    self.waypoint_pWaypointBehaviorBase = waypoint
 
 func getSteeringVisitorList_0():
-    return self.steeringVisitorList
+    return self.steeringVisitorList_pWaypointBehaviorBase
 
 func getMovementLogicAsString_0():
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_LapInfo = " "
 const jclassname_LapInfo = "org.allbinary.game.layer.hud.LapInfo"
-var numberOfLaps = 0
-var totalLaps = 0
+var numberOfLaps_pLapInfo = 0
+var totalLaps_pLapInfo = 0
 static var NULL_LAP_INFO = null
 static func jget_NULL_LAP_INFO():
     jclinit_LapInfo()
@@ -30,21 +30,21 @@ func jinit_LapInfo_1(totalLaps):
     jclinit_LapInfo()
     super.jinit_JObject_0()
     self.jfields_LapInfo()
-    self.totalLaps = totalLaps
-    self.numberOfLaps = 1
+    self.totalLaps_pLapInfo = totalLaps
+    self.numberOfLaps_pLapInfo = 1
     return self
 
 func add_0():
-    self.numberOfLaps = J.jint(self.numberOfLaps + 1)
+    self.numberOfLaps_pLapInfo = J.jint(self.numberOfLaps_pLapInfo + 1)
 
 func getCurrentLap_0():
-    return self.numberOfLaps
+    return self.numberOfLaps_pLapInfo
 
 func getTotalLaps_0():
-    return self.totalLaps
+    return self.totalLaps_pLapInfo
 
 func isDone_0():
-    if (self.numberOfLaps >= self.totalLaps):
+    if (self.numberOfLaps_pLapInfo >= self.totalLaps_pLapInfo):
         return true
     return false
 

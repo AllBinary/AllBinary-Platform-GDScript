@@ -5,15 +5,15 @@ extends AdvancedRTSGameLayer
 
 const jinterfaces_BuildingLayer = " RotationAnimationInterfaceCompositeInterface TrackingEventListenerInterface "
 const jclassname_BuildingLayer = "org.allbinary.game.layer.building.BuildingLayer"
-var buildingLevelCost = 0
-var productivity = 0
-var efficiency = 0
-var efficiencyPerLevel = 0
-var trackingEvent = null
-var damageFloaters = null
-var damageFloatersPaintableInterface = null
-var healthBar = null
-var pathsHashtable = null
+var buildingLevelCost_pBuildingLayer = 0
+var productivity_pBuildingLayer = 0
+var efficiency_pBuildingLayer = 0
+var efficiencyPerLevel_pBuildingLayer = 0
+var trackingEvent_pBuildingLayer = null
+var damageFloaters_pBuildingLayer = null
+var damageFloatersPaintableInterface_pBuildingLayer = null
+var healthBar_pBuildingLayer = null
+var pathsHashtable_pBuildingLayer = null
 var local = false
 var timeDelayHelper = null
 
@@ -29,19 +29,19 @@ static func createSimulated_0():
     return BuildingLayer.new().jinit_BuildingLayer_17(RemoteInfo.jget_REMOTE_INFO(), SimulatedBuildingPropertiesFactory.getInstance_0(), AdvancedRTSProperties.createPropertiesSimulated_0(), GroupFactory.getInstance_0().NULL_GROUP_ARRAY, StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, Health.jget_NULL_HEALTH(), NullRTSFormInputFactory.getInstance_0(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance_0(), RectangleFactory.jget_SINGLETON(), 0, 0)
 
 func jinit_BuildingLayer_17(remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y):
-    super.jinit_AdvancedRTSGameLayer_18(remoteInfo, NullPathFindingLayer.NULL_PATH_FINDING_LAYER, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new().jinit_TileLayerPositionIntoViewPosition_0())
+    super.jinit_AdvancedRTSGameLayer_18(remoteInfo, NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER(), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition.new().jinit_TileLayerPositionIntoViewPosition_0())
     self.jfields_BuildingLayer()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setCollidableInferface_1(CollidableRTSBehavior.new().jinit_CollidableRTSBehavior_1(true))
     if JThrowable.any_pending and JThrowable.pending != null: return self
     getWaypointBehavior_0().setWaypoint_1(Waypoint.new().jinit_Waypoint_2(self, SelectSound.getInstance_0()))
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.damageFloaters = buildingPropertiesFactory.getDamageFloaters_1(self)
+    self.damageFloaters_pBuildingLayer = buildingPropertiesFactory.getDamageFloaters_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.damageFloatersPaintableInterface = buildingPropertiesFactory.damageFloatersPaintableInterface
-    self.healthBar = buildingPropertiesFactory.getHealthBar_1(self)
+    self.damageFloatersPaintableInterface_pBuildingLayer = buildingPropertiesFactory.damageFloatersPaintableInterface
+    self.healthBar_pBuildingLayer = buildingPropertiesFactory.getHealthBar_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.pathsHashtable = buildingPropertiesFactory.getHashtable_0()
+    self.pathsHashtable_pBuildingLayer = buildingPropertiesFactory.getHashtable_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setMaxLevel_1(30)
     if JThrowable.any_pending and JThrowable.pending != null: return self
@@ -49,12 +49,12 @@ func jinit_BuildingLayer_17(remoteInfo, buildingPropertiesFactory, advancedRTSPr
     if JThrowable.any_pending and JThrowable.pending != null: return self
     setEfficiency_1(calculateEfficiency_0())
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.efficiencyPerLevel = buildingPropertiesFactory.getEfficiencyPerLevel_1(self)
+    self.efficiencyPerLevel_pBuildingLayer = buildingPropertiesFactory.getEfficiencyPerLevel_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.efficiency = self.efficiencyPerLevel
+    self.efficiency_pBuildingLayer = self.efficiencyPerLevel_pBuildingLayer
     generateMoveOutOfBuildAreaPaths_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.trackingEvent = buildingPropertiesFactory.getTrackingEvent_1(self)
+    self.trackingEvent_pBuildingLayer = buildingPropertiesFactory.getTrackingEvent_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -81,7 +81,7 @@ func onMovement_1(trackingEvent):
         var layerInterface = trackingEvent.getLayerInterface_0()
         if JThrowable.any_pending and JThrowable.pending != null: break
         if not J.jsame(layerInterface.getGroupInterface_0()[0], getGroupInterface_0()[0]):
-            layerInterface.onMovementFound_1(self.trackingEvent)
+            layerInterface.onMovementFound_1(self.trackingEvent_pBuildingLayer)
             if JThrowable.any_pending and JThrowable.pending != null: break
         if JThrowable.any_pending and JThrowable.pending != null: break
         break
@@ -133,22 +133,22 @@ func processBuiltTick_1(allBinaryLayerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func calculateEfficiency_0():
-    return self.efficiencyPerLevel
+    return self.efficiencyPerLevel_pBuildingLayer
 
 func getCost_0():
-    var total = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((getLevel_0() * getBuildingLevelCost_0()))))
+    var total = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((((int(getLevel_0() * getBuildingLevelCost_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     return J.jd2i(total)
 
 func getDowngradeCost_0():
-    var downgradeCost = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((((getLevel_0() - 1)) * getBuildingLevelCost_0()))))
+    var downgradeCost = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((((int(((((int(getLevel_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * getBuildingLevelCost_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     self.logUtil.putF_3((J.jstrs("Cost: ") + J.jstr(downgradeCost)), self, "getDowngradeCost")
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     return J.jdiv((((int(J.jd2i(downgradeCost) * 9) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), 10)
 
 func getUpgradeCost_0():
-    var upgradeCost = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((((getLevel_0() + 1)) * getBuildingLevelCost_0()))))
+    var upgradeCost = RTSLayerUtil.getInstance_0().getCostExponential_1(J.jd2l(((((int(((((int(getLevel_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * getBuildingLevelCost_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))))
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     return J.jd2i(upgradeCost)
 
@@ -159,7 +159,7 @@ func downgrade_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     setEfficiency_1((((int(getEfficiency_0() - calculateEfficiency_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
-    getHealthInterface_0().setMaxHealth_1((getHealthInterface_0().getMaxHealth_0() - ((((getLevel_0() + 1)) * 100))))
+    getHealthInterface_0().setMaxHealth_1((((int(getHealthInterface_0().getMaxHealth_0() - ((((int(((((int(getLevel_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func upgrade_0():
@@ -169,26 +169,26 @@ func upgrade_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     setEfficiency_1((((int(getEfficiency_0() + calculateEfficiency_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
-    getHealthInterface_0().setMaxHealth_1((getHealthInterface_0().getMaxHealth_0() + ((getLevel_0() * 100))))
+    getHealthInterface_0().setMaxHealth_1((((int(getHealthInterface_0().getMaxHealth_0() + ((((int(getLevel_0() * 100) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBuildingLevelCost_0():
-    return self.buildingLevelCost
+    return self.buildingLevelCost_pBuildingLayer
 
 func setBuildingLevelCost_1(buildingLevelCost):
-    self.buildingLevelCost = buildingLevelCost
+    self.buildingLevelCost_pBuildingLayer = buildingLevelCost
 
 func getProductivity_0():
-    return self.productivity
+    return self.productivity_pBuildingLayer
 
 func setProductivity_1(productivity):
-    self.productivity = productivity
+    self.productivity_pBuildingLayer = productivity
 
 func getEfficiency_0():
-    return self.efficiency
+    return self.efficiency_pBuildingLayer
 
 func setEfficiency_1(efficiency):
-    self.efficiency = efficiency
+    self.efficiency_pBuildingLayer = efficiency
 
 func generateMoveOutOfBuildAreaPaths_0():
     var occupyList = self.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList_0()
@@ -225,13 +225,13 @@ func generateMoveOutOfBuildAreaPaths_0():
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     index = J.jint(index - 1)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.pathsHashtable.put_2(occupyGeographicMapCellPosition, pathsList)
+            self.pathsHashtable_pBuildingLayer.put_2(occupyGeographicMapCellPosition, pathsList)
             if JThrowable.any_pending and JThrowable.pending != null: return
             index2 = J.jint(index2 - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getMoveOutOfBuildAreaPath_1(geographicMapCellPosition):
-    var pathsList = self.pathsHashtable.get_1(geographicMapCellPosition)
+    var pathsList = self.pathsHashtable_pBuildingLayer.get_1(geographicMapCellPosition)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return pathsList
 
@@ -245,16 +245,16 @@ func paint_1(graphics):
     if isVisible_0():
         super.paint_1(graphics)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.damageFloatersPaintableInterface.paint_1(graphics)
+        self.damageFloatersPaintableInterface_pBuildingLayer.paint_1(graphics)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.healthBar.paint_1(graphics)
+        self.healthBar_pBuildingLayer.paint_1(graphics)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func damage_2(damage, damageType):
     super.damage_2(damage, damageType)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.damageFloaters.add_1(damage)
+    self.damageFloaters_pBuildingLayer.add_1(damage)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (damage > 0):
         getHealthInterface_0().damage_1(damage)

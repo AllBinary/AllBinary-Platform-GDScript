@@ -6,8 +6,8 @@ extends JObject
 const jinterfaces_RTSLayerUtil = " "
 const jclassname_RTSLayerUtil = "org.allbinary.game.layer.RTSLayerUtil"
 var logUtil = null
-var groupCommonFactory = null
-var MAX_RELOAD_TIME = 0
+var groupCommonFactory_pRTSLayerUtil = null
+var MAX_RELOAD_TIME_pRTSLayerUtil = 0
 static var instance = null
 static func jget_instance():
     jclinit_RTSLayerUtil()
@@ -26,8 +26,8 @@ static func jclinit_RTSLayerUtil():
 
 func jfields_RTSLayerUtil():
     self.logUtil = LogUtil.getInstance_0()
-    self.groupCommonFactory = GroupCommonFactory.getInstance_0()
-    self.MAX_RELOAD_TIME = J.jdiv(J.jd2l(Integer.MAX_VALUE), 100000)
+    self.groupCommonFactory_pRTSLayerUtil = GroupCommonFactory.getInstance_0()
+    self.MAX_RELOAD_TIME_pRTSLayerUtil = J.jdiv(J.jd2l(Integer.MAX_VALUE), 100000)
     return self
 
 func jinit_RTSLayerUtil_0():
@@ -52,7 +52,7 @@ func createWeaponProperties_3(weaponProperties, currentLevel, lastLevel):
     return newWeaponProperties
 
 func downgrade_1(rtsLayer):
-    rtsLayer.setLevel_1((rtsLayer.getLevel_0() - 1))
+    rtsLayer.setLevel_1((((int(rtsLayer.getLevel_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
     var partInterfaceArray = rtsLayer.getPartInterfaceArray_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -70,14 +70,14 @@ func downgrade_1(rtsLayer):
             var jtemp2 = index
             if not ((jtemp2 >= 0)): break
             partInterface = partInterfaceArray[index]
-            partInterface.setWeaponProperties_1(createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), (rtsLayer.getLevel_0() + 1)))
+            partInterface.setWeaponProperties_1(createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), (((int(rtsLayer.getLevel_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     rtsLayer.select_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func upgrade_1(rtsLayer):
-    rtsLayer.setLevel_1((rtsLayer.getLevel_0() + 1))
+    rtsLayer.setLevel_1((((int(rtsLayer.getLevel_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
     if JThrowable.any_pending and JThrowable.pending != null: return
     var partInterfaceArray = rtsLayer.getPartInterfaceArray_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -95,7 +95,7 @@ func upgrade_1(rtsLayer):
             var jtemp3 = index
             if not ((jtemp3 >= 0)): break
             partInterface = partInterfaceArray[index]
-            partInterface.setWeaponProperties_1(createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), (rtsLayer.getLevel_0() - 1)))
+            partInterface.setWeaponProperties_1(createWeaponProperties_3(partInterface.getWeaponProperties_0(), rtsLayer.getLevel_0(), (((int(rtsLayer.getLevel_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)))
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     rtsLayer.select_0()
@@ -105,7 +105,7 @@ func getCostExponential_1(cost):
     return (J.jdiv((((cost * cost) * cost)), ((cost * 1000))))
 
 func getWeaponPropertiesCost_1(weaponProperties):
-    var cost = (((((int(weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (((J.jdiv(self.MAX_RELOAD_TIME, weaponProperties.getReloadTime_0())) >> (1 & 63)))))
+    var cost = (((((int(weaponProperties.getDamage_0() + weaponProperties.getRange_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) + (((J.jdiv(self.MAX_RELOAD_TIME_pRTSLayerUtil, weaponProperties.getReloadTime_0())) >> (1 & 63)))))
     if JThrowable.any_pending and JThrowable.pending != null: return 0
     cost = getCostExponential_1(cost)
     if JThrowable.any_pending and JThrowable.pending != null: return 0
@@ -145,7 +145,7 @@ func getDowngradeCost_1(rtsLayer):
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties_0()
             if JThrowable.any_pending and JThrowable.pending != null: return 0
-            downgradeWeaponCost = getWeaponPropertiesCost_1(createWeaponProperties_3(weaponProperties, (rtsLayer.getLevel_0() - 1), rtsLayer.getLevel_0()))
+            downgradeWeaponCost = getWeaponPropertiesCost_1(createWeaponProperties_3(weaponProperties, (((int(rtsLayer.getLevel_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), rtsLayer.getLevel_0()))
             if JThrowable.any_pending and JThrowable.pending != null: return 0
             currentWeaponCost = getWeaponPropertiesCost_1(weaponProperties)
             if JThrowable.any_pending and JThrowable.pending != null: return 0
@@ -172,7 +172,7 @@ func getUpgradeCost_1(rtsLayer):
             partInterface = partInterfaceArray[index]
             weaponProperties = partInterface.getWeaponProperties_0()
             if JThrowable.any_pending and JThrowable.pending != null: return 0
-            upgradedWeaponCost = getWeaponPropertiesCost_1(createWeaponProperties_3(weaponProperties, (rtsLayer.getLevel_0() + 1), rtsLayer.getLevel_0()))
+            upgradedWeaponCost = getWeaponPropertiesCost_1(createWeaponProperties_3(weaponProperties, (((int(rtsLayer.getLevel_0() + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), rtsLayer.getLevel_0()))
             if JThrowable.any_pending and JThrowable.pending != null: return 0
             currentWeaponCost = getWeaponPropertiesCost_1(weaponProperties)
             if JThrowable.any_pending and JThrowable.pending != null: return 0
@@ -208,7 +208,7 @@ func createFakeRTSLayerHashtable_1(baseRaceTrackGeographicMap):
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     hashtable.put_2(DirectionFactory.getInstance_0().NAME, DirectionFactory.getInstance_0().LEFT)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    hashtable.put_2(self.groupCommonFactory.ID, BasicGroupFactory.getInstance_0().NONE_ARRAY)
+    hashtable.put_2(self.groupCommonFactory_pRTSLayerUtil.ID, BasicGroupFactory.getInstance_0().NONE_ARRAY)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return hashtable
 

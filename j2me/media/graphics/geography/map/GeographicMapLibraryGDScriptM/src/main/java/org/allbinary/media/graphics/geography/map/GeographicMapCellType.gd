@@ -6,7 +6,7 @@ extends JObject
 const jinterfaces_GeographicMapCellType = " "
 const jclassname_GeographicMapCellType = "org.allbinary.media.graphics.geography.map.GeographicMapCellType"
 var logUtil = null
-var type = 0
+var type_pGeographicMapCellType = 0
 static var NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = null
 static func jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY():
     jclinit_GeographicMapCellType()
@@ -40,7 +40,7 @@ func jinit_GeographicMapCellType_2(type, reset):
     jclinit_GeographicMapCellType()
     super.jinit_JObject_0()
     self.jfields_GeographicMapCellType()
-    self.type = type
+    self.type_pGeographicMapCellType = type
     if (type != Integer.MIN_VALUE):
         var geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
@@ -58,8 +58,8 @@ func jinit_GeographicMapCellType_2(type, reset):
     return self
 
 func getType_0():
-    return self.type
+    return self.type_pGeographicMapCellType
 
 func toString_0():
-    return J.d_toString_0(SmallIntegerSingletonFactory.getInstance_0().getAt_1(self.type))
+    return J.d_toString_0(SmallIntegerSingletonFactory.getInstance_0().getAt_1(self.type_pGeographicMapCellType))
 

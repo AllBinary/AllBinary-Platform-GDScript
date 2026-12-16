@@ -35,7 +35,7 @@ static func jclinit_RaceTrackGeographicMapCellTypeFactory():
 func jfields_RaceTrackGeographicMapCellTypeFactory():
     self.EMPTY_CELL_TYPE = GeographicMapCellType.new().jinit_GeographicMapCellType_2(0, J.jint(-1))
     self.EASY_CELL_TYPE = self.EMPTY_CELL_TYPE
-    self.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+    self.FINISH_LINE_ROAD_CELL_TYPE = GeographicMapCellType.jget_NULL_GEOGRAPHIC_MAP_CELL_TYPE()
     return self
 
 static func getInstance_0():

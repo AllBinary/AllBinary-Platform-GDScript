@@ -41,12 +41,12 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor extends JObject:
         var r = RaceTrackGeographicMapCellPositionFactoryInitVisitor.new()
         r.jouter = o
         return r
-    var startLineId = 0
-    var finishLineId = 0
-    var pathFindingInfoFactory = null
-    var geographicMapInterface = null
-    var pathFindingInfo = null
-    var mapArray = null
+    var startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = 0
+    var finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = 0
+    var pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = null
+    var geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = null
+    var pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = null
+    var mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = null
     
     func jfields_RaceTrackGeographicMapCellPositionFactoryInitVisitor():
         return self
@@ -54,15 +54,15 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor extends JObject:
     func jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray):
         super.jinit_JObject_0()
         self.jfields_RaceTrackGeographicMapCellPositionFactoryInitVisitor()
-        self.pathFindingInfoFactory = pathFindingInfoFactory
-        self.geographicMapInterface = geographicMapInterface
-        self.pathFindingInfo = pathFindingInfo
-        self.mapArray = mapArray
+        self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfoFactory
+        self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = geographicMapInterface
+        self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfo
+        self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = mapArray
         var raceTrackGeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
-        self.startLineId = raceTrackGeographicMapCellTypeFactory.getStartType_0()
+        self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory.getStartType_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
-        self.finishLineId = raceTrackGeographicMapCellTypeFactory.getEndType_0()
+        self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory.getEndType_0()
         if JThrowable.any_pending and JThrowable.pending != null: return self
         return self
     
@@ -72,23 +72,23 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor extends JObject:
         var column = cellPosition.getColumn_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         while true:
-            var cellTypeId = self.mapArray[row][column]
-            var geographicCellType = self.geographicMapInterface.getCellTypeFromMapCellTypeInt_1(cellTypeId)
+            var cellTypeId = self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[row][column]
+            var geographicCellType = self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.getCellTypeFromMapCellTypeInt_1(cellTypeId)
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if (geographicCellType == self.startLineId):
-                self.pathFindingInfoFactory.addStartPathFindingNode_2(self.pathFindingInfo, cellPosition)
+            if (geographicCellType == self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor):
+                self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.addStartPathFindingNode_2(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
                 if JThrowable.any_pending and JThrowable.pending != null: break
             if JThrowable.any_pending and JThrowable.pending != null: break
-            if (geographicCellType == self.finishLineId):
-                if (geographicCellType == self.startLineId):
-                    self.pathFindingInfoFactory.addEndPathFindingNode_2(self.pathFindingInfo, self.geographicMapInterface.getGeographicMapCellPositionFactoryInterface_0().getInstance_7(self.geographicMapInterface, cellPosition.getColumn_0(), cellPosition.getRow_0(), tiledLayer.getColumns_0(), tiledLayer.getRows_0(), tiledLayer.getCellWidth_0(), tiledLayer.getCellHeight_0()))
+            if (geographicCellType == self.finishLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor):
+                if (geographicCellType == self.startLineId_pRaceTrackGeographicMapCellPositionFactoryInitVisitor):
+                    self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.addEndPathFindingNode_2(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.getGeographicMapCellPositionFactoryInterface_0().getInstance_7(self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition.getColumn_0(), cellPosition.getRow_0(), tiledLayer.getColumns_0(), tiledLayer.getRows_0(), tiledLayer.getCellWidth_0(), tiledLayer.getCellHeight_0()))
                     if JThrowable.any_pending and JThrowable.pending != null: break
                 else:
-                    self.pathFindingInfoFactory.addEndPathFindingNode_2(self.pathFindingInfo, cellPosition)
+                    self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.addEndPathFindingNode_2(self.pathFindingInfo_pRaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition)
                     if JThrowable.any_pending and JThrowable.pending != null: break
                 if JThrowable.any_pending and JThrowable.pending != null: break
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface.getGeographicMapCellTypeFactory_0()
+            var raceTrackGeographicMapCellTypeFactory = self.geographicMapInterface_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.getGeographicMapCellTypeFactory_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
             var geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
@@ -103,7 +103,7 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor extends JObject:
             var e = JThrowable.take()
             var commonSeps = CommonSeps.getInstance_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.pathFindingInfoFactory.logUtil.put_4(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(commonSeps.BRACKET_OPEN).appendint_1(row).append_1(commonSeps.BRACKET_CLOSE).append_1(commonSeps.BRACKET_OPEN).appendint_1(column).append_1("] in [").appendint_1(J.jlen(self.mapArray)).append_1(commonSeps.BRACKET_CLOSE).append_1(commonSeps.BRACKET_OPEN).appendint_1(J.jlen(self.mapArray[0])).append_1(commonSeps.BRACKET_CLOSE)), self, "visit", e)
+            self.pathFindingInfoFactory_pRaceTrackGeographicMapCellPositionFactoryInitVisitor.logUtil.put_4(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(commonSeps.BRACKET_OPEN).appendint_1(row).append_1(commonSeps.BRACKET_CLOSE).append_1(commonSeps.BRACKET_OPEN).appendint_1(column).append_1("] in [").appendint_1(J.jlen(self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor)).append_1(commonSeps.BRACKET_CLOSE).append_1(commonSeps.BRACKET_OPEN).appendint_1(J.jlen(self.mapArray_pRaceTrackGeographicMapCellPositionFactoryInitVisitor[0])).append_1(commonSeps.BRACKET_CLOSE)), self, "visit", e)
             if JThrowable.any_pending and JThrowable.pending != null: return
             JThrowable.jraise(e)
             return

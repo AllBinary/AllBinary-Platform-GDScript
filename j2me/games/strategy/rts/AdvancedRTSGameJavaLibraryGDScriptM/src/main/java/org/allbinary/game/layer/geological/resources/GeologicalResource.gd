@@ -5,8 +5,8 @@ extends JObject
 
 const jinterfaces_GeologicalResource = " "
 const jclassname_GeologicalResource = "org.allbinary.game.layer.geological.resources.GeologicalResource"
-var total = 0
-var initTotal = 0
+var total_pGeologicalResource = 0
+var initTotal_pGeologicalResource = 0
 
 func jfields_GeologicalResource():
     return self
@@ -14,13 +14,13 @@ func jfields_GeologicalResource():
 func jinit_GeologicalResource_1(initTotal):
     super.jinit_JObject_0()
     self.jfields_GeologicalResource()
-    self.initTotal = initTotal
+    self.initTotal_pGeologicalResource = initTotal
     init_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
 func init_0():
-    setTotal_1(self.initTotal)
+    setTotal_1(self.initTotal_pGeologicalResource)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func add_1(value):
@@ -43,8 +43,8 @@ func remove_1(value):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getTotal_0():
-    return self.total
+    return self.total_pGeologicalResource
 
 func setTotal_1(total):
-    self.total = total
+    self.total_pGeologicalResource = total
 

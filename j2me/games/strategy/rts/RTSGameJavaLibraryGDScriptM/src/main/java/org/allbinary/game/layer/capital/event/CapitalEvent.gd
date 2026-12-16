@@ -5,7 +5,7 @@ extends AllBinaryEventObject
 
 const jinterfaces_CapitalEvent = " "
 const jclassname_CapitalEvent = "org.allbinary.game.layer.capital.event.CapitalEvent"
-var value = 0
+var value_pCapitalEvent = 0
 
 func jfields_CapitalEvent():
     return self
@@ -26,8 +26,8 @@ func toString_0():
     return J.d_toString_0(stringBuffer)
 
 func getValue_0():
-    return self.value
+    return self.value_pCapitalEvent
 
 func setValue_1(value):
-    self.value = value
+    self.value_pCapitalEvent = value
 

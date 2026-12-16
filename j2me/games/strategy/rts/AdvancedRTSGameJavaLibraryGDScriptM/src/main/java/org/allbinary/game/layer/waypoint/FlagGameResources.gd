@@ -9,7 +9,7 @@ var NAME = null
 var RESOURCE_ICON_ANIMATION = null
 var RESOURCE_ICON_BUILD = null
 var RESOURCE_ICON = null
-var ICON_SIZE = "_64_by_64.png"
+var ICON_SIZE_pFlagGameResources = "_64_by_64.png"
 static var ICON = "_icon"
 static func jget_ICON():
     jclinit_FlagGameResources()
@@ -48,7 +48,7 @@ static func jclinit_FlagGameResources():
     if jclinitstate_FlagGameResources:
         return
     jclinitstate_FlagGameResources = true
-    ICON_BUILD = (J.jstrs("_icon") + J.jstr(FlagGameResources.BUILD))
+    ICON_BUILD = (J.jstrs("_icon") + J.jstrs(FlagGameResources.BUILD))
 
 func jfields_FlagGameResources():
     self.NAME = StringUtil.getInstance_0().EMPTY_STRING
@@ -97,7 +97,7 @@ func append_2(ROOT, sizeString):
     if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(string)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE)
+    BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE_pFlagGameResources)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_ICON = J.d_toString_0(BasicGameResources.jget_stringBuffer())
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -109,7 +109,7 @@ func append_2(ROOT, sizeString):
     if JThrowable.any_pending and JThrowable.pending != null: return
     BasicGameResources.jget_stringBuffer().append_1(string)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE)
+    BasicGameResources.jget_stringBuffer().append_1(self.ICON_SIZE_pFlagGameResources)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.RESOURCE_ICON_BUILD = J.d_toString_0(BasicGameResources.jget_stringBuffer())
     if JThrowable.any_pending and JThrowable.pending != null: return

@@ -6,28 +6,28 @@ extends InitUpdatePaintable
 const jinterfaces_SelectionHudPaintable = " UpdateMyFontInterface "
 const jclassname_SelectionHudPaintable = "org.allbinary.game.layer.SelectionHudPaintable"
 var y = 0
-var primitiveLongUtil = null
+var primitiveLongUtil_pSelectionHudPaintable = null
 var updateMyFontProcessor = null
 var myFontProcessor = null
-var x = 0
+var x_pSelectionHudPaintable = 0
 var textX = 0
 var imageX = 0
-var basicColor = null
-var color = 0
-var width = 0
-var height = 0
-var name = null
-var animationInterface = null
-var backgroundColor = 0
+var basicColor_pSelectionHudPaintable = null
+var color_pSelectionHudPaintable = 0
+var width_pSelectionHudPaintable = 0
+var height_pSelectionHudPaintable = 0
+var name_pSelectionHudPaintable = null
+var animationInterface_pSelectionHudPaintable = null
+var backgroundColor_pSelectionHudPaintable = 0
 
 func jfields_SelectionHudPaintable():
     self.y = (((int(CommonButtons.getInstance_0().STANDARD_BUTTON_SIZE + 17) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     self.updateMyFontProcessor = UpdateMyFontProcessor.new().jinit_UpdateMyFontProcessor_1(self)
     self.myFontProcessor = self.updateMyFontProcessor
-    self.basicColor = BasicColorFactory.getInstance_0().BLACK
-    self.name = StringUtil.getInstance_0().EMPTY_STRING
-    self.animationInterface = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
-    self.backgroundColor = J.d_intValue_0(BasicColorFactory.getInstance_0().GREY)
+    self.basicColor_pSelectionHudPaintable = BasicColorFactory.getInstance_0().BLACK
+    self.name_pSelectionHudPaintable = StringUtil.getInstance_0().EMPTY_STRING
+    self.animationInterface_pSelectionHudPaintable = NullAnimationFactory.getFactoryInstance_0().getInstance_1(0)
+    self.backgroundColor_pSelectionHudPaintable = J.d_intValue_0(BasicColorFactory.getInstance_0().GREY)
     return self
 
 func jinit_SelectionHudPaintable_0():
@@ -35,7 +35,7 @@ func jinit_SelectionHudPaintable_0():
     self.jfields_SelectionHudPaintable()
     update_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen_1(10000)
+    self.primitiveLongUtil_pSelectionHudPaintable = PrimitiveLongUtil.createPowerOfTen_1(10000)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -56,11 +56,11 @@ func update_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     var displayInfoSingleton = DisplayInfoSingleton.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.x = (((int(commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.x_pSelectionHudPaintable = (((int(commonButtons.STANDARD_BUTTON_SIZE + touchButtonLocationHelper.getColumnsRemainderHalf_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.textX = (((int(getX_0() + 4) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.width = (((int(displayInfoSingleton.getLastWidth_0() - (((int(getX_0() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.width_pSelectionHudPaintable = (((int(displayInfoSingleton.getLastWidth_0() - (((int(getX_0() * 2) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
     self.imageX = (((int((((int(getWidth_0() + touchButtonLocationHelper.getColumnsRemainderHalf_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000) - 10) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -73,50 +73,50 @@ func updateInfo_0():
     pass
 
 func getPrimitiveLongUtil_0():
-    return self.primitiveLongUtil
+    return self.primitiveLongUtil_pSelectionHudPaintable
 
 func setAnimationInterface_1(animationInterface):
-    self.animationInterface = animationInterface
+    self.animationInterface_pSelectionHudPaintable = animationInterface
 
 func getAnimationInterface_0():
-    return self.animationInterface
+    return self.animationInterface_pSelectionHudPaintable
 
 func setName_1(name):
-    self.name = name
+    self.name_pSelectionHudPaintable = name
 
 func getName_0():
-    return self.name
+    return self.name_pSelectionHudPaintable
 
 func setBasicColorP_1(basicColor):
-    self.basicColor = basicColor
+    self.basicColor_pSelectionHudPaintable = basicColor
     setColor_1(basicColor.intValue_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getBasicColorP_0():
-    return self.basicColor
+    return self.basicColor_pSelectionHudPaintable
 
 func setColor_1(color):
-    self.color = color
+    self.color_pSelectionHudPaintable = color
 
 func getColor_0():
-    return self.color
+    return self.color_pSelectionHudPaintable
 
 func getWidth_0():
-    return self.width
+    return self.width_pSelectionHudPaintable
 
 func setHeight_1(height):
-    self.height = height
+    self.height_pSelectionHudPaintable = height
 
 func getHeight_0():
-    return self.height
+    return self.height_pSelectionHudPaintable
 
 func getX_0():
-    return self.x
+    return self.x_pSelectionHudPaintable
 
 func paint_1(graphics):
     self.myFontProcessor.process_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    graphics.setColor_1(self.backgroundColor)
+    graphics.setColor_1(self.backgroundColor_pSelectionHudPaintable)
     if JThrowable.any_pending and JThrowable.pending != null: return
     graphics.drawRect_4(getX_0(), self.y, getWidth_0(), getHeight_0())
     if JThrowable.any_pending and JThrowable.pending != null: return

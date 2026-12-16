@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_PrimaryWaypointHelper = " "
 const jclassname_PrimaryWaypointHelper = "org.allbinary.game.input.form.PrimaryWaypointHelper"
-var waypointLayer = null
+var waypointLayer_pPrimaryWaypointHelper = null
 static var instance = null
 static func jget_instance():
     jclinit_PrimaryWaypointHelper()
@@ -23,7 +23,7 @@ static func jclinit_PrimaryWaypointHelper():
     instance = PrimaryWaypointHelper.new().jinit_PrimaryWaypointHelper_0()
 
 func jfields_PrimaryWaypointHelper():
-    self.waypointLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.waypointLayer_pPrimaryWaypointHelper = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     return self
 
 static func getInstance_0():
@@ -38,8 +38,8 @@ func jinit_PrimaryWaypointHelper_0():
     return self
 
 func getWaypointLayer_0():
-    return self.waypointLayer
+    return self.waypointLayer_pPrimaryWaypointHelper
 
 func setWaypointLayer_1(waypointLayer):
-    self.waypointLayer = waypointLayer
+    self.waypointLayer_pPrimaryWaypointHelper = waypointLayer
 

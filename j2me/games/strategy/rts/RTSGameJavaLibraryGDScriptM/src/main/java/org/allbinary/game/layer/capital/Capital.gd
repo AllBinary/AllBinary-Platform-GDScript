@@ -5,7 +5,7 @@ extends JObject
 
 const jinterfaces_Capital = " "
 const jclassname_Capital = "org.allbinary.game.layer.capital.Capital"
-var value = 0
+var value_pCapital = 0
 
 func jfields_Capital():
     return self
@@ -17,11 +17,11 @@ func jinit_Capital_0():
     return self
 
 func getTotalMoney_0():
-    return self.value
+    return self.value_pCapital
 
 func removeMoney_1(points):
-    self.value = (((int(self.value - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.value_pCapital = (((int(self.value_pCapital - points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 
 func addMoney_1(points):
-    self.value = (((int(self.value + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.value_pCapital = (((int(self.value_pCapital + points) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
 

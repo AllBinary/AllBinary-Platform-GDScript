@@ -5,12 +5,12 @@ extends MiniMapLayer
 
 const jinterfaces_ImageMiniMapLayer = " "
 const jclassname_ImageMiniMapLayer = "org.allbinary.game.layer.geographic.map.ImageMiniMapLayer"
-var image = null
-var anchor = 0
+var image_pImageMiniMapLayer = null
+var anchor_pImageMiniMapLayer = 0
 
 func jfields_ImageMiniMapLayer():
-    self.image = NullImage.jget_NULL_IMAGE()
-    self.anchor = Anchor.jget_TOP_LEFT()
+    self.image_pImageMiniMapLayer = NullImage.jget_NULL_IMAGE()
+    self.anchor_pImageMiniMapLayer = Anchor.jget_TOP_LEFT()
     return self
 
 func jinit_ImageMiniMapLayer_2(geographicMapInterface, viewPosition):
@@ -24,11 +24,11 @@ func init_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
     var aHeight = self.allBinaryTiledLayer.getHeight_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.image = PaintableToImageUtil.getImage_3(self.allBinaryTiledLayer, aWidth, aHeight)
+    self.image_pImageMiniMapLayer = PaintableToImageUtil.getImage_3(self.allBinaryTiledLayer, aWidth, aHeight)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paint_1(graphics):
-    graphics.drawImage_4(self.image, self.x, self.y, self.anchor)
+    graphics.drawImage_4(self.image_pImageMiniMapLayer, self.x, self.y, self.anchor_pImageMiniMapLayer)
     if JThrowable.any_pending and JThrowable.pending != null: return
     paintDots_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return

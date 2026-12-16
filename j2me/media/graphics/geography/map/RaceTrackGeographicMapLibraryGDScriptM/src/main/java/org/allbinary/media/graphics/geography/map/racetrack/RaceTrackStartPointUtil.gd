@@ -22,5 +22,5 @@ static func get_3(geographicMapInterface, pathFindingInfo, index):
     var geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
     var point = geographicMapCellPosition.getPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    return PointFactory.getInstance_0().createXY_2(point.getX_0(), (point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()))
+    return PointFactory.getInstance_0().createXY_2(point.getX_0(), (((int(point.getY_0() + geographicMapInterface.getAllBinaryTiledLayer_0().getHalfCellHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
 

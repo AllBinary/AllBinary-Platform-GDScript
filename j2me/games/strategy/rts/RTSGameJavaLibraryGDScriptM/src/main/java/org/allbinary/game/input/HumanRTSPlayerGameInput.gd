@@ -5,45 +5,45 @@ extends RTSPlayerGameInput
 
 const jinterfaces_HumanRTSPlayerGameInput = " BaseMotionGestureEventListener "
 const jclassname_HumanRTSPlayerGameInput = "org.allbinary.game.input.HumanRTSPlayerGameInput"
-var isDragging = false
+var isDragging_pHumanRTSPlayerGameInput = false
 var gameStateFactory = null
-var rectangleCollisionUtil = null
-var touchMotionGestureFactory = null
-var PRESSED = null
-var RELEASED = null
-var touchButtonsBuilderFactory = null
-var notYoursGameNotificationEvent = null
-var selectedRtsLayer = null
-var startPoint = null
-var endPoint = null
+var rectangleCollisionUtil_pHumanRTSPlayerGameInput = null
+var touchMotionGestureFactory_pHumanRTSPlayerGameInput = null
+var PRESSED_pHumanRTSPlayerGameInput = null
+var RELEASED_pHumanRTSPlayerGameInput = null
+var touchButtonsBuilderFactory_pHumanRTSPlayerGameInput = null
+var notYoursGameNotificationEvent_pHumanRTSPlayerGameInput = null
+var selectedRtsLayer_pHumanRTSPlayerGameInput = null
+var startPoint_pHumanRTSPlayerGameInput = null
+var endPoint_pHumanRTSPlayerGameInput = null
 var POSSIBLE = "Possible: "
 var AT = "At: "
 var METHOD = "makeSelection"
 var ADDING = "Adding: "
 var SPACE = null
-var multiSelectPaintable = null
+var multiSelectPaintable_pHumanRTSPlayerGameInput = null
 
 func jfields_HumanRTSPlayerGameInput():
     self.gameStateFactory = GameStateFactory.getInstance_0()
-    self.rectangleCollisionUtil = RectangleCollisionUtil.getInstance_0()
-    self.touchMotionGestureFactory = TouchMotionGestureFactory.getInstance_0()
-    self.PRESSED = self.touchMotionGestureFactory.PRESSED
-    self.RELEASED = self.touchMotionGestureFactory.RELEASED
-    self.selectedRtsLayer = CollidableDestroyableDamageableLayer.getNullInstance_0()
-    self.startPoint = PointFactory.getInstance_0().ZERO_ZERO
-    self.endPoint = PointFactory.getInstance_0().ZERO_ZERO
+    self.rectangleCollisionUtil_pHumanRTSPlayerGameInput = RectangleCollisionUtil.getInstance_0()
+    self.touchMotionGestureFactory_pHumanRTSPlayerGameInput = TouchMotionGestureFactory.getInstance_0()
+    self.PRESSED_pHumanRTSPlayerGameInput = self.touchMotionGestureFactory_pHumanRTSPlayerGameInput.PRESSED
+    self.RELEASED_pHumanRTSPlayerGameInput = self.touchMotionGestureFactory_pHumanRTSPlayerGameInput.RELEASED
+    self.selectedRtsLayer_pHumanRTSPlayerGameInput = CollidableDestroyableDamageableLayer.getNullInstance_0()
+    self.startPoint_pHumanRTSPlayerGameInput = PointFactory.getInstance_0().ZERO_ZERO
+    self.endPoint_pHumanRTSPlayerGameInput = PointFactory.getInstance_0().ZERO_ZERO
     self.SPACE = CommonSeps.getInstance_0().SPACE
-    self.multiSelectPaintable = MultiSelectPaintable.new().jinit_MultiSelectPaintable_0()
+    self.multiSelectPaintable_pHumanRTSPlayerGameInput = MultiSelectPaintable.new().jinit_MultiSelectPaintable_0()
     return self
 
 func jinit_HumanRTSPlayerGameInput_8(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory):
     super.jinit_RTSPlayerGameInput_7(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
     self.jfields_HumanRTSPlayerGameInput()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.touchButtonsBuilderFactory = touchButtonsBuilderFactory
+    self.touchButtonsBuilderFactory_pHumanRTSPlayerGameInput = touchButtonsBuilderFactory
     var basicColorFactory = BasicColorFactory.getInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.notYoursGameNotificationEvent = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NOT_YOURS, SmallIntegerSingletonFactory.getInstance_0().getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
+    self.notYoursGameNotificationEvent_pHumanRTSPlayerGameInput = GameNotificationEvent.new().jinit_GameNotificationEvent_5(self, RTSGameStrings.getInstance_0().NOT_YOURS, SmallIntegerSingletonFactory.getInstance_0().getAt_1(2), basicColorFactory.PINK, BooleanFactory.getInstance_0().FALSE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     BasicMotionGesturesHandler.getInstance_0().addListenerInterface_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
@@ -53,7 +53,7 @@ func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     var geographicMapCompositeInterface = allBinaryGameLayerManager
     var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.notYoursGameNotificationEvent.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+    self.notYoursGameNotificationEvent_pHumanRTSPlayerGameInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processDraggingMotionInput_1(layerManager):
@@ -63,14 +63,14 @@ func processDraggingMotionInput_1(layerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return false
     var rtsFormInput = getSelectedRtsFormInput_0()
     if JThrowable.any_pending and JThrowable.pending != null: return false
-    if J.jsame(motionGestureInput, self.PRESSED):
+    if J.jsame(motionGestureInput, self.PRESSED_pHumanRTSPlayerGameInput):
         var point = motionGestureEvent.getCurrentPoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if getRtsPlayerLayerInterface_0().getCurrentScrollSelectionForm_0().isInForm_1(point):
-            self.isDragging = rtsFormInput.processSticky_4(getSelectedRtsLayer_0(), getRtsPlayerLayerInterface_0(), layerManager, point)
+            self.isDragging_pHumanRTSPlayerGameInput = rtsFormInput.processSticky_4(getSelectedRtsLayer_0(), getRtsPlayerLayerInterface_0(), layerManager, point)
             if JThrowable.any_pending and JThrowable.pending != null: return false
         if JThrowable.any_pending and JThrowable.pending != null: return false
-    elif J.jsame(motionGestureInput, self.RELEASED):
+    elif J.jsame(motionGestureInput, self.RELEASED_pHumanRTSPlayerGameInput):
         var point = motionGestureEvent.getCurrentPoint_0()
         if JThrowable.any_pending and JThrowable.pending != null: return false
         if getRtsPlayerLayerInterface_0().getCurrentScrollSelectionForm_0().isInForm_1(point):
@@ -103,22 +103,22 @@ func processDraggingMotionInput_1(layerManager):
 func makeSelection_0():
     var rtsLayerList = getRtsPlayerLayerInterface_0().getPlayerOwnedRTSLayers_0().rtsLayerList
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var rectX1 = self.startPoint.getX_0()
+    var rectX1 = self.startPoint_pHumanRTSPlayerGameInput.getX_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var rectY1 = self.startPoint.getY_0()
+    var rectY1 = self.startPoint_pHumanRTSPlayerGameInput.getY_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var rectX2 = self.endPoint.getX_0()
+    var rectX2 = self.endPoint_pHumanRTSPlayerGameInput.getX_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var rectY2 = self.endPoint.getY_0()
+    var rectY2 = self.endPoint_pHumanRTSPlayerGameInput.getY_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (rectX1 > rectX2):
         rectX2 = rectX1
-        rectX1 = self.endPoint.getX_0()
+        rectX1 = self.endPoint_pHumanRTSPlayerGameInput.getX_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (rectY1 > rectY2):
         rectY2 = rectY1
-        rectY1 = self.endPoint.getY_0()
+        rectY1 = self.endPoint_pHumanRTSPlayerGameInput.getY_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
     var stringBuffer = StringMaker.new().jinit_StringMaker_0()
@@ -167,7 +167,7 @@ func makeSelection_0():
             if JThrowable.any_pending and JThrowable.pending != null: return
             self.logUtil.putF_3(J.d_toString_0(stringBuffer), self, self.METHOD)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if self.rectangleCollisionUtil.isInside_6(rectX1, rectY1, rectX2, rectY2, (((int(viewPosition.getX_0() + rtsLayer.getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(viewPosition.getY_0() + rtsLayer.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
+            if self.rectangleCollisionUtil_pHumanRTSPlayerGameInput.isInside_6(rectX1, rectY1, rectX2, rectY2, (((int(viewPosition.getX_0() + rtsLayer.getHalfWidth_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(viewPosition.getY_0() + rtsLayer.getHalfHeight_0()) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)):
                 self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(self.ADDING).append_1(rtsLayer.getName_0())), self, self.METHOD)
                 if JThrowable.any_pending and JThrowable.pending != null: return
                 rtsLayer.select_0()
@@ -201,19 +201,19 @@ func processSelectionBoxMotionInput_1(layerManager):
             if JThrowable.any_pending and JThrowable.pending != null: return
             var point = motionGestureEvent.getCurrentPoint_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if J.jsame(motionGestureInput, self.touchMotionGestureFactory.PRESSED):
-                self.startPoint = point
-                self.endPoint = point
-            elif J.jsame(motionGestureInput, self.touchMotionGestureFactory.RELEASED):
-                self.endPoint = point
+            if J.jsame(motionGestureInput, self.touchMotionGestureFactory_pHumanRTSPlayerGameInput.PRESSED):
+                self.startPoint_pHumanRTSPlayerGameInput = point
+                self.endPoint_pHumanRTSPlayerGameInput = point
+            elif J.jsame(motionGestureInput, self.touchMotionGestureFactory_pHumanRTSPlayerGameInput.RELEASED):
+                self.endPoint_pHumanRTSPlayerGameInput = point
                 makeSelection_0()
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                self.startPoint = PointFactory.getInstance_0().ZERO_ZERO
+                self.startPoint_pHumanRTSPlayerGameInput = PointFactory.getInstance_0().ZERO_ZERO
                 if JThrowable.any_pending and JThrowable.pending != null: return
-                self.endPoint = PointFactory.getInstance_0().ZERO_ZERO
+                self.endPoint_pHumanRTSPlayerGameInput = PointFactory.getInstance_0().ZERO_ZERO
                 if JThrowable.any_pending and JThrowable.pending != null: return
             else:
-                self.endPoint = point
+                self.endPoint_pHumanRTSPlayerGameInput = point
             if JThrowable.any_pending and JThrowable.pending != null: return
             index = J.jint(index - 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -222,12 +222,12 @@ func processMotionInput_1(layerManager):
     if (getMotionGestureInputList_0().size_0() > 0):
         var endDrag = processDraggingMotionInput_1(layerManager)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        if (not self.isDragging):
+        if (not self.isDragging_pHumanRTSPlayerGameInput):
             processSelectionBoxMotionInput_1(layerManager)
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         if endDrag:
-            self.isDragging = false
+            self.isDragging_pHumanRTSPlayerGameInput = false
     if JThrowable.any_pending and JThrowable.pending != null: return
     getMotionGestureInputList_0().clear_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -271,7 +271,7 @@ func setSelectedRTSLayer_2(rtSLayer, geographicMapCellPosition):
     if (not J.jsame(rtSLayer, CollidableDestroyableDamageableLayer.getNullInstance_0()) and not J.jsame(getRtsPlayerLayerInterface_0().getGroupInterface_0()[0], rtSLayer.getGroupInterface_0()[0])):
         getRtsPlayerLayerInterface_0().add_1(ErrorSound.getInstance_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.notYoursGameNotificationEvent)
+        GameNotificationEventHandler.getInstance_0().fireEvent_1(self.notYoursGameNotificationEvent_pHumanRTSPlayerGameInput)
         if JThrowable.any_pending and JThrowable.pending != null: return
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
@@ -296,8 +296,8 @@ func setSelectedRTSLayer_2(rtSLayer, geographicMapCellPosition):
         else:
             var endLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder.new().jinit_EndLevelTouchButtonsBuilder_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if (self.touchButtonsBuilderFactory != null):
-                endLevelTouchButtonsBuilder.add_1(self.touchButtonsBuilderFactory.getInstance_0())
+            if (self.touchButtonsBuilderFactory_pHumanRTSPlayerGameInput != null):
+                endLevelTouchButtonsBuilder.add_1(self.touchButtonsBuilderFactory_pHumanRTSPlayerGameInput.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
             gameCanvas.updateCurrentTouchInputFactory_1(endLevelTouchButtonsBuilder)
@@ -318,8 +318,8 @@ func setSelectedRTSLayer_2(rtSLayer, geographicMapCellPosition):
         else:
             var endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder.new().jinit_EndLevelNoBuildingSelectedTouchButtonsBuilder_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
-            if (self.touchButtonsBuilderFactory != null):
-                endLevelNoBuildingSelectedTouchButtonsBuilder.add_1(self.touchButtonsBuilderFactory.getInstance_0())
+            if (self.touchButtonsBuilderFactory_pHumanRTSPlayerGameInput != null):
+                endLevelNoBuildingSelectedTouchButtonsBuilder.add_1(self.touchButtonsBuilderFactory_pHumanRTSPlayerGameInput.getInstance_0())
                 if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
             gameCanvas.updateCurrentTouchInputFactory_1(endLevelNoBuildingSelectedTouchButtonsBuilder)
@@ -341,11 +341,11 @@ func updatePaintable_0():
         if JThrowable.any_pending and JThrowable.pending != null: return
         var geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface_0()[0]
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.multiSelectPaintable.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
+        self.multiSelectPaintable_pHumanRTSPlayerGameInput.setBasicColorP_1(geographicMapInterface.getForegroundBasicColor_0())
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.multiSelectPaintable.update_1(list)
+        self.multiSelectPaintable_pHumanRTSPlayerGameInput.update_1(list)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        getRTSLayerInfoPaintable_0().updateRTSLayerInfoSelection_1(self.multiSelectPaintable)
+        getRTSLayerInfoPaintable_0().updateRTSLayerInfoSelection_1(self.multiSelectPaintable_pHumanRTSPlayerGameInput)
         if JThrowable.any_pending and JThrowable.pending != null: return
     elif (list.size_0() == 1):
         var rtsLayer = list.get_1(0)
@@ -360,25 +360,25 @@ func updatePaintable_0():
 func paint_1(graphics):
     super.paint_1(graphics)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if (not J.jsame(self.startPoint, PointFactory.getInstance_0().ZERO_ZERO) and not J.jsame(self.endPoint, PointFactory.getInstance_0().ZERO_ZERO)):
+    if (not J.jsame(self.startPoint_pHumanRTSPlayerGameInput, PointFactory.getInstance_0().ZERO_ZERO) and not J.jsame(self.endPoint_pHumanRTSPlayerGameInput, PointFactory.getInstance_0().ZERO_ZERO)):
         graphics.setColor_1(J.d_intValue_0(BasicColorFactory.getInstance_0().RED))
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var rectX1 = self.startPoint.getX_0()
+        var rectX1 = self.startPoint_pHumanRTSPlayerGameInput.getX_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var rectY1 = self.startPoint.getY_0()
+        var rectY1 = self.startPoint_pHumanRTSPlayerGameInput.getY_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var rectX2 = self.endPoint.getX_0()
+        var rectX2 = self.endPoint_pHumanRTSPlayerGameInput.getX_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        var rectY2 = self.endPoint.getY_0()
+        var rectY2 = self.endPoint_pHumanRTSPlayerGameInput.getY_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (rectX1 > rectX2):
             rectX2 = rectX1
-            rectX1 = self.endPoint.getX_0()
+            rectX1 = self.endPoint_pHumanRTSPlayerGameInput.getX_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         if (rectY1 > rectY2):
             rectY2 = rectY1
-            rectY1 = self.endPoint.getY_0()
+            rectY1 = self.endPoint_pHumanRTSPlayerGameInput.getY_0()
             if JThrowable.any_pending and JThrowable.pending != null: return
         if JThrowable.any_pending and JThrowable.pending != null: return
         graphics.drawRect_4(rectX1, rectY1, (((int(rectX2 - rectX1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000), (((int(rectY2 - rectY1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000))
@@ -393,8 +393,8 @@ func onScrolledMotionGestureEvent_1(motionGestureEvent):
     pass
 
 func getSelectedRtsLayer_0():
-    return self.selectedRtsLayer
+    return self.selectedRtsLayer_pHumanRTSPlayerGameInput
 
 func setSelectedRtsLayer_1(selectedRtsLayer):
-    self.selectedRtsLayer = selectedRtsLayer
+    self.selectedRtsLayer_pHumanRTSPlayerGameInput = selectedRtsLayer
 

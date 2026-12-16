@@ -8,11 +8,11 @@ const jclassname_AdvancedRTSGameLayer = "org.allbinary.game.layer.AdvancedRTSGam
 var shakeListener = null
 var vibration = null
 var duration = 0
-var parentLayer = null
+var parentLayer_pAdvancedRTSGameLayer = null
 var waypointBehaviorBase = null
 
 func jfields_AdvancedRTSGameLayer():
-    self.parentLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
+    self.parentLayer_pAdvancedRTSGameLayer = NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()
     self.waypointBehaviorBase = NullTickable.getInstance_0()
     return self
 
@@ -21,7 +21,7 @@ static func createSimulated_0():
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.getFactoryInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-    return AdvancedRTSGameLayer.new().jinit_AdvancedRTSGameLayer_18(RemoteInfo.jget_REMOTE_INFO(), NullPathFindingLayer.NULL_PATH_FINDING_LAYER, AdvancedRTSProperties.createPropertiesSimulated_0(), GroupFactory.getInstance_0().NULL_GROUP_ARRAY, StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, Health.jget_NULL_HEALTH(), NullRTSFormInputFactory.getInstance_0(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance_0(), RectangleFactory.jget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition.new().jinit_TileLayerPositionIntoViewPosition_0())
+    return AdvancedRTSGameLayer.new().jinit_AdvancedRTSGameLayer_18(RemoteInfo.jget_REMOTE_INFO(), NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER(), AdvancedRTSProperties.createPropertiesSimulated_0(), GroupFactory.getInstance_0().NULL_GROUP_ARRAY, StringUtil.getInstance_0().EMPTY_STRING, StringUtil.getInstance_0().EMPTY_STRING, Health.jget_NULL_HEALTH(), NullRTSFormInputFactory.getInstance_0(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.getFactoryInstance_0(), RectangleFactory.jget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition.new().jinit_TileLayerPositionIntoViewPosition_0())
 
 func jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition):
     super.jinit_RTSLayer_16(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
@@ -77,10 +77,10 @@ func setDestroyed_1(destroyed):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getParentLayer_0():
-    return self.parentLayer
+    return self.parentLayer_pAdvancedRTSGameLayer
 
 func setParentLayer_1(parentLayer):
-    self.parentLayer = parentLayer
+    self.parentLayer_pAdvancedRTSGameLayer = parentLayer
 
 func getWaypointBehavior_0():
     return self.waypointBehaviorBase
@@ -98,8 +98,8 @@ func getWaypointRunnableLogHelper_0():
     return self.waypointRunnableLogHelperP
 
 func shouldAddWaypointFromBuilding_0():
-    if not J.jsame(self.parentLayer, NullPathFindingLayer.NULL_PATH_FINDING_LAYER):
-        var parentAdvancedRTSGameLayer = self.parentLayer
+    if not J.jsame(self.parentLayer_pAdvancedRTSGameLayer, NullPathFindingLayer.jget_NULL_PATH_FINDING_LAYER()):
+        var parentAdvancedRTSGameLayer = self.parentLayer_pAdvancedRTSGameLayer
         if (parentAdvancedRTSGameLayer.getType_0() != 1):
             return true
         if JThrowable.any_pending and JThrowable.pending != null: return false

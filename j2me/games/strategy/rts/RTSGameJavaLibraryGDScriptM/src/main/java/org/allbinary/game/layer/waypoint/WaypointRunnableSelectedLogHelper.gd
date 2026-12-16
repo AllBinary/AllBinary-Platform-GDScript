@@ -6,7 +6,7 @@ extends WaypointRunnableLogHelper
 const jinterfaces_WaypointRunnableSelectedLogHelper = " "
 const jclassname_WaypointRunnableSelectedLogHelper = "org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper"
 var logUtil = null
-var commonStrings = null
+var commonStrings_pWaypointRunnableSelectedLogHelper = null
 static var instanceC = null
 static func jget_instanceC():
     jclinit_WaypointRunnableSelectedLogHelper()
@@ -25,7 +25,7 @@ static func jclinit_WaypointRunnableSelectedLogHelper():
 
 func jfields_WaypointRunnableSelectedLogHelper():
     self.logUtil = LogUtil.getInstance_0()
-    self.commonStrings = CommonStrings.getInstance_0()
+    self.commonStrings_pWaypointRunnableSelectedLogHelper = CommonStrings.getInstance_0()
     return self
 
 func jinit_WaypointRunnableSelectedLogHelper_0():
@@ -39,10 +39,10 @@ static func getInstance_0():
     return WaypointRunnableSelectedLogHelper.instanceC
 
 func start_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.START_RUNNABLE)), self, self.commonStrings.RUN)
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings_pWaypointRunnableSelectedLogHelper.START_RUNNABLE)), self, self.commonStrings_pWaypointRunnableSelectedLogHelper.RUN)
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func end_1(pathFindingLayerInterface):
-    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings.END_RUNNABLE)), self, self.commonStrings.RUN)
+    self.logUtil.putF_3(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(pathFindingLayerInterface.getName_0()).append_1(self.commonStrings_pWaypointRunnableSelectedLogHelper.END_RUNNABLE)), self, self.commonStrings_pWaypointRunnableSelectedLogHelper.RUN)
     if JThrowable.any_pending and JThrowable.pending != null: return
 

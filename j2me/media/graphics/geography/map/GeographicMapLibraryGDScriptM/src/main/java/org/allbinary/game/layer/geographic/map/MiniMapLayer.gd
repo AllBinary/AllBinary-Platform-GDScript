@@ -6,11 +6,11 @@ extends AllBinaryLayer
 const jinterfaces_MiniMapLayer = " GeographicMapCellPositionEventListenerInterface "
 const jclassname_MiniMapLayer = "org.allbinary.game.layer.geographic.map.MiniMapLayer"
 var allBinaryTiledLayer = null
-var geographicMapCellPositionFactory = null
-var list = null
-var basicColorList = null
-var positionList = null
-var animationInterface = null
+var geographicMapCellPositionFactory_pMiniMapLayer = null
+var list_pMiniMapLayer = null
+var basicColorList_pMiniMapLayer = null
+var positionList_pMiniMapLayer = null
+var animationInterface_pMiniMapLayer = null
 
 func jfields_MiniMapLayer():
     return self
@@ -21,15 +21,15 @@ func jinit_MiniMapLayer_2(geographicMapInterface, viewPosition):
     if JThrowable.any_pending and JThrowable.pending != null: return self
     self.allBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
+    self.geographicMapCellPositionFactory_pMiniMapLayer = geographicMapInterface.getGeographicMapCellPositionFactory_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.animationInterface = CircleFilledAnimation.new().jinit_CircleFilledAnimation_3(self.allBinaryTiledLayer.getCellWidth_0(), self.allBinaryTiledLayer.getCellHeight_0(), BasicColorFactory.getInstance_0().WHITE)
+    self.animationInterface_pMiniMapLayer = CircleFilledAnimation.new().jinit_CircleFilledAnimation_3(self.allBinaryTiledLayer.getCellWidth_0(), self.allBinaryTiledLayer.getCellHeight_0(), BasicColorFactory.getInstance_0().WHITE)
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.list_pMiniMapLayer = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.basicColorList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.basicColorList_pMiniMapLayer = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.positionList = BasicArrayListD.new().jinit_BasicArrayListD_0()
+    self.positionList_pMiniMapLayer = BasicArrayListD.new().jinit_BasicArrayListD_0()
     if JThrowable.any_pending and JThrowable.pending != null: return self
     GeographicMapCellPositionEventHandler.getInstance_0().addListener_1(self)
     if JThrowable.any_pending and JThrowable.pending != null: return self
@@ -48,14 +48,14 @@ func onEvent_1(eventObject):
 func onRemoveGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent):
     var colorCompositeInterface = geographicMapCellPositionEvent.getSource_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var index = self.list.indexOf_1(colorCompositeInterface)
+    var index = self.list_pMiniMapLayer.indexOf_1(colorCompositeInterface)
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (index >= 0):
-        self.list.removeAt_1(index)
+        self.list_pMiniMapLayer.removeAt_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.basicColorList.removeAt_1(index)
+        self.basicColorList_pMiniMapLayer.removeAt_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.positionList.removeAt_1(index)
+        self.positionList_pMiniMapLayer.removeAt_1(index)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
@@ -63,42 +63,42 @@ func onGeographicMapCellPositionEvent_1(geographicMapCellPositionEvent):
     var colorCompositeInterface = geographicMapCellPositionEvent.getSource_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var layerIndex = J.jint(-1)
-    var size = self.list.size_0()
+    var size = self.list_pMiniMapLayer.size_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var nextColorCompositeInterface = null
     if true:
         var index = 0
         while (index < size):
-            nextColorCompositeInterface = self.list.get_1(index)
+            nextColorCompositeInterface = self.list_pMiniMapLayer.get_1(index)
             if JThrowable.any_pending and JThrowable.pending != null: return
             if J.jsame(nextColorCompositeInterface, colorCompositeInterface):
                 layerIndex = index
                 break
             index = J.jint(index + 1)
     if JThrowable.any_pending and JThrowable.pending != null: return
-    var geographicMapCellPosition = self.geographicMapCellPositionFactory.getInstance_1(geographicMapCellPositionEvent.getGeographicMapCellPosition_0())
+    var geographicMapCellPosition = self.geographicMapCellPositionFactory_pMiniMapLayer.getInstance_1(geographicMapCellPositionEvent.getGeographicMapCellPosition_0())
     if JThrowable.any_pending and JThrowable.pending != null: return
     var point = geographicMapCellPosition.getPoint_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     if (layerIndex == J.jint(-1)):
-        self.list.add_1(colorCompositeInterface)
+        self.list_pMiniMapLayer.add_1(colorCompositeInterface)
         if JThrowable.any_pending and JThrowable.pending != null: return
         var basicColor = colorCompositeInterface.getBasicColorP_0()
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.basicColorList.add_1(basicColor)
+        self.basicColorList_pMiniMapLayer.add_1(basicColor)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        self.positionList.add_1(point)
+        self.positionList_pMiniMapLayer.add_1(point)
         if JThrowable.any_pending and JThrowable.pending != null: return
-        layerIndex = (((int(self.basicColorList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+        layerIndex = (((int(self.basicColorList_pMiniMapLayer.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
         if JThrowable.any_pending and JThrowable.pending != null: return
     else:
-        self.positionList.set_2(layerIndex, point)
+        self.positionList_pMiniMapLayer.set_2(layerIndex, point)
         if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func paintDots_1(graphics):
-    var localPositionList = self.positionList
-    var localBasicColorList = self.basicColorList
+    var localPositionList = self.positionList_pMiniMapLayer
+    var localBasicColorList = self.basicColorList_pMiniMapLayer
     var length = localPositionList.size_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
     var point = null
@@ -120,9 +120,9 @@ func paintDots_1(graphics):
             if JThrowable.any_pending and JThrowable.pending != null: return
             graphics.setColor_1(basicColor.intValue_0())
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.animationInterface.setBasicColorP_1(basicColor)
+            self.animationInterface_pMiniMapLayer.setBasicColorP_1(basicColor)
             if JThrowable.any_pending and JThrowable.pending != null: return
-            self.animationInterface.paintXY_3(graphics, (point.getX_0() + self.x), (point.getY_0() + self.y))
+            self.animationInterface_pMiniMapLayer.paintXY_3(graphics, (point.getX_0() + self.x), (point.getY_0() + self.y))
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
 

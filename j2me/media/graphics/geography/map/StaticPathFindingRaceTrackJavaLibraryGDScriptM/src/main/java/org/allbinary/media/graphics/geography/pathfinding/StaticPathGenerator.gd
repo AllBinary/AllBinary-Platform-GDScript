@@ -6,11 +6,11 @@ extends JObject
 const jinterfaces_StaticPathGenerator = " PathGeneratorInterface "
 const jclassname_StaticPathGenerator = "org.allbinary.media.graphics.geography.pathfinding.StaticPathGenerator"
 var logUtil = null
-var basicArrayListUtil = null
+var basicArrayListUtil_pStaticPathGenerator = null
 
 func jfields_StaticPathGenerator():
     self.logUtil = LogUtil.getInstance_0()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance_0()
+    self.basicArrayListUtil_pStaticPathGenerator = BasicArrayListUtil.getInstance_0()
     return self
 
 func jinit_StaticPathGenerator_0():
@@ -53,14 +53,14 @@ func createList_4(geographicMapInterface, geographicMapCellHistory, pathFindingI
         if JThrowable.any_pending and JThrowable.pending != null: break
         var list = pathCacheFactory.getOrCreate_1(mapIdInteger)
         if JThrowable.any_pending and JThrowable.pending != null: break
-        if J.jsame(list, self.basicArrayListUtil.getImmutableInstance_0()):
+        if J.jsame(list, self.basicArrayListUtil_pStaticPathGenerator.getImmutableInstance_0()):
             list = BasicArrayListD.new().jinit_BasicArrayListD_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
             var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
             var geographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory_0()
             if JThrowable.any_pending and JThrowable.pending != null: break
-            var id = (PathData.getInstance_0().OFFSET + J.d_intValue_0(mapIdInteger))
+            var id = (((int(PathData.getInstance_0().OFFSET + J.d_intValue_0(mapIdInteger)) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             if JThrowable.any_pending and JThrowable.pending != null: break
             var basicList = pathCacheFactory.getOrCreate_1(smallIntegerSingletonFactory.getAt_1(id))
             if JThrowable.any_pending and JThrowable.pending != null: break

@@ -6,23 +6,23 @@ extends BaseDropCellPositionGenerator
 const jinterfaces_RaceTrackDropCellPositionGenerator = " "
 const jclassname_RaceTrackDropCellPositionGenerator = "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator"
 var list = null
-var timeDelayHelper = null
-var STRAIGHTAWAY = 4
+var timeDelayHelper_pRaceTrackDropCellPositionGenerator = null
+var STRAIGHTAWAY_pRaceTrackDropCellPositionGenerator = 4
 var raceTrackGeographicMap = null
 var raceTrackGeographicMapCellTypeFactory = null
-var basicArrayListUtil = null
+var basicArrayListUtil_pRaceTrackDropCellPositionGenerator = null
 
 func jfields_RaceTrackDropCellPositionGenerator():
     self.list = BasicArrayListD.new().jinit_BasicArrayListD_0()
-    self.raceTrackGeographicMap = NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAP
+    self.raceTrackGeographicMap = NullRaceTrackGeographicMap.jget_NULL_RACE_TRACK_GEOGRAPHIC_MAP()
     self.raceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance_0()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance_0()
+    self.basicArrayListUtil_pRaceTrackDropCellPositionGenerator = BasicArrayListUtil.getInstance_0()
     return self
 
 func jinit_RaceTrackDropCellPositionGenerator_0():
     super.jinit_BaseDropCellPositionGenerator_0()
     self.jfields_RaceTrackDropCellPositionGenerator()
-    self.timeDelayHelper = TimeDelayHelper.new().jinit_TimeDelayHelper_1(10000)
+    self.timeDelayHelper_pRaceTrackDropCellPositionGenerator = TimeDelayHelper.new().jinit_TimeDelayHelper_1(10000)
     if JThrowable.any_pending and JThrowable.pending != null: return self
     return self
 
@@ -63,7 +63,7 @@ func update_2(allBinaryGameLayerManager, geographicMapInterface):
             ahead = index
             while isDropAllowedAt_1(trackedList.get_1(ahead)):
                 total = J.jint(total + 1)
-                if (total > self.STRAIGHTAWAY):
+                if (total > self.STRAIGHTAWAY_pRaceTrackDropCellPositionGenerator):
                     self.list.add_1(geographicMapCellPosition)
                     if JThrowable.any_pending and JThrowable.pending != null: return
                     break
@@ -85,8 +85,8 @@ func update_2(allBinaryGameLayerManager, geographicMapInterface):
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func processTick_1(allBinaryLayerManager):
-    if self.timeDelayHelper.isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime):
-        var index = self.basicArrayListUtil.getRandomIndex_1(self.list)
+    if self.timeDelayHelper_pRaceTrackDropCellPositionGenerator.isTime_1(GameTickTimeDelayHelperFactory.getInstance_0().startTime):
+        var index = self.basicArrayListUtil_pRaceTrackDropCellPositionGenerator.getRandomIndex_1(self.list)
         if JThrowable.any_pending and JThrowable.pending != null: return
         drop_2(allBinaryLayerManager, index)
         if JThrowable.any_pending and JThrowable.pending != null: return

@@ -8,14 +8,14 @@ const jclassname_Waypoint = "org.allbinary.game.layer.waypoint.Waypoint"
 var logUtil = null
 var basicArrayListUtil = null
 var ownerLayer = null
-var endList = null
-var paths = null
+var endList_pWaypoint = null
+var paths_pWaypoint = null
 
 func jfields_Waypoint():
     self.logUtil = LogUtil.getInstance_0()
     self.basicArrayListUtil = BasicArrayListUtil.getInstance_0()
-    self.endList = self.basicArrayListUtil.getImmutableInstance_0()
-    self.paths = self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY
+    self.endList_pWaypoint = self.basicArrayListUtil.getImmutableInstance_0()
+    self.paths_pWaypoint = self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY
     return self
 
 func jinit_Waypoint_2(ownerLayer, sound):
@@ -33,20 +33,20 @@ func setAllBinaryGameLayerManager_1(allBinaryGameLayerManager):
     if JThrowable.any_pending and JThrowable.pending != null: return
     var tiledLayer = geographicMapInterface.getAllBinaryTiledLayer_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    if not J.jsame(self.paths, self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY):
+    if not J.jsame(self.paths_pWaypoint, self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY):
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.endList = self.ownerLayer.getEndGeographicMapCellPositionList_0()
+    self.endList_pWaypoint = self.ownerLayer.getEndGeographicMapCellPositionList_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
-    self.paths = J.jnewarray2(tiledLayer.getColumns_0(), tiledLayer.getRows_0(), null)
+    self.paths_pWaypoint = J.jnewarray2(tiledLayer.getColumns_0(), tiledLayer.getRows_0(), null)
     if JThrowable.any_pending and JThrowable.pending != null: return
     clearPaths_0()
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func releaseCachedPaths_0():
     if true:
-        var columnIndex = J.jlen(self.paths)
+        var columnIndex = J.jlen(self.paths_pWaypoint)
         var jfor0 = true
         while true:
             if jfor0:
@@ -57,7 +57,7 @@ func releaseCachedPaths_0():
             var jtemp3 = columnIndex
             if not ((jtemp3 >= 0)): break
             if true:
-                var rowIndex = J.jlen(self.paths)
+                var rowIndex = J.jlen(self.paths_pWaypoint)
                 var jfor1 = true
                 while true:
                     if jfor1:
@@ -67,7 +67,7 @@ func releaseCachedPaths_0():
                     rowIndex = J.jint(rowIndex - 1)
                     var jtemp2 = rowIndex
                     if not ((jtemp2 >= 0)): break
-                    var pathsList = self.paths[columnIndex][rowIndex]
+                    var pathsList = self.paths_pWaypoint[columnIndex][rowIndex]
                     if not J.jsame(pathsList, self.basicArrayListUtil.getImmutableInstance_0()):
                         BasicGeographicMapExtractedPathsCacheFactory.getInstance_0().release_1(pathsList)
                         if JThrowable.any_pending and JThrowable.pending != null: return
@@ -76,27 +76,27 @@ func releaseCachedPaths_0():
     if JThrowable.any_pending and JThrowable.pending != null: return
 
 func getPathsListFromCacheOnly_1(geographicMapCellPosition):
-    return self.paths[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()]
+    return self.paths_pWaypoint[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()]
 
 func getPathsListRunnable_1(geographicMapCellPosition):
-    var pathsList = self.paths[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()]
+    var pathsList = self.paths_pWaypoint[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()]
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if J.jsame(pathsList, self.basicArrayListUtil.getImmutableInstance_0()):
         pathsList = createPaths_1(geographicMapCellPosition)
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-        self.paths[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()] = pathsList
+        self.paths_pWaypoint[geographicMapCellPosition.getColumn_0()][geographicMapCellPosition.getRow_0()] = pathsList
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     return pathsList
 
 func getEndGeographicMapCellPosition_1(startGeographicMapCellPosition):
-    var endGeographicMapCellPosition = self.basicArrayListUtil.getRandom_1(self.endList)
+    var endGeographicMapCellPosition = self.basicArrayListUtil.getRandom_1(self.endList_pWaypoint)
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if J.jsame(startGeographicMapCellPosition, endGeographicMapCellPosition):
         if true:
-            var index = (((int(self.endList.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+            var index = (((int(self.endList_pWaypoint.size_0() - 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
             while (index >= 0):
-                endGeographicMapCellPosition = self.endList.get_1(index)
+                endGeographicMapCellPosition = self.endList_pWaypoint.get_1(index)
                 if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
                 if not J.jsame(startGeographicMapCellPosition, endGeographicMapCellPosition):
                     break
@@ -106,7 +106,7 @@ func getEndGeographicMapCellPosition_1(startGeographicMapCellPosition):
     return endGeographicMapCellPosition
 
 func createPaths_1(startGeographicMapCellPosition):
-    if (self.endList.size_0() == 0):
+    if (self.endList_pWaypoint.size_0() == 0):
         return self.basicArrayListUtil.getImmutableInstance_0()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     var endGeographicMapCellPosition = getEndGeographicMapCellPosition_1(startGeographicMapCellPosition)
@@ -118,7 +118,7 @@ func createPaths_1(startGeographicMapCellPosition):
         if self.ownerLayer.shouldHandleStartSameAsEnd_0():
             return self.basicArrayListUtil.getImmutableInstance_0()
         else:
-            JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("Start should not be End: ") + J.jstr(self.endList.size_0()))))
+            JThrowable.jraise(Exception.new().jinit_Exception_1((J.jstrs("Start should not be End: ") + J.jstr(self.endList_pWaypoint.size_0()))))
             return J.jnil()
         if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
     if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
@@ -158,7 +158,7 @@ func onBuildingEvent_1(event):
 
 func clearPaths_0():
     if true:
-        var columnIndex = J.jlen(self.paths)
+        var columnIndex = J.jlen(self.paths_pWaypoint)
         var jfor3 = true
         while true:
             if jfor3:
@@ -169,7 +169,7 @@ func clearPaths_0():
             var jtemp8 = columnIndex
             if not ((jtemp8 >= 0)): break
             if true:
-                var rowIndex = J.jlen(self.paths)
+                var rowIndex = J.jlen(self.paths_pWaypoint)
                 var jfor4 = true
                 while true:
                     if jfor4:
@@ -179,7 +179,7 @@ func clearPaths_0():
                     rowIndex = J.jint(rowIndex - 1)
                     var jtemp7 = rowIndex
                     if not ((jtemp7 >= 0)): break
-                    self.paths[columnIndex][rowIndex] = self.basicArrayListUtil.getImmutableInstance_0()
+                    self.paths_pWaypoint[columnIndex][rowIndex] = self.basicArrayListUtil.getImmutableInstance_0()
                     if JThrowable.any_pending and JThrowable.pending != null: return
             if JThrowable.any_pending and JThrowable.pending != null: return
     if JThrowable.any_pending and JThrowable.pending != null: return
